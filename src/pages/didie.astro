@@ -4,6 +4,8 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import didie from '../assets/img/didie-martin.jpg';
+import coverIchDenk from '../assets/img/didi-martin-ich-denk-an-dich.webp';
+import coverIrgendwann from '../assets/img/dietmar-gassner-irgendwann.webp';
 
 const traits = ['Aktuell', 'Top-Repertoire', 'Vielseitig', 'Professionell', 'Zuverlässig', 'Sympathisch', 'Humorvoll', 'Empfehlenswert'];
 
@@ -124,15 +126,41 @@ const royBlackMail = mailto(
       <span class="eyebrow">CD-Produktionen</span>
       <h2 id="cds">Didis CDs</h2>
 
-      <article>
-        <h3>„Ich denk an dich“ – Didi Martin</h3>
-        <p>Album, erschienen bei Tyrolis – eine musikalische Hommage an Roy Black.</p>
-        <p>Auch im Musikhandel in Österreich, Deutschland und der Schweiz erhältlich. Direkt hier bestellen – 12 Euro, auf Wunsch persönlich signiert, zuzüglich Versand. Versand Österreich 4 Euro, europäisches Ausland 8 Euro; Schweiz/Liechtenstein gegebenenfalls Zollformalitäten.</p>
+      <article class="cd">
+        <figure>
+          <Image
+            src={coverIchDenk}
+            alt="Cover des Albums «Ich denk an dich» von Didi Martin: Didi Martin in einem dunklen Anzug und schwarzem Hemd, den Blick nach unten gerichtet, vor hellem, leicht bläulichem Hintergrund. Links stehen der Name «Didi Martin» und der Titel «Ich denk an dich», unten der Hinweis «Die schönsten Lieder von Roy Black & bisher unveröffentlichte Titel»."
+            class="photo cd-cover"
+            widths={[280, 400, 600]}
+            sizes="(max-width: 600px) 220px, 240px"
+            loading="lazy"
+          />
+          <figcaption>Cover des Albums «Ich denk an dich» von Didi Martin</figcaption>
+        </figure>
+        <div>
+          <h3>«Ich denk an dich» – Didi Martin</h3>
+          <p>Album, erschienen bei Tyrolis – eine musikalische Hommage an Roy Black.</p>
+          <p>Auch im Musikhandel in Österreich, Deutschland und der Schweiz erhältlich. Direkt hier bestellen – 12 Euro, auf Wunsch persönlich signiert, zuzüglich Versand. Versand Österreich 4 Euro, europäisches Ausland 8 Euro; Schweiz/Liechtenstein gegebenenfalls Zollformalitäten.</p>
+        </div>
       </article>
 
-      <article>
-        <h3>„Irgendwann“ – Dietmar Gassner</h3>
-        <p>Maxi-CD, erschienen bei Titan. Preis und Versand auf Anfrage.</p>
+      <article class="cd">
+        <figure>
+          <Image
+            src={coverIrgendwann}
+            alt="Cover der Maxi-CD «Irgendwann» von Dietmar Gassner: Dietmar Gassner sitzt in einem hellblauen Hemd und Jeans in einer Blumenwiese, das Foto liegt schräg in einem gelb-orangen Rahmen. Oben steht der Name «Dietmar Gassner», unten der Titel «Irgendwann»."
+            class="photo cd-cover"
+            widths={[280, 400, 500]}
+            sizes="(max-width: 600px) 220px, 240px"
+            loading="lazy"
+          />
+          <figcaption>Cover der Maxi-CD «Irgendwann» von Dietmar Gassner</figcaption>
+        </figure>
+        <div>
+          <h3>«Irgendwann» – Dietmar Gassner</h3>
+          <p>Maxi-CD, erschienen bei Titan. Preis und Versand auf Anfrage.</p>
+        </div>
       </article>
 
       <p class="btn-row">
@@ -206,5 +234,39 @@ const royBlackMail = mailto(
     outline-offset: 3px;
     box-shadow: 0 0 0 7px var(--gold);
     text-decoration: underline;
+  }
+
+  .cd {
+    display: grid;
+    grid-template-columns: minmax(160px, 240px) 1fr;
+    gap: 1.25rem 1.75rem;
+    align-items: start;
+  }
+
+  .cd figure {
+    margin: 0;
+  }
+
+  .cd figcaption {
+    margin: 0.55em 0 0;
+    color: var(--muted);
+    font-size: 0.95em;
+    text-align: center;
+  }
+
+  .cd-cover {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  @media (max-width: 600px) {
+    .cd {
+      grid-template-columns: 1fr;
+    }
+
+    .cd-cover {
+      max-width: 240px;
+    }
   }
 </style>
