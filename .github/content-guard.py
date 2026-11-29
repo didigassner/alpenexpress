@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Content Guard: prüft einen Pull Request auf echte Sicherheitsrisiken.
+"""Content Guard: weist in einem Pull Request auf Sicherheitsrisiken hin.
 
-Gestaltung ist frei: Seiten, Komponenten, Layouts, Styles, Bilder, Texte, Kommentare
-und eigenes kleines JavaScript im Browser. Blockiert wird nur, was die Website oder
-ihre Besucher gefährden kann: Server-Code, Infrastruktur, Pakete, fremde Scripts,
+Der Guard blockiert nichts, er warnt nur: Der Check bleibt grün, die Hinweise stehen
+als Warnungen am Pull Request und in der Zusammenfassung des Laufs. Gestaltung
+(Seiten, Komponenten, Layouts, Styles, Bilder, Texte, Kommentare, kleines JavaScript
+im Browser) löst keine Warnung aus. Gewarnt wird bei Dingen, die die Website oder ihre
+Besucher gefährden können: Server-Code, Infrastruktur, Pakete, fremde Scripts,
 Tracking, Einbettungen von Fremddiensten, Netzwerkzugriffe und gefährliche Links.
 
 Der Guard führt keinen Code aus dem Pull Request aus, er liest nur git-Daten.
 Gesucht wird nur in Code, nicht in Kommentaren. Was es vorher schon in einer Datei gab,
 wird nicht noch einmal gemeldet.
 
-Aufruf: BASE_SHA=… HEAD_SHA=… [PR_AUTHOR=…] python3 content-guard.py
+Aufruf: BASE_SHA=… HEAD_SHA=… python3 content-guard.py
 """
 
 import html
@@ -22,11 +24,10 @@ from collections import Counter
 
 BASE = os.environ["BASE_SHA"]
 HEAD = os.environ["HEAD_SHA"]
-DEPENDABOT = os.environ.get("PR_AUTHOR", "") == "dependabot[bot]"
+HINWEIS = "Erlaubt, aber heikel: bitte genau prüfen und im Zweifel den technischen Betreuer fragen."
+INFRA_MSG = "betrifft die Technik der Website (Bauen, Deploy, Server, Formulare oder die Anleitung für den Bot). " + HINWEIS
 
-INFRA_MSG = "gehört zur Technik der Website (Infrastruktur). Das ändert nur der technische Betreuer."
-
-# Pfade, die nur der technische Betreuer ändert (auch Löschen und Umbenennen zählt).
+# Technik-Pfade (auch Löschen und Umbenennen zählt).
 INFRA = [
     r"\.github/.*",
     r"scripts/.*",
@@ -48,9 +49,8 @@ INFRA = [
     r"src/pages/anfragen\.json\.ts",
     r"src/pages/anfrage/.*",
 ]
-# Paketdateien: Dependabot darf sie aktualisieren, sonst niemand (Lieferkette).
+# Paketdateien (Lieferkette: neue Pakete können fremden Code einschleusen).
 PACKAGES = [r"package\.json", r"package-lock\.json", r"npm-shrinkwrap\.json", r"yarn\.lock", r"pnpm-lock\.yaml", r"bun\.lockb?"]
-DEPENDABOT_OK = PACKAGES + [r"\.github/workflows/.*"]
 
 SERVER_FILES = re.compile(
     r"(\.php\d?|\.phtml|\.phar|\.cgi|\.pl|\.py|\.rb|\.sh|\.bash|\.zsh|\.ps1|\.bat|\.cmd|\.asp|\.aspx|\.jsp"
@@ -355,20 +355,20 @@ merge_base = git("merge-base", BASE, HEAD).strip()
 
 # 1. Pfade und Dateitypen
 for path in filter(None, git("diff", "--name-only", "--no-renames", rng).splitlines()):
-    if full(PACKAGES + INFRA, path) and not (DEPENDABOT and full(DEPENDABOT_OK, path)):
-        if full(PACKAGES, path):
-            err(path, "Paketdatei. Neue oder geänderte Pakete könnten fremden Code einschleusen. " + INFRA_MSG.split(". ", 1)[1])
-        else:
-            err(path, INFRA_MSG)
+    if full(PACKAGES, path):
+        err(path, "Paketdatei. Neue oder geänderte Pakete können fremden Code einschleusen. " + HINWEIS)
+    elif full(INFRA, path):
+        err(path, INFRA_MSG)
     if SERVER_FILES.search(path):
-        err(path, "Server-Code oder Server-Einstellung (z. B. PHP, Shell-Skript, .htaccess) ist nicht erlaubt. Das richtet nur der technische Betreuer ein.")
+        err(path, "Server-Code oder Server-Einstellung (z. B. PHP, Shell-Skript, .htaccess). Fehler hier können "
+            "die Website angreifbar machen. Neue .php-Dateien sperrt der Server ausser anfrage.php ohnehin. " + HINWEIS)
 
 # 2. Symlinks/Submodule, Dateigrössen, Hörproben
 for line in git("diff", "--raw", "--no-abbrev", "--no-renames", rng).splitlines():
     meta, path = line.lstrip(":").split("\t", 1)
     _, newmode, _, newsha, status = meta.split()
     if newmode in ("120000", "160000"):
-        err(path, "Verknüpfungen (Symlinks) und Submodule sind nicht erlaubt.")
+        err(path, "Verknüpfungen (Symlinks) und Submodule können beim Hochladen Dateien ausserhalb der Website erreichen. " + HINWEIS)
         continue
     if status == "D":
         continue
@@ -397,16 +397,25 @@ for path in filter(None, git("diff", "--name-only", "--no-renames", "--diff-filt
     for item, count in Counter(findings(path, new)).items():
         if count > before.get(item, 0):
             label, snippet = item
-            err(path, f"{label} ist aus Sicherheitsgründen nicht erlaubt: {snippet}")
+            err(path, f"{label}: mögliches Sicherheitsrisiko, bitte prüfen. Stelle: {snippet}")
 
 if errors:
     for e in errors:
-        print(f"::error::{e}")
-    print()
-    print("Dieser Pull Request enthält etwas, das die Website oder ihre Besucher gefährden kann.")
-    print("Gestaltung ist frei (Seiten, Komponenten, Layouts, Styles, Bilder, Texte, eigenes kleines")
-    print("JavaScript ohne Netzwerkzugriff). Blockiert sind nur Server-Code, Infrastruktur, Pakete,")
-    print("fremde Scripts und Einbettungen, Tracking, Netzwerkzugriffe und Code-Links.")
-    print("Bitte die gemeldete Stelle entfernen oder den technischen Betreuer fragen.")
-    sys.exit(1)
-print("Alles in Ordnung: keine Sicherheitsrisiken gefunden.")
+        print(f"::warning::{e}")
+    summary = [
+        "## Content Guard: Hinweise",
+        "",
+        "Der Check blockiert nichts. Diese Stellen sind aber heikel und sollten bewusst entschieden werden:",
+        "",
+        *[f"- {e}" for e in errors],
+        "",
+        "Bei Unsicherheit: Didi die Risiken einfach erklären, eine sichere Alternative vorschlagen",
+        "und empfehlen, den technischen Betreuer einzubeziehen.",
+    ]
+    print("\n".join(summary))
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write("\n".join(summary) + "\n")
+else:
+    print("Alles in Ordnung: keine Sicherheitshinweise.")
+sys.exit(0)
