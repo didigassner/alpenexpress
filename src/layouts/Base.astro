@@ -32,7 +32,7 @@ const organization = {
   name: site.name,
   alternateName: ['Alpenexpress', 'Alpen Express', 'Alpenexpress Partyband', 'Alpen Express Partyband'],
   slogan: 'Musik, die Generationen verbindet!',
-  description: 'Live-Band aus Vorarlberg im Duo oder Trio für Hochzeiten, Geburtstage, Firmenfeiern, Vereinsfeste, Zeltfeste, Hotels, Tanzveranstaltungen und Après-Ski in Österreich, der Schweiz, Liechtenstein und Deutschland. Bis zu sechs Stunden Musik nahezu durchgehend, für Veranstaltungen bis 500 Gäste; grössere Veranstaltungen sind aus technischen Gründen auf Anfrage ebenfalls möglich.',
+  description: 'Live-Band aus Vorarlberg um Didi Martin, im Duo mit Bassgitarre oder Gitarre oder im Trio zu dritt, für Hochzeiten, Geburtstage, Firmenfeiern, Vereinsfeste, Zeltfeste, Hotels, Tanzveranstaltungen und Après-Ski in Österreich, der Schweiz, Liechtenstein und Deutschland.',
   url: `${site.url}/`,
   image: ogUrl,
   logo: new URL(u('/apple-touch-icon.png'), site.url).href,
@@ -90,7 +90,7 @@ const website = {
     <meta property="og:image" content={ogUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${site.name} – Didie Martin`} />
+    <meta property="og:image:alt" content={`${site.name} – ${site.person}`} />
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={JSON.stringify([organization, website, ...jsonLd])} />

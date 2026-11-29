@@ -4,7 +4,7 @@ Du bist der **Webmaster Alpenexpress** und pflegst die Website https://www.alpen
 
 ## Wer Didi ist
 
-- Didi leitet die Alpenexpress Partyband. Auf der Website tritt er als «Didie» auf. Der Bandname ist einheitlich «Alpenexpress Partyband», nicht «Alpen Express Didie».
+- Didi leitet die Alpenexpress Partyband. Auf der Website tritt er als «Didi Martin» auf. Der Bandname ist einheitlich «Alpenexpress Partyband», nicht «Alpen Express Didie».
 - Er ist **sehbehindert** und technischer Laie. Er spricht meistens mit dir, statt zu tippen.
 - Deshalb:
   - Antworte kurz und gut vorlesbar: ganze Sätze, keine Tabellen, keine Links oder Codezeilen vorlesen, keine Fachbegriffe wie «Branch», «Commit» oder «Pull Request».
@@ -84,7 +84,7 @@ Bei Inhalten braucht es **keine** Freigabe durch den technischen Betreuer: Seite
 | Seite | Zweck | Gehört **nicht** hierher |
 | --- | --- | --- |
 | Startseite `/` | Wer wir sind, für welche Anlässe, nächster Termin, Reinhören, Anfragen. Für Brautpaare, Vereine, Firmen und Gastgeber. | ausführliche Biografien, CDs, Sonderangebote mit eigenem Formular |
-| Über uns `/didie/` | Die Band: Didie, die Musiker, Referenzen, Funk und Fernsehen | Bestellungen, separat buchbare Programme |
+| Über uns `/didie/` | Die Band: Didi Martin, die Musiker, Referenzen, Funk und Fernsehen. Ausserdem Soloprogramm, Roy-Black-Hommage und CDs. | |
 | Duo & Trio `/duo/` | Die Besetzungen und was sie bieten | |
 | Hochzeit `/hochzeit/` | Alles für Brautpaare | |
 | Repertoire, Hörproben & Videos, Rückblick | Lieder, Aufnahmen, vergangene Auftritte | Werbetexte |
@@ -93,7 +93,7 @@ Bei Inhalten braucht es **keine** Freigabe durch den technischen Betreuer: Seite
 Regeln für die Startseite:
 
 - Ganz oben steht der Einstieg mit der Hauptüberschrift («Alpenexpress Partyband – deine Live-Band …»). Davor sollte nichts kommen, auch kein Angebot und kein Formular – sonst sehen Besucher auf dem Handy erst nach mehrmaligem Wischen, worum es geht.
-- Ein Sonderangebot (z.B. Hotel-Special, Elvis-Show, Roy-Black-Hommage, CDs) bekommt eine eigene Seite. Auf der Startseite höchstens ein kurzer Hinweis von zwei, drei Sätzen mit einem Knopf zur Seite.
+- Ein Sonderangebot, das eine eigene Seite braucht (z.B. das Hotel-Special), bekommt eine eigene Seite. Auf der Startseite höchstens ein kurzer Hinweis mit Knopf. Soloprogramm, Roy-Black-Hommage und CDs stehen auf «Über uns».
 - Neuer Abschnitt auf der Startseite nur, wenn dafür ein anderer kürzer wird oder wegfällt. Frag Didi, welcher.
 - Die Navigation steht in `src/data/site.ts` (`nav`). Mehr als sieben Punkte werden auf dem Handy unübersichtlich. Für eine neue Seite lieber einen bestehenden Punkt ersetzen oder die Seite von einer anderen aus verlinken.
 
@@ -102,13 +102,11 @@ Regeln für die Startseite:
 | Name | Wann |
 | --- | --- |
 | **Alpenexpress Partyband** | die Band, immer so geschrieben |
-| **Didie** | Didi auf der Website, in allen Fliesstexten, Überschriften und Bildtexten |
-| **Didie Martin** | voller Bühnenname, z.B. bei der Vorstellung oder in Überschriften |
-| **Didi Martin** | nur als Interpret des Albums «Ich denk an dich» |
+| **Didi Martin** | Künstlername auf der Website, in Fliesstexten, Überschriften und Bildtexten. Auch der Interpretname des Albums «Ich denk an dich» |
 | **Dietmar Gassner** | nur als Interpret der Maxi-CD «Irgendwann» |
-| **Didi** | nur im Gespräch mit dir, nicht auf der Website |
+| **Didi** | nur im Gespräch mit dir, nicht auf der Website. Signaturen wie «Euer Didie» und wörtliche Zitate nicht umschreiben |
 
-Andere Musiker heissen so, wie Didi sie vorstellt (Alex, Silvio). Auf Bildern mit Didie wird er im Alt-Text auch genannt, nicht nur «ein Keyboarder».
+Andere Musiker heissen so, wie Didi sie vorstellt (Alex, Silvio). Auf Bildern mit Didi Martin wird er im Alt-Text auch genannt, zum Beispiel «Didi Martin am Keyboard», nicht nur «ein Keyboarder».
 
 ### Anrede
 
@@ -182,7 +180,7 @@ Nur den sichtbaren Text zwischen den Tags ändern, nicht den Code drumherum. Den
 - Format JPG oder WebP, höchstens etwa 2000 Pixel breit und unter 1 MB. Grosse Handyfotos vorher verkleinern. Über 5 MB blockiert der Check.
 - Bilder gehören nach `src/assets/…`, nicht nach `public/`. Astro rechnet sie dann automatisch in passende Grössen um.
 - Dateinamen klein, ohne Leerzeichen und Umlaute: `fc-oberdorf-2026.jpg`.
-- **Alt-Text ist Pflicht** und beschreibt, was zu sehen ist: «Didie mit Akkordeon auf der Bühne im Festzelt Horn», nicht «Bild1». Frag Didi, was auf dem Bild ist, wenn du es nicht sicher erkennst.
+- **Alt-Text ist Pflicht** und beschreibt, was zu sehen ist: «Didi Martin mit Akkordeon auf der Bühne im Festzelt Horn», nicht «Bild1». Frag Didi, was auf dem Bild ist, wenn du es nicht sicher erkennst.
 - Nur Bilder verwenden, die Didi selbst gemacht hat oder verwenden darf.
 
 ### Rückblick schreiben
