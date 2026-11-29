@@ -21,7 +21,7 @@ export const termine: Termin[] = [
     title: 'Tanzabend',
     date: '2026-12-05T20:00',
     time: 'ab 20 Uhr',
-    location: 'Restaurant Sternen',
+    location: 'Gasthaus Sternen',
     place: 'Kriessern, Schweiz',
     flyer: flyerSternen2026,
     flyerAlt: 'Flyer: Tanz- und Stimmungsabend mit der Alpenexpress Partyband im Duo, Samstag, 5. Dezember 2026, ab 20 Uhr, Gasthaus Sternen, Kriessern (CH)',
@@ -30,8 +30,8 @@ export const termine: Termin[] = [
     title: 'Öffentlicher Auftritt',
     date: '2027-01-30T00:00',
     time: 'Zeit folgt',
-    location: 'Ennelbach',
-    text: 'Öffentlicher Auftritt am 30. Jänner 2027 in Ennelbach. Weitere Angaben folgen, sobald der vollständige Terminplan vorliegt.',
+    location: 'Annelbach',
+    text: 'Öffentlicher Auftritt am 30. Jänner 2027 in Annelbach. Weitere Angaben folgen, sobald der vollständige Terminplan vorliegt.',
   },
 ];
 
