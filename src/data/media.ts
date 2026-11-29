@@ -80,5 +80,5 @@ export const videos = [
   { id: 'FiHQO6JSEMc', title: 'Stimmung pur' },
   { id: 'OAvr4hZYFSY', title: 'Party' },
   { id: '8F3sNiFDKtc', title: 'Fasching' },
-  { id: 'NHR1kmSdOQs', title: 'Hulapalu (Didie & Reny)' },
+  { id: 'NHR1kmSdOQs', title: 'Hulapalu' },
 ].map((v) => ({ ...v, thumb: thumb(v.id) }));

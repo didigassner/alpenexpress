@@ -14,7 +14,7 @@ import Abreisskalender from '../components/Abreisskalender.astro';
 const occasions = [
   {
     title: 'Hochzeiten und Geburtstage',
-    text: 'Von der Trauung über den Apéro bis zur Party in den Morgenstunden – inklusive Wunschlied für den Brauttanz. Bei Geburtstagen und Jubiläen Musik für alle Generationen, die Gäste vom ersten Lied an auf die Tanzfläche holt.',
+    text: 'Kirchliche Trauung mit Gesang und Instrumentalbegleitung, Sektempfang oder Apéro, dezente Musik beim Essen, Hochzeitstanz und Abendprogramm. Kirche und Empfang sind nicht automatisch in den sechs Stunden enthalten. Bei Geburtstagen und Jubiläen holen wir die Gäste vom ersten Lied an auf die Tanzfläche.',
     link: { href: u('/hochzeit/'), label: 'Mehr zur Hochzeitsmusik' },
   },
   {
@@ -30,9 +30,9 @@ const occasions = [
 ];
 
 const staerken = [
-  { title: 'Duo oder Trio', text: 'Flexible Besetzung: im Duo mit Bassgitarre oder Gitarre, oder im Trio zu dritt.' },
-  { title: 'Vielseitiges Repertoire', text: 'Hunderte Lieder in mehreren Sprachen – von Schlager und Volksmusik bis Rock und aktuellen Charts.' },
-  { title: 'Bis zu 6 Stunden Musik', text: 'Bis zu sechs Stunden Live-Musik, nahezu durchgehend.' },
+  { title: 'Duo, Trio oder Solo', text: 'Duo mit Alex oder mit Silvio, Trio mit allen drei, Solo auf Anfrage.' },
+  { title: 'Vielseitiges Repertoire', text: 'Oldies, Schlager, Party und zeitgemässe Hits. Die Listen sind nur ein Ausschnitt.' },
+  { title: 'Bis zu 6 Stunden Musik', text: 'Bis zu sechs Stunden Live-Musik, nahezu durchgehend, mit wenigen kurzen Pausen.' },
   { title: 'Bis 500 Gäste', text: 'Für Feste und Veranstaltungen mit bis zu 500 Gästen. Grössere Veranstaltungen sind aus technischen Gründen auf Anfrage ebenfalls möglich.' },
   { title: 'Wiederkehrende Buchungen', text: 'Veranstalter buchen immer wieder – beim Firmen-Oktoberfest in Zürich schon zum siebten Mal in Folge.' },
 ];
@@ -44,11 +44,11 @@ const faq = [
   },
   {
     q: 'Duo oder Trio – was passt zu meinem Fest?',
-    a: 'Im Duo spielt Didi Martin am Keyboard entweder mit Silvio an der Bassgitarre oder mit Alex an der Gitarre. Beide Duo-Besetzungen haben zwei Gesangsstimmen. Für grosse Feste, Zeltfeste und Firmenevents gibt es das Trio zu dritt mit Keyboard, Bassgitarre, Gitarre und drei Gesangsstimmen. Als Solist ist Didi Martin nur auf Anfrage buchbar. Gerne beraten wir dich persönlich.',
+    a: `Im Duo spielt Didi Martin am Keyboard entweder mit Alex an der Gitarre oder mit Silvio am Bass. Im Trio spielen Didi Martin, Alex und Silvio zusammen. Solo ist Didi Martin auf Anfrage buchbar. Didi Martin, Alex und Silvio wohnen in Vorarlberg. Welche Besetzung zu deinem Fest passt, besprichst du persönlich mit Didi Martin. Diese Beratung gibt es nur auf persönliche Anfrage, über das Anfrageformular oder per E-Mail an ${site.email}.`,
   },
   {
     q: 'Kannst du auch mein Wunschlied spielen?',
-    a: 'Sehr gerne! Ist ein Titel noch nicht im Repertoire, studieren wir ihn für dich ein – sag uns bitte etwa vier Wochen vor dem Termin Bescheid.',
+    a: 'Fehlt ein Titel in der Liste, heisst das nicht, dass wir ihn nicht spielen. Sonderwünsche gibt es nach Absprache. Zum Einstudieren brauchen wir ausreichend Vorlauf. Eine feste Frist oder eine Zusage im Voraus gibt es nicht.',
   },
   {
     q: 'Wie schnell sollte ich buchen?',
@@ -67,20 +67,18 @@ const faqJsonLd = {
 };
 
 const included = [
-  'Hintergrundmusik zum Apéro und Essen',
-  'Professionelle Ton- und Lichtanlage',
-  'Technik für Präsentationen und Showeinlagen',
-  'Angenehme Lautstärke – auch für ältere Gäste',
-  'Animation und Mitmachspiele auf Wunsch',
+  'Eigene Ton- und Lichtanlage',
+  'Angenehme Lautstärke',
+  'Dezente Musik beim Essen, im Rahmen der Spielzeit',
   'Tipps für Locations und Catering (A & CH)',
 ];
 
-const genres = ['Partyhits', 'Aktuelle Charts', 'Austropop', 'Schweizer Mundart', 'Schlager', 'Volksmusik', 'Oberkrainer', '70er – 90er', "Rock 'n' Roll", 'Rock & Pop', 'Country', 'Line Dance', 'Evergreens', 'Tanzmusik'];
+const genres = ['Oldies', 'Evergreens', 'Schlager', 'Austropop', 'Rock', 'Pop', 'Country', "Rock 'n' Roll", 'NDW', 'Party', 'Après-Ski', 'Volkstümliche Musik', 'Disco', 'Reggae', 'Schweizer Mundart', 'Zeitgemässe Hits'];
 ---
 
 <Base
   title="Alpenexpress Partyband – Live-Band aus Vorarlberg im Duo & Trio"
-  description="Partyband im Duo oder Trio für Hochzeiten, Geburtstage, Firmenfeiern, Zeltfeste, Hotels und Tanzabende in Vorarlberg, der Ostschweiz, Graubünden, Liechtenstein und Süddeutschland."
+  description="Partyband im Duo oder Trio, solo auf Anfrage, für Hochzeiten, Geburtstage, Firmenfeiern, Zeltfeste, Hotels und Tanzabende in Vorarlberg, der Ostschweiz, Graubünden, Liechtenstein und Süddeutschland."
   jsonLd={[faqJsonLd]}
 >
   <section class="hotel-special" id="hotel-special" aria-labelledby="hotel-special-titel">
@@ -117,7 +115,7 @@ const genres = ['Partyhits', 'Aktuelle Charts', 'Austropop', 'Schweizer Mundart'
       <h1>Alpenexpress Partyband – deine Live-Band für Österreich, die Schweiz, Liechtenstein und Deutschland.</h1>
       <p class="hero__sub">Musik, die Generationen verbindet!</p>
       <p class="lead">
-        Live-Musik im Duo oder Trio für Hochzeiten, Geburtstage, Firmenfeiern, Vereins- und Zeltfeste, Hotels, Tanzveranstaltungen und Après-Ski – in Vorarlberg, der Ostschweiz, Graubünden, Liechtenstein, Süddeutschland, im Allgäu und im Bodenseeraum.
+        Live-Musik im Duo oder Trio, solo auf Anfrage, für Hochzeiten, Geburtstage, Firmenfeiern, Vereins- und Zeltfeste, Hotels, Tanzveranstaltungen und Après-Ski – in Vorarlberg, der Ostschweiz, Graubünden, Liechtenstein, Süddeutschland, im Allgäu und im Bodenseeraum.
       </p>
       <div class="btn-row">
         <a class="btn" href={u('/kontakt/')}>Kostenloses Angebot anfragen <Icon name="arrow" /></a>
@@ -161,16 +159,7 @@ const genres = ['Partyhits', 'Aktuelle Charts', 'Austropop', 'Schweizer Mundart'
         <span class="eyebrow">Herzlich willkommen</span>
         <h2>Wir sind die Alpenexpress Partyband</h2>
         <p>
-          Mit Leidenschaft und langjähriger Bühnenerfahrung sorgen wir für beste Unterhaltung – mit einem Ziel: dass dein Fest ein voller Erfolg wird. Ob im Duo – mit Silvio an der Bassgitarre oder mit Alex an der Gitarre – oder im Trio zu dritt, wir leben leidenschaftlich für die Musik, weil sie
-        </p>
-        <ul class="checklist">
-          <li>glücklich macht,</li>
-          <li>Spass macht,</li>
-          <li>Freude bringt</li>
-          <li>und vor allem Menschen verbindet.</li>
-        </ul>
-        <p>
-          Bekannt aus Funk und Fernsehen – unter anderem als Roy-Black-Interpret aus der Rudi Carrell Show – und gebucht von Brautpaaren, Vereinen und Unternehmen weit über Vorarlberg hinaus.
+          Musik für jede Generation! Wir sind die Alpenexpress Partyband aus Vorarlberg und spielen als Duo oder Trio Tanzmusik, Oldies und Partyhits für Hochzeiten, Firmenfeiern und Feste in der gesamten Schweiz und darüber hinaus. Vielfältiges Repertoire. Bekannt für TOP Stimmung und immer wieder gerne gebucht, mit eigener Ton- und Lichtanlage und angenehmer Lautstärke.
         </p>
         <a href={u('/didie/')}>Mehr über uns <Icon name="arrow" class="inline-icon" /></a>
       </div>
@@ -216,8 +205,8 @@ const genres = ['Partyhits', 'Aktuelle Charts', 'Austropop', 'Schweizer Mundart'
         </ul>
       </div>
       <div>
-        <h3>Riesige Liederauswahl – in mehreren Sprachen</h3>
-        <p>Von AC/DC bis ins Zillertal: Das Programm passt zu jedem Geschmack und jedem Alter.</p>
+        <h3>Musikwünsche</h3>
+        <p>Das Programm richten wir nach Publikum und Stimmung aus, ohne starre Abfolge. Listen, Videos und Hörproben sind nur Ausschnitte. Jede Woche kommen neue Titel dazu. Fehlt ein Titel in der Liste, heisst das nicht, dass wir ihn nicht spielen.</p>
         <ul class="tags">
           {genres.map((g) => <li>{g}</li>)}
         </ul>
