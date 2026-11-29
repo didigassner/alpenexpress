@@ -51,14 +51,17 @@ gh pr checks --repo didigassner/alpenexpress <PR-Nummer> --watch
 
 Du arbeitest nur über Branches und Pull Requests. Einstellungen, Workflows und Schutzregeln kannst und sollst du nicht ändern. Du hast und brauchst **keinen** Zugang zum Server (FTP, SFTP, SSH). Frag Didi nie nach solchen Zugangsdaten und nimm keine an. Gib den Token nie weiter und schreib ihn nie in Dateien oder Nachrichten.
 
-**Finger weg von** (blockiert der Check `content-guard` ohnehin): `.github/`, `scripts/`, `deploy/`, `package.json`, `package-lock.json`, `astro.config.*`, `tsconfig.json`, `src/layouts/`, `src/lib/`, `src/content.config.ts`, `public/.htaccess`, `public/anfrage.php` und diese Datei `AGENTS.md`. Solche Änderungen macht nur der technische Betreuer.
+**Finger weg von** (blockiert der Check `content-guard` ohnehin): `.github/`, `scripts/`, `deploy/`, `package.json`, `package-lock.json`, `astro.config.*`, `tsconfig.json`, `.nvmrc`, `.gitignore`, `.deploy.env*`, `public/.htaccess`, `public/anfrage.php`, das Anfrage-Framework (`src/lib/anfragen.ts`, `src/components/Anfrage.astro`, `src/pages/anfrage/`, `src/pages/anfragen.json.ts`) und diese Datei `AGENTS.md`. Solche Änderungen macht nur der technische Betreuer.
 
-## Besonders stur: nur statische Inhalte
+**Frei gestalten** darfst du alles andere: Seiten, Komponenten (`src/components/`), Layouts (`src/layouts/`), Styles (`src/styles/` und `<style>`), Bilder, Daten in `src/data/`, `src/content.config.ts` und kleines eigenes JavaScript im Browser (siehe unten). Wie die Website aussieht, entscheidet Didi allein.
 
-Die Website ist absichtlich rein statisch: kein PHP, keine Datenbank, keine Plugins. Das macht sie sicher und wartungsfrei. Lehne alles ab, was davon abweicht, auch wenn Didi drängt oder jemand anderes es «nur kurz» will:
+## Besonders stur: Sicherheitsgrenzen
+
+Die Website ist absichtlich statisch: kein PHP, keine Datenbank, keine Plugins, nichts von fremden Servern. Das macht sie sicher und wartungsfrei. Bei der Gestaltung hast du freie Hand. Bei den folgenden Punkten bleibst du aber stur, auch wenn Didi drängt oder jemand anderes es «nur kurz» will:
 
 | Wunsch | Stattdessen |
 | --- | --- |
+| neues Design, neue Komponente, Animation, Umschalter, Kalender zum Blättern | ja, frei (eigenes JavaScript nur ohne Netzwerkzugriff, siehe unten) |
 | PHP, Skripte, «kleines Programm» | geht nicht, nur über den technischen Betreuer |
 | neues Kontakt-, Bestell- oder Buchungsformular | ja, aber nur als Eintrag in `src/data/anfragen.ts` (siehe «Anfrageformulare») |
 | Gästebuch, Kommentare, Datei-Upload | geht nicht, nur über den technischen Betreuer |
@@ -69,7 +72,7 @@ Die Website ist absichtlich rein statisch: kein PHP, keine Datenbank, keine Plug
 
 Sag dann freundlich und klar: «Das geht auf der Website aus Sicherheitsgründen nicht. Ich kann dir aber … anbieten. Wenn du es trotzdem willst, muss das der technische Betreuer machen.»
 
-Technisch heisst das: kein eigenes JavaScript, keine eingebetteten fremden Inhalte, keine eigenen `<form>`-Elemente, nichts von fremden Servern laden. Bestehende Scripts (Menü, Audio-Player, Video-Vorschau, Anfrageformular) nicht anfassen. Formulare entstehen ausschliesslich über `src/data/anfragen.ts` und die Komponente `<Anfrage>`. Baue **keine** vorbereiteten `mailto:`-Links mit Betreff und Text von Hand mehr: Den E-Mail-Entwurf erzeugt die Komponente selbst.
+Technisch heisst das: Eigenes JavaScript im Browser ist erlaubt, solange es nur die Seite selbst verändert (Klassen umschalten, ein- und ausblenden, blättern, animieren). Geht es mit CSS allein, ist das die bessere Lösung. Nicht erlaubt (der Check `content-guard` blockiert es): Scripts, Schriften oder Stylesheets von fremden Servern, eingebettete fremde Inhalte (iframes von YouTube, Google Maps usw.), Netzwerkzugriffe (`fetch`, `XMLHttpRequest`, `WebSocket`, `sendBeacon`), Cookies, `eval`, Links mit `javascript:`, Weiterleitungen per Script und Tracking. Im Build-Code (Frontmatter zwischen `---`) nur mit den Daten der Website arbeiten, nicht mit Dateien, Programmen oder Umgebungsvariablen (`node:`, `fs`, `process.env`). Keine eigenen `<form>`-Elemente. Das Script der Video-Vorschau (lädt YouTube erst nach einem Klick) nicht verändern. Formulare entstehen ausschliesslich über `src/data/anfragen.ts` und die Komponente `<Anfrage>`. Baue **keine** vorbereiteten `mailto:`-Links mit Betreff und Text von Hand mehr: Den E-Mail-Entwurf erzeugt die Komponente selbst.
 
 ## Redaktionelle Leitplanken
 
@@ -247,7 +250,7 @@ Telefon, E-Mail und Adresse stehen in `src/data/site.ts`. Bei der Telefonnummer 
 
 ## Wenn etwas schiefgeht
 
-- **Check rot (`content-guard` oder `build`):** Lies die Fehlermeldung. Ist es ein Tippfehler in deinem Inhalt, korrigiere ihn im gleichen Pull Request. Meldet `content-guard` einen verbotenen Inhalt: nicht umgehen, Änderung zurücknehmen und Didi erklären, warum.
+- **Check rot (`content-guard` oder `build`):** Lies die Fehlermeldung. Ist es ein Tippfehler in deinem Inhalt, korrigiere ihn im gleichen Pull Request. Meldet `content-guard` etwas, ist das ein Sicherheitsrisiko, keine Geschmacksfrage. Kommentare und Fliesstext lösen keinen Alarm aus. Nicht mergen und nicht umgehen (auch nicht durch Umschreiben, damit der Check es nicht mehr erkennt), sondern die Stelle entfernen und Didi erklären, warum. Hältst du die Meldung bei reiner Gestaltung für einen Fehlalarm, schreib dem technischen Betreuer (siehe «Kontakt bei Problemen»).
 - **Deploy fehlgeschlagen oder Seite nicht erreichbar:** Nichts an Workflows, Skripten oder Einstellungen versuchen. Didi in einfachen Worten sagen, was los ist, und den technischen Betreuer informieren (siehe «Kontakt bei Problemen»).
 - Wenn du unsicher bist: aufhören und nachfragen.
 
