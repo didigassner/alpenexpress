@@ -4,11 +4,9 @@ Stand: 29. November 2026. Erledigte Punkte aus Didis Antworten vom selben Tag si
 
 ## Noch offen
 
-### 4. Hotel-Special auf eine eigene Seite
+### 4. Hotel-Special: automatische Bestätigungsmail
 
-Didi ist einverstanden: Das Hotel-Special bekommt eine eigene Seite mit kurzer Vorstellung in der Sie-Form und Anfrageformular. Auf der Startseite bleibt ein kurzer Hinweis mit dem Knopf «Hotel-Vorteil anfordern». Das Infoblatt erhalten Hotels nach ausdrücklicher Anforderung, E-Mail-Bestätigung und Freigabe des Betriebs. Bestätigungsmail und Versand nach Freigabe sollen automatisch laufen. Wie das Angebot nach 2027 weitergeht, ist noch offen.
-
-Dieser Punkt bleibt beim technischen Betreuer. Er wird nicht ohne Rücksprache umgesetzt.
+Das Hotel-Special hat seit 29. November 2026 eine eigene Seite (/hotel-special/) mit Anfrageformular in der Sie-Form. Auf der Startseite steht direkt unter dem Einstieg ein kurzer Hinweis mit dem Knopf «Hotel-Vorteil anfordern». Noch offen: Bestätigungsmail und Versand des Infoblatts nach Freigabe sollen automatisch laufen (das braucht Server-Code, bleibt beim technischen Betreuer). Wie das Angebot nach 2027 weitergeht, ist ebenfalls offen.
 
 ### 11. Rückblicke nur bis 2019
 

@@ -23,10 +23,11 @@
 
 ## Seiten
 
-- [Startseite](https://www.alpenexpress.at/): Überblick, Anlässe, Hotel-Special 2027, häufige Fragen
+- [Startseite](https://www.alpenexpress.at/): Überblick, nächste Auftritte, Anlässe, häufige Fragen
 - [Über uns](https://www.alpenexpress.at/didie/): die Alpenexpress Partyband, Didi Martin, Alex und Silvio, Referenzen, bekannt aus Funk und Fernsehen
 - [Duo & Trio](https://www.alpenexpress.at/duo/): Duo mit Alex oder Silvio, Trio mit allen drei, Solo auf Anfrage
 - [Hochzeit](https://www.alpenexpress.at/hochzeit/): Kirche, Empfang, Essen, Hochzeitstanz und Abendprogramm
 - [Repertoire](https://www.alpenexpress.at/repertoire/): Liederliste
 - [Hörproben & Videos](https://www.alpenexpress.at/mediathek/)
 - [Rückblick](https://www.alpenexpress.at/rueckblick/): vergangene Auftritte
+- [Hotel-Special 2027](https://www.alpenexpress.at/hotel-special/): Angebot für Hotels, Informationsblatt auf Anfrage

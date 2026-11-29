@@ -1,0 +1,100 @@
+---
+import { u } from '../lib/url';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Anfrage from '../components/Anfrage.astro';
+import Icon from '../components/Icon.astro';
+import hotelSpecial from '../assets/img/hotel-special-2027.webp';
+---
+
+<Base
+  title="Hotel-Special 2027 – Live-Musik für Hotels"
+  description="Das Alpenexpress Hotel-Special 2027: Live-Musik für Hotelgäste mit einem exklusiven Vorteil für Hotels. Das Informationsblatt erhalten Sie auf Anfrage per E-Mail."
+>
+  <PageHero
+    eyebrow="Für Hotels"
+    title="Alpenexpress Hotel-Special 2027"
+    lead="Live-Musik, die Ihre Gäste begeistert – mit einem exklusiven Vorteil für Hotels."
+  />
+
+  <section class="section hotel-special" aria-labelledby="hotel-angebot-titel">
+    <div class="wrap">
+      <div class="hotel-special__inner">
+        <div class="hotel-special__bild">
+          <Image
+            src={hotelSpecial}
+            alt="Alpenexpress Hotel-Special 2027: Live-Musik, die Ihre Gäste begeistert! Exklusiver Hotelvorteil für Hotels – Informationsblatt auf Anfrage."
+            widths={[480, 800, 1200, 1600]}
+            sizes="(max-width: 900px) 100vw, 680px"
+            loading="eager"
+          />
+        </div>
+        <div class="hotel-special__text">
+          <h2 id="hotel-angebot-titel">Ihren Hotelvorteil anfordern</h2>
+          <p>
+            Tanzmusik, Stimmungslieder und aktuelle Hits für Ihre Hotelgäste, für Tanzabende und Après-Ski – im Duo oder Trio, mit eigener Ton- und Lichtanlage.
+          </p>
+          <p class="hotel-special__hinweis">
+            Das Informationsblatt senden wir Ihnen nach Ihrer Anfrage persönlich per E-Mail zu. Die Anfrage gilt nur für dieses Angebot – keine weitere Werbung.
+          </p>
+          <p><a href={u('/duo/')}>Zu den Besetzungen Duo und Trio <Icon name="arrow" class="inline-icon" /></a></p>
+        </div>
+      </div>
+
+      <Anfrage typ="hotel-special" hervorgehoben />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hotel-special {
+    background: var(--ink);
+    color: #fff;
+    padding-top: 0;
+  }
+
+  .hotel-special__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(16px, 3vw, 40px);
+    align-items: center;
+    margin-bottom: 24px;
+  }
+
+  .hotel-special__bild {
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .hotel-special__bild img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .hotel-special__text p {
+    color: #e9e6df;
+  }
+
+  .hotel-special__text a {
+    color: var(--gold);
+    font-weight: 650;
+  }
+
+  .hotel-special__hinweis {
+    font-size: 0.95rem;
+  }
+
+  :global(.inline-icon) {
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.15em;
+  }
+
+  @media (max-width: 900px) {
+    .hotel-special__inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
