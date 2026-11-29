@@ -26,6 +26,13 @@ export const termine: Termin[] = [
     flyer: flyerSternen2026,
     flyerAlt: 'Flyer: Tanz- und Stimmungsabend mit der Alpenexpress Partyband im Duo, Samstag, 5. Dezember 2026, ab 20 Uhr, Gasthaus Sternen, Kriessern (CH)',
   },
+  {
+    title: 'Öffentlicher Auftritt',
+    date: '2027-01-30T00:00',
+    time: 'Zeit folgt',
+    location: 'Händelbach',
+    text: 'Öffentlicher Auftritt am 30. Jänner 2027 in Händelbach. Weitere Angaben folgen, sobald der vollständige Terminplan vorliegt.',
+  },
 ];
 
 export const kommendeTermine = () => {

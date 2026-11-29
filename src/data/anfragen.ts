@@ -63,7 +63,7 @@ export const anfragen = defineAnfragen({
         typ: 'langtext',
         label: 'Ihre Nachricht',
         pflicht: true,
-        vorgabe: 'Guten Tag,\n\nhiermit fordere ich ausdrücklich das Informationsblatt zum Alpenexpress Hotel-Special 2027 per E-Mail an.\n\nFreundliche Grüße',
+        vorgabe: 'Guten Tag,\n\nhiermit fordere ich ausdrücklich das Informationsblatt zum Alpenexpress Hotel-Special 2027 per E-Mail an.\n\nFreundliche Grüsse',
       },
       {
         name: 'einwilligung',
@@ -82,7 +82,7 @@ export const anfragen = defineAnfragen({
     knopf: 'CD bestellen',
     danke: {
       titel: 'Danke für deine Bestellung!',
-      text: 'Deine CD-Anfrage ist bei uns angekommen. Didi meldet sich mit den Bestell- und Versandmöglichkeiten bei dir.',
+      text: 'Deine CD-Anfrage ist bei uns angekommen. Didi Martin meldet sich mit den Bestell- und Versandmöglichkeiten bei dir.',
     },
     // Text so von Didi vorgegeben
     mailEinleitung: 'Hallo Didi,\n\nich interessiere mich für folgende CD. Bitte teile mir die Bestell- und Versandmöglichkeiten mit.',
@@ -102,6 +102,28 @@ export const anfragen = defineAnfragen({
     ],
   },
 
+  'soloprogramm': {
+    titel: 'Soloprogramm',
+    ton: 'du',
+    betreff: 'Buchungsanfrage – Soloprogramm Didi Martin',
+    betreffFelder: ['datum'],
+    knopf: 'Soloprogramm anfragen',
+    danke: {
+      titel: 'Danke für deine Anfrage!',
+      text: 'Deine Anfrage zum Soloprogramm ist angekommen. Didi Martin meldet sich so bald wie möglich bei dir.',
+    },
+    mailEinleitung: 'Hallo Didi,\n\nich interessiere mich für dein abendfüllendes Soloprogramm. Elvis-Titel können auf Wunsch eingebaut werden. Das ist eine unverbindliche Anfrage, separat von der Partyband.',
+    felder: [
+      { name: 'datum', typ: 'datum', label: 'Veranstaltungsdatum', halb: true },
+      { name: 'ort', typ: 'text', label: 'Veranstaltungsort', max: 150, halb: true },
+      { name: 'art', typ: 'text', label: 'Veranstaltungsart', max: 150, hinweis: 'Zum Beispiel Geburtstag, Firmenfeier, Konzertabend' },
+      { name: 'name', typ: 'text', label: 'Dein Name', pflicht: true, max: 100, halb: true, autocomplete: 'name' },
+      { name: 'email', typ: 'email', label: 'Deine E-Mail', pflicht: true, halb: true, autocomplete: 'email' },
+      { name: 'telefon', typ: 'telefon', label: 'Telefon (optional)', halb: true, autocomplete: 'tel' },
+      { name: 'nachricht', typ: 'langtext', label: 'Nachricht (optional)', hinweis: 'Zum Beispiel, ob Elvis-Titel eingebaut werden sollen.' },
+    ],
+  },
+
   'roy-black': {
     titel: 'Roy-Black-Hommage',
     ton: 'du',
@@ -110,7 +132,7 @@ export const anfragen = defineAnfragen({
     knopf: 'Roy-Black-Hommage anfragen',
     danke: {
       titel: 'Danke für deine Anfrage!',
-      text: 'Deine Anfrage zur Roy-Black-Hommage ist angekommen. Didi meldet sich so bald wie möglich bei dir.',
+      text: 'Deine Anfrage zur Roy-Black-Hommage ist angekommen. Didi Martin meldet sich so bald wie möglich bei dir.',
     },
     // Text so von Didi vorgegeben
     mailEinleitung: 'Hallo Didi,\n\nich interessiere mich für deine Roy-Black-Hommage. Das ist eine unverbindliche Anfrage für die Roy-Black-Hommage, separat von der Partyband.',
