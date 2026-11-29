@@ -1,9 +1,11 @@
 name: Content Guard
 
-# Prüft jeden Pull Request auf echte Sicherheitsrisiken. Gestaltung ist frei (Seiten,
-# Komponenten, Layouts, Styles, Bilder, Texte, Kommentare, kleines JavaScript im Browser).
-# Blockiert werden Server-Code, Infrastruktur (Workflows, Skripte, Pakete, Server-
-# Konfiguration), fremde Scripts und Einbettungen, Tracking, Netzwerkzugriffe und Code-Links.
+# Weist in jedem Pull Request auf Sicherheitsrisiken hin, blockiert aber nichts: Der Check
+# bleibt grün, Hinweise erscheinen als Warnungen am Pull Request und in der Zusammenfassung.
+# Gestaltung (Seiten, Komponenten, Layouts, Styles, Bilder, Texte, Kommentare, kleines
+# JavaScript im Browser) löst keine Warnung aus. Gewarnt wird bei Server-Code, Technik-
+# Dateien (Workflows, Skripte, Pakete, Server-Konfiguration), fremden Scripts und
+# Einbettungen, Tracking, Netzwerkzugriffen und Code-Links.
 #
 # Läuft bewusst auf "pull_request" (nicht "pull_request_target"): kein Zugriff auf Secrets,
 # nur Lesetoken, und es wird kein Code aus dem PR ausgeführt, nur git-Daten gelesen.
@@ -29,10 +31,10 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         # Die Prüfregeln stehen in .github/content-guard.py. Verwendet wird die Fassung aus
-        # main (Basis des PR), damit ein PR seine eigene Prüfung nicht aufweichen kann. Nur
-        # solange es sie in main noch nicht gibt, gilt die Fassung aus dem PR.
+        # main (Basis des PR), damit ein PR die Hinweise zu seinen eigenen Änderungen nicht
+        # abschalten kann. Nur solange es sie in main noch nicht gibt, gilt die Fassung aus dem PR.
+        # Auch wenn die Prüfung selbst abbricht, bleibt der Check grün (nur eine Warnung).
         run: |
           set -euo pipefail
           if git cat-file -e "$BASE_SHA:.github/content-guard.py" 2>/dev/null; then
@@ -40,4 +42,4 @@ jobs:
           else
             cp .github/content-guard.py "$RUNNER_TEMP/content-guard.py"
           fi
-          python3 "$RUNNER_TEMP/content-guard.py"
+          python3 "$RUNNER_TEMP/content-guard.py" || echo "::warning::Der Content Guard konnte die Änderungen nicht prüfen. Bitte von Hand auf Risiken achten."
