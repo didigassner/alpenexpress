@@ -1,0 +1,21 @@
+---
+// Danke-Seite für Besucher ohne JavaScript, anfrage.php leitet hierher weiter
+import { u } from '../../../lib/url';
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import { anfragen } from '../../../data/anfragen';
+
+export const getStaticPaths = () => Object.keys(anfragen).map((typ) => ({ params: { typ } }));
+
+const a = anfragen[Astro.params.typ!];
+const sie = a.ton === 'sie';
+---
+
+<Base title={sie ? 'Danke für Ihre Anfrage' : 'Danke für deine Anfrage'} description={a.danke.text} noindex noContactBand>
+  <PageHero eyebrow="Anfrage gesendet" title={a.danke.titel} lead={a.danke.text}>
+    <div class="btn-row" style="margin-top: 24px">
+      <a class="btn" href={u('/')}>Zur Startseite</a>
+      <a class="btn btn--ghost" href={u('/mediathek/')}>Hörproben anhören</a>
+    </div>
+  </PageHero>
+</Base>

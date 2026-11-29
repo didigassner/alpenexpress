@@ -8,4 +8,8 @@
 /astro.config.*     @didigassner
 /public/.htaccess   @didigassner
 /public/anfrage.php @didigassner
+/src/lib/            @didigassner
+/src/components/Anfrage.astro @didigassner
+/src/pages/anfragen.json.ts   @didigassner
+/src/pages/anfrage/  @didigassner
 /AGENTS.md          @didigassner

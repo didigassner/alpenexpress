@@ -1,0 +1,27 @@
+---
+// Fehlerseite für Besucher ohne JavaScript, anfrage.php leitet hierher weiter
+import { u } from '../../../lib/url';
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import { anfragen } from '../../../data/anfragen';
+import { mailtoFor } from '../../../lib/anfragen';
+import { site } from '../../../data/site';
+
+export const getStaticPaths = () => Object.keys(anfragen).map((typ) => ({ params: { typ } }));
+
+const a = anfragen[Astro.params.typ!];
+const sie = a.ton === 'sie';
+const lead = sie
+  ? 'Ihre Anfrage konnte leider nicht gesendet werden. Bitte gehen Sie zurück und prüfen Sie Ihre Angaben, vor allem die E-Mail-Adresse – oder schreiben Sie uns direkt.'
+  : 'Deine Anfrage konnte leider nicht gesendet werden. Bitte geh zurück und prüfe deine Angaben, vor allem die E-Mail-Adresse – oder schreib uns direkt.';
+---
+
+<Base title="Anfrage nicht gesendet" description={lead} noindex noContactBand>
+  <PageHero eyebrow={a.titel} title="Das hat leider nicht geklappt" lead={lead}>
+    <div class="btn-row" style="margin-top: 24px">
+      <a class="btn" href={mailtoFor(a)}>E-Mail-Entwurf öffnen</a>
+      <a class="btn btn--ghost" href={site.phoneHref}>Anrufen: {site.phone}</a>
+    </div>
+    <p style="margin-top: 16px">Oder per E-Mail an <a href={`mailto:${site.email}`}>{site.email}</a>. <a href={u('/')}>Zur Startseite</a></p>
+  </PageHero>
+</Base>

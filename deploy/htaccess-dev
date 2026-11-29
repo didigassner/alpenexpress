@@ -13,6 +13,9 @@ ErrorDocument 404 /dev/404.html
   # Einzige PHP-Datei ist das Anfrageformular
   RewriteRule ^anfrage\.php$ - [L]
   RewriteRule \.php$ - [G,L]
+
+  # Formular-Whitelist für anfrage.php, wird nur serverseitig gelesen
+  RewriteRule ^anfragen\.json$ - [F,L]
 </IfModule>
 
 <IfModule mod_headers.c>

@@ -3,6 +3,7 @@ import { u } from '../lib/url';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Anfrage from '../components/Anfrage.astro';
 import didie from '../assets/img/didie-martin.jpg';
 import coverIchDenk from '../assets/img/didi-martin-ich-denk-an-dich.webp';
 import coverIrgendwann from '../assets/img/dietmar-gassner-irgendwann.webp';
@@ -19,19 +20,6 @@ const events = [
 
 const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Media Markt', 'McDonald’s', 'Johnson & Johnson', 'Edeka', 'Eduscho', 'Suchard', 'Granini', 'Bausparkasse Schwäbisch Hall', 'Nord/LB', 'WestLB', 'ISPO', 'Kärnten Tourismus', 'Flughafen Kärnten', 'Fulda Reifen', 'Banner Batterien', 'ALU Tec', 'Nachbaur Reisen', 'KSV Götzis', 'Mercedes Schneider Dornbirn'];
 
-// Vorbereitete E-Mails (Texte so von Didi vorgegeben), reine mailto-Links ohne Script
-const mailto = (subject: string, body: string) =>
-  `mailto:office@alpenexpress.at?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-const cdMail = mailto(
-  'CD-Anfrage – Didi Martin / Dietmar Gassner',
-  'Hallo Didi,\n\nich interessiere mich für folgende CD: [Irgendwann / Ich denk an dich]\n\nBitte teile mir die Bestell- und Versandmöglichkeiten mit.\n\nGewünschte CD:\nStückzahl:\nLieferland:\n\nViele Grüsse',
-);
-
-const royBlackMail = mailto(
-  'Buchungsanfrage – Roy-Black-Hommage',
-  'Hallo Didi,\n\nich interessiere mich für deine Roy-Black-Hommage. Das ist eine unverbindliche Anfrage für die Roy-Black-Hommage, separat von der Partyband.\n\nVeranstaltungsdatum:\nVeranstaltungsort:\nVeranstaltungsart:\n\nViele Grüsse',
-);
 ---
 
 <Base
@@ -113,10 +101,8 @@ const royBlackMail = mailto(
         <p>Sein vielseitiges Repertoire reicht von Schlager, Country und Pop bis hin zu Austropop. Sein musikalisches Herz schlägt jedoch besonders für Rock ’n’ Roll und mitreißende Partymusik. Als Kopf und musikalische treibende Kraft der Alpenexpress Partyband ist er für die musikalische Ausrichtung, Organisation und das Management verantwortlich.</p>
         <p>Weitere Einblicke in seinen musikalischen Werdegang bieten die Presseberichte, Fernsehauftritte und CD-Produktionen.</p>
         <p>Auch heute ist Didi auf Anfrage mit seiner Roy-Black-Hommage live zu erleben. Dieses separat buchbare Programm umfasst nach Vereinbarung zwei musikalische Auftritte von jeweils rund 20 Minuten.</p>
-        <p class="btn-row">
-          <a class="btn mail-btn" href={royBlackMail}>Roy-Black-Hommage anfragen</a>
-        </p>
-        <p class="hint">Der Button öffnet eine vorbereitete E-Mail an office@alpenexpress.at. Die Anfrage ist unverbindlich und separat von der Partyband.</p>
+        <p class="hint">Die Anfrage ist unverbindlich und separat von der Partyband.</p>
+        <Anfrage typ="roy-black" aufklappen="Roy-Black-Hommage anfragen" />
       </article>
     </div>
   </section>
@@ -163,10 +149,7 @@ const royBlackMail = mailto(
         </div>
       </article>
 
-      <p class="btn-row">
-        <a class="btn mail-btn" href={cdMail}>CD direkt hier bestellen</a>
-      </p>
-      <p class="hint">Der Button öffnet eine vorbereitete E-Mail an office@alpenexpress.at. Bitte gewünschte CD, Stückzahl und Lieferland angeben.</p>
+      <Anfrage typ="cd-bestellung" aufklappen="CD direkt hier bestellen" />
     </div>
   </section>
 
@@ -224,17 +207,6 @@ const royBlackMail = mailto(
     font-size: 0.95em;
   }
 
-  .mail-btn {
-    min-height: 52px;
-    font-size: 1.1em;
-  }
-
-  .mail-btn:focus-visible {
-    outline: 4px solid var(--ink);
-    outline-offset: 3px;
-    box-shadow: 0 0 0 7px var(--gold);
-    text-decoration: underline;
-  }
 
   .cd {
     display: grid;

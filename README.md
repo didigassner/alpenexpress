@@ -1,6 +1,6 @@
 # alpenexpress.at – statische Website
 
-Gebaut mit [Astro](https://astro.build). Ergebnis ist reines HTML/CSS mit ein paar Zeilen JavaScript – keine Datenbank, keine Plugins. Einzige serverseitige Datei ist `public/anfrage.php` für die Anfrageformulare (Kontaktseite und Hotel-Special); sie braucht keine Zugangsdaten, alle anderen `.php`-Aufrufe sperrt die `.htaccess`.
+Gebaut mit [Astro](https://astro.build). Ergebnis ist reines HTML/CSS mit ein paar Zeilen JavaScript – keine Datenbank, keine Plugins. Einzige serverseitige Datei ist `public/anfrage.php` für alle Anfrageformulare; sie braucht keine Zugangsdaten, alle anderen `.php`-Aufrufe sperrt die `.htaccess`.
 
 ## Lokal ansehen
 
@@ -19,7 +19,8 @@ npm run build      # erzeugt die fertige Website im Ordner dist/
 | Telefon, E-Mail, Adresse, Navigation | `src/data/site.ts` |
 | Repertoire (Songlisten) | `src/data/repertoire.ts` |
 | Hörproben und YouTube-Videos | `src/data/media.ts`, MP3s in `public/audio/` |
-| Empfänger und Felder der Anfrageformulare | `public/anfrage.php`, `src/pages/kontakt.astro` und das Hotel-Special in `src/pages/index.astro` |
+| Anfrageformulare (Felder, Texte, Betreff) | `src/data/anfragen.ts`, eingebunden mit `<Anfrage typ="…" />` |
+| Empfänger, Absender und Grenzen der Anfrageformulare | `public/anfrage.php` |
 | Rückblick-Beiträge | `src/content/rueckblick/*.md` – neue Datei anlegen, Bild in `src/assets/rueckblick/` |
 | Seitentexte | `src/pages/*.astro` |
 
@@ -43,3 +44,15 @@ scripts/deploy.sh upload   # bauen und hochladen, fragt vorher nach
 Der Varnish-Cache des Hosters ist deaktiviert, Änderungen sind also sofort sichtbar. Wird er wieder eingeschaltet: Er ignoriert sämtliche `Cache-Control`-Header (getestet: `no-store`, `private`, `s-maxage=0`), nur `Set-Cookie` umgeht ihn. Änderungen erscheinen dann erst, wenn der Cache im Controlpanel geleert wird oder abläuft: Webhosting → Webserver Einstellungen → Varnish → Verwalten.
 
 Die `.htaccess` leitet alle alten WordPress-URLs per 301 auf die neuen Seiten um (wichtig für Google), sperrt `wp-admin`/`xmlrpc.php` und alle `.php`-Dateien ausser `anfrage.php` mit 410, erzwingt HTTPS + www und setzt Sicherheits- und Cache-Header. Redirect-Ziele stehen absolut drin, weil der Webserver hinter dem Proxy des Hosters Schema und Port nicht kennt. Sie setzt einen Apache-Server mit `mod_rewrite` voraus.
+
+## Anfrageformulare
+
+Formulare werden nur beschrieben, nicht programmiert. `src/data/anfragen.ts` legt pro Formular Felder (feste Typen), Ton, Betreff und Danke-Text fest und wird beim Build mit zod geprüft (`src/lib/anfragen.ts`). Daraus entstehen:
+
+- das Formular samt gemeinsamem Script (`src/components/Anfrage.astro`), ohne JavaScript per normalem POST,
+- Danke- und Fehlerseiten unter `/anfrage/<typ>/danke/` und `/anfrage/<typ>/fehler/`,
+- ein vorbereiteter mailto-Entwurf als Alternative,
+- `dist/anfragen.json` (`src/pages/anfragen.json.ts`), die Whitelist für `anfrage.php`. Die `.htaccess` sperrt den Abruf von aussen.
+
+`anfrage.php` kennt selbst keine Formulare mehr. Fest im Skript und nicht über die JSON änderbar sind Empfänger, Absender, erlaubte Feldtypen, Höchstlängen, Anzahl Felder, Rate-Limit, Honeypot und Origin-Prüfung. Der Betreff setzt sich nur aus dem festen Text und Werten aus Auswahllisten oder Datum zusammen. Neue Formulare des Webmaster-Bots brauchen damit keine Änderung an geschützten Dateien.
+

@@ -25,6 +25,10 @@ check / 200
 check /kontakt/ 200
 check /audio/auf-uns.mp3 200
 check /sitemap-index.xml 200
+check /anfrage/kontakt/danke/ 200
+
+# Die Formular-Whitelist liest nur anfrage.php, von aussen ist sie gesperrt
+check /anfragen.json 403
 
 # Alte URLs zeigen auf die neuen Seiten, und zwar absolut per https (siehe .htaccess)
 check /band-2/ 301 /didie/

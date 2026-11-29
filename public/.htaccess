@@ -24,8 +24,13 @@ ErrorDocument 404 /404.html
   RewriteRule ^anfrage\.php$ - [L]
   RewriteRule \.php$ - [G,L]
 
+  # Formular-Whitelist für anfrage.php, wird nur serverseitig gelesen
+  RewriteRule ^anfragen\.json$ - [F,L]
+
   # Alte Seiten -> neue Seiten
   RewriteRule ^start/?$ https://www.alpenexpress.at/ [R=301,L]
+  RewriteRule ^kontakt/danke/?$ https://www.alpenexpress.at/anfrage/kontakt/danke/ [R=301,L]
+  RewriteRule ^hotel-special/danke/?$ https://www.alpenexpress.at/anfrage/hotel-special/danke/ [R=301,L]
   RewriteRule ^band-2/?$ https://www.alpenexpress.at/didie/ [R=301,L]
   RewriteRule ^oskar/?$ https://www.alpenexpress.at/duo/ [R=301,L]
   RewriteRule ^test/?$ https://www.alpenexpress.at/hochzeit/ [R=301,L]
