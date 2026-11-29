@@ -16,7 +16,7 @@ Neuere Auftrittsfotos kommen gesondert, sobald Didi sie ausgesucht hat. Lorüns 
 
 ### 12. Vollständiger Terminplan
 
-Eingetragen sind der Auftritt am 5. Dezember 2026 im Gasthaus Sternen und der öffentliche Auftritt am 30. Jänner 2027 in Händelbach. Der vollständige Terminplan folgt, sobald er vorliegt. Ort, Zeit und genaue Bezeichnung für Händelbach können dann ergänzt werden.
+Eingetragen sind der Auftritt am 5. Dezember 2026 im Gasthaus Sternen in Kriessern und der öffentliche Auftritt am 30. Jänner 2027 in Annelbach. Der vollständige Terminplan folgt, sobald er vorliegt. Ort, Zeit und genaue Bezeichnung für Annelbach können dann ergänzt werden.
 
 ### Alpi
 

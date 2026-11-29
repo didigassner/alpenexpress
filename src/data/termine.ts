@@ -7,22 +7,22 @@ export type Termin = {
   time: string;
   besetzung?: string;
   location: string;
-  place: string;
+  place?: string;
   text?: string;
   flyer?: ImageMetadata;
   flyerAlt?: string;
 };
 
-// Öffentliche Auftritte. Vergangene Termine werden beim Build automatisch ausgeblendet.
+// Öffentliche Auftritte für den Abreisskalender auf der Startseite (#termine).
+// Neuer Termin: Eintrag unten ergänzen (Reihenfolge egal, wird nach Datum sortiert).
+// Vergangene Termine werden beim Build automatisch ausgeblendet.
 export const termine: Termin[] = [
   {
-    title: 'Tanz- und Stimmungsabend',
+    title: 'Tanzabend',
     date: '2026-12-05T20:00',
     time: 'ab 20 Uhr',
-    besetzung: 'im Duo',
     location: 'Gasthaus Sternen',
-    place: 'Kriessern (CH)',
-    text: 'Tanzmusik, gute Laune und beste Stimmung – wir freuen uns auf euch!',
+    place: 'Kriessern, Schweiz',
     flyer: flyerSternen2026,
     flyerAlt: 'Flyer: Tanz- und Stimmungsabend mit der Alpenexpress Partyband im Duo, Samstag, 5. Dezember 2026, ab 20 Uhr, Gasthaus Sternen, Kriessern (CH)',
   },
@@ -30,8 +30,8 @@ export const termine: Termin[] = [
     title: 'Öffentlicher Auftritt',
     date: '2027-01-30T00:00',
     time: 'Zeit folgt',
-    location: 'Händelbach',
-    text: 'Öffentlicher Auftritt am 30. Jänner 2027 in Händelbach. Weitere Angaben folgen, sobald der vollständige Terminplan vorliegt.',
+    location: 'Annelbach',
+    text: 'Öffentlicher Auftritt am 30. Jänner 2027 in Annelbach. Weitere Angaben folgen, sobald der vollständige Terminplan vorliegt.',
   },
 ];
 
@@ -45,3 +45,15 @@ export const kommendeTermine = () => {
 
 export const formatDatum = (iso: string) =>
   new Intl.DateTimeFormat('de-CH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));
+
+// Einzelteile fürs Kalenderblatt: Wochentag, Tag, Monat, Jahr (Monat österreichisch, z.B. «Jänner»).
+export const datumsTeile = (iso: string) => {
+  const d = new Date(iso);
+  const teil = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('de-CH', o).format(d);
+  return {
+    wochentag: teil({ weekday: 'long' }),
+    tag: d.getDate(),
+    monat: new Intl.DateTimeFormat('de-AT', { month: 'long' }).format(d),
+    jahr: d.getFullYear(),
+  };
+};
