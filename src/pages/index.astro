@@ -5,8 +5,8 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Testimonials from '../components/Testimonials.astro';
 import AudioList from '../components/AudioList.astro';
-import Anfrage from '../components/Anfrage.astro';
 import didie from '../assets/img/didie-martin.jpg';
+import trio from '../assets/img/alpenexpress-trio-hemd.webp';
 import hotelSpecial from '../assets/img/hotel-special-2027.webp';
 import { site } from '../data/site';
 import Abreisskalender from '../components/Abreisskalender.astro';
@@ -25,7 +25,7 @@ const occasions = [
   {
     title: 'Hotels, Tanzveranstaltungen und Après-Ski',
     text: 'Tanzmusik, Stimmungslieder und aktuelle Hits für Hotelgäste, Tanzabende und Après-Ski – etwa bei der Weihnachtsfeier im Hotel Flexen in Zürs oder beim Tanz- und Stimmungsabend im Gasthaus Sternen in Kriessern. Après-Ski unter anderem in Golm, Silvretta Nova, Laterns sowie in der Schweiz in Lenzerheide, St. Moritz, Davos, Luzern, Seelisberg und auf der Rigi.',
-    link: { href: '#hotel-special', label: 'Zum Hotel-Special 2027' },
+    link: { href: u('/hotel-special/'), label: 'Zum Hotel-Special 2027' },
   },
 ];
 
@@ -81,33 +81,6 @@ const genres = ['Oldies', 'Evergreens', 'Schlager', 'Austropop', 'Rock', 'Pop', 
   description="Partyband im Duo oder Trio, solo auf Anfrage, für Hochzeiten, Geburtstage, Firmenfeiern, Zeltfeste, Hotels und Tanzabende in Vorarlberg, der Ostschweiz, Graubünden, Liechtenstein und Süddeutschland."
   jsonLd={[faqJsonLd]}
 >
-  <section class="hotel-special" id="hotel-special" aria-labelledby="hotel-special-titel">
-    <div class="wrap">
-    <div class="hotel-special__inner">
-      <div class="hotel-special__bild">
-        <Image
-          src={hotelSpecial}
-          alt="Alpenexpress Hotel-Special 2027: Live-Musik, die Ihre Gäste begeistert! Exklusiver Hotelvorteil für Hotels – Informationsblatt auf Anfrage."
-          widths={[480, 800, 1200, 1600]}
-          sizes="(max-width: 900px) 100vw, 680px"
-          loading="eager"
-          fetchpriority="high"
-        />
-      </div>
-      <div class="hotel-special__text">
-        <span class="eyebrow">Für Hotels</span>
-        <h2 id="hotel-special-titel">Alpenexpress Hotel-Special 2027</h2>
-        <p>Live-Musik, die Ihre Gäste begeistert – mit einem exklusiven Vorteil für Hotels.</p>
-        <p class="hotel-special__hinweis">
-          Das Informationsblatt senden wir Ihnen nach Ihrer Anfrage persönlich per E-Mail zu. Die Anfrage gilt nur für dieses Angebot – keine weitere Werbung.
-        </p>
-      </div>
-    </div>
-
-    <Anfrage typ="hotel-special" hervorgehoben />
-    </div>
-  </section>
-
   <section class="hero">
     <Image src={didie} alt="Didi Martin von der Alpenexpress Partyband" class="hero__img" widths={[640, 1024, 1600, 2200]} sizes="100vw" loading="eager" fetchpriority="high" />
     <div class="wrap hero__content">
@@ -124,16 +97,29 @@ const genres = ['Oldies', 'Evergreens', 'Schlager', 'Austropop', 'Rock', 'Pop', 
     </div>
   </section>
 
-  <section class="section section--white termine" id="termine" aria-labelledby="termine-titel">
-    <div class="wrap grid grid--2 termine__inner">
-      <div>
-        <span class="eyebrow">Live erleben</span>
-        <h2 id="termine-titel">Nächste Auftritte</h2>
-        <p class="termine__text">Komm vorbei und tanz mit! Hier siehst du, wo wir als Nächstes öffentlich spielen.</p>
-        <p class="termine__text">Mit «Nächster Termin» blätterst du im Kalender weiter.</p>
-        <a class="btn" href={u('/kontakt/')}>Die Band für dein Fest anfragen <Icon name="arrow" /></a>
+  <section class="hotel-hinweis" id="hotel-special" aria-labelledby="hotel-hinweis-titel">
+    <div class="wrap hotel-hinweis__inner">
+      <Image src={hotelSpecial} alt="" class="hotel-hinweis__bild" widths={[240, 480]} sizes="160px" />
+      <div class="hotel-hinweis__text">
+        <span class="eyebrow">Für Hotels</span>
+        <h2 id="hotel-hinweis-titel">Hotel-Special 2027</h2>
+        <p>Live-Musik für Hotelgäste mit einem exklusiven Vorteil für Hotels.</p>
       </div>
-      <Abreisskalender />
+      <a class="btn btn--gold" href={u('/hotel-special/')}>Hotel-Vorteil anfordern <Icon name="arrow" /></a>
+    </div>
+  </section>
+
+  <section class="section intro">
+    <div class="wrap grid grid--2">
+      <div>
+        <span class="eyebrow">Herzlich willkommen</span>
+        <h2>Wir sind die Alpenexpress Partyband</h2>
+        <p>
+          Musik für jede Generation! Wir sind die Alpenexpress Partyband aus Vorarlberg und spielen als Duo oder Trio Tanzmusik, Oldies und Partyhits für Hochzeiten, Firmenfeiern und Feste in der gesamten Schweiz und darüber hinaus. Vielfältiges Repertoire. Bekannt für TOP Stimmung und immer wieder gerne gebucht, mit eigener Ton- und Lichtanlage und angenehmer Lautstärke.
+        </p>
+        <a href={u('/didie/')}>Mehr über uns <Icon name="arrow" class="inline-icon" /></a>
+      </div>
+      <Image src={trio} alt="Die Alpenexpress Partyband als Trio vor blauem Hintergrund: links Silvio am Bass, in der Mitte Didi Martin am Keyboard am Mikrofon, rechts Alex an der Gitarre. Alle drei tragen weisse Hemden und schwarze Hosen." class="photo" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 560px" />
     </div>
   </section>
 
@@ -153,17 +139,16 @@ const genres = ['Oldies', 'Evergreens', 'Schlager', 'Austropop', 'Rock', 'Pop', 
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap grid grid--2">
+  <section class="section section--white termine" id="termine" aria-labelledby="termine-titel">
+    <div class="wrap grid grid--2 termine__inner">
       <div>
-        <span class="eyebrow">Herzlich willkommen</span>
-        <h2>Wir sind die Alpenexpress Partyband</h2>
-        <p>
-          Musik für jede Generation! Wir sind die Alpenexpress Partyband aus Vorarlberg und spielen als Duo oder Trio Tanzmusik, Oldies und Partyhits für Hochzeiten, Firmenfeiern und Feste in der gesamten Schweiz und darüber hinaus. Vielfältiges Repertoire. Bekannt für TOP Stimmung und immer wieder gerne gebucht, mit eigener Ton- und Lichtanlage und angenehmer Lautstärke.
-        </p>
-        <a href={u('/didie/')}>Mehr über uns <Icon name="arrow" class="inline-icon" /></a>
+        <span class="eyebrow">Live erleben</span>
+        <h2 id="termine-titel">Nächste Auftritte</h2>
+        <p class="termine__text">Komm vorbei und tanz mit! Hier siehst du, wo wir als Nächstes öffentlich spielen.</p>
+        <p class="termine__text">Mit «Nächster Termin» blätterst du im Kalender weiter.</p>
+        <a class="btn" href={u('/kontakt/')}>Die Band für dein Fest anfragen <Icon name="arrow" /></a>
       </div>
-      <Image src={didie} alt="Didi Martin von der Alpenexpress Partyband" class="photo" widths={[480, 800, 1075]} sizes="(max-width: 760px) 100vw, 560px" />
+      <Abreisskalender />
     </div>
   </section>
 
@@ -253,54 +238,66 @@ const genres = ['Oldies', 'Evergreens', 'Schlager', 'Austropop', 'Rock', 'Pop', 
 </Base>
 
 <style>
-  .hotel-special {
-    background: var(--ink);
+  .hotel-hinweis {
+    background: var(--ink-2);
     color: #fff;
-    padding-block: clamp(16px, 3vw, 40px);
+    border-top: 4px solid var(--gold);
+    padding-block: clamp(16px, 2.5vw, 24px);
   }
 
-  .hotel-special__inner {
+  .hotel-hinweis__inner {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: clamp(16px, 3vw, 40px);
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 16px clamp(16px, 3vw, 32px);
     align-items: center;
-    margin-bottom: 8px;
   }
 
-  .hotel-special__bild {
+  :global(.hotel-hinweis__bild) {
     display: block;
-    border-radius: var(--radius);
-    overflow: hidden;
-  }
-
-  .hotel-special__bild img {
-    display: block;
-    width: 100%;
+    width: 160px;
     height: auto;
+    border-radius: 10px;
   }
 
-  .hotel-special__text h2 {
-    margin-bottom: 0.4em;
+  .hotel-hinweis h2 {
+    font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
+    margin: 0 0 0.15em;
   }
 
-  .hotel-special .eyebrow {
+  .hotel-hinweis .eyebrow {
     color: var(--gold);
   }
 
-  .hotel-special__text p {
+  .hotel-hinweis p {
+    margin: 0;
     color: #e9e6df;
   }
 
-  .hotel-special__hinweis {
-    font-size: 0.95rem;
-    margin-bottom: 0.5em;
+  .btn--gold {
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 1.05rem;
   }
 
-  @media (max-width: 900px) {
-    .hotel-special__inner {
-      grid-template-columns: 1fr;
+  .btn--gold:hover {
+    background: #ffc65a;
+    color: var(--ink);
+  }
+
+  @media (max-width: 760px) {
+    .hotel-hinweis__inner {
+      grid-template-columns: 96px minmax(0, 1fr);
+    }
+
+    :global(.hotel-hinweis__bild) {
+      width: 96px;
+    }
+
+    .hotel-hinweis .btn {
+      grid-column: 1 / -1;
     }
   }
+
   .hero {
     position: relative;
     isolation: isolate;
@@ -330,6 +327,12 @@ const genres = ['Oldies', 'Evergreens', 'Schlager', 'Austropop', 'Rock', 'Pop', 
     background:
       linear-gradient(to top, rgb(14 15 18 / 0.95) 0%, rgb(14 15 18 / 0.6) 45%, rgb(14 15 18 / 0.1) 100%),
       linear-gradient(to right, rgb(14 15 18 / 0.6), transparent 70%);
+  }
+
+  @media (max-width: 760px) {
+    .hero::after {
+      background: linear-gradient(to top, rgb(14 15 18 / 0.95) 0%, rgb(14 15 18 / 0.78) 60%, rgb(14 15 18 / 0.55) 100%);
+    }
   }
 
   .hero__content {
@@ -368,6 +371,7 @@ const genres = ['Oldies', 'Evergreens', 'Schlager', 'Austropop', 'Rock', 'Pop', 
 
   .staerken__liste li {
     display: grid;
+    align-content: start;
     gap: 4px;
   }
 
