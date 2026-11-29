@@ -11,7 +11,7 @@ import hotelSpecial from '../assets/img/hotel-special-2027.webp';
 import { site } from '../data/site';
 import { kommendeTermine, formatDatum } from '../data/termine';
 
-const naechsterTermin = kommendeTermine()[0];
+const termineListe = kommendeTermine();
 
 const occasions = [
   {
@@ -32,7 +32,7 @@ const occasions = [
 ];
 
 const staerken = [
-  { title: 'Duo oder Trio', text: 'Flexible Besetzung: im Duo mit Gitarrist oder im Trio mit Band.' },
+  { title: 'Duo oder Trio', text: 'Flexible Besetzung: im Duo mit Bassgitarre oder Gitarre, oder im Trio zu dritt.' },
   { title: 'Vielseitiges Repertoire', text: 'Hunderte Lieder in mehreren Sprachen – von Schlager und Volksmusik bis Rock und aktuellen Charts.' },
   { title: 'Bis zu 6 Stunden Musik', text: 'Bis zu sechs Stunden Live-Musik, nahezu durchgehend.' },
   { title: 'Bis 500 Gäste', text: 'Für Feste und Veranstaltungen mit bis zu 500 Gästen. Grössere Veranstaltungen sind aus technischen Gründen auf Anfrage ebenfalls möglich.' },
@@ -46,7 +46,7 @@ const faq = [
   },
   {
     q: 'Duo oder Trio – was passt zu meinem Fest?',
-    a: 'Das Duo mit Gitarrist passt zu den meisten Feiern und Hochzeiten. Für grosse Feste, Zeltfeste und Firmenevents gibt es das Trio mit Band und noch vollerem Sound. Als Solist sind wir nur auf Anfrage buchbar. Gerne beraten wir dich persönlich.',
+    a: 'Im Duo spielt Didi Martin am Keyboard entweder mit Silvio an der Bassgitarre oder mit Alex an der Gitarre. Beide Duo-Besetzungen haben zwei Gesangsstimmen. Für grosse Feste, Zeltfeste und Firmenevents gibt es das Trio zu dritt mit Keyboard, Bassgitarre, Gitarre und drei Gesangsstimmen. Als Solist ist Didi Martin nur auf Anfrage buchbar. Gerne beraten wir dich persönlich.',
   },
   {
     q: 'Kannst du auch mein Wunschlied spielen?',
@@ -59,10 +59,6 @@ const faq = [
   {
     q: 'Was kostet ein Auftritt?',
     a: 'Das hängt von Dauer, Ort und Besetzung ab. Schick uns einfach eine kurze Anfrage, du bekommst ein kostenloses und unverbindliches Angebot – faire Preise sind uns wichtig.',
-  },
-  {
-    q: 'Wie lange spielt ihr – und für wie viele Gäste?',
-    a: 'Bis zu sechs Stunden Live-Musik, nahezu durchgehend, für Veranstaltungen bis 500 Gäste. Grössere Veranstaltungen sind aus technischen Gründen auf Anfrage ebenfalls möglich.',
   },
 ];
 
@@ -117,7 +113,7 @@ const genres = ['Partyhits', 'Aktuelle Charts', 'Austropop', 'Schweizer Mundart'
   </section>
 
   <section class="hero">
-    <Image src={didie} alt="Didie Martin von der Alpenexpress Partyband" class="hero__img" widths={[640, 1024, 1600, 2200]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <Image src={didie} alt="Didi Martin von der Alpenexpress Partyband" class="hero__img" widths={[640, 1024, 1600, 2200]} sizes="100vw" loading="eager" fetchpriority="high" />
     <div class="wrap hero__content">
       <span class="eyebrow">Partyband aus Vorarlberg – im Duo oder Trio</span>
       <h1>Alpenexpress Partyband – deine Live-Band für Österreich, die Schweiz, Liechtenstein und Deutschland.</h1>
@@ -149,38 +145,45 @@ const genres = ['Partyhits', 'Aktuelle Charts', 'Austropop', 'Schweizer Mundart'
   </section>
 
   {
-    naechsterTermin && (
+    termineListe.length > 0 && (
       <section class="section section--white termin" id="termine">
-        <div class="wrap grid grid--2">
-          <div>
-            <span class="eyebrow">Nächster Termin</span>
-            <h2>
-              {naechsterTermin.title}
-              {naechsterTermin.besetzung && <span class="termin__besetzung"> {naechsterTermin.besetzung}</span>}
-            </h2>
-            <dl class="termin__facts">
-              <dt>Datum</dt>
-              <dd>{formatDatum(naechsterTermin.date)}</dd>
-              <dt>Zeit</dt>
-              <dd>{naechsterTermin.time}</dd>
-              <dt>Ort</dt>
-              <dd>
-                {naechsterTermin.location}, {naechsterTermin.place}
-              </dd>
-            </dl>
-            {naechsterTermin.text && <p class="lead">{naechsterTermin.text}</p>}
-          </div>
-          {naechsterTermin.flyer && (
-            <a href={naechsterTermin.flyer.src} class="termin__flyer" target="_blank" rel="noopener">
-              <Image
-                src={naechsterTermin.flyer}
-                alt={naechsterTermin.flyerAlt ?? naechsterTermin.title}
-                class="photo"
-                widths={[400, 700, 1000]}
-                sizes="(max-width: 760px) 100vw, 480px"
-              />
-            </a>
-          )}
+        <div class="wrap">
+          <span class="eyebrow">{termineListe.length === 1 ? 'Nächster Termin' : 'Nächste Termine'}</span>
+          {
+            termineListe.map((termin) => (
+              <div class="grid grid--2 termin__eintrag">
+                <div>
+                  <h2>
+                    {termin.title}
+                    {termin.besetzung && <span class="termin__besetzung"> {termin.besetzung}</span>}
+                  </h2>
+                  <dl class="termin__facts">
+                    <dt>Datum</dt>
+                    <dd>{formatDatum(termin.date)}</dd>
+                    <dt>Zeit</dt>
+                    <dd>{termin.time}</dd>
+                    <dt>Ort</dt>
+                    <dd>
+                      {termin.location}
+                      {termin.place ? `, ${termin.place}` : ''}
+                    </dd>
+                  </dl>
+                  {termin.text && <p class="lead">{termin.text}</p>}
+                </div>
+                {termin.flyer && (
+                  <a href={termin.flyer.src} class="termin__flyer" target="_blank" rel="noopener">
+                    <Image
+                      src={termin.flyer}
+                      alt={termin.flyerAlt ?? termin.title}
+                      class="photo"
+                      widths={[400, 700, 1000]}
+                      sizes="(max-width: 760px) 100vw, 480px"
+                    />
+                  </a>
+                )}
+              </div>
+            ))
+          }
         </div>
       </section>
     )
@@ -192,7 +195,7 @@ const genres = ['Partyhits', 'Aktuelle Charts', 'Austropop', 'Schweizer Mundart'
         <span class="eyebrow">Herzlich willkommen</span>
         <h2>Wir sind die Alpenexpress Partyband</h2>
         <p>
-          Musik, die Generationen verbindet! Mit Leidenschaft und langjähriger Bühnenerfahrung sorgen wir für beste Unterhaltung – mit einem Ziel: dass dein Fest ein voller Erfolg wird. Ob im Duo mit Gitarrist oder im Trio mit Band, wir leben leidenschaftlich für die Musik, weil sie
+          Mit Leidenschaft und langjähriger Bühnenerfahrung sorgen wir für beste Unterhaltung – mit einem Ziel: dass dein Fest ein voller Erfolg wird. Ob im Duo – mit Silvio an der Bassgitarre oder mit Alex an der Gitarre – oder im Trio zu dritt, wir leben leidenschaftlich für die Musik, weil sie
         </p>
         <ul class="checklist">
           <li>glücklich macht,</li>
@@ -201,11 +204,11 @@ const genres = ['Partyhits', 'Aktuelle Charts', 'Austropop', 'Schweizer Mundart'
           <li>und vor allem Menschen verbindet.</li>
         </ul>
         <p>
-          Bekannt aus Funk und Fernsehen – unter anderem aus der Rudi Carrell Show – und gebucht von Brautpaaren, Vereinen und Unternehmen weit über Vorarlberg hinaus.
+          Bekannt aus Funk und Fernsehen – unter anderem als Roy-Black-Interpret aus der Rudi Carrell Show – und gebucht von Brautpaaren, Vereinen und Unternehmen weit über Vorarlberg hinaus.
         </p>
         <a href={u('/didie/')}>Mehr über uns <Icon name="arrow" class="inline-icon" /></a>
       </div>
-      <Image src={didie} alt="Didie Martin von der Alpenexpress Partyband" class="photo" widths={[480, 800, 1075]} sizes="(max-width: 760px) 100vw, 560px" />
+      <Image src={didie} alt="Didi Martin von der Alpenexpress Partyband" class="photo" widths={[480, 800, 1075]} sizes="(max-width: 760px) 100vw, 560px" />
     </div>
   </section>
 
@@ -441,6 +444,17 @@ const genres = ['Partyhits', 'Aktuelle Charts', 'Austropop', 'Schweizer Mundart'
 
   .termin .grid--2 {
     align-items: center;
+  }
+
+  .termin__eintrag + .termin__eintrag {
+    margin-top: 48px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+  }
+
+  .termin .eyebrow {
+    display: block;
+    margin-bottom: 16px;
   }
 
   .termin__besetzung {
