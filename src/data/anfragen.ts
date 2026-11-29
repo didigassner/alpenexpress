@@ -1,0 +1,127 @@
+// Anfrageformulare der Website. Ein neues Formular = ein neuer Eintrag hier, dann auf der
+// Seite einbinden mit:  <Anfrage typ="cd-bestellung" />
+// Kein PHP, kein JavaScript, kein mailto-Link von Hand nötig. Was erlaubt ist, steht in
+// AGENTS.md unter «Anfrageformulare». Ein Fehler hier lässt den Build mit einer Meldung
+// scheitern, die sagt, was nicht stimmt.
+//
+// Feldtypen: text, email, telefon, datum, zahl, auswahl (Knöpfe), liste (Aufklappliste),
+// langtext (Nachricht), einwilligung (Häkchen Datenschutz).
+
+import { defineAnfragen } from '../lib/anfragen';
+
+export const ANLAESSE = ['Hochzeit', 'Geburtstag', 'Firmenfeier', 'Weihnachtsfeier', 'Vereinsfest / Zeltfest', 'Jubiläum', 'Anderer Anlass'];
+
+export const anfragen = defineAnfragen({
+  kontakt: {
+    titel: 'Anfrage Auftritt',
+    ton: 'du',
+    betreff: 'Anfrage',
+    betreffFelder: ['anlass', 'datum'],
+    knopf: 'Anfrage senden',
+    danke: {
+      titel: 'Danke – wir melden uns bei dir!',
+      text: 'Deine Anfrage ist bei uns angekommen. Du bekommst so bald wie möglich eine Antwort.',
+    },
+    felder: [
+      { name: 'name', typ: 'text', label: 'Dein Name', pflicht: true, max: 100, halb: true, autocomplete: 'name' },
+      { name: 'email', typ: 'email', label: 'Deine E-Mail', pflicht: true, halb: true, autocomplete: 'email' },
+      { name: 'telefon', typ: 'telefon', label: 'Telefon (optional)', halb: true, autocomplete: 'tel' },
+      { name: 'anlass', typ: 'liste', label: 'Anlass', pflicht: true, optionen: ANLAESSE, halb: true },
+      { name: 'datum', typ: 'datum', label: 'Datum', halb: true },
+      { name: 'gaeste', typ: 'zahl', label: 'Anzahl Gäste (ca.)', halb: true },
+      { name: 'ort', typ: 'text', label: 'Ort / Location', max: 150 },
+      {
+        name: 'besetzung',
+        typ: 'auswahl',
+        label: 'Besetzung',
+        pflicht: true,
+        optionen: ['Duo', 'Trio', 'Solo (auf Anfrage)', 'Noch offen – bitte beraten'],
+        vorgabe: 'Noch offen – bitte beraten',
+      },
+      { name: 'nachricht', typ: 'langtext', label: 'Deine Nachricht', hinweis: 'Zeitrahmen, Musikwünsche, Fragen …' },
+    ],
+  },
+
+  'hotel-special': {
+    titel: 'Hotel-Special 2027',
+    ton: 'sie',
+    betreff: 'Anfrage – Alpenexpress Hotel-Special 2027',
+    knopf: 'Fordern Sie jetzt Ihren exklusiven Hotelvorteil an!',
+    danke: {
+      titel: 'Danke – wir melden uns bei Ihnen!',
+      text: 'Ihre Anfrage zum Hotel-Special 2027 ist angekommen. Das Informationsblatt senden wir Ihnen persönlich per E-Mail zu.',
+    },
+    // Text so von Didi vorgegeben
+    mailEinleitung: 'Guten Tag,\n\nhiermit fordere ich ausdrücklich das Informationsblatt zum Alpenexpress Hotel-Special 2027 per E-Mail an.',
+    felder: [
+      { name: 'name', typ: 'text', label: 'Ihr Name', pflicht: true, max: 100, halb: true, autocomplete: 'name' },
+      { name: 'hotel', typ: 'text', label: 'Hotel / Betrieb', pflicht: true, halb: true, autocomplete: 'organization' },
+      { name: 'email', typ: 'email', label: 'Ihre E-Mail', pflicht: true, halb: true, autocomplete: 'email' },
+      { name: 'telefon', typ: 'telefon', label: 'Telefon (optional)', halb: true, autocomplete: 'tel' },
+      {
+        name: 'nachricht',
+        typ: 'langtext',
+        label: 'Ihre Nachricht',
+        pflicht: true,
+        vorgabe: 'Guten Tag,\n\nhiermit fordere ich ausdrücklich das Informationsblatt zum Alpenexpress Hotel-Special 2027 per E-Mail an.\n\nFreundliche Grüße',
+      },
+      {
+        name: 'einwilligung',
+        typ: 'einwilligung',
+        pflicht: true,
+        label: 'Ich willige ein, dass meine Angaben zur Bearbeitung dieser Anfrage per E-Mail an die Alpenexpress Partyband übermittelt werden. Die Anfrage gilt nur für dieses Angebot – keine weitere Werbung.',
+      },
+    ],
+  },
+
+  'cd-bestellung': {
+    titel: 'CD-Bestellung',
+    ton: 'du',
+    betreff: 'CD-Anfrage – Didi Martin / Dietmar Gassner',
+    betreffFelder: ['cd'],
+    knopf: 'CD bestellen',
+    danke: {
+      titel: 'Danke für deine Bestellung!',
+      text: 'Deine CD-Anfrage ist bei uns angekommen. Didi meldet sich mit den Bestell- und Versandmöglichkeiten bei dir.',
+    },
+    // Text so von Didi vorgegeben
+    mailEinleitung: 'Hallo Didi,\n\nich interessiere mich für folgende CD. Bitte teile mir die Bestell- und Versandmöglichkeiten mit.',
+    felder: [
+      {
+        name: 'cd',
+        typ: 'auswahl',
+        label: 'Gewünschte CD',
+        pflicht: true,
+        optionen: ['«Ich denk an dich» – Didi Martin', '«Irgendwann» – Dietmar Gassner', 'Beide CDs'],
+      },
+      { name: 'stueckzahl', typ: 'zahl', label: 'Stückzahl', pflicht: true, vorgabe: '1', halb: true },
+      { name: 'lieferland', typ: 'text', label: 'Lieferland', pflicht: true, max: 60, halb: true, autocomplete: 'country-name' },
+      { name: 'name', typ: 'text', label: 'Dein Name', pflicht: true, max: 100, halb: true, autocomplete: 'name' },
+      { name: 'email', typ: 'email', label: 'Deine E-Mail', pflicht: true, halb: true, autocomplete: 'email' },
+      { name: 'nachricht', typ: 'langtext', label: 'Nachricht (optional)', hinweis: 'Zum Beispiel, ob die CD signiert sein soll und für wen.' },
+    ],
+  },
+
+  'roy-black': {
+    titel: 'Roy-Black-Hommage',
+    ton: 'du',
+    betreff: 'Buchungsanfrage – Roy-Black-Hommage',
+    betreffFelder: ['datum'],
+    knopf: 'Roy-Black-Hommage anfragen',
+    danke: {
+      titel: 'Danke für deine Anfrage!',
+      text: 'Deine Anfrage zur Roy-Black-Hommage ist angekommen. Didi meldet sich so bald wie möglich bei dir.',
+    },
+    // Text so von Didi vorgegeben
+    mailEinleitung: 'Hallo Didi,\n\nich interessiere mich für deine Roy-Black-Hommage. Das ist eine unverbindliche Anfrage für die Roy-Black-Hommage, separat von der Partyband.',
+    felder: [
+      { name: 'datum', typ: 'datum', label: 'Veranstaltungsdatum', halb: true },
+      { name: 'ort', typ: 'text', label: 'Veranstaltungsort', max: 150, halb: true },
+      { name: 'art', typ: 'text', label: 'Veranstaltungsart', max: 150, hinweis: 'Zum Beispiel Geburtstag, Firmenfeier, Konzertabend' },
+      { name: 'name', typ: 'text', label: 'Dein Name', pflicht: true, max: 100, halb: true, autocomplete: 'name' },
+      { name: 'email', typ: 'email', label: 'Deine E-Mail', pflicht: true, halb: true, autocomplete: 'email' },
+      { name: 'telefon', typ: 'telefon', label: 'Telefon (optional)', halb: true, autocomplete: 'tel' },
+      { name: 'nachricht', typ: 'langtext', label: 'Nachricht (optional)' },
+    ],
+  },
+});

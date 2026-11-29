@@ -45,7 +45,7 @@ jobs:
             case "$f" in
               package.json|package-lock.json|.github/workflows/*)
                 $dependabot || err "$f: Infrastruktur, nur der technische Betreuer darf das ändern." ;;
-              .github/*|scripts/*|deploy/*|astro.config.*|tsconfig.json|.nvmrc|.gitignore|.claude/*|.deploy.env*|src/content.config.ts|src/lib/*|src/layouts/*|AGENTS.md)
+              .github/*|scripts/*|deploy/*|astro.config.*|tsconfig.json|.nvmrc|.gitignore|.claude/*|.deploy.env*|src/content.config.ts|src/lib/*|src/layouts/*|src/components/Anfrage.astro|src/pages/anfragen.json.ts|src/pages/anfrage/*|AGENTS.md)
                 err "$f: Infrastruktur, nur der technische Betreuer darf das ändern." ;;
             esac
             case "${f,,}" in

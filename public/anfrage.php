@@ -1,8 +1,15 @@
 <?php
-// Anfrageformulare (Kontaktseite und Hotel-Special). Einzige PHP-Datei der
-// Website, kommt ohne Zugangsdaten und Datenbank aus. Der Empfänger ist fest
-// vorgegeben, damit das Skript nicht als offene Mail-Schleuder missbraucht
-// werden kann.
+// Anfrageformulare der Website. Einzige PHP-Datei, kommt ohne Zugangsdaten und Datenbank aus.
+//
+// Welche Formulare und Felder es gibt, steht nicht hier, sondern in src/data/anfragen.ts.
+// Der Build legt daraus anfragen.json neben diese Datei. Neue Formulare brauchen also
+// keine Änderung an diesem Skript.
+//
+// Fest vorgegeben und nicht über anfragen.json änderbar:
+// - Empfänger und Absender (keine offene Mail-Schleuder)
+// - erlaubte Feldtypen und Höchstlängen, Anzahl Felder
+// - Rate-Limit, Honeypot, Mindest-Ausfülldauer, Origin-Prüfung
+// Der Betreff besteht nur aus dem festen Text und Werten aus Auswahllisten oder Datum.
 
 declare(strict_types=1);
 
@@ -13,18 +20,28 @@ const SENDER = 'website@alpenexpress.at';
 const LIMIT_PER_IP = 5;    // pro Stunde
 const LIMIT_TOTAL = 50;    // pro 24 Stunden, Schutz vor Mail-Flut aus vielen Quellen
 const MIN_FILL_MS = 3000;  // schneller füllt kein Mensch das Formular aus
+const MAX_FIELDS = 20;
+const MAX_OPTIONS = 30;
 
-const OCCASIONS = ['Hochzeit', 'Geburtstag', 'Firmenfeier', 'Weihnachtsfeier', 'Vereinsfest / Zeltfest', 'Jubiläum', 'Anderer Anlass'];
-const LINEUPS = ['Duo', 'Trio', 'Solo (auf Anfrage)', 'Noch offen – bitte beraten'];
+// Höchstlänge in Zeichen je Feldtyp, unabhängig von anfragen.json
+const TYPE_LIMITS = [
+    'text' => 300,
+    'email' => 254,
+    'telefon' => 50,
+    'datum' => 10,
+    'zahl' => 6,
+    'auswahl' => 100,
+    'liste' => 100,
+    'langtext' => 5000,
+    'einwilligung' => 1,
+];
 
-function requestedType(): string
-{
-    $typ = $_POST['typ'] ?? '';
-    return is_string($typ) && $typ === 'hotel-special' ? 'hotel-special' : 'kontakt';
-}
+$requestedType = 'kontakt';
 
 function respond(int $status, string $error = ''): void
 {
+    global $requestedType;
+
     $accept = $_SERVER['HTTP_ACCEPT'] ?? '';
     if (strpos($accept, 'application/json') !== false) {
         http_response_code($status);
@@ -33,28 +50,122 @@ function respond(int $status, string $error = ''): void
         exit;
     }
 
-    // Ohne JavaScript: normale Weiterleitung, funktioniert auch unter /dev/
+    // Ohne JavaScript: Weiterleitung auf die Danke- bzw. Fehlerseite, funktioniert auch unter /dev/.
+    // $requestedType ist immer eine geprüfte Kennung aus anfragen.json.
     $base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/');
-    if (requestedType() === 'hotel-special') {
-        $target = $error === '' ? '/hotel-special/danke/' : '/#hotel-special-fehler';
-    } else {
-        $target = $error === '' ? '/kontakt/danke/' : '/kontakt/#fehler';
-    }
-    header('Location: ' . $base . $target, true, 303);
+    $page = $error === '' ? 'danke' : 'fehler';
+    header('Location: ' . $base . '/anfrage/' . $requestedType . '/' . $page . '/', true, 303);
     exit;
 }
 
-function field(string $key, int $maxBytes, bool $multiline = false): string
+function chars(string $value): int
+{
+    return (int) preg_match_all('/./su', $value);
+}
+
+// Lädt die Formularbeschreibungen und prüft sie streng, bevor irgendetwas davon benutzt wird
+function loadSchema(): array
+{
+    $raw = @file_get_contents(__DIR__ . '/anfragen.json');
+    $data = is_string($raw) ? json_decode($raw, true) : null;
+    if (!is_array($data) || ($data['version'] ?? null) !== 1 || !is_array($data['typen'] ?? null)) {
+        error_log('anfrage.php: anfragen.json fehlt oder ist ungültig');
+        respond(500, 'config');
+    }
+
+    $types = [];
+    foreach ($data['typen'] as $id => $def) {
+        if (!is_string($id) || preg_match('/^[a-z0-9]+(-[a-z0-9]+)*$/', $id) !== 1 || strlen($id) > 40 || !is_array($def)) {
+            continue;
+        }
+        $fields = $def['felder'] ?? null;
+        if (!is_array($fields) || count($fields) < 1 || count($fields) > MAX_FIELDS) {
+            continue;
+        }
+
+        $clean = [];
+        $emails = 0;
+        foreach ($fields as $f) {
+            $name = $f['name'] ?? '';
+            $typ = $f['typ'] ?? '';
+            if (!is_string($name) || preg_match('/^[a-z][a-z0-9_]{0,30}$/', $name) !== 1
+                || in_array($name, ['typ', 'homepage', 'dauer'], true) || isset($clean[$name])
+                || !is_string($typ) || !isset(TYPE_LIMITS[$typ])) {
+                continue 2;
+            }
+            $options = null;
+            if ($typ === 'auswahl' || $typ === 'liste') {
+                $options = $f['optionen'] ?? null;
+                if (!is_array($options) || count($options) < 1 || count($options) > MAX_OPTIONS) {
+                    continue 2;
+                }
+                foreach ($options as $o) {
+                    if (!is_string($o) || chars($o) > TYPE_LIMITS[$typ]) {
+                        continue 3;
+                    }
+                }
+            }
+            $max = is_int($f['max'] ?? null) ? min($f['max'], TYPE_LIMITS[$typ]) : TYPE_LIMITS[$typ];
+            $required = ($f['pflicht'] ?? false) === true || $typ === 'einwilligung';
+            if ($typ === 'email') {
+                $emails++;
+                $required = true;
+            }
+            $clean[$name] = [
+                'typ' => $typ,
+                'label' => is_string($f['label'] ?? null) ? mb_substr_safe($f['label'], 120) : $name,
+                'pflicht' => $required,
+                'max' => max(1, $max),
+                'optionen' => $options,
+            ];
+        }
+        if ($emails !== 1) {
+            continue;
+        }
+
+        $subjectFields = [];
+        foreach (is_array($def['betreffFelder'] ?? null) ? $def['betreffFelder'] : [] as $n) {
+            if (is_string($n) && isset($clean[$n]) && in_array($clean[$n]['typ'], ['auswahl', 'liste', 'datum'], true)) {
+                $subjectFields[] = $n;
+            }
+        }
+
+        $types[$id] = [
+            'titel' => is_string($def['titel'] ?? null) ? mb_substr_safe($def['titel'], 100) : $id,
+            'betreff' => is_string($def['betreff'] ?? null) ? mb_substr_safe($def['betreff'], 120) : 'Anfrage',
+            'betreffFelder' => array_slice($subjectFields, 0, 3),
+            'felder' => $clean,
+        ];
+    }
+    return $types;
+}
+
+function mb_substr_safe(string $value, int $length): string
+{
+    $value = trim((string) preg_replace('/[\x00-\x1F\x7F]+/', ' ', $value));
+    if (preg_match('//u', $value) !== 1) {
+        return '';
+    }
+    preg_match('/^.{0,' . $length . '}/su', $value, $m);
+    return $m[0] ?? '';
+}
+
+function field(string $key, int $maxChars, bool $multiline = false): string
 {
     $value = $_POST[$key] ?? '';
-    if (!is_string($value) || strlen($value) > $maxBytes || preg_match('//u', $value) !== 1) {
+    if (!is_string($value) || strlen($value) > $maxChars * 4 || preg_match('//u', $value) !== 1) {
         respond(422, 'invalid');
     }
     if ($multiline) {
         $value = str_replace(["\r\n", "\r"], "\n", $value);
-        return trim((string) preg_replace('/[\x00-\x08\x0B-\x1F\x7F]/', '', $value));
+        $value = trim((string) preg_replace('/[\x00-\x08\x0B-\x1F\x7F]/', '', $value));
+    } else {
+        $value = trim((string) preg_replace('/[\x00-\x1F\x7F]+/', ' ', $value));
     }
-    return trim((string) preg_replace('/[\x00-\x1F\x7F]+/', ' ', $value));
+    if (chars($value) > $maxChars) {
+        respond(422, 'invalid');
+    }
+    return $value;
 }
 
 // Zählt Sendungen in einer temporären Datei. Die IP wird nur als Hash abgelegt
@@ -100,7 +211,7 @@ function sendMail(string $subject, array $lines, string $replyTo): void
         respond(429, 'limit');
     }
 
-    // Nur geprüfte Werte in den Headern: Betreff fest bzw. aus erlaubter Liste, E-Mail per filter_var
+    // Nur geprüfte Werte in den Headern: Betreff base64-kodiert und ohne Steuerzeichen, E-Mail per filter_var
     $headers = [
         'From: "Website Alpenexpress Partyband" <' . SENDER . '>',
         'Reply-To: ' . $replyTo,
@@ -137,96 +248,89 @@ if ($origin !== '' && parse_url($origin, PHP_URL_HOST) !== $host) {
     respond(403, 'origin');
 }
 
+$types = loadSchema();
+
+// Ältere Formulare ohne "typ" waren immer die Kontaktanfrage
+$typ = $_POST['typ'] ?? 'kontakt';
+if (!is_string($typ) || !isset($types[$typ])) {
+    respond(422, 'invalid');
+}
+$requestedType = $typ;
+$def = $types[$typ];
+
 // Spam bekommt eine Erfolgsmeldung, damit Bots nicht nachbessern
 $elapsed = $_POST['dauer'] ?? '';
 if (($_POST['homepage'] ?? '') !== '' || (is_string($elapsed) && $elapsed !== '' && (int) $elapsed < MIN_FILL_MS)) {
     respond(200);
 }
 
-$typ = field('typ', 40);
-if ($typ !== '' && $typ !== 'hotel-special' && $typ !== 'kontakt') {
-    respond(422, 'invalid');
-}
+$values = [];
+$replyTo = '';
+foreach ($def['felder'] as $name => $f) {
+    $value = field($name, $f['max'], $f['typ'] === 'langtext');
 
-if ($typ === 'hotel-special') {
-    $name = field('name', 200);
-    $hotel = field('hotel', 200);
-    $email = field('email', 254);
-    $phone = field('telefon', 50);
-    $message = field('nachricht', 5000, true);
-    $consent = field('einwilligung', 10);
-
-    $valid = $name !== ''
-        && $hotel !== ''
-        && filter_var($email, FILTER_VALIDATE_EMAIL) !== false
-        && $message !== ''
-        && $consent === '1';
-    if (!$valid) {
-        respond(422, 'invalid');
+    if ($value === '') {
+        if ($f['pflicht']) {
+            respond(422, 'invalid');
+        }
+        $values[$name] = '';
+        continue;
     }
 
-    sendMail(
-        'Anfrage – Alpenexpress Hotel-Special 2027',
-        [
-            'Neue Anfrage zum Hotel-Special 2027 über www.alpenexpress.at',
-            '',
-            'Name: ' . $name,
-            'Hotel/Betrieb: ' . $hotel,
-            'E-Mail: ' . $email,
-            'Telefon: ' . ($phone ?: '-'),
-            '',
-            'Nachricht:',
-            $message,
-            '',
-            'Einwilligung Datenschutz: ja',
-            '',
-            '--',
-            'Mit „Antworten“ geht die Mail direkt an ' . $email,
-        ],
-        $email
-    );
+    switch ($f['typ']) {
+        case 'email':
+            if (filter_var($value, FILTER_VALIDATE_EMAIL) === false) {
+                respond(422, 'invalid');
+            }
+            $replyTo = $value;
+            break;
+        case 'datum':
+            if (preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $value, $m) !== 1 || !checkdate((int) $m[2], (int) $m[3], (int) $m[1])) {
+                respond(422, 'invalid');
+            }
+            $value = $m[3] . '.' . $m[2] . '.' . $m[1];
+            break;
+        case 'zahl':
+            if (preg_match('/^\d{1,6}$/', $value) !== 1) {
+                respond(422, 'invalid');
+            }
+            break;
+        case 'auswahl':
+        case 'liste':
+            if (!in_array($value, $f['optionen'], true)) {
+                respond(422, 'invalid');
+            }
+            break;
+        case 'einwilligung':
+            if ($value !== '1') {
+                respond(422, 'invalid');
+            }
+            $value = 'ja';
+            break;
+    }
+    $values[$name] = $value;
 }
 
-$name = field('name', 200);
-$email = field('email', 254);
-$phone = field('telefon', 50);
-$occasion = field('anlass', 100);
-$date = field('datum', 10);
-$place = field('ort', 200);
-$guests = field('gaeste', 50);
-$lineup = field('besetzung', 100);
-$message = field('nachricht', 5000, true);
-
-$valid = $name !== ''
-    && filter_var($email, FILTER_VALIDATE_EMAIL) !== false
-    && in_array($occasion, OCCASIONS, true)
-    && in_array($lineup, LINEUPS, true)
-    && ($date === '' || preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) === 1);
-if (!$valid) {
+if ($replyTo === '') {
     respond(422, 'invalid');
 }
 
-$dateText = $date === '' ? '' : implode('.', array_reverse(explode('-', $date)));
+$subjectParts = array_values(array_filter(array_map(function ($n) use ($values) {
+    return $values[$n];
+}, $def['betreffFelder']), 'strlen'));
+$subject = $def['betreff'] . ($subjectParts ? ': ' . implode(', ', $subjectParts) : '');
 
-sendMail(
-    'Anfrage: ' . $occasion . ($dateText === '' ? '' : ' am ' . $dateText),
-    [
-        'Neue Anfrage über www.alpenexpress.at',
-        '',
-        'Name: ' . $name,
-        'E-Mail: ' . $email,
-        'Telefon: ' . ($phone ?: '-'),
-        'Anlass: ' . $occasion,
-        'Datum: ' . ($dateText ?: '-'),
-        'Ort: ' . ($place ?: '-'),
-        'Gäste: ' . ($guests ?: '-'),
-        'Besetzung: ' . $lineup,
-        '',
-        'Nachricht:',
-        $message ?: '-',
-        '',
-        '--',
-        'Mit „Antworten“ geht die Mail direkt an ' . $email,
-    ],
-    $email
-);
+$lines = ['Neue Anfrage «' . $def['titel'] . '» über www.alpenexpress.at', ''];
+$long = [];
+foreach ($def['felder'] as $name => $f) {
+    if ($f['typ'] === 'langtext') {
+        $long[] = '';
+        $long[] = $f['label'] . ':';
+        $long[] = $values[$name] !== '' ? $values[$name] : '-';
+        continue;
+    }
+    $lines[] = $f['label'] . ': ' . ($values[$name] !== '' ? $values[$name] : '-');
+}
+$lines = array_merge($lines, $long, ['', '--', 'Mit „Antworten“ geht die Mail direkt an ' . $replyTo]);
+
+sendMail($subject, $lines, $replyTo);

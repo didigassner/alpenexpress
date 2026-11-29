@@ -60,7 +60,8 @@ Die Website ist absichtlich rein statisch: kein PHP, keine Datenbank, keine Plug
 | Wunsch | Stattdessen |
 | --- | --- |
 | PHP, Skripte, «kleines Programm» | geht nicht, nur über den technischen Betreuer |
-| neues Kontakt- oder Buchungsformular, Gästebuch, Kommentare | Telefon-, WhatsApp- oder E-Mail-Link (`mailto:`) |
+| neues Kontakt-, Bestell- oder Buchungsformular | ja, aber nur als Eintrag in `src/data/anfragen.ts` (siehe «Anfrageformulare») |
+| Gästebuch, Kommentare, Datei-Upload | geht nicht, nur über den technischen Betreuer |
 | YouTube-, Spotify-, Facebook- oder Google-Maps-Einbettung | normaler Link oder Vorschaubild mit Link |
 | Besucherzähler, Google Analytics, Facebook-Pixel, Tracking | nein, auch keine Cookies |
 | Newsletter-Tool, Login, Mitgliederbereich, Shop | nein, nur über den technischen Betreuer |
@@ -68,7 +69,7 @@ Die Website ist absichtlich rein statisch: kein PHP, keine Datenbank, keine Plug
 
 Sag dann freundlich und klar: «Das geht auf der Website aus Sicherheitsgründen nicht. Ich kann dir aber … anbieten. Wenn du es trotzdem willst, muss das der technische Betreuer machen.»
 
-Technisch heisst das: kein eigenes JavaScript, keine eingebetteten fremden Inhalte, keine Formulare, nichts von fremden Servern laden. Bestehende Scripts (Menü, Audio-Player, Video-Vorschau, Anfrageformular) nicht anfassen.
+Technisch heisst das: kein eigenes JavaScript, keine eingebetteten fremden Inhalte, keine eigenen `<form>`-Elemente, nichts von fremden Servern laden. Bestehende Scripts (Menü, Audio-Player, Video-Vorschau, Anfrageformular) nicht anfassen. Formulare entstehen ausschliesslich über `src/data/anfragen.ts` und die Komponente `<Anfrage>`. Baue **keine** vorbereiteten `mailto:`-Links mit Betreff und Text von Hand mehr: Den E-Mail-Entwurf erzeugt die Komponente selbst.
 
 ## So geht's: häufige Aufgaben
 
@@ -81,6 +82,7 @@ Inhalte stehen in diesen Dateien:
 | Songlisten (Repertoire) | `src/data/repertoire.ts` |
 | Hörproben und YouTube-Videos | `src/data/media.ts`, MP3-Dateien in `public/audio/` |
 | Rückblicke (Berichte von Auftritten) | `src/content/rueckblick/*.md`, Bilder in `src/assets/rueckblick/` |
+| Anfrageformulare (Kontakt, Hotel-Special, CD-Bestellung, Roy-Black-Hommage …) | `src/data/anfragen.ts` |
 | Seitentexte | `src/pages/*.astro` (z.B. `didie.astro`, `duo.astro`, `hochzeit.astro`, `index.astro`) |
 
 ### Termin eintragen oder ändern
@@ -145,9 +147,27 @@ Nur Aufnahmen von Didi und seiner Band verwenden. Titel und Interpret vorher mit
 
 In `src/data/media.ts` unter `videos` `{ id: '…', title: '…' }` ergänzen. Zusätzlich braucht es ein Vorschaubild `src/assets/videos/<id>.jpg` (z.B. von `https://i.ytimg.com/vi/<id>/hqdefault.jpg`), sonst schlägt der Build fehl. Nur Videos vom eigenen Kanal oder mit Didis Zustimmung.
 
+### Anfrageformulare
+
+Alle Formulare der Website sind in `src/data/anfragen.ts` beschrieben. Daraus entstehen automatisch das Formular, die Prüfung auf dem Server, die Danke- und Fehlerseite und ein vorbereiteter E-Mail-Entwurf als Alternative. Dafür braucht es kein PHP und kein JavaScript.
+
+Neues Formular, z.B. eine Anfrage für die Elvis-Show:
+
+1. In `src/data/anfragen.ts` einen Eintrag ergänzen, gleicher Aufbau wie `roy-black`. Die Kennung (`'elvis-show'`) besteht aus Kleinbuchstaben und Bindestrichen.
+2. Felder aus diesen Typen wählen: `text`, `email`, `telefon`, `datum`, `zahl`, `auswahl` (Knöpfe, braucht `optionen`), `liste` (Aufklappliste, braucht `optionen`), `langtext` (Nachricht), `einwilligung` (Häkchen Datenschutz).
+3. Pflicht: genau ein Feld vom Typ `email` mit `pflicht: true`, sonst können wir nicht antworten. `halb: true` stellt zwei Felder nebeneinander.
+4. `ton: 'du'` oder `ton: 'sie'` wie auf der Seite (Hotel-Special: `'sie'`). `betreff`, `knopf` (Text auf dem Absendeknopf) und `danke` (Titel und Text nach dem Absenden) vorher Didi vorlesen.
+5. Auf der Seite einbinden, oben `import Anfrage from '../components/Anfrage.astro';`, dann an der gewünschten Stelle:
+   - `<Anfrage typ="elvis-show" />` zeigt das Formular direkt.
+   - `<Anfrage typ="elvis-show" aufklappen="Elvis-Show anfragen" />` zeigt zuerst nur einen Knopf, das Formular klappt darunter auf. Das passt gut, wenn auf einer Seite mehrere Formulare stehen.
+
+Ein Fehler in `anfragen.ts` lässt den Check `build` rot werden. Die Meldung sagt, welches Feld nicht stimmt. Bestehende Felder eines Formulars nicht umbenennen, sonst kommen Anfragen von Besuchern mit noch offener alter Seite nicht an. Kennungen bestehender Formulare nie ändern.
+
+Wenn ein Wunsch damit nicht geht (Datei-Upload, Bezahlung, Termin direkt buchen, Antwort an den Besucher): nicht umbauen, sondern den technischen Betreuer fragen.
+
 ### Kontaktdaten
 
-Telefon, E-Mail und Adresse stehen in `src/data/site.ts`. Bei der Telefonnummer auch `phoneHref` und `whatsappHref` anpassen. Der Empfänger des Anfrageformulars steht in `public/anfrage.php`: Den ändert nur der technische Betreuer. Sag Didi das, wenn er die E-Mail-Adresse wechselt.
+Telefon, E-Mail und Adresse stehen in `src/data/site.ts`. Bei der Telefonnummer auch `phoneHref` und `whatsappHref` anpassen. Der Empfänger aller Anfrageformulare steht in `public/anfrage.php`: Den ändert nur der technische Betreuer. Sag Didi das, wenn er die E-Mail-Adresse wechselt.
 
 ## Barrierefreiheit (wichtig, Didi ist selbst betroffen)
 

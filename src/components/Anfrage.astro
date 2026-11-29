@@ -1,0 +1,441 @@
+---
+// Baut ein Anfrageformular aus der Beschreibung in src/data/anfragen.ts.
+// Verwendung:  <Anfrage typ="cd-bestellung" />
+//   aufklappen="CD direkt hier bestellen"  zeigt zuerst nur einen Knopf, das Formular klappt darunter auf
+//   mailAlternative={false}                blendet den Hinweis auf den E-Mail-Entwurf aus
+//   hervorgehoben                          grosser goldener Absendeknopf (z. B. Hotel-Special)
+import { u } from '../lib/url';
+import { anfragen } from '../data/anfragen';
+import { mailtoFor, maxLaenge, type Feld } from '../lib/anfragen';
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  typ: string;
+  aufklappen?: string;
+  mailAlternative?: boolean;
+  hervorgehoben?: boolean;
+}
+
+const { typ, aufklappen, mailAlternative = true, hervorgehoben = false } = Astro.props;
+const a = anfragen[typ];
+if (!a) throw new Error(`<Anfrage typ="${typ}">: unbekannt, vorhanden sind ${Object.keys(anfragen).join(', ')}`);
+
+const sie = a.ton === 'sie';
+const id = (name: string) => `anfrage-${a.id}-${name}`;
+const label = (f: Feld) => f.label + (f.pflicht && f.typ !== 'einwilligung' ? ' *' : '');
+const inputType: Partial<Record<Feld['typ'], string>> = { text: 'text', email: 'email', telefon: 'tel', datum: 'date', zahl: 'text' };
+
+const texte = {
+  pflicht: sie ? 'Mit * markierte Felder benötigen wir, um Ihnen antworten zu können.' : 'Mit * markierte Felder brauchen wir, um dir antworten zu können.',
+  fehler: sie ? 'Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal.' : 'Das hat leider nicht geklappt. Bitte versuche es noch einmal.',
+  direkt: sie ? 'Sie erreichen uns auch direkt per E-Mail:' : 'Du erreichst uns auch direkt per E-Mail:',
+  invalid: sie ? 'Bitte prüfen Sie Ihre Angaben, vor allem die E-Mail-Adresse.' : 'Bitte prüfe deine Angaben, vor allem die E-Mail-Adresse.',
+  limit: 'Es wurden gerade zu viele Anfragen gesendet.',
+  datenschutz: sie
+    ? 'Mit dem Absenden werden Ihre Angaben zur Bearbeitung Ihrer Anfrage per E-Mail an uns übermittelt.'
+    : 'Mit dem Absenden werden deine Angaben zur Bearbeitung deiner Anfrage per E-Mail an uns übermittelt.',
+  mehr: 'Mehr dazu in der',
+  mail: sie ? 'Lieber direkt per E-Mail? Nutzen Sie den' : 'Lieber per E-Mail? Nutze den',
+  oder: sie ? 'oder schreiben Sie an' : 'oder schreib an',
+};
+
+const hatEinwilligung = a.felder.some((f) => f.typ === 'einwilligung');
+const Huelle = aufklappen ? 'details' : 'div';
+---
+
+<Huelle class:list={['anfrage', { 'anfrage--hervorgehoben': hervorgehoben, 'anfrage--aufklappbar': aufklappen }]}>
+  {aufklappen && <summary class="btn anfrage__oeffnen">{aufklappen}</summary>}
+  <div class="anfrage__erfolg" id={id('erfolg')} tabindex="-1" role="status" hidden>
+    <h3>{a.danke.titel}</h3>
+    <p>{a.danke.text}</p>
+  </div>
+
+  <form
+    id={id('formular')}
+    class="anfrage__form"
+    action={u('/anfrage.php')}
+    method="post"
+    accept-charset="UTF-8"
+    data-anfrage={a.id}
+    data-msg-invalid={texte.invalid}
+    data-msg-limit={texte.limit}
+  >
+    <input type="hidden" name="typ" value={a.id} />
+    <p class="anfrage__hinweis">{texte.pflicht}</p>
+
+    {
+      a.felder.map((f) => {
+        const hinweisId = f.hinweis ? id(`${f.name}-hinweis`) : undefined;
+        const klasse = ['anfrage__feld', { 'anfrage__feld--halb': f.halb }];
+
+        if (f.typ === 'auswahl') {
+          return (
+            <fieldset class:list={klasse} aria-describedby={hinweisId}>
+              <legend>{label(f)}</legend>
+              {f.hinweis && <span class="anfrage__feldhinweis" id={hinweisId}>{f.hinweis}</span>}
+              <div class="anfrage__optionen">
+                {f.optionen!.map((o, i) => (
+                  <label class="anfrage__option">
+                    <input type="radio" name={f.name} value={o} required={f.pflicht} checked={f.vorgabe === o || (f.pflicht && !f.vorgabe && i === 0)} />
+                    {o}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          );
+        }
+
+        if (f.typ === 'einwilligung') {
+          return (
+            <label class="anfrage__feld anfrage__einwilligung" for={id(f.name)}>
+              <input id={id(f.name)} name={f.name} type="checkbox" value="1" required />
+              <span>
+                {f.label} {texte.mehr} <a href={u('/datenschutz/')}>Datenschutzerklärung</a>.
+              </span>
+            </label>
+          );
+        }
+
+        return (
+          <label class:list={klasse} for={id(f.name)}>
+            {label(f)}
+            {f.hinweis && <span class="anfrage__feldhinweis" id={hinweisId}>{f.hinweis}</span>}
+            {f.typ === 'langtext' ? (
+              <textarea id={id(f.name)} name={f.name} rows="6" maxlength={maxLaenge(f)} required={f.pflicht} aria-describedby={hinweisId}>{f.vorgabe ?? ''}</textarea>
+            ) : f.typ === 'liste' ? (
+              <select id={id(f.name)} name={f.name} required={f.pflicht} aria-describedby={hinweisId}>
+                {!f.pflicht && <option value="">– bitte wählen –</option>}
+                {f.optionen!.map((o) => <option selected={f.vorgabe === o}>{o}</option>)}
+              </select>
+            ) : (
+              <input
+                id={id(f.name)}
+                name={f.name}
+                type={inputType[f.typ]}
+                required={f.pflicht}
+                maxlength={f.typ === 'datum' ? undefined : maxLaenge(f)}
+                value={f.vorgabe}
+                autocomplete={f.autocomplete}
+                inputmode={f.typ === 'zahl' ? 'numeric' : undefined}
+                pattern={f.typ === 'zahl' ? '[0-9]*' : undefined}
+                aria-describedby={hinweisId}
+              />
+            )}
+          </label>
+        );
+      })
+    }
+
+    <div class="anfrage__hp" aria-hidden="true">
+      <label>Bitte nicht ausfüllen<input name="homepage" tabindex="-1" autocomplete="off" /></label>
+    </div>
+    <input type="hidden" name="dauer" value="" />
+
+    <p class="anfrage__fehler" id={id('fehler')} role="alert" hidden>
+      <span data-text>{texte.fehler}</span> {texte.direkt} <a href={`mailto:${site.email}`}>{site.email}</a>
+    </p>
+
+    {
+      !hatEinwilligung && (
+        <p class="anfrage__datenschutz">
+          {texte.datenschutz} {texte.mehr} <a href={u('/datenschutz/')}>Datenschutzerklärung</a>.
+        </p>
+      )
+    }
+
+    <button class="btn anfrage__senden" type="submit">
+      <Icon name="mail" /> {a.knopf}
+    </button>
+  </form>
+
+  {
+    mailAlternative && (
+      <p class="anfrage__mail">
+        {texte.mail} <a href={mailtoFor(a)}>vorbereiteten E-Mail-Entwurf</a> {texte.oder} <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+    )
+  }
+</Huelle>
+
+<script>
+  // Ein Script für alle Anfrageformulare. Ohne JavaScript funktioniert das Formular auch:
+  // anfrage.php leitet dann auf die Danke- bzw. Fehlerseite weiter.
+  const params = new URLSearchParams(location.search);
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-anfrage]')) {
+    const box = form.parentElement!;
+    const error = form.querySelector<HTMLElement>('.anfrage__fehler')!;
+    const errorText = error.querySelector<HTMLElement>('[data-text]')!;
+    const defaultError = errorText.textContent;
+    const success = box.querySelector<HTMLElement>('.anfrage__erfolg')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+
+    // Vorauswahl per Link, z. B. /kontakt/?anlass=Hochzeit – nur erlaubte Werte
+    for (const [name, value] of params) {
+      const el = form.elements.namedItem(name);
+      if (el instanceof HTMLSelectElement && [...el.options].some((o) => o.value === value)) el.value = value;
+      if (el instanceof RadioNodeList) {
+        for (const r of el) if (r instanceof HTMLInputElement && r.type === 'radio' && r.value === value) r.checked = true;
+      }
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      error.hidden = true;
+      button.disabled = true;
+
+      const data = new FormData(form);
+      data.set('dauer', String(Math.round(performance.now())));
+
+      let code = 'network';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        const result = await res.json();
+        if (result.ok) {
+          form.hidden = true;
+          box.querySelector<HTMLElement>('.anfrage__mail')?.setAttribute('hidden', '');
+          success.hidden = false;
+          success.focus();
+          return;
+        }
+        code = result.error;
+      } catch {
+        // Eingaben bleiben erhalten, der Hinweis mit der E-Mail-Adresse erscheint
+      }
+
+      errorText.textContent = form.dataset[`msg${code.charAt(0).toUpperCase()}${code.slice(1)}`] ?? defaultError;
+      error.hidden = false;
+      button.disabled = false;
+    });
+  }
+</script>
+
+<style>
+  .anfrage {
+    color: var(--text);
+  }
+
+  .anfrage--aufklappbar > summary {
+    list-style: none;
+    min-height: 52px;
+    font-size: 1.1em;
+    cursor: pointer;
+  }
+
+  .anfrage--aufklappbar > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .anfrage--aufklappbar > summary:focus-visible,
+  .anfrage__senden:focus-visible {
+    outline: 4px solid var(--ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 7px var(--gold);
+  }
+
+  .anfrage--aufklappbar[open] > summary {
+    margin-bottom: 16px;
+  }
+
+  .anfrage__form,
+  .anfrage__erfolg {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    padding: clamp(20px, 3vw, 28px);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  @media (min-width: 600px) {
+    .anfrage__form {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .anfrage__form > * {
+    grid-column: 1 / -1;
+  }
+
+  .anfrage__form > .anfrage__feld--halb {
+    grid-column: auto;
+  }
+
+  .anfrage__form[hidden],
+  .anfrage__erfolg[hidden],
+  .anfrage__fehler[hidden],
+  .anfrage__mail[hidden] {
+    display: none;
+  }
+
+  .anfrage__hinweis,
+  .anfrage__datenschutz,
+  .anfrage__feldhinweis {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 400;
+  }
+
+  .anfrage__feld {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    font-weight: 650;
+    font-size: 1.05rem;
+  }
+
+  .anfrage__feld input:not([type='radio'], [type='checkbox']),
+  .anfrage__feld select,
+  .anfrage__feld textarea {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--text);
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 10px;
+  }
+
+  .anfrage__feld textarea {
+    min-height: 10em;
+    resize: vertical;
+  }
+
+  .anfrage__feld input:focus-visible,
+  .anfrage__feld select:focus-visible,
+  .anfrage__feld textarea:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+    border-color: var(--ink);
+  }
+
+  fieldset.anfrage__feld {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+
+  fieldset.anfrage__feld legend {
+    padding: 0;
+    margin-bottom: 6px;
+  }
+
+  .anfrage__optionen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+  }
+
+  .anfrage__option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+  }
+
+  .anfrage__option input,
+  .anfrage__einwilligung input {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    accent-color: var(--accent);
+  }
+
+  .anfrage__einwilligung {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  .anfrage__einwilligung input {
+    margin-top: 2px;
+  }
+
+  .anfrage a {
+    color: var(--accent);
+    font-weight: 650;
+  }
+
+  .anfrage__hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .anfrage__fehler {
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 2px solid var(--accent);
+    background: rgb(200 52 27 / 0.08);
+    font-weight: 600;
+  }
+
+  .anfrage__senden {
+    justify-self: start;
+    min-height: 52px;
+    font-size: 1.1rem;
+  }
+
+  .anfrage__senden:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .anfrage--hervorgehoben .anfrage__senden {
+    width: 100%;
+    max-width: 40rem;
+    min-height: 64px;
+    padding: 0.9em 1.2em;
+    font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+    font-weight: 750;
+    line-height: 1.25;
+    background: var(--gold);
+    color: var(--ink);
+    border-color: var(--ink);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
+  }
+
+  .anfrage--hervorgehoben .anfrage__senden:hover,
+  .anfrage--hervorgehoben .anfrage__senden:focus-visible {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .anfrage__erfolg {
+    border-left: 4px solid var(--accent);
+  }
+
+  .anfrage__erfolg h3,
+  .anfrage__erfolg p {
+    margin: 0;
+  }
+
+  .anfrage__mail {
+    margin: 12px 0 0;
+    font-size: 0.95rem;
+  }
+
+  /* Auf dunklem Hintergrund (z. B. Hotel-Special) bleibt der Hinweis darunter lesbar */
+  :global(.section--dark) .anfrage__mail,
+  :global(.hotel-special) .anfrage__mail {
+    color: #e9e6df;
+  }
+
+  :global(.section--dark) .anfrage__mail a,
+  :global(.hotel-special) .anfrage__mail a {
+    color: var(--gold);
+  }
+</style>
