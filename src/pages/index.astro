@@ -9,9 +9,7 @@ import Anfrage from '../components/Anfrage.astro';
 import didie from '../assets/img/didie-martin.jpg';
 import hotelSpecial from '../assets/img/hotel-special-2027.webp';
 import { site } from '../data/site';
-import { kommendeTermine, formatDatum } from '../data/termine';
-
-const termineListe = kommendeTermine();
+import Abreisskalender from '../components/Abreisskalender.astro';
 
 const occasions = [
   {
@@ -128,6 +126,19 @@ const genres = ['Partyhits', 'Aktuelle Charts', 'Austropop', 'Schweizer Mundart'
     </div>
   </section>
 
+  <section class="section section--white termine" id="termine" aria-labelledby="termine-titel">
+    <div class="wrap grid grid--2 termine__inner">
+      <div>
+        <span class="eyebrow">Live erleben</span>
+        <h2 id="termine-titel">Nächste Auftritte</h2>
+        <p class="termine__text">Komm vorbei und tanz mit! Hier siehst du, wo wir als Nächstes öffentlich spielen.</p>
+        <p class="termine__text">Mit «Nächster Termin» blätterst du im Kalender weiter.</p>
+        <a class="btn" href={u('/kontakt/')}>Die Band für dein Fest anfragen <Icon name="arrow" /></a>
+      </div>
+      <Abreisskalender />
+    </div>
+  </section>
+
   <section class="staerken" aria-labelledby="staerken-titel">
     <div class="wrap">
       <h2 id="staerken-titel" class="visually-hidden">Das zeichnet die Alpenexpress Partyband aus</h2>
@@ -143,51 +154,6 @@ const genres = ['Partyhits', 'Aktuelle Charts', 'Austropop', 'Schweizer Mundart'
       </ul>
     </div>
   </section>
-
-  {
-    termineListe.length > 0 && (
-      <section class="section section--white termin" id="termine">
-        <div class="wrap">
-          <span class="eyebrow">{termineListe.length === 1 ? 'Nächster Termin' : 'Nächste Termine'}</span>
-          {
-            termineListe.map((termin) => (
-              <div class="grid grid--2 termin__eintrag">
-                <div>
-                  <h2>
-                    {termin.title}
-                    {termin.besetzung && <span class="termin__besetzung"> {termin.besetzung}</span>}
-                  </h2>
-                  <dl class="termin__facts">
-                    <dt>Datum</dt>
-                    <dd>{formatDatum(termin.date)}</dd>
-                    <dt>Zeit</dt>
-                    <dd>{termin.time}</dd>
-                    <dt>Ort</dt>
-                    <dd>
-                      {termin.location}
-                      {termin.place ? `, ${termin.place}` : ''}
-                    </dd>
-                  </dl>
-                  {termin.text && <p class="lead">{termin.text}</p>}
-                </div>
-                {termin.flyer && (
-                  <a href={termin.flyer.src} class="termin__flyer" target="_blank" rel="noopener">
-                    <Image
-                      src={termin.flyer}
-                      alt={termin.flyerAlt ?? termin.title}
-                      class="photo"
-                      widths={[400, 700, 1000]}
-                      sizes="(max-width: 760px) 100vw, 480px"
-                    />
-                  </a>
-                )}
-              </div>
-            ))
-          }
-        </div>
-      </section>
-    )
-  }
 
   <section class="section">
     <div class="wrap grid grid--2">
@@ -442,46 +408,23 @@ const genres = ['Partyhits', 'Aktuelle Charts', 'Austropop', 'Schweizer Mundart'
     margin-bottom: 28px;
   }
 
-  .termin .grid--2 {
+  .termine__inner {
     align-items: center;
   }
 
-  .termin__eintrag + .termin__eintrag {
-    margin-top: 48px;
-    padding-top: 40px;
-    border-top: 1px solid var(--line);
+  .termine h2 {
+    font-size: clamp(2.6rem, 2rem + 2.5vw, 3.6rem);
   }
 
-  .termin .eyebrow {
-    display: block;
-    margin-bottom: 16px;
+  .termine__text {
+    font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.4rem);
+    color: var(--text);
+    max-width: 32ch;
   }
 
-  .termin__besetzung {
-    color: var(--accent);
-  }
-
-  .termin__facts {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 8px 20px;
-    margin: 20px 0 24px;
-    font-size: 1.1rem;
-  }
-
-  .termin__facts dt {
-    color: var(--muted);
-  }
-
-  .termin__facts dd {
-    margin: 0;
-    font-weight: 650;
-  }
-
-  .termin__flyer {
-    display: block;
-    max-width: 480px;
-    justify-self: center;
+  .termine .btn {
+    margin-top: 8px;
+    font-size: 1.15rem;
   }
 
   .align-start {
