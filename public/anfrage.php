@@ -106,7 +106,7 @@ function loadSchema(): array
                 }
             }
             $max = is_int($f['max'] ?? null) ? min($f['max'], TYPE_LIMITS[$typ]) : TYPE_LIMITS[$typ];
-            $required = ($f['pflicht'] ?? false) === true || $typ === 'einwilligung';
+            $required = ($f['pflicht'] ?? false) === true;
             // Datum und Ort sind Pflicht, sobald das Formular sie hat. Gleiche Ablehnung wie bei anderen Pflichtfeldern.
             if ($name === 'datum' || $name === 'ort') {
                 $required = true;
@@ -333,7 +333,8 @@ foreach ($def['felder'] as $name => $f) {
         $long[] = $values[$name] !== '' ? $values[$name] : '-';
         continue;
     }
-    $lines[] = $f['label'] . ': ' . ($values[$name] !== '' ? $values[$name] : '-');
+    $anzeige = $values[$name] !== '' ? $values[$name] : ($f['typ'] === 'einwilligung' ? 'nein' : '-');
+    $lines[] = $f['label'] . ': ' . $anzeige;
 }
 $lines = array_merge($lines, $long, ['', '--', 'Mit „Antworten“ geht die Mail direkt an ' . $replyTo]);
 

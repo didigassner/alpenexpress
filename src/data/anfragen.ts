@@ -146,4 +146,28 @@ export const anfragen = defineAnfragen({
       { name: 'nachricht', typ: 'langtext', label: 'Nachricht (optional)' },
     ],
   },
+
+  'auftritt-bewerten': {
+    titel: 'Rückmeldung zum Auftritt',
+    ton: 'du',
+    betreff: 'Rückmeldung zum Auftritt',
+    betreffFelder: ['datum'],
+    knopf: 'Rückmeldung senden',
+    danke: {
+      titel: 'Danke für deine Rückmeldung!',
+      text: 'Sie ist bei uns angekommen. Veröffentlicht wird sie nicht automatisch, sondern nur wenn du zugestimmt hast und Didi Martin sie freigibt.',
+    },
+    felder: [
+      { name: 'anlass', typ: 'text', label: 'Anlass', pflicht: true, max: 150 },
+      { name: 'datum', typ: 'datum', label: 'Ungefähres Auftrittsdatum', pflicht: true },
+      { name: 'email', typ: 'email', label: 'Deine E-Mail', pflicht: true, autocomplete: 'email' },
+      { name: 'rueckmeldung', typ: 'langtext', label: 'Rückmeldung', pflicht: true },
+      {
+        name: 'veroeffentlichen',
+        typ: 'einwilligung',
+        pflicht: false,
+        label: 'Meine Rückmeldung darf ohne Namen und Kontaktdaten auf alpenexpress.at veröffentlicht werden',
+      },
+    ],
+  },
 });

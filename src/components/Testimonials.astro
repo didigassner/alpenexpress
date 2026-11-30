@@ -1,4 +1,7 @@
 ---
+import { u } from '../lib/url';
+import Icon from './Icon.astro';
+
 const quotes = [
   {
     text: 'Dein Auftritt war – wie immer – super! Tausend Dank dafür! Alle hatten reichlich Spass. Das Fest wird bei allen noch lange in Erinnerung bleiben!',
@@ -40,6 +43,9 @@ const quotes = [
         ))
       }
     </div>
+    <p class="stimmen-aktion">
+      <a class="btn" href={u('/auftritt-bewerten/')}>Auftritt bewerten <Icon name="arrow" /></a>
+    </p>
   </div>
 </section>
 
@@ -70,5 +76,9 @@ const quotes = [
 
   .quote strong {
     color: var(--text);
+  }
+
+  .stimmen-aktion {
+    margin: 28px 0 0;
   }
 </style>

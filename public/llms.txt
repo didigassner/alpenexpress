@@ -33,4 +33,6 @@
 - [Partyband Vorarlberg](https://www.alpenexpress.at/partyband-vorarlberg/): Live-Musik im Duo oder Trio, Sitz in Ludesch
 - [Partyband Ostschweiz](https://www.alpenexpress.at/ostschweiz/): Ostschweiz, St. Gallen und weitere Einsätze in der Schweiz
 - [Freie Termine](https://www.alpenexpress.at/verfuegbarkeit/): voraussichtlich freie Tage, Zusage nur auf Anfrage. Belegte Tage in src/data/belegt.ts und aus den öffentlichen Terminen
+- [Aktuelles](https://www.alpenexpress.at/aktuelles/): Meldungen der Band
+- [Auftritt bewerten](https://www.alpenexpress.at/auftritt-bewerten/): Rückmeldung zu einem Auftritt, Veröffentlichung nur nach Freigabe
 - [Hotel-Special 2027](https://www.alpenexpress.at/hotel-special/): Angebot für Hotels, Informationsblatt auf Anfrage

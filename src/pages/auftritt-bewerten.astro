@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Anfrage from '../components/Anfrage.astro';
+---
+
+<Base
+  title="Auftritt bewerten"
+  description="Rückmeldung zu einem Auftritt der Alpenexpress Partyband. Eine Veröffentlichung erfolgt nur nach Freigabe und nur ohne Namen und Kontaktdaten."
+>
+  <PageHero
+    eyebrow="Rückmeldung"
+    title="Auftritt bewerten"
+    lead="Erzähl uns, wie der Auftritt war. Wir veröffentlichen deine Rückmeldung nicht automatisch. Nur wenn du das Häkchen setzt und Didi Martin sie freigibt, kann sie ohne deinen Namen und ohne Kontaktdaten auf der Website erscheinen."
+  />
+
+  <section class="section">
+    <div class="wrap narrow">
+      <Anfrage typ="auftritt-bewerten" />
+    </div>
+  </section>
+</Base>

@@ -52,7 +52,6 @@ const feldSchema = z
     if (mitOptionen && f.optionen && new Set(f.optionen).size !== f.optionen.length) fehler('Optionen doppelt');
     if (mitOptionen && f.vorgabe !== undefined && !f.optionen?.includes(f.vorgabe)) fehler('"vorgabe" muss eine der Optionen sein');
     if (f.max !== undefined && f.max > LAENGE[f.typ].max) fehler(`"max" höchstens ${LAENGE[f.typ].max}`);
-    if (f.typ === 'einwilligung' && !f.pflicht) fehler('eine Einwilligung ist immer Pflicht');
   });
 
 const anfrageSchema = z
@@ -124,7 +123,7 @@ export function serverSchema(anfragen: Record<string, Anfrage>) {
           felder: a.felder.map((f) => ({
             name: f.name,
             typ: f.typ,
-            label: f.typ === 'einwilligung' ? 'Einwilligung Datenschutz' : f.label,
+            label: f.typ === 'einwilligung' && f.pflicht ? 'Einwilligung Datenschutz' : f.label,
             pflicht: f.pflicht,
             max: maxLaenge(f),
             ...(f.optionen ? { optionen: f.optionen } : {}),
