@@ -7,6 +7,7 @@ import Anfrage from '../components/Anfrage.astro';
 import didie from '../assets/img/didie-martin.jpg';
 import coverIchDenk from '../assets/img/didi-martin-ich-denk-an-dich.webp';
 import coverIrgendwann from '../assets/img/dietmar-gassner-irgendwann.webp';
+import { musiker } from '../data/musiker';
 
 const traits = ['Aktuell', 'Top-Repertoire', 'Vielseitig', 'Professionell', 'Zuverlässig', 'Sympathisch', 'Humorvoll', 'Empfehlenswert'];
 
@@ -79,28 +80,29 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
 
       <p>Didi Martin, Alex und Silvio wohnen in Vorarlberg. Ihre Schwerpunkte ergänzen einander und sind keine starren Grenzen.</p>
 
-      <article>
-        <h3>Didi Martin – Gesang, Keyboard und Management</h3>
-        <p>Didi Martin ist in Götzis geboren. Gesungen hat er seit dem siebten Lebensjahr, mit frühen regionalen Auftritten als Kinderstar. Seine Karriere startete am 17. März 1992 in der Rudi-Carrell-Show. Es folgten Produktionen mit Günter Behrle. Im damaligen musikalischen Umfeld waren Kurt Hertha und Rolf Arland, das Management lag bei Hans R. Bayerlein.</p>
-        <p>Rund zehn bis elf Jahre war er Solokünstler, unter anderem mit Liedern von Roy Black und Elvis Presley. Danach spielte er Partymusik mit dem Duo C’est la vie, als Alleinunterhalter und heute mit der Alpenexpress Partyband. Er singt, spielt Keyboard und führt das gesamte Management. Seine Schwerpunkte sind Country, Pop, Schlager, Party und aktuelle Hits.</p>
-        <p>Die Tonträger stehen weiter unten: die Maxi-CD „Irgendwann“ unter dem bürgerlichen Namen Dietmar Gassner bei Titan, und das Album „Ich denk an dich“ unter dem Künstlernamen Didi Martin bei Tyrolis. Die Hommage an Roy Black initiierten Günter Behrle und Tyrolis-Chef Christian Rasinger, gemeinsam mit Didi Martin, der dabei selbst als Produzent mitwirkte. Auch auf einer Gemeinschaftsproduktion von „Meine Melodie“ war er als Interpret vertreten.</p>
-        <p>Didi Martin ist auf Anfrage auch mit einem abendfüllenden Soloprogramm buchbar. Elvis-Titel können auf Wunsch eingebaut werden.</p>
-        <p class="hint">Die Anfrage ist unverbindlich und separat von der Partyband.</p>
-        <Anfrage typ="soloprogramm" aufklappen="Soloprogramm anfragen" />
-        <p>Auch heute ist Didi Martin auf Anfrage mit seiner Roy-Black-Hommage live zu erleben. Dieses separat buchbare Programm umfasst nach Vereinbarung zwei musikalische Auftritte von jeweils rund 20 Minuten.</p>
-        <p class="hint">Die Anfrage ist unverbindlich und separat von der Partyband.</p>
-        <Anfrage typ="roy-black" aufklappen="Roy-Black-Hommage anfragen" />
-      </article>
-
-      <article>
-        <h3>Alex – Gitarre und Gesang</h3>
-        <p>Alex kommt aus der Steiermark. Er ist Gitarrist und Sänger und hat Erfahrung in verschiedenen Bands. Seine Schwerpunkte sind Austropop, Rock, Country und aktuelle Hits.</p>
-      </article>
-
-      <article>
-        <h3>Silvio – Gesang, Schlagzeug und Bass</h3>
-        <p>Silvio ist in Salzburg geboren. Er ist ausgebildeter Schlagzeuger, Bassist und Sänger und steht seit dem achten Lebensjahr auf der Bühne, damals mit seinem Vater. Seine Schwerpunkte sind volkstümliche Musik und Schlager.</p>
-      </article>
+      {
+        musiker.map((person) => (
+          <article>
+            <h3>
+              {person.name} – {person.rolle}
+            </h3>
+            {person.absaetze.map((absatz) => (
+              <p>{absatz}</p>
+            ))}
+            {person.name === 'Didi Martin' && (
+              <>
+                <p>Die Tonträger stehen weiter unten: die Maxi-CD „Irgendwann“ unter dem bürgerlichen Namen Dietmar Gassner bei Titan, und das Album „Ich denk an dich“ unter dem Künstlernamen Didi Martin bei Tyrolis. Die Hommage an Roy Black initiierten Günter Behrle und Tyrolis-Chef Christian Rasinger, gemeinsam mit Didi Martin, der dabei selbst als Produzent mitwirkte. Auch auf einer Gemeinschaftsproduktion von „Meine Melodie“ war er als Interpret vertreten.</p>
+                <p>Didi Martin ist auf Anfrage auch mit einem abendfüllenden Soloprogramm buchbar. Elvis-Titel können auf Wunsch eingebaut werden.</p>
+                <p class="hint">Die Anfrage ist unverbindlich und separat von der Partyband.</p>
+                <Anfrage typ="soloprogramm" aufklappen="Soloprogramm anfragen" />
+                <p>Auch heute ist Didi Martin auf Anfrage mit seiner Roy-Black-Hommage live zu erleben. Dieses separat buchbare Programm umfasst nach Vereinbarung zwei musikalische Auftritte von jeweils rund 20 Minuten.</p>
+                <p class="hint">Die Anfrage ist unverbindlich und separat von der Partyband.</p>
+                <Anfrage typ="roy-black" aufklappen="Roy-Black-Hommage anfragen" />
+              </>
+            )}
+          </article>
+        ))
+      }
     </div>
   </section>
 
