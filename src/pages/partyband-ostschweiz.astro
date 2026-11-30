@@ -1,0 +1,96 @@
+---
+import { u } from '../lib/url';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import duoBass from '../assets/img/alpenexpress-duo-bass.webp';
+---
+
+<Base
+  title="Partyband Ostschweiz & St. Gallen – Live-Musik für Hochzeiten & Feste"
+  description="Partyband für die Ostschweiz und St. Gallen: Live-Musik für Hochzeiten und Feste, im Duo oder Trio, aus Ludesch in Vorarlberg."
+>
+  <PageHero
+    eyebrow="Ostschweiz"
+    title="Partyband Ostschweiz"
+    lead="Live-Musik für Hochzeiten und Feste in St. Gallen, im Rheintal, in Thurgau, Appenzell, Graubünden, Zürich und Liechtenstein."
+  >
+    <div class="btn-row hero-links">
+      <a class="btn" href={u('/kontakt/')}>Unverbindlich anfragen <Icon name="arrow" /></a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap grid grid--2 align-start">
+      <div>
+        <h2>Aus Ludesch in die Ostschweiz</h2>
+        <p>
+          Wir sind die Alpenexpress Partyband aus Ludesch in Vorarlberg, nahe der Schweizer Grenze. Die Anfahrt in die Ostschweiz ist kurz. Wir spielen als Duo oder Trio Tanzmusik, Oldies und Partyhits, mit eigener Ton- und Lichtanlage und angenehmer Lautstärke.
+        </p>
+        <p>
+          Im Duo ist Didi Martin am Keyboard mit Alex an der Gitarre oder mit Silvio am Bass. Im Trio spielen alle drei. Die Besetzung steht auf der Seite <a href={u('/duo/')}>Duo und Trio</a>. Zu Hause in Vorarlberg stellen wir uns auf der Seite <a href={u('/partyband-vorarlberg/')}>Partyband Vorarlberg</a> vor.
+        </p>
+        <p>
+          Für die Hochzeit in der Schweiz gibt es keine zweite Seite: Kirche, Empfang, Essen und Abend stehen auf der <a href={u('/hochzeit/')}>Hochzeitsseite</a>.
+        </p>
+      </div>
+      <figure>
+        <Image
+          src={duoBass}
+          alt="Die Alpenexpress Partyband im Duo: Didi Martin am Keyboard, mit Silvio am Bass"
+          class="photo"
+          widths={[480, 800, 1200]}
+          sizes="(max-width: 760px) 100vw, 560px"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <h2>Wo wir in der Schweiz gespielt haben</h2>
+      <p class="schmal">
+        Belegt sind unter anderem Kriessern, Urdorf im Kanton Zürich, Flaach, der Campingplatz Altnau, der FC Oberdorf, Zürich, Sarmenstorf und Aesch (ZH). Weiter westlich war ein Auftritt in Solothurn. Après-Ski in Graubünden unter anderem in Lenzerheide, St. Moritz und Davos, ausserdem in Luzern, Seelisberg und auf der Rigi.
+      </p>
+      <ul class="orte">
+        <li><a href={u('/rueckblick/siedlungsfest-urdorf/')}>Rückblick: Siedlungsfest in Urdorf</a></li>
+        <li><a href={u('/rueckblick/traumhochzeit-in-flaach/')}>Rückblick: Hochzeit in Flaach</a></li>
+        <li><a href={u('/rueckblick/oktoberfest-zuerich/')}>Rückblick: Oktoberfest in Zürich</a></li>
+        <li><a href={u('/rueckblick/1-august-2018-aesch/')}>Rückblick: 1. August in Aesch</a></li>
+        <li><a href={u('/rueckblick/')}>Alle Rückblicke</a></li>
+      </ul>
+      <p class="schmal">
+        Ein nächster öffentlicher Termin in der Schweiz steht in Kriessern. Lieder findest du im <a href={u('/repertoire/')}>Repertoire</a>, Aufnahmen bei den <a href={u('/mediathek/')}>Hörproben und Videos</a>.
+      </p>
+      <a class="btn" href={u('/kontakt/')}>Partyband für die Ostschweiz anfragen <Icon name="arrow" /></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .align-start {
+    align-items: start;
+  }
+
+  .hero-links {
+    margin-top: 22px;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  .schmal {
+    max-width: 68ch;
+  }
+
+  .orte {
+    margin: 0 0 1.2em;
+    padding-left: 1.2em;
+  }
+
+  .orte li + li {
+    margin-top: 0.35em;
+  }
+</style>
