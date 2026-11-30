@@ -8,13 +8,13 @@ Stand: 29. November 2026. Erledigte Punkte aus Didis Antworten vom selben Tag si
 
 Das Hotel-Special hat seit 29. November 2026 eine eigene Seite (/hotel-special/) mit Anfrageformular in der Sie-Form. Auf der Startseite steht direkt unter dem Einstieg ein kurzer Hinweis mit dem Knopf «Hotel-Vorteil anfordern». Noch offen: Bestätigungsmail und Versand des Infoblatts nach Freigabe sollen automatisch laufen (das braucht Server-Code, bleibt beim technischen Betreuer). Wie das Angebot nach 2027 weitergeht, ist ebenfalls offen.
 
-### 11. Rückblicke nur bis 2019
+### 11. Neuere Auftrittsfotos
 
-Neuere Auftrittsfotos kommen gesondert, sobald Didi sie ausgesucht hat. Lorüns ist ein vergangener Auftritt, für den Fotos nachgereicht werden können.
+Die Rückblicke zum Jubiläum der Feuerwehr Lorüns am 12. September 2026 und zum Siedlungsfest in Urdorf am 4. Juli 2026 stehen online. Die Bilder dazu sind ein vorhandenes Duo-Foto, keine Fotos von den Festen. Fotos von den Festen können nachgereicht werden, sobald Didi sie ausgesucht hat. Weitere neuere Auftrittsfotos kommen gesondert.
 
 ### 12. Vollständiger Terminplan
 
-Eingetragen sind der Auftritt am 5. Dezember 2026 im Gasthaus Sternen in Kriessern und der öffentliche Auftritt am 30. Jänner 2027 in Kennelbach. Der vollständige Terminplan folgt, sobald er vorliegt. Ort, Zeit und genaue Bezeichnung für Kennelbach können dann ergänzt werden.
+Eingetragen sind der Auftritt am 5. Dezember 2026 im Gasthaus Sternen in Kriessern und der öffentliche Auftritt am 30. Jänner 2027, ab 20 Uhr, im Schindlersaal in Kennelbach. Der vollständige Terminplan folgt, sobald er vorliegt.
 
 ### Alpi
 
