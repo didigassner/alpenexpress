@@ -18,4 +18,4 @@ Eingetragen sind der Auftritt am 5. Dezember 2026 im Gasthaus Sternen in Kriesse
 
 ### Alpi
 
-Das Chatfenster ist vorbereitet und auf der Website ausgeblendet (Schalter in src/data/alpi.ts). Der Proxy liegt als Vorlage, nicht im öffentlichen Ordner, und bleibt aus, solange der Schlüssel fehlt. Der technische Betreuer muss ausgehendes HTTPS bei easyname bestätigen, den Scaleway-Schlüssel ausserhalb des Webroots ablegen, die Vorlage freischalten und in der Server-Datei die PHP-Ausnahme setzen. Für Repertoirefragen soll Alpi die aktuelle Gesamtliste verwenden und bei jedem Titel den Gesang bei Alpenexpress nennen. Das ist noch nicht angebunden. Freie Tage heissen nur «voraussichtlich frei, Anfrage nötig».
+Erledigt am 30. November 2026: Alpi ist als klickbare Fragenhilfe mit festen Antworten auf der Website sichtbar. Es läuft keine KI, und es wird kein externer Dienst angefragt. Die Songliste in Alpi nutzt das Repertoire der Website (Titel und Interpret oder Fassung). Wer das Lied bei Alpenexpress singt, ist in den Repertoiredaten noch nicht hinterlegt.
