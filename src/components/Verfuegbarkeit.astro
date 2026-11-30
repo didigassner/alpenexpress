@@ -18,7 +18,8 @@ const monate = Array.from({ length: 12 }, (_, i) => {
     const status = statusAm(iso, heute, belegt);
     return { iso, tag: tag + 1, status, label: `${tagname.format(new Date(erster.getFullYear(), erster.getMonth(), tag + 1))}, ${statusText[status]}` };
   });
-  return { titel: monatsname.format(erster), offset, tage, offen: i === 0 };
+  const letzter = tage[tage.length - 1].iso;
+  return { titel: monatsname.format(erster), offset, tage, offen: i === 0, letzter };
 });
 
 const klasse: Record<TagStatus, string> = {
@@ -32,7 +33,7 @@ const klasse: Record<TagStatus, string> = {
   <p class="kalender__hinweis">Freie Tage sind unverbindlich, die Zusage gibt Didi Martin. Ein Tag ohne Eintrag ist voraussichtlich frei – eine Anfrage ist nötig.</p>
   {
     monate.map((mon) => (
-      <details open={mon.offen}>
+      <details open={mon.offen} data-letzter={mon.letzter}>
         <summary>{mon.titel}</summary>
         <table>
           <caption class="visually-hidden">{mon.titel}</caption>
@@ -53,14 +54,14 @@ const klasse: Record<TagStatus, string> = {
                   return (
                     <td>
                       {eintrag.status === 'frei' ? (
-                        <a class={klasse.frei} href={u(`/kontakt/?datum=${eintrag.iso}`)} aria-label={`${eintrag.label}. Zur Anfrage mit diesem Datum.`}>
+                        <a class={klasse.frei} data-iso={eintrag.iso} href={u(`/kontakt/?datum=${eintrag.iso}`)} aria-label={`${eintrag.label}. Zur Anfrage mit diesem Datum.`}>
                           <span class="tag__zahl">{eintrag.tag}</span>
                           <span class="tag__text">frei</span>
                         </a>
                       ) : (
                         <span class={klasse[eintrag.status]} aria-label={eintrag.label}>
                           <span class="tag__zahl">{eintrag.tag}</span>
-                          <span class="tag__text">{eintrag.status === 'belegt' ? 'belegt' : 'vorbei'}</span>
+                          <span class="tag__text">{eintrag.status === 'belegt' ? 'belegt' : ''}</span>
                         </span>
                       )}
                     </td>
@@ -74,6 +75,37 @@ const klasse: Record<TagStatus, string> = {
     ))
   }
 </div>
+
+<script>
+  // Die Seite wird nur beim Veröffentlichen gebaut. Damit vergangene Tage nicht weiter als «frei»
+  // erscheinen, gleicht der Browser den Kalender mit dem heutigen Datum ab. Kein Netzwerkzugriff.
+  const heute = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Vienna',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
+
+  document.querySelectorAll<HTMLAnchorElement>('.kalender a.tag--frei[data-iso]').forEach((link) => {
+    if ((link.dataset.iso ?? '') >= heute) return;
+    const tag = document.createElement('span');
+    tag.className = 'tag tag--vergangen';
+    tag.setAttribute('aria-label', (link.getAttribute('aria-label') ?? '').replace(/, voraussichtlich frei\..*$/, ', vergangen'));
+    const zahl = link.querySelector('.tag__zahl');
+    if (zahl) tag.append(zahl);
+    const text = document.createElement('span');
+    text.className = 'tag__text';
+    tag.append(text);
+    link.replaceWith(tag);
+  });
+
+  const monate = Array.from(document.querySelectorAll<HTMLDetailsElement>('.kalender details[data-letzter]'));
+  const vorbei = monate.filter((monat) => (monat.dataset.letzter ?? '') < heute);
+  if (vorbei.length > 0 && vorbei.length < monate.length) {
+    vorbei.forEach((monat) => (monat.hidden = true));
+    monate[vorbei.length].open = true;
+  }
+</script>
 
 <style>
   .kalender__hinweis {
@@ -135,6 +167,12 @@ const klasse: Record<TagStatus, string> = {
     font-weight: 700;
   }
 
+  @media (max-width: 360px) {
+    .tag__text {
+      font-size: 0.6rem;
+    }
+  }
+
   .tag--frei {
     background: #0c6b3a;
     color: #fff;
@@ -151,7 +189,12 @@ const klasse: Record<TagStatus, string> = {
   }
 
   .tag--vergangen {
-    background: #ece8e1;
+    background: transparent;
     color: #5c616b;
+    font-weight: 400;
+  }
+
+  .tag--vergangen .tag__text {
+    display: none;
   }
 </style>

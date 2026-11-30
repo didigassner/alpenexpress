@@ -15,20 +15,22 @@ const songs = repertoire
 
 <div class="alpi">
   <button class="alpi__oeffnen" type="button" aria-expanded="false" aria-controls="alpi-fenster">
-    Alpi
+    <span class="alpi__symbol" aria-hidden="true">?</span>
+    <span class="alpi__name">Alpi</span>
   </button>
+  <div class="alpi__hintergrund" hidden></div>
   <div id="alpi-fenster" class="alpi__fenster" role="dialog" aria-modal="true" aria-labelledby="alpi-titel" hidden>
     <div class="alpi__kopf">
       <div>
         <p id="alpi-titel">Alpi</p>
         <p class="alpi__kennzeichnung">Fragenhilfe mit festen Antworten</p>
       </div>
-      <button class="alpi__schliessen" type="button">Schliessen</button>
+      <button class="alpi__schliessen" type="button"><span aria-hidden="true">✕</span> Schliessen</button>
     </div>
 
     <div class="alpi__inhalt" tabindex="-1">
       <div class="alpi__ansicht" data-ansicht="themen">
-        <p class="alpi__gruss">{ALPI_GRUSS}</p>
+        <p class="alpi__gruss" tabindex="-1">{ALPI_GRUSS}</p>
         <ul class="alpi__themen">
           {
             alpiThemen.map((thema) => (
@@ -48,7 +50,7 @@ const songs = repertoire
             <button class="alpi__zurueck" type="button" data-ziel="themen">
               Zurück zu den Themen
             </button>
-            <h2>{thema.titel}</h2>
+            <h2 tabindex="-1">{thema.titel}</h2>
             {thema.hinweis && <p class="alpi__hinweis">{thema.hinweis}</p>}
             {thema.hinweis && (
               <p class="alpi__aktionen">
@@ -102,7 +104,7 @@ const songs = repertoire
         <button class="alpi__zurueck" type="button" data-ziel="thema-musik">
           Zurück
         </button>
-        <h2>Songliste</h2>
+        <h2 tabindex="-1">Songliste</h2>
         <p class="alpi__hinweis">Alphabetische Repertoireliste mit Interpret oder Fassung.</p>
         <ul class="alpi__songs">
           {
@@ -120,57 +122,70 @@ const songs = repertoire
 </div>
 
 <script>
-  const wurzel = document.querySelector('.alpi');
+  const wurzel = document.querySelector<HTMLElement>('.alpi');
   const oeffnen = wurzel?.querySelector<HTMLButtonElement>('.alpi__oeffnen');
   const fenster = wurzel?.querySelector<HTMLElement>('.alpi__fenster');
+  const hintergrund = wurzel?.querySelector<HTMLElement>('.alpi__hintergrund');
   const schliessen = wurzel?.querySelector<HTMLButtonElement>('.alpi__schliessen');
   const inhalt = wurzel?.querySelector<HTMLElement>('.alpi__inhalt');
 
-  const fokusierbar = 'button:not([hidden]):not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
+  const fokusierbar = 'button:not([disabled]), a[href]';
+  // Merkt sich, über welchen Knopf eine Ansicht geöffnet wurde, damit «Zurück» dort wieder ankommt.
+  const herkunft = new Map<string, HTMLElement>();
+  let aktuelleAnsicht = 'themen';
 
-  const ansichtZeigen = (name: string) => {
-    wurzel?.querySelectorAll<HTMLElement>('.alpi__ansicht').forEach((ansicht) => {
+  const ansichtZeigen = (name: string, ausloeser?: HTMLElement) => {
+    if (!wurzel) return;
+    const vorher = aktuelleAnsicht;
+    if (ausloeser) herkunft.set(vorher, ausloeser);
+    wurzel.querySelectorAll<HTMLElement>('.alpi__ansicht').forEach((ansicht) => {
       ansicht.hidden = ansicht.dataset.ansicht !== name;
     });
-    const sichtbar = wurzel?.querySelector<HTMLElement>(`.alpi__ansicht[data-ansicht="${name}"]`);
-    const ziel = sichtbar?.querySelector<HTMLElement>('h2, .alpi__gruss, button, a');
-    ziel?.focus();
+    aktuelleAnsicht = name;
+    if (inhalt) inhalt.scrollTop = 0;
+    const sichtbar = wurzel.querySelector<HTMLElement>(`.alpi__ansicht[data-ansicht="${name}"]`);
+    // Beim Zurückgehen auf den Knopf, über den man gekommen ist, sonst auf die Überschrift.
+    const zurueckZu = herkunft.get(name);
+    const ziel = zurueckZu && sichtbar?.contains(zurueckZu) ? zurueckZu : sichtbar?.querySelector<HTMLElement>('h2, .alpi__gruss');
+    ziel?.focus({ preventScroll: !zurueckZu });
+    if (zurueckZu) zurueckZu.scrollIntoView({ block: 'center' });
   };
 
   const zu = (offen: boolean) => {
     if (!oeffnen || !fenster) return;
     fenster.hidden = !offen;
+    if (hintergrund) hintergrund.hidden = !offen;
+    document.documentElement.classList.toggle('alpi-offen', offen);
     oeffnen.setAttribute('aria-expanded', offen ? 'true' : 'false');
-    oeffnen.setAttribute('aria-label', offen ? 'Alpi schliessen' : 'Alpi öffnen');
+    oeffnen.setAttribute('aria-label', offen ? 'Alpi schliessen' : 'Alpi öffnen, Fragen und Antworten');
     if (offen) {
+      herkunft.clear();
       ansichtZeigen('themen');
-      inhalt?.focus();
     } else {
       oeffnen.focus();
     }
   };
 
-  oeffnen?.setAttribute('aria-label', 'Alpi öffnen');
+  oeffnen?.setAttribute('aria-label', 'Alpi öffnen, Fragen und Antworten');
   oeffnen?.addEventListener('click', () => zu(fenster?.hidden !== false));
   schliessen?.addEventListener('click', () => zu(false));
+  hintergrund?.addEventListener('click', () => zu(false));
 
   wurzel?.addEventListener('click', (event) => {
-    const knopf = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-ziel]');
-    if (!knopf || !wurzel.contains(knopf)) return;
-    const ziel = knopf.dataset.ziel;
-    if (ziel) ansichtZeigen(ziel);
-  });
-
-  wurzel?.addEventListener('click', (event) => {
-    const frage = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('.alpi__frage');
+    const ziel = event.target as HTMLElement | null;
+    const knopf = ziel?.closest<HTMLButtonElement>('[data-ziel]');
+    if (knopf && wurzel.contains(knopf) && knopf.dataset.ziel) {
+      ansichtZeigen(knopf.dataset.ziel, knopf.classList.contains('alpi__zurueck') ? undefined : knopf);
+      return;
+    }
+    const frage = ziel?.closest<HTMLButtonElement>('.alpi__frage');
     if (!frage || !wurzel.contains(frage)) return;
-    const antwort = frage.getAttribute('aria-controls')
-      ? document.getElementById(frage.getAttribute('aria-controls') ?? '')
-      : null;
+    const antwort = document.getElementById(frage.getAttribute('aria-controls') ?? '');
     if (!antwort) return;
     const offen = frage.getAttribute('aria-expanded') === 'true';
     frage.setAttribute('aria-expanded', offen ? 'false' : 'true');
     antwort.hidden = offen;
+    if (!offen) antwort.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   });
 
   fenster?.addEventListener('keydown', (event) => {
@@ -179,15 +194,15 @@ const songs = repertoire
       zu(false);
       return;
     }
-    if (event.key !== 'Tab' || !fenster || fenster.hidden) return;
-    const elemente = [fenster.querySelector<HTMLElement>('.alpi__schliessen'), ...Array.from(fenster.querySelectorAll<HTMLElement>(fokusierbar))].filter(
-      (el, index, liste): el is HTMLElement => !!el && el.offsetParent !== null && liste.indexOf(el) === index,
+    if (event.key !== 'Tab' || fenster.hidden) return;
+    const elemente = Array.from(fenster.querySelectorAll<HTMLElement>(fokusierbar)).filter(
+      (el) => el.offsetParent !== null,
     );
     if (elemente.length === 0) return;
     const erstes = elemente[0];
     const letztes = elemente[elemente.length - 1];
     const aktiv = document.activeElement;
-    if (event.shiftKey && aktiv === erstes) {
+    if (event.shiftKey && (aktiv === erstes || !elemente.includes(aktiv as HTMLElement))) {
       event.preventDefault();
       letztes.focus();
     } else if (!event.shiftKey && aktiv === letztes) {
@@ -198,37 +213,54 @@ const songs = repertoire
 </script>
 
 <style>
+  /* Seite dahinter scrollt nicht mit, solange Alpi offen ist. */
+  :global(html.alpi-offen) {
+    overflow: hidden;
+  }
+
+  /* Platz unter dem Footer, damit der Alpi-Knopf keinen Text verdeckt. */
+  :global(.footer) {
+    padding-bottom: 72px;
+  }
+
   .alpi {
     position: fixed;
     right: 16px;
     bottom: 16px;
-    z-index: 30;
-  }
-
-  .alpi__oeffnen,
-  .alpi__schliessen,
-  .alpi__thema,
-  .alpi__frage,
-  .alpi__zurueck,
-  .alpi__aktionen .btn {
-    min-height: 52px;
-    font-size: 1.1rem;
+    z-index: 60;
   }
 
   .alpi__oeffnen {
-    width: 72px;
-    height: 72px;
-    min-height: 72px;
-    padding: 0;
-    border: 3px solid var(--gold);
-    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 0 18px 0 8px;
+    border: 2px solid var(--gold);
+    border-radius: 999px;
     background: var(--ink);
     color: #fff;
     font-family: var(--display);
-    font-size: 1.7rem;
+    font-size: 1.45rem;
     letter-spacing: 0.04em;
+    line-height: 1;
     cursor: pointer;
     box-shadow: var(--shadow);
+  }
+
+  .alpi__symbol {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 1.4rem;
+  }
+
+  .alpi__name {
+    padding-top: 0.1em;
   }
 
   .alpi__oeffnen:hover,
@@ -236,27 +268,42 @@ const songs = repertoire
     background: var(--accent);
   }
 
+  .alpi__hintergrund {
+    position: fixed;
+    inset: 0;
+    background: rgb(15 17 21 / 0.45);
+  }
+
+  .alpi__hintergrund[hidden],
+  .alpi__fenster[hidden] {
+    display: none;
+  }
+
   .alpi__fenster {
     position: fixed;
     right: 16px;
-    bottom: 100px;
+    bottom: 84px;
     width: min(440px, calc(100vw - 32px));
-    max-height: min(75vh, 680px);
-    overflow: auto;
+    max-height: min(calc(100vh - 110px), 680px);
+    max-height: min(calc(100dvh - 110px), 680px);
+    display: flex;
+    flex-direction: column;
     background: #fff;
     color: var(--text);
     border: 2px solid var(--ink);
     border-radius: 16px;
     box-shadow: var(--shadow);
-    padding: 16px;
+    overflow: hidden;
   }
 
   .alpi__kopf {
+    flex: none;
     display: flex;
     justify-content: space-between;
     gap: 12px;
-    align-items: flex-start;
-    margin-bottom: 12px;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
   }
 
   .alpi__kopf p {
@@ -269,9 +316,51 @@ const songs = repertoire
   .alpi__kennzeichnung {
     margin-top: 0.25em !important;
     font-family: var(--font) !important;
-    font-size: 1rem !important;
+    font-size: 0.95rem !important;
     font-weight: 700;
     color: var(--accent);
+  }
+
+  .alpi__inhalt {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 16px;
+  }
+
+  /* Handy: Alpi füllt den ganzen Bildschirm, Kopf mit «Schliessen» bleibt immer sichtbar. */
+  @media (max-width: 600px) {
+    .alpi__fenster {
+      inset: 0;
+      width: auto;
+      max-height: none;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .alpi__kopf {
+      padding-top: max(12px, env(safe-area-inset-top));
+    }
+
+    .alpi__inhalt {
+      padding-bottom: max(24px, env(safe-area-inset-bottom));
+    }
+
+    :global(html.alpi-offen) .alpi__oeffnen {
+      display: none;
+    }
+  }
+
+  .alpi__schliessen,
+  .alpi__thema,
+  .alpi__frage,
+  .alpi__zurueck,
+  .alpi__aktionen .btn {
+    min-height: 52px;
+    font-size: 1.1rem;
   }
 
   .alpi__schliessen,
@@ -297,7 +386,9 @@ const songs = repertoire
     background: var(--paper);
   }
 
-  .alpi__inhalt:focus {
+  .alpi__inhalt:focus,
+  .alpi__gruss:focus,
+  .alpi__inhalt h2:focus {
     outline: none;
   }
 
@@ -323,9 +414,19 @@ const songs = repertoire
   }
 
   .alpi__thema {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
     border: 2px solid var(--ink);
     background: var(--ink);
     color: #fff;
+  }
+
+  .alpi__thema::after {
+    content: '›';
+    font-size: 1.5em;
+    line-height: 1;
   }
 
   .alpi__thema:hover,
@@ -337,11 +438,18 @@ const songs = repertoire
   .alpi__zurueck {
     display: inline-flex;
     align-items: center;
+    gap: 0.4em;
     margin-bottom: 10px;
     padding: 0.4em 0.9em;
     border: 2px solid var(--ink);
     background: #fff;
     color: var(--text);
+  }
+
+  .alpi__zurueck::before {
+    content: '‹';
+    font-size: 1.4em;
+    line-height: 1;
   }
 
   .alpi__inhalt h2 {
@@ -355,9 +463,24 @@ const songs = repertoire
   }
 
   .alpi__frage {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
     border: 2px solid var(--line);
     background: var(--paper);
     color: var(--text);
+  }
+
+  .alpi__frage::after {
+    content: '+';
+    flex: none;
+    font-size: 1.4em;
+    line-height: 1;
+  }
+
+  .alpi__frage[aria-expanded='true']::after {
+    content: '−';
   }
 
   .alpi__frage:hover,
