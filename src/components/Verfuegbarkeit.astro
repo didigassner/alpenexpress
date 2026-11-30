@@ -54,7 +54,7 @@ const klasse: Record<TagStatus, string> = {
                   return (
                     <td>
                       {eintrag.status === 'frei' ? (
-                        <a class={klasse.frei} data-iso={eintrag.iso} href={u(`/kontakt/?datum=${eintrag.iso}`)} aria-label={`${eintrag.label}. Zur Anfrage mit diesem Datum.`}>
+                        <a class={klasse.frei} data-iso={eintrag.iso} href={u(`/kontakt/?datum=${eintrag.iso}#anfrage`)} aria-label={`${eintrag.label}. Zur Anfrage mit diesem Datum.`}>
                           <span class="tag__zahl">{eintrag.tag}</span>
                           <span class="tag__text">frei</span>
                         </a>
@@ -105,6 +105,10 @@ const klasse: Record<TagStatus, string> = {
     vorbei.forEach((monat) => (monat.hidden = true));
     monate[vorbei.length].open = true;
   }
+  // Bleiben im ersten Monat nur noch wenige freie oder belegte Tage, auch den nächsten Monat zeigen.
+  const erster = monate[vorbei.length];
+  const naechster = monate[vorbei.length + 1];
+  if (erster && naechster && erster.querySelectorAll('.tag--frei, .tag--belegt').length < 10) naechster.open = true;
 </script>
 
 <style>
