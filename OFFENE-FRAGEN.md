@@ -10,7 +10,7 @@ Das Hotel-Special hat seit 29. November 2026 eine eigene Seite (/hotel-special/)
 
 ### 11. Neuere Auftrittsfotos
 
-Die Rückblicke zum Jubiläum der Feuerwehr Lorüns am 12. September 2026 und zum Siedlungsfest in Urdorf am 4. Juli 2026 stehen online. Die Bilder dazu sind ein vorhandenes Duo-Foto, keine Fotos von den Festen. Fotos von den Festen können nachgereicht werden, sobald Didi sie ausgesucht hat. Weitere neuere Auftrittsfotos kommen gesondert.
+Die Rückblicke zu Lorüns (12. September 2026), Urdorf (4. Juli 2026) und zur Martinifeier des PVÖ Nüziders (10. November 2026) stehen online. Lorüns und Urdorf nutzen ein vorhandenes Duo-Foto, keine Fotos von den Festen. Nüziders zeigt ein Saalfoto des PVÖ, die Band ist darauf nicht zu sehen. Fotos von den Festen, auf denen die Band spielt, können nachgereicht werden, sobald Didi sie ausgesucht hat.
 
 ### 12. Vollständiger Terminplan
 
