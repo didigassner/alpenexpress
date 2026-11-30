@@ -5,6 +5,7 @@ import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import Anfrage from '../components/Anfrage.astro';
 import { site } from '../data/site';
+import { buchungSchritte } from '../data/buchung';
 ---
 
 <Base
@@ -13,6 +14,15 @@ import { site } from '../data/site';
   noContactBand
 >
   <PageHero eyebrow="Kontakt" title="Lass uns über dein Fest reden" lead="Wir informieren und unterstützen dich gerne bei allen Fragen zu deinem bevorstehenden Fest – kostenlos und unverbindlich." />
+
+  <section class="section ablauf" aria-labelledby="buchung-titel">
+    <div class="wrap narrow">
+      <h2 id="buchung-titel">So läuft eine Buchung ab</h2>
+      <ol>
+        {buchungSchritte.map((schritt) => <li>{schritt}</li>)}
+      </ol>
+    </div>
+  </section>
 
   <section class="section">
     <div class="wrap contact">
@@ -43,7 +53,7 @@ import { site } from '../data/site';
 
       <div class="card contact__form">
         <h2>Anfrage senden</h2>
-        <p class="hint">Fülle aus, was du schon weisst – wir melden uns so bald wie möglich bei dir.</p>
+        <p class="hint">Fülle aus, was du schon weisst – wir antworten innerhalb von 24 Stunden.</p>
         <Anfrage typ="kontakt" mailAlternative={false} />
       </div>
     </div>
@@ -58,6 +68,20 @@ import { site } from '../data/site';
 </Base>
 
 <style>
+  .ablauf {
+    padding-bottom: 0;
+  }
+
+  .ablauf ol {
+    margin: 0;
+    padding-left: 1.3em;
+    max-width: 68ch;
+  }
+
+  .ablauf li + li {
+    margin-top: 0.45em;
+  }
+
   .contact {
     display: grid;
     gap: 32px;

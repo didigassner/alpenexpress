@@ -9,6 +9,7 @@ import didie from '../assets/img/didie-martin.jpg';
 import trio from '../assets/img/alpenexpress-trio-hemd.webp';
 import hotelSpecial from '../assets/img/hotel-special-2027.webp';
 import { site } from '../data/site';
+import { buchungAntwort } from '../data/buchung';
 import Abreisskalender from '../components/Abreisskalender.astro';
 import Verfuegbarkeit from '../components/Verfuegbarkeit.astro';
 
@@ -52,8 +53,12 @@ const faq = [
     a: 'Fehlt ein Titel in der Liste, heisst das nicht, dass wir ihn nicht spielen. Sonderwünsche gibt es nach Absprache. Zum Einstudieren brauchen wir ausreichend Vorlauf. Eine feste Frist oder eine Zusage im Voraus gibt es nicht.',
   },
   {
+    q: 'Wie läuft eine Buchung ab?',
+    a: buchungAntwort,
+  },
+  {
     q: 'Wie schnell sollte ich buchen?',
-    a: 'Gerade an Wochenenden im Sommer und in der Hochzeitssaison sind Termine schnell vergeben. Bestätige deinen Termin am besten innerhalb von fünf Tagen nach unserem Angebot – danach kann er bereits vergeben sein.',
+    a: 'Gerade an Wochenenden im Sommer und in der Hochzeitssaison sind Termine schnell vergeben. Nach dem Angebot bestätigst du den Termin am besten innerhalb von fünf Tagen, sonst kann er bereits vergeben sein.',
   },
   {
     q: 'Was kostet ein Auftritt?',
