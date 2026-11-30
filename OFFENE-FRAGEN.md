@@ -18,4 +18,4 @@ Eingetragen sind der Auftritt am 5. Dezember 2026 im Gasthaus Sternen in Kriesse
 
 ### Alpi
 
-Didi möchte Alpi als Chat-Maskottchen auf der Website. Das Konzept ist vorbereitet. Für Repertoirefragen soll Alpi die aktuelle Gesamtliste verwenden und bei jedem Titel den Gesang bei Alpenexpress nennen. Dieser Punkt bleibt beim technischen Betreuer und wird persönlich bzw. vorab geklärt. Er wird nicht ohne Rücksprache umgesetzt.
+Das Chatfenster ist vorbereitet und auf der Website ausgeblendet (Schalter in src/data/alpi.ts). Der Proxy liegt als Vorlage, nicht im öffentlichen Ordner, und bleibt aus, solange der Schlüssel fehlt. Der technische Betreuer muss ausgehendes HTTPS bei easyname bestätigen, den Scaleway-Schlüssel ausserhalb des Webroots ablegen, die Vorlage freischalten und in der Server-Datei die PHP-Ausnahme setzen. Für Repertoirefragen soll Alpi die aktuelle Gesamtliste verwenden und bei jedem Titel den Gesang bei Alpenexpress nennen. Das ist noch nicht angebunden. Freie Tage heissen nur «voraussichtlich frei, Anfrage nötig».
