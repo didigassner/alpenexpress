@@ -25,7 +25,7 @@ const fmt = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'long', ye
               <a class="card post" href={u(`/rueckblick/${p.id}/`)}>
                 <div class="post__img">
                   {p.data.image ? (
-                    <Image src={p.data.image} alt="" widths={[360, 560]} sizes="(max-width: 700px) 100vw, 360px" />
+                    <Image src={p.data.image} alt={p.data.imageAlt ?? p.data.title} widths={[360, 560]} sizes="(max-width: 700px) 100vw, 360px" />
                   ) : (
                     <Image src={logoIcon} alt="" width={96} class="post__placeholder" />
                   )}

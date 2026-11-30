@@ -17,12 +17,11 @@ const { videos } = Astro.props;
   {
     videos.map((v) => (
       <li>
-        <button class="video" type="button" data-id={v.id} data-title={v.title}>
-          <Image src={v.thumb} alt="" widths={[320, 480]} sizes="(max-width: 700px) 100vw, 360px" />
-          <span class="video__play">
+        <button class="video" type="button" data-id={v.id} data-title={v.title} aria-label={`Video abspielen: ${v.title}`}>
+          <Image src={v.thumb} alt={`Vorschaubild zum Video ${v.title}`} widths={[320, 480]} sizes="(max-width: 700px) 100vw, 360px" />
+          <span class="video__play" aria-hidden="true">
             <Icon name="play" />
           </span>
-          <span class="visually-hidden">Video abspielen: </span>
         </button>
         <p class="video__title">{v.title}</p>
       </li>

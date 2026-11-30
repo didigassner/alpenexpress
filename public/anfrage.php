@@ -107,6 +107,10 @@ function loadSchema(): array
             }
             $max = is_int($f['max'] ?? null) ? min($f['max'], TYPE_LIMITS[$typ]) : TYPE_LIMITS[$typ];
             $required = ($f['pflicht'] ?? false) === true || $typ === 'einwilligung';
+            // Datum und Ort sind Pflicht, sobald das Formular sie hat. Gleiche Ablehnung wie bei anderen Pflichtfeldern.
+            if ($name === 'datum' || $name === 'ort') {
+                $required = true;
+            }
             if ($typ === 'email') {
                 $emails++;
                 $required = true;
