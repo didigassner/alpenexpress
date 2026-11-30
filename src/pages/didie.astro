@@ -5,9 +5,17 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Anfrage from '../components/Anfrage.astro';
 import didie from '../assets/img/didie-martin.jpg';
+import silvio from '../assets/img/silvio-bass.webp';
+import alex from '../assets/img/alex-gitarre.webp';
 import coverIchDenk from '../assets/img/didi-martin-ich-denk-an-dich.webp';
 import coverIrgendwann from '../assets/img/dietmar-gassner-irgendwann.webp';
 import { musiker } from '../data/musiker';
+
+const portraets = {
+  'Didi Martin': { src: didie, alt: 'Porträt von Didi Martin mit Schirmmütze', position: 'didi' },
+  Silvio: { src: silvio, alt: 'Silvio mit Bass', position: '' },
+  Alex: { src: alex, alt: 'Alex mit Gitarre', position: '' },
+};
 
 const traits = ['Aktuell', 'Top-Repertoire', 'Vielseitig', 'Professionell', 'Zuverlässig', 'Sympathisch', 'Humorvoll', 'Empfehlenswert'];
 
@@ -74,15 +82,30 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
   </section>
 
   <section class="section section--white" aria-labelledby="musiker">
-    <div class="wrap prose musiker">
-      <span class="eyebrow">Die Band</span>
-      <h2 id="musiker">Unsere Musiker</h2>
+    <div class="wrap musiker">
+      <div class="prose">
+        <span class="eyebrow">Die Band</span>
+        <h2 id="musiker">Unsere Musiker</h2>
 
-      <p>Didi Martin, Alex und Silvio wohnen in Vorarlberg. Ihre Schwerpunkte ergänzen einander und sind keine starren Grenzen.</p>
+        <p>Didi Martin, Alex und Silvio wohnen in Vorarlberg. Ihre Schwerpunkte ergänzen einander und sind keine starren Grenzen.</p>
+      </div>
 
       {
-        musiker.map((person) => (
-          <article>
+        musiker.map((person) => {
+          const bild = portraets[person.name];
+          return (
+          <article class="person">
+            {bild && (
+              <Image
+                src={bild.src}
+                alt={bild.alt}
+                class:list={['photo', 'musiker-portraet', bild.position && `musiker-portraet--${bild.position}`]}
+                width={bild.position === 'didi' ? 1100 : 560}
+                sizes="220px"
+                format="webp"
+              />
+            )}
+            <div>
             <h3>
               {person.name} – {person.rolle}
             </h3>
@@ -100,8 +123,10 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
                 <Anfrage typ="roy-black" aufklappen="Roy-Black-Hommage anfragen" />
               </>
             )}
+            </div>
           </article>
-        ))
+          );
+        })
       }
     </div>
   </section>
@@ -193,12 +218,43 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
   .spaced {
     margin-top: 56px;
   }
-  .musiker article {
+
+  .musiker article.cd {
     margin-top: 40px;
   }
 
-  .musiker article h3 {
+  .musiker article.cd h3 {
     margin-bottom: 0.4em;
+  }
+
+  .musiker .person {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 62ch);
+    gap: 1.15rem 1.6rem;
+    align-items: start;
+    margin-top: 2.25rem;
+  }
+
+  .musiker-portraet {
+    width: 220px;
+    height: 275px;
+    margin: 0;
+    object-fit: cover;
+  }
+
+  .musiker-portraet--didi {
+    object-position: 55% 14%;
+  }
+
+  .musiker .person h3 {
+    margin-top: 0;
+    margin-bottom: 0.4em;
+  }
+
+  @media (max-width: 640px) {
+    .musiker .person {
+      grid-template-columns: 1fr;
+    }
   }
 
   .hint {
