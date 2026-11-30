@@ -89,7 +89,7 @@ const Huelle = aufklappen ? 'details' : 'div';
         if (f.typ === 'einwilligung') {
           return (
             <label class="anfrage__feld anfrage__einwilligung" for={id(f.name)}>
-              <input id={id(f.name)} name={f.name} type="checkbox" value="1" required />
+              <input id={id(f.name)} name={f.name} type="checkbox" value="1" required={f.pflicht} />
               <span>
                 {f.label} {texte.mehr} <a href={u('/datenschutz/')}>Datenschutzerklärung</a>.
               </span>

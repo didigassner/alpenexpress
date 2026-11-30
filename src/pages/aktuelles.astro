@@ -1,0 +1,57 @@
+---
+import { u } from '../lib/url';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { aktuellesNeueste } from '../data/aktuelles';
+
+const meldungDatum = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'long', year: 'numeric' });
+const meldungen = aktuellesNeueste();
+---
+
+<Base
+  title="Aktuelles"
+  description="Neuigkeiten der Alpenexpress Partyband: Rückmeldungen zu Auftritten und die kommende Alpenexpress-Post."
+>
+  <PageHero eyebrow="Neuigkeiten" title="Aktuelles" lead="Hier stehen die neuesten Meldungen der Alpenexpress Partyband." />
+
+  <section class="section">
+    <div class="wrap meldungen">
+      {
+        meldungen.map((meldung) => (
+          <article class="card">
+            <time datetime={meldung.date}>{meldungDatum.format(new Date(`${meldung.date}T12:00:00`))}</time>
+            <h2>{meldung.title}</h2>
+            <p>{meldung.text}</p>
+            <p>
+              <a href={u(meldung.href)}>
+                {meldung.link}
+              </a>
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .meldungen {
+    display: grid;
+    gap: 16px;
+  }
+
+  time {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 1.4rem + 1vw, 2.4rem);
+    margin: 0.2em 0 0.3em;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+</style>

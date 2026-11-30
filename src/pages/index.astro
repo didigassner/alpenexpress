@@ -12,6 +12,7 @@ import { site } from '../data/site';
 import { buchungAntwort } from '../data/buchung';
 import Abreisskalender from '../components/Abreisskalender.astro';
 import Verfuegbarkeit from '../components/Verfuegbarkeit.astro';
+import { aktuellesNeueste } from '../data/aktuelles';
 
 const occasions = [
   {
@@ -80,6 +81,8 @@ const included = [
 ];
 
 const genres = ['Oldies', 'Evergreens', 'Schlager', 'Austropop', 'Rock', 'Pop', 'Country', "Rock 'n' Roll", 'NDW', 'Party', 'Après-Ski', 'Volkstümliche Musik', 'Disco', 'Reggae', 'Schweizer Mundart', 'Zeitgemässe Hits'];
+const meldungDatum = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'long', year: 'numeric' });
+const neuesteMeldungen = aktuellesNeueste(2);
 ---
 
 <Base
@@ -162,6 +165,32 @@ const genres = ['Oldies', 'Evergreens', 'Schlager', 'Austropop', 'Rock', 'Pop', 
           ))
         }
       </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="aktuelles-titel">
+    <div class="wrap">
+      <span class="eyebrow">Neuigkeiten</span>
+      <h2 id="aktuelles-titel">Aktuelles</h2>
+      <div class="grid grid--2">
+        {
+          neuesteMeldungen.map((meldung) => (
+            <article class="card">
+              <time datetime={meldung.date}>{meldungDatum.format(new Date(`${meldung.date}T12:00:00`))}</time>
+              <h3>{meldung.title}</h3>
+              <p>{meldung.text}</p>
+              <p>
+                <a href={u(meldung.href)}>
+                  {meldung.link} <Icon name="arrow" class="inline-icon" />
+                </a>
+              </p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="aktuelles-mehr">
+        <a href={u('/aktuelles/')}>Alle Meldungen</a>
+      </p>
     </div>
   </section>
 
