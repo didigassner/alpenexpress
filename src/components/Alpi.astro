@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { u } from '../lib/url';
+import alpiBild from '../assets/img/alpi.jpg';
 import { repertoire } from '../data/repertoire';
 import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
 
@@ -15,17 +17,18 @@ const songs = repertoire
 
 <div class="alpi">
   <button class="alpi__oeffnen" type="button" aria-expanded="false" aria-controls="alpi-fenster">
-    <span class="alpi__symbol" aria-hidden="true">?</span>
+    <Image class="alpi__bild" src={alpiBild} alt="" width={44} height={44} densities={[1, 2]} loading="eager" />
     <span class="alpi__name">Alpi</span>
   </button>
   <div class="alpi__hintergrund" hidden></div>
   <div id="alpi-fenster" class="alpi__fenster" role="dialog" aria-modal="true" aria-labelledby="alpi-titel" hidden>
     <div class="alpi__kopf">
-      <div>
+      <Image class="alpi__bild alpi__bild--kopf" src={alpiBild} alt="" width={56} height={56} densities={[1, 2]} />
+      <div class="alpi__titel">
         <p id="alpi-titel">Alpi</p>
         <p class="alpi__kennzeichnung">Fragenhilfe mit festen Antworten</p>
       </div>
-      <button class="alpi__schliessen" type="button"><span aria-hidden="true">✕</span> Schliessen</button>
+      <button class="alpi__schliessen" type="button" aria-label="Schliessen"><span aria-hidden="true">✕</span><span class="alpi__schliessen-text" aria-hidden="true"> Schliessen</span></button>
     </div>
 
     <div class="alpi__inhalt" tabindex="-1">
@@ -235,7 +238,7 @@ const songs = repertoire
     align-items: center;
     gap: 8px;
     min-height: 52px;
-    padding: 0 18px 0 8px;
+    padding: 0 18px 0 4px;
     border: 2px solid var(--gold);
     border-radius: 999px;
     background: var(--ink);
@@ -248,15 +251,24 @@ const songs = repertoire
     box-shadow: var(--shadow);
   }
 
-  .alpi__symbol {
-    display: inline-grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
+  .alpi__bild {
+    flex: none;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    background: var(--gold);
-    color: var(--ink);
-    font-size: 1.4rem;
+    border: 2px solid var(--gold);
+    object-fit: cover;
+    background: #fff;
+  }
+
+  .alpi__bild--kopf {
+    width: 56px;
+    height: 56px;
+  }
+
+  .alpi__titel {
+    flex: 1 1 auto;
+    min-width: 0;
   }
 
   .alpi__name {
@@ -347,6 +359,26 @@ const songs = repertoire
 
     .alpi__inhalt {
       padding-bottom: max(24px, env(safe-area-inset-bottom));
+    }
+
+    .alpi__kopf {
+      gap: 10px;
+    }
+
+    .alpi__bild--kopf {
+      width: 48px;
+      height: 48px;
+    }
+
+    /* Auf schmalen Handys nur das Kreuz, damit der Untertitel Platz hat. */
+    .alpi__schliessen-text {
+      display: none;
+    }
+
+    .alpi__schliessen {
+      min-width: 52px;
+      padding: 0;
+      font-size: 1.4rem;
     }
 
     :global(html.alpi-offen) .alpi__oeffnen {
