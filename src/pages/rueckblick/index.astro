@@ -7,7 +7,7 @@ import PageHero from '../../components/PageHero.astro';
 import logoIcon from '../../assets/img/logo-icon.png';
 
 const posts = (await getCollection('rueckblick')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const fmt = new Intl.DateTimeFormat('de-AT', { month: 'long', year: 'numeric' });
+const fmt = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
 <Base
