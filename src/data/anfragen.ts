@@ -27,9 +27,9 @@ export const anfragen = defineAnfragen({
       { name: 'email', typ: 'email', label: 'Deine E-Mail', pflicht: true, halb: true, autocomplete: 'email' },
       { name: 'telefon', typ: 'telefon', label: 'Telefon (optional)', halb: true, autocomplete: 'tel' },
       { name: 'anlass', typ: 'liste', label: 'Anlass', pflicht: true, optionen: ANLAESSE, halb: true },
-      { name: 'datum', typ: 'datum', label: 'Datum', halb: true },
+      { name: 'datum', typ: 'datum', label: 'Datum', pflicht: true, halb: true },
       { name: 'gaeste', typ: 'zahl', label: 'Anzahl Gäste (ca.)', halb: true },
-      { name: 'ort', typ: 'text', label: 'Ort / Location', max: 150 },
+      { name: 'ort', typ: 'text', label: 'Ort / Location', pflicht: true, max: 150 },
       {
         name: 'besetzung',
         typ: 'auswahl',
@@ -114,8 +114,8 @@ export const anfragen = defineAnfragen({
     },
     mailEinleitung: 'Hallo Didi,\n\nich interessiere mich für dein abendfüllendes Soloprogramm. Elvis-Titel können auf Wunsch eingebaut werden. Das ist eine unverbindliche Anfrage, separat von der Partyband.',
     felder: [
-      { name: 'datum', typ: 'datum', label: 'Veranstaltungsdatum', halb: true },
-      { name: 'ort', typ: 'text', label: 'Veranstaltungsort', max: 150, halb: true },
+      { name: 'datum', typ: 'datum', label: 'Veranstaltungsdatum', pflicht: true, halb: true },
+      { name: 'ort', typ: 'text', label: 'Veranstaltungsort', pflicht: true, max: 150, halb: true },
       { name: 'art', typ: 'text', label: 'Veranstaltungsart', max: 150, hinweis: 'Zum Beispiel Geburtstag, Firmenfeier, Konzertabend' },
       { name: 'name', typ: 'text', label: 'Dein Name', pflicht: true, max: 100, halb: true, autocomplete: 'name' },
       { name: 'email', typ: 'email', label: 'Deine E-Mail', pflicht: true, halb: true, autocomplete: 'email' },
@@ -137,8 +137,8 @@ export const anfragen = defineAnfragen({
     // Text so von Didi vorgegeben
     mailEinleitung: 'Hallo Didi,\n\nich interessiere mich für deine Roy-Black-Hommage. Das ist eine unverbindliche Anfrage für die Roy-Black-Hommage, separat von der Partyband.',
     felder: [
-      { name: 'datum', typ: 'datum', label: 'Veranstaltungsdatum', halb: true },
-      { name: 'ort', typ: 'text', label: 'Veranstaltungsort', max: 150, halb: true },
+      { name: 'datum', typ: 'datum', label: 'Veranstaltungsdatum', pflicht: true, halb: true },
+      { name: 'ort', typ: 'text', label: 'Veranstaltungsort', pflicht: true, max: 150, halb: true },
       { name: 'art', typ: 'text', label: 'Veranstaltungsart', max: 150, hinweis: 'Zum Beispiel Geburtstag, Firmenfeier, Konzertabend' },
       { name: 'name', typ: 'text', label: 'Dein Name', pflicht: true, max: 100, halb: true, autocomplete: 'name' },
       { name: 'email', typ: 'email', label: 'Deine E-Mail', pflicht: true, halb: true, autocomplete: 'email' },
