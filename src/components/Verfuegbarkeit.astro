@@ -1,0 +1,157 @@
+---
+import { u } from '../lib/url';
+import { belegteTage, heuteISO, statusAm, statusText, type TagStatus } from '../data/belegt';
+
+const heute = heuteISO();
+const belegt = new Set(belegteTage());
+const [jahr, monat] = heute.split('-').map(Number);
+const wochentage = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+const monatsname = new Intl.DateTimeFormat('de-AT', { month: 'long', year: 'numeric' });
+const tagname = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const monate = Array.from({ length: 12 }, (_, i) => {
+  const erster = new Date(jahr, monat - 1 + i, 1);
+  const anzahl = new Date(jahr, monat + i, 0).getDate();
+  const offset = (erster.getDay() + 6) % 7;
+  const tage = Array.from({ length: anzahl }, (__, tag) => {
+    const iso = `${erster.getFullYear()}-${String(erster.getMonth() + 1).padStart(2, '0')}-${String(tag + 1).padStart(2, '0')}`;
+    const status = statusAm(iso, heute, belegt);
+    return { iso, tag: tag + 1, status, label: `${tagname.format(new Date(erster.getFullYear(), erster.getMonth(), tag + 1))}, ${statusText[status]}` };
+  });
+  return { titel: monatsname.format(erster), offset, tage, offen: i === 0 };
+});
+
+const klasse: Record<TagStatus, string> = {
+  frei: 'tag tag--frei',
+  belegt: 'tag tag--belegt',
+  vergangen: 'tag tag--vergangen',
+};
+---
+
+<div class="kalender">
+  <p class="kalender__hinweis">Freie Tage sind unverbindlich, die Zusage gibt Didi Martin. Ein Tag ohne Eintrag ist voraussichtlich frei – eine Anfrage ist nötig.</p>
+  {
+    monate.map((mon) => (
+      <details open={mon.offen}>
+        <summary>{mon.titel}</summary>
+        <table>
+          <caption class="visually-hidden">{mon.titel}</caption>
+          <thead>
+            <tr>
+              {wochentage.map((name) => (
+                <th scope="col">{name}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {Array.from({ length: Math.ceil((mon.offset + mon.tage.length) / 7) }, (__, woche) => (
+              <tr>
+                {wochentage.map((__, spalte) => {
+                  const index = woche * 7 + spalte - mon.offset;
+                  const eintrag = mon.tage[index];
+                  if (!eintrag) return <td />;
+                  return (
+                    <td>
+                      {eintrag.status === 'frei' ? (
+                        <a class={klasse.frei} href={u(`/kontakt/?datum=${eintrag.iso}`)} aria-label={`${eintrag.label}. Zur Anfrage mit diesem Datum.`}>
+                          <span class="tag__zahl">{eintrag.tag}</span>
+                          <span class="tag__text">frei</span>
+                        </a>
+                      ) : (
+                        <span class={klasse[eintrag.status]} aria-label={eintrag.label}>
+                          <span class="tag__zahl">{eintrag.tag}</span>
+                          <span class="tag__text">{eintrag.status === 'belegt' ? 'belegt' : 'vorbei'}</span>
+                        </span>
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
+    ))
+  }
+</div>
+
+<style>
+  .kalender__hinweis {
+    max-width: 62ch;
+    font-weight: 650;
+  }
+
+  details {
+    border-top: 1px solid var(--line);
+    padding-block: 8px;
+  }
+
+  summary {
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 1.3rem + 0.8vw, 2rem);
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    padding: 8px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 6px;
+    table-layout: fixed;
+  }
+
+  th {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  td {
+    vertical-align: top;
+  }
+
+  .tag {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 52px;
+    border-radius: 10px;
+    text-decoration: none;
+    text-align: center;
+    line-height: 1.15;
+  }
+
+  .tag__zahl {
+    font-size: 1.15rem;
+    font-weight: 750;
+  }
+
+  .tag__text {
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .tag--frei {
+    background: #0c6b3a;
+    color: #fff;
+  }
+
+  .tag--frei:hover {
+    background: #08542d;
+    color: #fff;
+  }
+
+  .tag--belegt {
+    background: #3d414b;
+    color: #fff;
+  }
+
+  .tag--vergangen {
+    background: #ece8e1;
+    color: #5c616b;
+  }
+</style>
