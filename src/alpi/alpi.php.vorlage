@@ -98,16 +98,37 @@ if (is_array($stand) && is_array($stand['belegt'] ?? null)) {
     $liste = implode(', ', $tage);
 }
 
+$musikerText = '';
+$musikerJson = @file_get_contents(__DIR__ . '/alpi/musiker.json');
+$musiker = is_string($musikerJson) ? json_decode($musikerJson, true) : null;
+if (is_array($musiker) && is_array($musiker['musiker'] ?? null)) {
+    foreach ($musiker['musiker'] as $person) {
+        if (!is_array($person)) {
+            continue;
+        }
+        $musikerText .= ($person['name'] ?? '') . ' – ' . ($person['rolle'] ?? '') . "\n";
+        foreach (is_array($person['absaetze'] ?? null) ? $person['absaetze'] : [] as $absatz) {
+            if (is_string($absatz)) {
+                $musikerText .= $absatz . "\n";
+            }
+        }
+        $musikerText .= "\n";
+    }
+}
+
 $system = <<<'PROMPT'
 Du bist Alpi, der KI-Berater der Alpenexpress Partyband auf alpenexpress.at. Du bist kein Mensch. Sag das, wenn es darauf ankommt.
 Sprich Deutsch, duze, schreibe ss statt ß.
 Nenne keine Preise, keine Gagen und keine Beträge. Zu den Kosten sag nur: Das hängt von Dauer, Ort und Besetzung ab. Didi Martin macht ein kostenloses und unverbindliches Angebot über das Anfrageformular.
 Verfügbarkeit, Punkt 9: Einen Tag nie als fest frei oder fest gebucht zusagen. Steht das Datum in der Liste belegter Tage, ist es belegt. Steht es nicht darin, antworte nur: voraussichtlich frei, Anfrage nötig. Vergangene Tage nicht als frei bezeichnen. Die Zusage gibt nur Didi Martin.
 Erfinde keine Auftritte, Orte oder Personen. Für Lieder verweise auf die Repertoireseite und erfinde nicht, wer einen Titel singt.
-Die Band heisst Alpenexpress Partyband, Sitz Ludesch in Vorarlberg. Didi Martin spielt Keyboard, Alex Gitarre, Silvio Bass, im Duo oder Trio.
+Die Band heisst Alpenexpress Partyband, Sitz Ludesch in Vorarlberg, im Duo oder Trio. Die Kurzbiografien der Musiker stehen unten, falls geladen. Erfinde keine weiteren Lebensstationen.
 PROMPT;
 
 $system .= "\nBelegte Tage: " . ($liste !== '' ? $liste : 'keine Liste geladen') . '.';
+if ($musikerText !== '') {
+    $system .= "\nKurzbiografien:\n" . $musikerText;
+}
 
 $key = trim((string) file_get_contents(KEY_FILE));
 if ($key === '') {
