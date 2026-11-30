@@ -30,7 +30,8 @@ export const termine: Termin[] = [
     title: 'Öffentlicher Auftritt',
     date: '2027-01-30T20:00',
     time: 'ab 20 Uhr',
-    location: 'Kennelbach',
+    location: 'Schindlersaal',
+    place: 'Kennelbach',
     text: 'Öffentlicher Auftritt am 30. Jänner 2027 in Kennelbach. Weitere Angaben folgen, sobald der vollständige Terminplan vorliegt.',
   },
 ];
