@@ -12,17 +12,17 @@ export type Meldung = {
 export const aktuelles: Meldung[] = [
   {
     date: '2026-11-30',
+    title: 'Alpenexpress-Post',
+    text: 'Hier findest du unsere nächsten Auftritte, Rückblicke und Neuigkeiten von der Alpenexpress Partyband. Schau gerne wieder vorbei.',
+    href: '/aktuelles/',
+    link: 'Zur Übersicht',
+  },
+  {
+    date: '2026-11-30',
     title: 'Auftritt bewerten',
     text: 'Warst du bei einem unserer Auftritte? Mit dem neuen Knopf «Auftritt bewerten» kannst du uns eine Rückmeldung schicken. Veröffentlicht wird sie nur, wenn du das möchtest und Didi Martin sie freigibt.',
     href: '/auftritt-bewerten/',
     link: 'Zum Formular',
-  },
-  {
-    date: '2026-11-29',
-    title: 'Die Alpenexpress-Post kommt',
-    text: 'Die Alpenexpress-Post ist der Newsletter der Band. Die Anmeldung folgt demnächst. Ein Anmeldeformular gibt es noch nicht.',
-    href: '/aktuelles/',
-    link: 'Zur Übersicht',
   },
 ];
 

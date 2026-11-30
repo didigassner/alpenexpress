@@ -1,52 +1,120 @@
 ---
 import { u } from '../lib/url';
-import { kommendeTermine } from '../data/termine';
+import { repertoire } from '../data/repertoire';
+import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
 
-const termine = kommendeTermine().slice(0, 4);
-const datum = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'long', year: 'numeric' });
+const split = (song: string) => {
+  const [title, artist] = song.split(' – ');
+  return { title, artist };
+};
+
+const songs = repertoire
+  .flatMap((gruppe) => gruppe.songs.map(split))
+  .sort((a, b) => a.title.localeCompare(b.title, 'de'));
 ---
 
 <div class="alpi">
   <button class="alpi__oeffnen" type="button" aria-expanded="false" aria-controls="alpi-fenster">
-    Alpi fragen
+    Alpi
   </button>
   <div id="alpi-fenster" class="alpi__fenster" role="dialog" aria-modal="true" aria-labelledby="alpi-titel" hidden>
     <div class="alpi__kopf">
       <div>
         <p id="alpi-titel">Alpi</p>
-        <p class="alpi__kennzeichnung">KI-Berater, kein Mensch</p>
+        <p class="alpi__kennzeichnung">Fragenhilfe mit festen Antworten</p>
       </div>
       <button class="alpi__schliessen" type="button">Schliessen</button>
     </div>
+
     <div class="alpi__inhalt" tabindex="-1">
-      <p>Hallo, ich bin Alpi. Ich bin ein KI-Berater der Alpenexpress Partyband und kein Mensch. Ich kann dir Auskunft geben und dich zur Anfrage schicken. Eine Zusage für einen Termin gibt nur Didi Martin.</p>
-      <h2>Nächste öffentliche Termine</h2>
-      {
-        termine.length === 0 ? (
-          <p>Zurzeit ist kein öffentlicher Termin eingetragen.</p>
-        ) : (
-          <ul>
-            {termine.map((termin) => (
+      <div class="alpi__ansicht" data-ansicht="themen">
+        <p class="alpi__gruss">{ALPI_GRUSS}</p>
+        <ul class="alpi__themen">
+          {
+            alpiThemen.map((thema) => (
               <li>
-                {datum.format(new Date(termin.date))}, {termin.time}: {termin.title}
-                {termin.place ? `, ${termin.place}` : ''}
+                <button class="alpi__thema" type="button" data-ziel={`thema-${thema.id}`}>
+                  {thema.titel}
+                </button>
               </li>
-            ))}
-          </ul>
-        )
-      }
-      <p>Zu einem anderen Tag: steht er nicht als belegt, ist er voraussichtlich frei, eine Anfrage ist nötig.</p>
-      <div class="alpi__knopfe">
-        <a class="btn" href={u('/repertoire/')}>Zum Repertoire</a>
-        <a class="btn" href={u('/kontakt/')}>Zur Anfrage</a>
-        <a class="btn btn--ghost" href={u('/verfuegbarkeit/')}>Freie Termine</a>
+            ))
+          }
+        </ul>
       </div>
-      <form class="alpi__form">
-        <label for="alpi-frage">Deine Frage</label>
-        <textarea id="alpi-frage" name="frage" rows="3" maxlength="500" required></textarea>
-        <button class="btn" type="submit">Frage senden</button>
-        <p class="alpi__antwort" role="status"></p>
-      </form>
+
+      {
+        alpiThemen.map((thema) => (
+          <div class="alpi__ansicht" data-ansicht={`thema-${thema.id}`} hidden>
+            <button class="alpi__zurueck" type="button" data-ziel="themen">
+              Zurück zu den Themen
+            </button>
+            <h2>{thema.titel}</h2>
+            {thema.hinweis && <p class="alpi__hinweis">{thema.hinweis}</p>}
+            {thema.hinweis && (
+              <p class="alpi__aktionen">
+                <a class="btn" href={u('/kontakt/')}>
+                  Didi kontaktieren
+                </a>
+              </p>
+            )}
+            <div class="alpi__fragen">
+              {thema.fragen.map((eintrag, index) => {
+                const frageId = `alpi-frage-${thema.id}-${index}`;
+                const antwortId = `alpi-antwort-${thema.id}-${index}`;
+                return (
+                  <div class="alpi__frageblock">
+                    <button
+                      class="alpi__frage"
+                      type="button"
+                      id={frageId}
+                      aria-expanded="false"
+                      aria-controls={antwortId}
+                    >
+                      {eintrag.frage}
+                    </button>
+                    <div class="alpi__antwort" id={antwortId} role="region" aria-labelledby={frageId} hidden>
+                      <p>{eintrag.antwort}</p>
+                      {eintrag.aktionen && eintrag.aktionen.length > 0 && (
+                        <p class="alpi__aktionen">
+                          {eintrag.aktionen.map((aktion) =>
+                            aktion.typ === 'songliste' ? (
+                              <button class="btn" type="button" data-ziel="songliste">
+                                {aktion.label}
+                              </button>
+                            ) : (
+                              <a class="btn" href={u(aktion.href)}>
+                                {aktion.label}
+                              </a>
+                            ),
+                          )}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))
+      }
+
+      <div class="alpi__ansicht" data-ansicht="songliste" hidden>
+        <button class="alpi__zurueck" type="button" data-ziel="thema-musik">
+          Zurück
+        </button>
+        <h2>Songliste</h2>
+        <p class="alpi__hinweis">Alphabetische Repertoireliste mit Interpret oder Fassung.</p>
+        <ul class="alpi__songs">
+          {
+            songs.map((song) => (
+              <li>
+                {song.title}
+                {song.artist && <span> – {song.artist}</span>}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
   </div>
 </div>
@@ -56,53 +124,80 @@ const datum = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'long', 
   const oeffnen = wurzel?.querySelector<HTMLButtonElement>('.alpi__oeffnen');
   const fenster = wurzel?.querySelector<HTMLElement>('.alpi__fenster');
   const schliessen = wurzel?.querySelector<HTMLButtonElement>('.alpi__schliessen');
-  const form = wurzel?.querySelector<HTMLFormElement>('.alpi__form');
-  const antwort = wurzel?.querySelector<HTMLElement>('.alpi__antwort');
-  const fokusZiel = wurzel?.querySelector<HTMLElement>('.alpi__inhalt');
+  const inhalt = wurzel?.querySelector<HTMLElement>('.alpi__inhalt');
+
+  const fokusierbar = 'button:not([hidden]):not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
+
+  const ansichtZeigen = (name: string) => {
+    wurzel?.querySelectorAll<HTMLElement>('.alpi__ansicht').forEach((ansicht) => {
+      ansicht.hidden = ansicht.dataset.ansicht !== name;
+    });
+    const sichtbar = wurzel?.querySelector<HTMLElement>(`.alpi__ansicht[data-ansicht="${name}"]`);
+    const ziel = sichtbar?.querySelector<HTMLElement>('h2, .alpi__gruss, button, a');
+    ziel?.focus();
+  };
 
   const zu = (offen: boolean) => {
     if (!oeffnen || !fenster) return;
     fenster.hidden = !offen;
     oeffnen.setAttribute('aria-expanded', offen ? 'true' : 'false');
-    if (offen) fokusZiel?.focus();
-    else oeffnen.focus();
+    oeffnen.setAttribute('aria-label', offen ? 'Alpi schliessen' : 'Alpi öffnen');
+    if (offen) {
+      ansichtZeigen('themen');
+      inhalt?.focus();
+    } else {
+      oeffnen.focus();
+    }
   };
 
+  oeffnen?.setAttribute('aria-label', 'Alpi öffnen');
   oeffnen?.addEventListener('click', () => zu(fenster?.hidden !== false));
   schliessen?.addEventListener('click', () => zu(false));
-  fenster?.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') zu(false);
+
+  wurzel?.addEventListener('click', (event) => {
+    const knopf = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-ziel]');
+    if (!knopf || !wurzel.contains(knopf)) return;
+    const ziel = knopf.dataset.ziel;
+    if (ziel) ansichtZeigen(ziel);
   });
 
-  form?.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (!antwort || !form) return;
-    const frage = new FormData(form).get('frage');
-    if (typeof frage !== 'string' || frage.trim() === '') return;
-    antwort.textContent = 'Alpi schreibt …';
-    try {
-      const res = await fetch('/alpi.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ frage: frage.trim() }),
-      });
-      const data = await res.json();
-      antwort.textContent = typeof data.antwort === 'string' ? data.antwort : 'Das hat gerade nicht geklappt. Bitte nutze die Anfrage.';
-    } catch {
-      antwort.textContent = 'Das hat gerade nicht geklappt. Bitte nutze die Anfrage.';
+  wurzel?.addEventListener('click', (event) => {
+    const frage = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('.alpi__frage');
+    if (!frage || !wurzel.contains(frage)) return;
+    const antwort = frage.getAttribute('aria-controls')
+      ? document.getElementById(frage.getAttribute('aria-controls') ?? '')
+      : null;
+    if (!antwort) return;
+    const offen = frage.getAttribute('aria-expanded') === 'true';
+    frage.setAttribute('aria-expanded', offen ? 'false' : 'true');
+    antwort.hidden = offen;
+  });
+
+  fenster?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      zu(false);
+      return;
+    }
+    if (event.key !== 'Tab' || !fenster || fenster.hidden) return;
+    const elemente = [fenster.querySelector<HTMLElement>('.alpi__schliessen'), ...Array.from(fenster.querySelectorAll<HTMLElement>(fokusierbar))].filter(
+      (el, index, liste): el is HTMLElement => !!el && el.offsetParent !== null && liste.indexOf(el) === index,
+    );
+    if (elemente.length === 0) return;
+    const erstes = elemente[0];
+    const letztes = elemente[elemente.length - 1];
+    const aktiv = document.activeElement;
+    if (event.shiftKey && aktiv === erstes) {
+      event.preventDefault();
+      letztes.focus();
+    } else if (!event.shiftKey && aktiv === letztes) {
+      event.preventDefault();
+      erstes.focus();
     }
   });
 </script>
 
 <style>
-  .alpi__oeffnen,
-  .alpi__schliessen,
-  .alpi__form .btn,
-  .alpi__knopfe .btn {
-    min-height: 52px;
-    font-size: 1.05rem;
-  }
-
   .alpi {
     position: fixed;
     right: 16px;
@@ -110,12 +205,43 @@ const datum = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'long', 
     z-index: 30;
   }
 
+  .alpi__oeffnen,
+  .alpi__schliessen,
+  .alpi__thema,
+  .alpi__frage,
+  .alpi__zurueck,
+  .alpi__aktionen .btn {
+    min-height: 52px;
+    font-size: 1.1rem;
+  }
+
+  .alpi__oeffnen {
+    width: 72px;
+    height: 72px;
+    min-height: 72px;
+    padding: 0;
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    font-family: var(--display);
+    font-size: 1.7rem;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+
+  .alpi__oeffnen:hover,
+  .alpi__oeffnen:focus-visible {
+    background: var(--accent);
+  }
+
   .alpi__fenster {
     position: fixed;
     right: 16px;
-    bottom: 80px;
-    width: min(420px, calc(100vw - 32px));
-    max-height: min(70vh, 640px);
+    bottom: 100px;
+    width: min(440px, calc(100vw - 32px));
+    max-height: min(75vh, 680px);
     overflow: auto;
     background: #fff;
     color: var(--text);
@@ -130,6 +256,7 @@ const datum = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'long', 
     justify-content: space-between;
     gap: 12px;
     align-items: flex-start;
+    margin-bottom: 12px;
   }
 
   .alpi__kopf p {
@@ -140,38 +267,140 @@ const datum = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'long', 
   }
 
   .alpi__kennzeichnung {
+    margin-top: 0.25em !important;
     font-family: var(--font) !important;
-    font-size: 0.95rem !important;
+    font-size: 1rem !important;
     font-weight: 700;
     color: var(--accent);
   }
 
-  .alpi__inhalt h2 {
-    font-size: 1.4rem;
-    margin: 0.8em 0 0.3em;
-  }
-
-  .alpi__knopfe {
-    display: grid;
-    gap: 8px;
-    margin: 12px 0;
-  }
-
-  .alpi__form {
-    display: grid;
-    gap: 8px;
-  }
-
-  textarea {
-    width: 100%;
+  .alpi__schliessen,
+  .alpi__zurueck,
+  .alpi__thema,
+  .alpi__frage {
     font: inherit;
-    padding: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 12px;
+  }
+
+  .alpi__schliessen {
+    flex: none;
+    padding: 0.4em 0.9em;
+    border: 2px solid var(--ink);
+    background: #fff;
+    color: var(--text);
+  }
+
+  .alpi__schliessen:hover,
+  .alpi__zurueck:hover {
+    background: var(--paper);
+  }
+
+  .alpi__inhalt:focus {
+    outline: none;
+  }
+
+  .alpi__gruss,
+  .alpi__hinweis {
+    font-size: 1.1rem;
+    margin: 0 0 12px;
+  }
+
+  .alpi__themen {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .alpi__thema,
+  .alpi__frage {
+    width: 100%;
+    text-align: left;
+    padding: 0.7em 1em;
+  }
+
+  .alpi__thema {
+    border: 2px solid var(--ink);
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .alpi__thema:hover,
+  .alpi__thema:focus-visible {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .alpi__zurueck {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 0.4em 0.9em;
+    border: 2px solid var(--ink);
+    background: #fff;
+    color: var(--text);
+  }
+
+  .alpi__inhalt h2 {
+    font-size: 1.8rem;
+    margin: 0 0 0.5em;
+  }
+
+  .alpi__fragen {
+    display: grid;
+    gap: 8px;
+  }
+
+  .alpi__frage {
     border: 2px solid var(--line);
-    border-radius: 10px;
+    background: var(--paper);
+    color: var(--text);
+  }
+
+  .alpi__frage:hover,
+  .alpi__frage:focus-visible,
+  .alpi__frage[aria-expanded='true'] {
+    border-color: var(--ink);
+    background: #fff;
   }
 
   .alpi__antwort {
-    min-height: 1.4em;
-    font-weight: 650;
+    margin: 0;
+    padding: 12px 4px 8px;
+    font-size: 1.08rem;
+  }
+
+  .alpi__antwort p {
+    margin: 0 0 0.7em;
+  }
+
+  .alpi__aktionen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 12px;
+  }
+
+  .alpi__aktionen .btn {
+    text-decoration: none;
+  }
+
+  .alpi__songs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 1.05rem;
+  }
+
+  .alpi__songs li {
+    padding: 0.35em 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .alpi__songs span {
+    color: var(--muted);
   }
 </style>
