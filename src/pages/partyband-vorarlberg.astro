@@ -1,0 +1,97 @@
+---
+import { u } from '../lib/url';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import trioHemd from '../assets/img/alpenexpress-trio-hemd.webp';
+---
+
+<Base
+  title="Partyband Vorarlberg – Live-Musik im Duo & Trio"
+  description="Partyband aus Vorarlberg für Hochzeit, Firmenfeier und Fest. Live-Musik im Duo oder Trio aus Ludesch, mit eigener Ton- und Lichtanlage."
+>
+  <PageHero
+    eyebrow="Vorarlberg"
+    title="Partyband aus Vorarlberg"
+    lead="Live-Musik im Duo oder Trio für Hochzeiten, Firmenfeiern und Feste. Zu Hause sind wir in Ludesch."
+  >
+    <div class="btn-row hero-links">
+      <a class="btn" href={u('/kontakt/')}>Unverbindlich anfragen <Icon name="arrow" /></a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap grid grid--2 align-start">
+      <div>
+        <h2>Wir sind die Alpenexpress Partyband</h2>
+        <p>
+          Musik für jede Generation! Wir sind die Alpenexpress Partyband aus Vorarlberg und spielen als Duo oder Trio Tanzmusik, Oldies und Partyhits für Hochzeiten, Firmenfeiern und Feste. Vielfältiges Repertoire. Bekannt für TOP Stimmung und immer wieder gerne gebucht, mit eigener Ton- und Lichtanlage und angenehmer Lautstärke.
+        </p>
+        <p>
+          Im Duo spielt Didi Martin am Keyboard entweder mit Alex an der Gitarre oder mit Silvio am Bass. Im Trio spielen alle drei. Welche Besetzung zu eurem Fest passt, besprecht ihr mit Didi Martin. Mehr dazu auf der Seite <a href={u('/duo/')}>Duo und Trio</a>.
+        </p>
+        <p>
+          Die Lautstärke bleibt angenehm, beim Essen dezent und später mit Stimmung. Die eigene Ton- und Lichtanlage bringen wir mit.
+        </p>
+      </div>
+      <figure>
+        <Image
+          src={trioHemd}
+          alt="Die Alpenexpress Partyband als Trio im Hemd: Didi Martin am Keyboard, mit Silvio am Bass und Alex an der Gitarre"
+          class="photo"
+          widths={[480, 800, 1200]}
+          sizes="(max-width: 760px) 100vw, 560px"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <h2>Feste in Vorarlberg</h2>
+      <p class="schmal">
+        Für die Hochzeit gibt es auf der <a href={u('/hochzeit/')}>Hochzeitsseite</a> den Ablauf von der Kirche bis zum Abend. Firmenfeiern, Vereinsfeste, Geburtstage und Tanzabende spielen wir genauso. Après-Ski war unter anderem in Golm, bei Silvretta Nova und in Laterns.
+      </p>
+      <p class="schmal">
+        Gespielt haben wir in Vorarlberg unter anderem in Lorüns, Nüziders, Feldkirch, Meiningen, Alberschwende, Schlins, Sonntag im Grossen Walsertal, Wolfurt und Zürs. Ein öffentlicher Auftritt steht in Kennelbach.
+      </p>
+      <ul class="orte">
+        <li><a href={u('/rueckblick/130-jahre-feuerwehr-loruens/')}>Rückblick: Feuerwehrfest in Lorüns</a></li>
+        <li><a href={u('/rueckblick/martinifeier-pvoe-nueziders/')}>Rückblick: Martinifeier in Nüziders</a></li>
+        <li><a href={u('/rueckblick/')}>Alle Rückblicke</a></li>
+      </ul>
+      <p class="schmal">
+        Lieder stehen im <a href={u('/repertoire/')}>Repertoire</a>, zum Reinhören geht es zu den <a href={u('/mediathek/')}>Hörproben und Videos</a>. In der Ostschweiz und der übrigen Schweiz spielt dieselbe Band: <a href={u('/ostschweiz/')}>Partyband Ostschweiz</a>.
+      </p>
+      <a class="btn" href={u('/kontakt/')}>Partyband für Vorarlberg anfragen <Icon name="arrow" /></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .align-start {
+    align-items: start;
+  }
+
+  .hero-links {
+    margin-top: 22px;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  .schmal {
+    max-width: 68ch;
+  }
+
+  .orte {
+    margin: 0 0 1.2em;
+    padding-left: 1.2em;
+  }
+
+  .orte li + li {
+    margin-top: 0.35em;
+  }
+</style>
