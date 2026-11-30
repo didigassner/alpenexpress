@@ -27,6 +27,9 @@ ErrorDocument 404 /404.html
   # Formular-Whitelist für anfrage.php, wird nur serverseitig gelesen
   RewriteRule ^anfragen\.json$ - [F,L]
 
+  # Üblicher Name /sitemap.xml -> die beim Build erzeugte Index-Datei
+  RewriteRule ^sitemap\.xml$ https://www.alpenexpress.at/sitemap-index.xml [R=301,L]
+
   # Alte Seiten -> neue Seiten
   RewriteRule ^start/?$ https://www.alpenexpress.at/ [R=301,L]
   RewriteRule ^kontakt/danke/?$ https://www.alpenexpress.at/anfrage/kontakt/danke/ [R=301,L]
