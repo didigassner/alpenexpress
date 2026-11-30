@@ -166,7 +166,7 @@ export const anfragen = defineAnfragen({
         name: 'veroeffentlichen',
         typ: 'einwilligung',
         pflicht: false,
-        label: 'Meine Rückmeldung darf ohne Namen und Kontaktdaten auf alpenexpress.at veröffentlicht werden',
+        label: 'Meine Rückmeldung darf ohne Namen und Kontaktdaten auf alpenexpress.at veröffentlicht werden.',
       },
     ],
   },

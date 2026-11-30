@@ -323,3 +323,22 @@ p {
 .skip-link:focus {
   top: 12px;
 }
+
+/* Safari auf iPhone und iPad: Datumsfelder stehen sonst zentriert, sind anders hoch
+   als die übrigen Felder und können breiter als ihre Spalte werden. */
+@supports (-webkit-touch-callout: none) {
+  input[type='date'] {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    text-align: left;
+    line-height: 1.3;
+  }
+
+  input[type='date']::-webkit-date-and-time-value {
+    margin: 0;
+    text-align: left;
+  }
+}

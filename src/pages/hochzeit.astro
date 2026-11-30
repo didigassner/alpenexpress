@@ -9,7 +9,7 @@ import didie from '../assets/img/didie-martin.jpg';
 import duoBass from '../assets/img/alpenexpress-duo-bass.webp';
 import trioHemd from '../assets/img/alpenexpress-trio-hemd.webp';
 
-const anfrage = u('/kontakt/?anlass=Hochzeit');
+const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
 ---
 
 <Base
@@ -251,6 +251,14 @@ const anfrage = u('/kontakt/?anlass=Hochzeit');
   .steps {
     display: grid;
     gap: 12px;
+  }
+
+  .steps + p {
+    margin-top: 16px;
+  }
+
+  .checklist + h3 {
+    margin-top: 1.4em;
   }
 
   .steps h3 {
