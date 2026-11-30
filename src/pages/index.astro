@@ -176,6 +176,9 @@ const neuesteMeldungen = aktuellesNeueste(2);
         {
           neuesteMeldungen.map((meldung) => (
             <article class="card">
+              {meldung.image && (
+                <Image src={meldung.image} alt={meldung.imageAlt ?? ''} class="meldung-bild" widths={[480, 800]} sizes="(max-width: 760px) 100vw, 520px" />
+              )}
               <time datetime={meldung.date}>{meldungDatum.format(new Date(`${meldung.date}T12:00:00`))}</time>
               <h3>{meldung.title}</h3>
               <p>{meldung.text}</p>
