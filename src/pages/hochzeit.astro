@@ -6,33 +6,96 @@ import PageHero from '../components/PageHero.astro';
 import AudioList from '../components/AudioList.astro';
 import Icon from '../components/Icon.astro';
 import didie from '../assets/img/didie-martin.jpg';
-import { repertoire } from '../data/repertoire';
+import duoBass from '../assets/img/alpenexpress-duo-bass.webp';
+import trioHemd from '../assets/img/alpenexpress-trio-hemd.webp';
 
-const weddingSongs = repertoire.find((r) => r.genre === 'Hochzeit')?.songs ?? [];
+const anfrage = u('/kontakt/?anlass=Hochzeit');
 ---
 
 <Base
   title="Hochzeitsband & Hochzeitsmusik in Vorarlberg und der Schweiz"
   description="Live-Musik für eure Hochzeit: kirchliche Trauung, Empfang, Essen, Hochzeitstanz und Abendprogramm. Kirche und Empfang sind nicht automatisch in den sechs Stunden enthalten."
 >
-  <PageHero eyebrow="Die Hochzeitsband" title="Live-Musik für euren grossen Tag" lead="Von der kirchlichen Trauung über den Hochzeitstanz bis zum Abendprogramm." />
+  <PageHero eyebrow="Die Hochzeitsband" title="Live-Musik für euren grossen Tag" lead="Von der kirchlichen Trauung über den Hochzeitstanz bis zum Abendprogramm.">
+    <p class="hero-proof">Über hundert zufriedene Paare haben ihre Hochzeit schon mit uns gefeiert.</p>
+    <div class="btn-row hero-links">
+      <a class="btn" href={anfrage}>Jetzt unverbindlich anfragen <Icon name="arrow" /></a>
+    </div>
+    <p class="hero-hinweis">Hochzeitstermine sind begrenzt, fragt am besten früh an.</p>
+  </PageHero>
+
+  <section class="section" aria-labelledby="besetzung-titel">
+    <div class="wrap">
+      <span class="eyebrow">Im Duo oder Trio</span>
+      <h2 id="besetzung-titel">Im Duo oder Trio – zu zweit oder zu dritt</h2>
+      <p class="schmal">Im Duo spielt Didi Martin mit Alex an der Gitarre oder mit Silvio am Bass, im Trio spielen alle drei.</p>
+      <div class="grid grid--2 align-start">
+        <figure>
+          <Image
+            src={duoBass}
+            alt="Die Alpenexpress Partyband im Duo: Didi Martin am Keyboard, mit Silvio am Bass"
+            class="photo"
+            widths={[480, 800, 1200]}
+            sizes="(max-width: 760px) 100vw, 560px"
+            loading="eager"
+          />
+        </figure>
+        <figure>
+          <Image
+            src={trioHemd}
+            alt="Die Alpenexpress Partyband als Trio im Hemd: Didi Martin am Keyboard, mit Silvio am Bass und Alex an der Gitarre"
+            class="photo"
+            widths={[480, 800, 1200]}
+            sizes="(max-width: 760px) 100vw, 560px"
+            loading="eager"
+          />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="warum-titel">
+    <div class="wrap">
+      <h2 id="warum-titel">Warum wir</h2>
+      <ul class="checklist">
+        <li>Musik für jede Generation, von der Oma bis zu den Trauzeugen.</li>
+        <li>Eigene Ton- und Lichtanlage.</li>
+        <li>Angenehme Lautstärke.</li>
+        <li>Vielfältiges Repertoire.</li>
+        <li>Bekannt für TOP Stimmung.</li>
+        <li>Im Duo oder Trio.</li>
+      </ul>
+    </div>
+  </section>
 
   <section class="section">
     <div class="wrap grid grid--2 align-start">
       <div>
         <h2>Wir spielen gerne für euch</h2>
         <div class="steps">
-          <div class="card"><h3>Kirche</h3><p>Gesang und Instrumentalbegleitung zur kirchlichen Trauung. Die Kirche vereinbaren wir separat. Sie ist nicht automatisch in den sechs Stunden enthalten.</p></div>
-          <div class="card"><h3>Empfang</h3><p>Sektempfang oder Apéro, ebenfalls separat vereinbar und nicht automatisch in den sechs Stunden enthalten.</p></div>
-          <div class="card"><h3>Essen</h3><p>Dezente Musik beim Essen.</p></div>
-          <div class="card"><h3>Hochzeitstanz und Abend</h3><p>Hochzeitstanz und Abendprogramm, im Duo oder Trio.</p></div>
+          <div class="card">
+            <h3>Kirche</h3>
+            <p>Kirchliche Trauung mit Gesang und Instrumentalbegleitung. Die Kirche vereinbaren wir separat. Sie ist nicht automatisch in den sechs Stunden enthalten. Weltliche Titel in der Kirche stimmen wir mit der Pfarrei ab.</p>
+          </div>
+          <div class="card">
+            <h3>Empfang</h3>
+            <p>Sektempfang oder Apéro, ebenfalls separat vereinbar und nicht automatisch in den sechs Stunden enthalten.</p>
+          </div>
+          <div class="card">
+            <h3>Essen</h3>
+            <p>Dezente Musik beim Essen.</p>
+          </div>
+          <div class="card">
+            <h3>Hochzeitstanz und Abend</h3>
+            <p>Hochzeitstanz und Abendprogramm, im Duo oder Trio.</p>
+          </div>
         </div>
         <p>Zur standesamtlichen Trauung spielen wir auf Wunsch.</p>
       </div>
       <div>
         <h2>Bis zu sechs Stunden, Beginn und Ende flexibel</h2>
         <p>
-          Feiert euer Fest mit der Alpenexpress Partyband – im Duo mit Alex oder mit Silvio oder im Trio mit allen drei. Wir spielen bis zu sechs Stunden, nahezu durchgehend, mit wenigen kurzen Pausen. Beginn und Ende sind flexibel, zum Beispiel von 19 bis 1 Uhr, von 19.30 bis 1.30 Uhr oder von 20 bis 2 Uhr.
+          Feiert euer Fest mit der Alpenexpress Partyband. Wir spielen bis zu sechs Stunden, nahezu durchgehend, mit wenigen kurzen Pausen. Beginn und Ende sind flexibel, zum Beispiel von 19 bis 1 Uhr, von 19.30 bis 1.30 Uhr oder von 20 bis 2 Uhr.
         </p>
         <ul class="checklist">
           <li>Dezente Musik beim Essen gehört zum Abend im Rahmen der Spielzeit.</li>
@@ -43,7 +106,7 @@ const weddingSongs = repertoire.find((r) => r.genre === 'Hochzeit')?.songs ?? []
         </ul>
         <h3>Brautverziehen</h3>
         <p>
-          Das Brautverziehen ist eine Zusatzleistung und wird gesondert vereinbart. Dafür bringen wir eine separate Tonanlage mit. Die Musiker teilen sich flexibel auf, sodass die Unterhaltung im Saal weiterläuft.
+          Das Brautverziehen ist eine Zusatzleistung und wird gesondert vereinbart. Als Richtwert dauert es rund eine Stunde. Dafür bringen wir eine zweite Tonanlage in einem separaten Raum mit. Die Musiker teilen sich auf, und beide Räume werden weiter unterhalten. Die Details stimmt ihr mit Didi Martin ab.
         </p>
         <p>
           Lasst euch nicht überraschen, sondern überzeugt euch selbst bei einem unserer Live-Auftritte – wir laden euch gerne ein!
@@ -52,7 +115,42 @@ const weddingSongs = repertoire.find((r) => r.genre === 'Hochzeit')?.songs ?? []
     </div>
   </section>
 
-  <section class="section section--white">
+  <section class="section section--white" aria-labelledby="akustik-titel">
+    <div class="wrap schmal">
+      <h2 id="akustik-titel">Alpenexpress Akustik für Sektempfang und Apéro</h2>
+      <p>Für den Sektempfang oder das Apéro gibt es das Akustik-Trio separat dazu, bis zu 60 Minuten. Didi Martin singt, Alex spielt Gitarre und singt, Silvio spielt Cajón und singt.</p>
+      <p>Eine abwechslungsreiche Mischung aus Austropop, Rock- und Popklassikern, Oldies, Country und gefühlvollen Balladen, in akustischen Arrangements mit drei Stimmen, Gitarre und Cajón.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="ablauf-titel">
+    <div class="wrap">
+      <span class="eyebrow">Beispiel</span>
+      <h2 id="ablauf-titel">Beispiel-Ablauf für euren Hochzeitstag</h2>
+      <p class="schmal">Das ist ein Beispiel, kein fester Plan. Beginn und Ende sind flexibel.</p>
+      <p class="schmal">Kirche und Sektempfang vereinbaren wir separat. Sie sind nicht automatisch in den sechs Stunden enthalten.</p>
+      <ol class="ablauf">
+        <li class="card"><h3>17 Uhr</h3><p>Kirche</p></li>
+        <li class="card"><h3>18 Uhr</h3><p>Sektempfang</p></li>
+        <li class="card"><h3>19 Uhr</h3><p>Essen mit dezenter Musik</p></li>
+        <li class="card"><h3>ca. 21 Uhr</h3><p>Hochzeitstanz und Abendprogramm, danach Party bis Mitternacht</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="mitdenken-titel">
+    <div class="wrap schmal">
+      <h2 id="mitdenken-titel">Wir denken mit</h2>
+      <p>Beim Essen bleibt die Musik dezent, später steigern wir die Stimmung.</p>
+      <p>Wir denken an den Brauttanz oder einen einstudierten Showtanz, an Spiele und Überraschungen, an die Hochzeitstorte, an Ansprachen und das Mikrofon, an Ambiente-Licht und Deko.</p>
+      <p>Mit der Alpenexpress Partyband erlebt ihr keine bösen Überraschungen, sondern professionelle Musik vom ersten bis zum letzten Ton. Denn Überraschungen sollten von euren Gästen kommen: Spiele, Reden oder kleine Einlagen planen wir gerne mit ein.</p>
+      <p>Tipp: Spiele und Einlagen stimmt ihr vorab mit den Trauzeugen und mit Didi Martin ab, damit nichts doppelt kommt und genug Zeit zum Tanzen bleibt.</p>
+      <p>Tipp: Dankesworte an die Gäste, wir schaffen dafür gern einen ruhigen Moment.</p>
+      <p>Gibt es besondere Menschen, denen ihr an diesem Tag mit einem persönlichen Lied eine Freude machen möchtet?</p>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap grid grid--2 align-start">
       <div>
         <span class="eyebrow">Reinhören</span>
@@ -63,10 +161,24 @@ const weddingSongs = repertoire.find((r) => r.genre === 'Hochzeit')?.songs ?? []
             { title: 'So soll es bleiben', artist: 'Ich + Ich', file: 'so-soll-es-bleiben.mp3' },
           ]}
         />
-        <p class="small">Weitere Lieder aus dem Hochzeitsrepertoire:</p>
-        <ul class="tags">
-          {weddingSongs.map((s) => <li>{s}</li>)}
-        </ul>
+        <div class="highlights">
+          <div class="card">
+            <h3>Für die Kirche</h3>
+            <ul>
+              <li>Hallelujah – Leonard Cohen, gesungen von Didi Martin</li>
+              <li>You Raise Me Up – Secret Garden / Josh Groban, gesungen von Didi Martin</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Für die Hochzeit</h3>
+            <ul>
+              <li>Perfect – Ed Sheeran, gesungen von Didi Martin</li>
+              <li>A Thousand Years – Christina Perri, gesungen von Alex</li>
+            </ul>
+          </div>
+        </div>
+        <p class="einige">… um nur einige zu nennen.</p>
+        <p>Dazu viele weitere Kirchen- und Hochzeitslieder, von gefühlvollen Balladen wie The Rose oder Und wenn ein Lied über Klassiker von Elvis, Bryan Adams und Eric Clapton bis zu deutschsprachigen Liebesliedern von Silbermond, Peter Maffay oder Christina Stürmer. Gesungen von Didi Martin und Alex. Sagt uns einfach eure Wunschlieder.</p>
       </div>
       <div>
         <Image src={didie} alt="Didi Martin von der Alpenexpress Partyband" class="photo" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 560px" />
@@ -75,7 +187,7 @@ const weddingSongs = repertoire.find((r) => r.genre === 'Hochzeit')?.songs ?? []
           <footer>Juliane, nach ihrer Hochzeit</footer>
         </blockquote>
         <p>Wir freuen uns auf eure Anfrage – und darauf, euer Fest zu einem unvergesslichen Erlebnis zu machen.<br /><strong>Euer Didie</strong></p>
-        <a class="btn" href={u('/kontakt/?anlass=Hochzeit')}>Hochzeit anfragen <Icon name="arrow" /></a>
+        <a class="btn" href={anfrage}>Hochzeit anfragen <Icon name="arrow" /></a>
       </div>
     </div>
   </section>
@@ -86,26 +198,83 @@ const weddingSongs = repertoire.find((r) => r.genre === 'Hochzeit')?.songs ?? []
     align-items: start;
   }
 
-  .steps {
+  .hero-proof {
+    margin: 1.35rem 0 0;
+    max-width: 36em;
+    color: #f2efe8;
+    font-size: clamp(1.15rem, 1.05rem + 0.35vw, 1.35rem);
+    font-weight: 650;
+    line-height: 1.45;
+  }
+
+  .hero-links {
+    margin-top: 22px;
+  }
+
+  .hero-hinweis {
+    margin: 14px 0 0;
+    color: #e4dfd6;
+  }
+
+  .schmal {
+    max-width: 68ch;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  .ablauf {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
     display: grid;
     gap: 12px;
   }
 
-  .steps .card {
+  .ablauf .card,
+  .steps .card,
+  .highlights .card {
     border-left: 4px solid var(--accent);
+  }
+
+  .ablauf h3,
+  .highlights h3 {
+    margin-bottom: 0.2em;
+  }
+
+  .ablauf p,
+  .steps p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .steps {
+    display: grid;
+    gap: 12px;
   }
 
   .steps h3 {
     margin-bottom: 0.2em;
   }
 
-  .steps p {
-    margin: 0;
-    color: var(--muted);
+  .highlights {
+    display: grid;
+    gap: 12px;
+    margin-top: 8px;
   }
 
-  .small {
-    margin-top: 24px;
+  .highlights ul {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+
+  .highlights li + li {
+    margin-top: 0.35em;
+  }
+
+  .einige {
+    margin-top: 16px;
     color: var(--muted);
   }
 
