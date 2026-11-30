@@ -1,0 +1,177 @@
+---
+import { u } from '../lib/url';
+import { kommendeTermine } from '../data/termine';
+
+const termine = kommendeTermine().slice(0, 4);
+const datum = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<div class="alpi">
+  <button class="alpi__oeffnen" type="button" aria-expanded="false" aria-controls="alpi-fenster">
+    Alpi fragen
+  </button>
+  <div id="alpi-fenster" class="alpi__fenster" role="dialog" aria-modal="true" aria-labelledby="alpi-titel" hidden>
+    <div class="alpi__kopf">
+      <div>
+        <p id="alpi-titel">Alpi</p>
+        <p class="alpi__kennzeichnung">KI-Berater, kein Mensch</p>
+      </div>
+      <button class="alpi__schliessen" type="button">Schliessen</button>
+    </div>
+    <div class="alpi__inhalt" tabindex="-1">
+      <p>Hallo, ich bin Alpi. Ich bin ein KI-Berater der Alpenexpress Partyband und kein Mensch. Ich kann dir Auskunft geben und dich zur Anfrage schicken. Eine Zusage für einen Termin gibt nur Didi Martin.</p>
+      <h2>Nächste öffentliche Termine</h2>
+      {
+        termine.length === 0 ? (
+          <p>Zurzeit ist kein öffentlicher Termin eingetragen.</p>
+        ) : (
+          <ul>
+            {termine.map((termin) => (
+              <li>
+                {datum.format(new Date(termin.date))}, {termin.time}: {termin.title}
+                {termin.place ? `, ${termin.place}` : ''}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <p>Zu einem anderen Tag: steht er nicht als belegt, ist er voraussichtlich frei, eine Anfrage ist nötig.</p>
+      <div class="alpi__knopfe">
+        <a class="btn" href={u('/repertoire/')}>Zum Repertoire</a>
+        <a class="btn" href={u('/kontakt/')}>Zur Anfrage</a>
+        <a class="btn btn--ghost" href={u('/verfuegbarkeit/')}>Freie Termine</a>
+      </div>
+      <form class="alpi__form">
+        <label for="alpi-frage">Deine Frage</label>
+        <textarea id="alpi-frage" name="frage" rows="3" maxlength="500" required></textarea>
+        <button class="btn" type="submit">Frage senden</button>
+        <p class="alpi__antwort" role="status"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  const wurzel = document.querySelector('.alpi');
+  const oeffnen = wurzel?.querySelector<HTMLButtonElement>('.alpi__oeffnen');
+  const fenster = wurzel?.querySelector<HTMLElement>('.alpi__fenster');
+  const schliessen = wurzel?.querySelector<HTMLButtonElement>('.alpi__schliessen');
+  const form = wurzel?.querySelector<HTMLFormElement>('.alpi__form');
+  const antwort = wurzel?.querySelector<HTMLElement>('.alpi__antwort');
+  const fokusZiel = wurzel?.querySelector<HTMLElement>('.alpi__inhalt');
+
+  const zu = (offen: boolean) => {
+    if (!oeffnen || !fenster) return;
+    fenster.hidden = !offen;
+    oeffnen.setAttribute('aria-expanded', offen ? 'true' : 'false');
+    if (offen) fokusZiel?.focus();
+    else oeffnen.focus();
+  };
+
+  oeffnen?.addEventListener('click', () => zu(fenster?.hidden !== false));
+  schliessen?.addEventListener('click', () => zu(false));
+  fenster?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') zu(false);
+  });
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!antwort || !form) return;
+    const frage = new FormData(form).get('frage');
+    if (typeof frage !== 'string' || frage.trim() === '') return;
+    antwort.textContent = 'Alpi schreibt …';
+    try {
+      const res = await fetch('/alpi.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ frage: frage.trim() }),
+      });
+      const data = await res.json();
+      antwort.textContent = typeof data.antwort === 'string' ? data.antwort : 'Das hat gerade nicht geklappt. Bitte nutze die Anfrage.';
+    } catch {
+      antwort.textContent = 'Das hat gerade nicht geklappt. Bitte nutze die Anfrage.';
+    }
+  });
+</script>
+
+<style>
+  .alpi__oeffnen,
+  .alpi__schliessen,
+  .alpi__form .btn,
+  .alpi__knopfe .btn {
+    min-height: 52px;
+    font-size: 1.05rem;
+  }
+
+  .alpi {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 30;
+  }
+
+  .alpi__fenster {
+    position: fixed;
+    right: 16px;
+    bottom: 80px;
+    width: min(420px, calc(100vw - 32px));
+    max-height: min(70vh, 640px);
+    overflow: auto;
+    background: #fff;
+    color: var(--text);
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 16px;
+  }
+
+  .alpi__kopf {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .alpi__kopf p {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  .alpi__kennzeichnung {
+    font-family: var(--font) !important;
+    font-size: 0.95rem !important;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .alpi__inhalt h2 {
+    font-size: 1.4rem;
+    margin: 0.8em 0 0.3em;
+  }
+
+  .alpi__knopfe {
+    display: grid;
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .alpi__form {
+    display: grid;
+    gap: 8px;
+  }
+
+  textarea {
+    width: 100%;
+    font: inherit;
+    padding: 10px;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+  }
+
+  .alpi__antwort {
+    min-height: 1.4em;
+    font-weight: 650;
+  }
+</style>
