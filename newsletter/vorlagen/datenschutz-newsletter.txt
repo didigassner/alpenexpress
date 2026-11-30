@@ -1,0 +1,24 @@
+Ergänzung für die Datenschutzerklärung zum Newsletter Alpenexpress-Post.
+NICHT auf der Datenschutzseite veröffentlichen. Vor der Freischaltung prüfen.
+
+Zweck
+Die Alpenexpress-Post ist der Newsletter der Alpenexpress Partyband. Wir verarbeiten die E-Mail-Adresse, um den Newsletter zu versenden und die Anmeldung zu verwalten.
+
+Anmeldung
+Die Anmeldung wird erst wirksam, wenn du sie über den Link in der Bestätigungsmail bestätigst (Double-Opt-in). Den Nachweis dieser Bestätigung bewahren wir für die Dauer des Abonnements auf.
+[PRÜFEN VOR FREISCHALTUNG: genauer Wortlaut und Rechtsgrundlage]
+
+Anbieter
+Der Versand soll über Brevo laufen, Anbieter Sendinblue GmbH.
+[PRÜFEN VOR FREISCHALTUNG: aktueller Firmenname, Adresse und Auftragsverarbeitung. Domain-Verifizierung steht noch aus. Noch nicht anbinden.]
+
+Speicherdauer
+Die E-Mail-Adresse speichern wir bis zur Abmeldung.
+[PRÜFEN VOR FREISCHALTUNG: ob Brevo danach noch Nachweise behält.]
+
+Abmeldung
+Jede Ausgabe enthält einen Abmeldelink. Die Bestätigungsseite ist /alpenexpress-post/abgemeldet/.
+[ABMELDELINK-PLATZHALTER je Ausgabe]
+
+Widerruf
+Du kannst die Einwilligung jederzeit widerrufen, zum Beispiel über den Abmeldelink. Die Rechtmässigkeit der Verarbeitung bis zum Widerruf bleibt unberührt.
