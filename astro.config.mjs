@@ -22,5 +22,5 @@ export default defineConfig({
   base: isPreview ? '/dev' : undefined,
   trailingSlash: 'always',
   build: { format: 'directory' },
-  integrations: isPreview ? [previewHtaccess] : [sitemap({ filter: (page) => !page.includes('/danke/') && !page.includes('/fehler/') })],
+  integrations: isPreview ? [previewHtaccess] : [sitemap({ filter: (page) => !page.includes('/danke/') && !page.includes('/fehler/') && !page.includes('/alpenexpress-post/') })],
 });

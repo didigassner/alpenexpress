@@ -1,0 +1,61 @@
+---
+import { u } from '../../lib/url';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+---
+
+<Base
+  title="Alpenexpress-Post"
+  description="Anmeldung zur Alpenexpress-Post. Die Anmeldung ist noch nicht freigeschaltet."
+  noindex
+>
+  <PageHero
+    eyebrow="Newsletter"
+    title="Alpenexpress-Post"
+    lead="Die Alpenexpress-Post ist der Newsletter der Alpenexpress Partyband. Die Anmeldung ist bald möglich. Es werden noch keine Daten gespeichert und keine Anmeldung abgeschickt."
+  />
+
+  <section class="section">
+    <div class="wrap narrow">
+      <form aria-describedby="post-hinweis">
+        <p id="post-hinweis">
+          Mit der Alpenexpress-Post schicken wir ab und zu Neuigkeiten zu Auftritten. Du kannst die Anmeldung jederzeit widerrufen. Mehr dazu steht in der <a href={u('/datenschutz/')}>Datenschutzerklärung</a>.
+        </p>
+        <p class="bald">Die Anmeldung ist bald möglich.</p>
+        <label for="post-email">E-Mail-Adresse</label>
+        <input id="post-email" name="email" type="email" autocomplete="email" disabled />
+        <button class="btn" type="submit" disabled>Anmelden</button>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  form {
+    display: grid;
+    gap: 12px;
+    max-width: 36rem;
+  }
+
+  .bald {
+    font-weight: 750;
+  }
+
+  label {
+    font-weight: 650;
+  }
+
+  input {
+    font: inherit;
+    min-height: 48px;
+    padding: 0.6em 0.8em;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+  }
+
+  button:disabled,
+  input:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+</style>
