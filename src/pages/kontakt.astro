@@ -38,6 +38,7 @@ import { site } from '../data/site';
           {site.street}, {site.zip} {site.city}<br />
           {site.region}, {site.country}
         </p>
+        <p><a href={u('/verfuegbarkeit/')}>Voraussichtlich freie Tage ansehen</a></p>
       </aside>
 
       <div class="card contact__form">
@@ -47,6 +48,13 @@ import { site } from '../data/site';
       </div>
     </div>
   </section>
+  <script>
+    const feld = document.querySelector('input[name="datum"]');
+    const wert = new URLSearchParams(location.search).get('datum');
+    if (feld instanceof HTMLInputElement && wert && /^\d{4}-\d{2}-\d{2}$/.test(wert)) {
+      feld.value = wert;
+    }
+  </script>
 </Base>
 
 <style>
