@@ -6,6 +6,7 @@ export type Meldung = {
   title: string;
   text: string;
   href: string;
+  leseHref?: string;
   link: string;
 };
 
@@ -15,6 +16,7 @@ export const aktuelles: Meldung[] = [
     title: 'Alpenexpress-Monatspost',
     text: 'In unserer ersten Ausgabe erzählen wir von den letzten Auftritten und verraten, was es bei der Alpenexpress Partyband Neues gibt.',
     href: '/monatspost/aktuell.pdf',
+    leseHref: '/monatspost/dezember-2026/',
     link: 'Alpenexpress-Monatspost herunterladen',
   },
   {
