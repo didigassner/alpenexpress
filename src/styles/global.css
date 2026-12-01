@@ -64,8 +64,9 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--gold);
+  outline: 3px solid var(--ink);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 7px #fff;
   border-radius: 4px;
 }
 
