@@ -50,7 +50,7 @@ import hotelSpecial from '../assets/img/hotel-special-2027.webp';
     <div class="wrap narrow">
       <h2 id="hotel-silvester-titel">Live-Musik für Silvester in Schweizer Hotels</h2>
       <p>Zum Silvesterdinner spielen wir dezent, damit sich Ihre Gäste gut unterhalten können. Danach wechseln wir im Duo oder Trio zu Tanzmusik mit Schlagern, Oldies und Partyhits. Den musikalischen Ablauf stimmen wir mit Ihnen und Ihrem Hotelteam ab.</p>
-      <a class="btn" href={u('/kontakt/')}>Live-Musik für Silvester anfragen</a>
+      <a class="btn btn--silver" href={u('/kontakt/')}>Live-Musik für Silvester anfragen</a>
     </div>
   </section>
 </Base>
@@ -68,6 +68,16 @@ import hotelSpecial from '../assets/img/hotel-special-2027.webp';
     height: 2px;
     margin-bottom: 1rem;
     background: #ee7664;
+  }
+
+  .hotel-silvester .btn--silver {
+    background: linear-gradient(145deg, #f8fafc, #cbd5df);
+    color: var(--ink);
+  }
+
+  .hotel-silvester .btn--silver:hover {
+    background: #e4eaf0;
+    color: var(--ink);
   }
 
   .hotel-silvester p {
