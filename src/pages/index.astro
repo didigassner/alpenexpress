@@ -82,6 +82,7 @@ const included = [
 const genres = ['Oldies', 'Evergreens', 'Schlager', 'Austropop', 'Rock', 'Pop', 'Country', "Rock 'n' Roll", 'NDW', 'Party', 'Après-Ski', 'Volkstümliche Musik', 'Disco', 'Reggae', 'Schweizer Mundart', 'Zeitgemässe Hits'];
 const meldungDatum = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'long', year: 'numeric' });
 const neuesteMeldungen = aktuellesNeueste(2);
+const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref);
 ---
 
 <Base
@@ -94,7 +95,7 @@ const neuesteMeldungen = aktuellesNeueste(2);
     <div class="wrap hero__content">
       <span class="eyebrow">Partyband aus Vorarlberg – im Duo oder Trio</span>
       <h1>Alpenexpress Partyband aus Vorarlberg – deine Live-Band für Österreich, die Schweiz, Liechtenstein und Deutschland.</h1>
-      <a class="btn monatspost-download" href={u('/monatspost/aktuell.pdf')}>Neu: Alpenexpress-Monatspost herunterladen</a>
+      {aktuelleMonatspost?.leseHref && <a class="btn monatspost-download" href={u(aktuelleMonatspost.leseHref)}>Neu: Alpenexpress-Monatspost öffnen</a>}
       <p class="hero__sub">Musik, die Generationen verbindet!</p>
       <p class="hero__zeile">Vielseitige Live-Musik aus Vorarlberg für Feiern und Feste.</p>
       <p class="lead">
@@ -118,12 +119,13 @@ const neuesteMeldungen = aktuellesNeueste(2);
               <time datetime={meldung.date}>{meldungDatum.format(new Date(`${meldung.date}T12:00:00`))}</time>
               <h3>{meldung.title}</h3>
               <p>{meldung.text}</p>
-            {meldung.leseHref && <p><a href={u(meldung.leseHref)}>Monatspost online lesen</a></p>}
-              <p>
-                <a class={meldung.href === '/monatspost/aktuell.pdf' ? 'btn monatspost-download' : undefined} href={u(meldung.href)}>
-                  {meldung.link} <Icon name="arrow" class="inline-icon" />
-                </a>
-              </p>
+              {(!meldung.leseHref || meldung.leseHref !== aktuelleMonatspost?.leseHref) && (
+                <p>
+                  <a href={u(meldung.leseHref ?? meldung.href)}>
+                    {meldung.leseHref ? 'Monatspost öffnen' : meldung.link} <Icon name="arrow" class="inline-icon" />
+                  </a>
+                </p>
+              )}
             </article>
           ))
         }
