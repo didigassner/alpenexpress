@@ -40,10 +40,23 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
 
 <script>
   const toggle = document.querySelector<HTMLButtonElement>('.header__toggle');
-  toggle?.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') !== 'true';
-    toggle.setAttribute('aria-expanded', String(open));
+  const navigation = document.getElementById('hauptnavigation');
+  const setOpen = (open: boolean) => {
+    toggle?.setAttribute('aria-expanded', String(open));
     document.documentElement.classList.toggle('nav-open', open);
+  };
+
+  toggle?.addEventListener('click', () => {
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || toggle?.getAttribute('aria-expanded') !== 'true') return;
+    if (event.target !== toggle && !(event.target instanceof Node && navigation?.contains(event.target))) return;
+
+    event.preventDefault();
+    setOpen(false);
+    toggle.focus();
   });
 </script>
 
