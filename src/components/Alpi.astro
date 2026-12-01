@@ -319,6 +319,13 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
 
   oeffnen?.setAttribute('aria-label', 'Alpi öffnen, Fragen und Antworten');
   oeffnen?.addEventListener('click', () => zu(fenster?.hidden !== false));
+
+  // Die Visitenkarte öffnet Alpi direkt über diesen Anker.
+  const alpiDirektOeffnen = () => {
+    if (window.location.hash === '#frag-alpi') zu(true);
+  };
+  alpiDirektOeffnen();
+  window.addEventListener('hashchange', alpiDirektOeffnen);
   schliessen?.addEventListener('click', () => zu(false));
   hintergrund?.addEventListener('click', () => zu(false));
 
