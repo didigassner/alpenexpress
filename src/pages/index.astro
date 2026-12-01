@@ -216,7 +216,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
   <section class="section section--white">
     <div class="wrap">
       <span class="eyebrow">Für jeden Anlass</span>
-      <h2>Anlässe für die Alpenexpress Partyband</h2>
+      <h2 class="stahlblaue-linie">Anlässe für die Alpenexpress Partyband</h2>
       <div class="grid grid--3 occasions">
         {
           occasions.map((o) => (
@@ -265,7 +265,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     <div class="wrap grid grid--2 align-start">
       <div>
         <span class="eyebrow">Reinhören</span>
-        <h2>So klingt die Alpenexpress Partyband</h2>
+        <h2 class="stahlblaue-linie">So klingt die Alpenexpress Partyband</h2>
         <p class="lead">Zwei kurze Hörproben aus dem Programm – viele weitere findest du in der Mediathek.</p>
         <a class="btn" href={u('/mediathek/')}>Alle Hörproben & Videos</a>
       </div>
@@ -587,7 +587,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     padding: 0 24px 20px;
     color: var(--muted);
   }
-  #anlaesse-titel::after, #reinhören-titel::after, #stimmen-titel::after, #faq-titel::after {
+  .stahlblaue-linie::after {
     content: '';
     display: block;
     width: 2.75rem;
