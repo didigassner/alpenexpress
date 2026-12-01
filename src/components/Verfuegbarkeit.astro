@@ -1,204 +1,30 @@
 ---
-import { u } from '../lib/url';
-import { belegteTage, heuteISO, statusAm, statusText, type TagStatus } from '../data/belegt';
+import { belegteTage, heuteISO } from '../data/belegt';
 
 const heute = heuteISO();
-const belegt = new Set(belegteTage());
-const [jahr, monat] = heute.split('-').map(Number);
-const wochentage = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
-const monatsname = new Intl.DateTimeFormat('de-AT', { month: 'long', year: 'numeric' });
-const tagname = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'long', year: 'numeric' });
-
-const monate = Array.from({ length: 12 }, (_, i) => {
-  const erster = new Date(jahr, monat - 1 + i, 1);
-  const anzahl = new Date(jahr, monat + i, 0).getDate();
-  const offset = (erster.getDay() + 6) % 7;
-  const tage = Array.from({ length: anzahl }, (__, tag) => {
-    const iso = `${erster.getFullYear()}-${String(erster.getMonth() + 1).padStart(2, '0')}-${String(tag + 1).padStart(2, '0')}`;
-    const status = statusAm(iso, heute, belegt);
-    return { iso, tag: tag + 1, status, label: `${tagname.format(new Date(erster.getFullYear(), erster.getMonth(), tag + 1))}, ${statusText[status]}` };
-  });
-  const letzter = tage[tage.length - 1].iso;
-  return { titel: monatsname.format(erster), offset, tage, offen: i === 0, letzter };
-});
-
-const klasse: Record<TagStatus, string> = {
-  frei: 'tag tag--frei',
-  belegt: 'tag tag--belegt',
-  vergangen: 'tag tag--vergangen',
-};
+const tage = belegteTage().filter((tag) => tag >= heute);
+const datum = new Intl.DateTimeFormat('de-AT', { dateStyle: 'full', timeZone: 'Europe/Vienna' });
 ---
 
-<div class="kalender">
-  <p class="kalender__hinweis">Freie Tage sind unverbindlich, die Zusage gibt Didi Martin. Ein Tag ohne Eintrag ist voraussichtlich frei – eine Anfrage ist nötig.</p>
-  {
-    monate.map((mon) => (
-      <details open={mon.offen} data-letzter={mon.letzter}>
-        <summary>{mon.titel}</summary>
-        <table>
-          <caption class="visually-hidden">{mon.titel}</caption>
-          <thead>
-            <tr>
-              {wochentage.map((name) => (
-                <th scope="col">{name}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {Array.from({ length: Math.ceil((mon.offset + mon.tage.length) / 7) }, (__, woche) => (
-              <tr>
-                {wochentage.map((__, spalte) => {
-                  const index = woche * 7 + spalte - mon.offset;
-                  const eintrag = mon.tage[index];
-                  if (!eintrag) return <td />;
-                  return (
-                    <td>
-                      {eintrag.status === 'frei' ? (
-                        <a class={klasse.frei} data-iso={eintrag.iso} href={u(`/kontakt/?datum=${eintrag.iso}#anfrage`)} aria-label={`${eintrag.label}. Zur Anfrage mit diesem Datum.`}>
-                          <span class="tag__zahl">{eintrag.tag}</span>
-                          <span class="tag__text">frei</span>
-                        </a>
-                      ) : (
-                        <span class={klasse[eintrag.status]} aria-label={eintrag.label}>
-                          <span class="tag__zahl">{eintrag.tag}</span>
-                          <span class="tag__text">{eintrag.status === 'belegt' ? 'belegt' : ''}</span>
-                        </span>
-                      )}
-                    </td>
-                  );
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </details>
-    ))
-  }
-</div>
+{
+  tage.length > 0 ? (
+    <ul class="belegte-termine">
+      {tage.map((tag) => (
+        <li data-belegter-tag={tag}>
+          <time datetime={tag}>{datum.format(new Date(tag + 'T12:00:00Z'))}</time>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p>Derzeit sind keine belegten Termine eingetragen.</p>
+  )
+}
 
 <script>
-  // Die Seite wird nur beim Veröffentlichen gebaut. Damit vergangene Tage nicht weiter als «frei»
-  // erscheinen, gleicht der Browser den Kalender mit dem heutigen Datum ab. Kein Netzwerkzugriff.
-  const heute = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Europe/Vienna',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(new Date());
+  import { heuteISO } from '../data/belegt';
 
-  document.querySelectorAll<HTMLAnchorElement>('.kalender a.tag--frei[data-iso]').forEach((link) => {
-    if ((link.dataset.iso ?? '') >= heute) return;
-    const tag = document.createElement('span');
-    tag.className = 'tag tag--vergangen';
-    tag.setAttribute('aria-label', (link.getAttribute('aria-label') ?? '').replace(/, voraussichtlich frei\..*$/, ', vergangen'));
-    const zahl = link.querySelector('.tag__zahl');
-    if (zahl) tag.append(zahl);
-    const text = document.createElement('span');
-    text.className = 'tag__text';
-    tag.append(text);
-    link.replaceWith(tag);
+  const heute = heuteISO();
+  document.querySelectorAll<HTMLElement>('[data-belegter-tag]').forEach((eintrag) => {
+    if ((eintrag.dataset.belegterTag ?? '') < heute) eintrag.hidden = true;
   });
-
-  const monate = Array.from(document.querySelectorAll<HTMLDetailsElement>('.kalender details[data-letzter]'));
-  const vorbei = monate.filter((monat) => (monat.dataset.letzter ?? '') < heute);
-  if (vorbei.length > 0 && vorbei.length < monate.length) {
-    vorbei.forEach((monat) => (monat.hidden = true));
-    monate[vorbei.length].open = true;
-  }
-  // Bleiben im ersten Monat nur noch wenige freie oder belegte Tage, auch den nächsten Monat zeigen.
-  const erster = monate[vorbei.length];
-  const naechster = monate[vorbei.length + 1];
-  if (erster && naechster && erster.querySelectorAll('.tag--frei, .tag--belegt').length < 10) naechster.open = true;
 </script>
-
-<style>
-  .kalender__hinweis {
-    max-width: 62ch;
-    font-weight: 650;
-  }
-
-  details {
-    border-top: 1px solid var(--line);
-    padding-block: 8px;
-  }
-
-  summary {
-    font-family: var(--display);
-    font-size: clamp(1.6rem, 1.3rem + 0.8vw, 2rem);
-    letter-spacing: 0.02em;
-    cursor: pointer;
-    padding: 8px 0;
-  }
-
-  table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 6px;
-    table-layout: fixed;
-  }
-
-  th {
-    font-size: 0.85rem;
-    font-weight: 700;
-    text-align: center;
-    color: var(--muted);
-  }
-
-  td {
-    vertical-align: top;
-  }
-
-  .tag {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    min-height: 52px;
-    border-radius: 10px;
-    text-decoration: none;
-    text-align: center;
-    line-height: 1.15;
-  }
-
-  .tag__zahl {
-    font-size: 1.15rem;
-    font-weight: 750;
-  }
-
-  .tag__text {
-    font-size: 0.72rem;
-    font-weight: 700;
-  }
-
-  @media (max-width: 360px) {
-    .tag__text {
-      font-size: 0.6rem;
-    }
-  }
-
-  .tag--frei {
-    background: #0c6b3a;
-    color: #fff;
-  }
-
-  .tag--frei:hover {
-    background: #08542d;
-    color: #fff;
-  }
-
-  .tag--belegt {
-    background: #3d414b;
-    color: #fff;
-  }
-
-  .tag--vergangen {
-    background: transparent;
-    color: #5c616b;
-    font-weight: 400;
-  }
-
-  .tag--vergangen .tag__text {
-    display: none;
-  }
-</style>

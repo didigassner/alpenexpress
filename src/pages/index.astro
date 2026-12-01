@@ -11,7 +11,6 @@ import hotelSpecial from '../assets/img/hotel-special-2027.webp';
 import { site } from '../data/site';
 import { buchungAntwort } from '../data/buchung';
 import Abreisskalender from '../components/Abreisskalender.astro';
-import Verfuegbarkeit from '../components/Verfuegbarkeit.astro';
 import { aktuellesNeueste } from '../data/aktuelles';
 
 const occasions = [
@@ -198,21 +197,12 @@ const neuesteMeldungen = aktuellesNeueste(2);
     <div class="wrap grid grid--2 termine__inner">
       <div>
         <span class="eyebrow">Live erleben</span>
-        <h2 id="termine-titel">Nächste Auftritte</h2>
+        <h2 id="termine-titel">Nächster öffentlicher Termin</h2>
         <p class="termine__text">Komm vorbei und tanz mit! Hier siehst du, wo wir als Nächstes öffentlich spielen.</p>
-        <p class="termine__text">Mit «Nächster Termin» blätterst du im Kalender weiter.</p>
+        <p class="termine__text">Weitere Termine auf Anfrage.</p>
         <a class="btn" href={u('/kontakt/')}>Die Band für dein Fest anfragen <Icon name="arrow" /></a>
       </div>
       <Abreisskalender />
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="frei-titel">
-    <div class="wrap">
-      <span class="eyebrow">Verfügbarkeit</span>
-      <h2 id="frei-titel">Freie Termine</h2>
-      <Verfuegbarkeit />
-      <p><a href={u('/verfuegbarkeit/')}>Freie Termine auf einer eigenen Seite</a></p>
     </div>
   </section>
 
