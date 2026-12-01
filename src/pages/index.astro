@@ -105,6 +105,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
       <div class="btn-row">
         <a class="btn" href={u('/kontakt/')}>Auftritt anfragen <Icon name="arrow" /></a>
         <a class="btn btn--ghost" href={u('/mediathek/')}>Hörproben anhören</a>
+        <a class="btn btn--ghost" href="#live-trailer">Live-Trailer ansehen</a>
       </div>
     </div>
   </section>
@@ -268,6 +269,12 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
         <h2 class="stahlblaue-linie">So klingt die Alpenexpress Partyband</h2>
         <p class="lead">Zwei kurze Hörproben aus dem Programm – viele weitere findest du in der Mediathek.</p>
         <a class="btn" href={u('/mediathek/')}>Alle Hörproben & Videos</a>
+        <div id="live-trailer" class="live-trailer">
+          <h3 id="live-trailer-titel">Live-Trailer</h3>
+          <video controls playsinline preload="none" width="848" height="478" aria-labelledby="live-trailer-titel">
+            <source src={u('/videos/alpenexpress-live-trailer-alpi.mp4')} type="video/mp4" />
+          </video>
+        </div>
       </div>
       <AudioList
         tracks={[
@@ -299,6 +306,17 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
 </Base>
 
 <style>
+  .live-trailer {
+    margin-top: 24px;
+  }
+
+  .live-trailer video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    background: #000;
+  }
+
   .monatspost-download {
     background: #881824;
     color: #ffffff;
