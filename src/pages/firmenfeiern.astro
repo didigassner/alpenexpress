@@ -1,0 +1,58 @@
+---
+import { u } from '../lib/url';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import AudioList from '../components/AudioList.astro';
+import { audio } from '../data/media';
+
+const tracks = audio.flatMap(({ tracks }) => tracks).filter(({ file }) => file === 'auf-uns.mp3');
+const inquiryUrl = u('/kontakt/') + '#anfrage';
+---
+
+<Base
+  title="Live-Musik für Firmenfeiern & Weihnachtsfeiern"
+  description="Alpenexpress Partyband im Duo oder Trio für Firmenfeiern, Weihnachtsfeiern, Sommerfeste und Firmenjubiläen in Österreich, der Schweiz und Süddeutschland."
+>
+  <PageHero
+    eyebrow="Für Unternehmen"
+    title="Live-Musik für Firmenfeiern und Weihnachtsfeiern"
+    lead="Vom Empfang bis zur Party begleiten wir Ihren Firmenanlass im Duo oder Trio."
+  >
+    <div class="btn-row">
+      <a class="btn" href={inquiryUrl}>Firmenfeier unverbindlich anfragen</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Vom Empfang bis zur Party</h2>
+      <p>Beim Empfang und beim Essen spielen wir dezent, damit sich Ihre Gäste gut unterhalten können. Für Ansprachen und Einlagen stimmen wir den Ablauf und den Einsatz eines Mikrofons mit Ihnen ab. Danach darf getanzt und gefeiert werden.</p>
+
+      <h2>Duo, Trio und Technik</h2>
+      <p>Welche <a href={u('/duo/')}>Besetzung</a> zu Ihrem Anlass passt, besprechen wir mit Ihnen. Wir bringen unsere Ton- und Lichtanlage mit. Für grössere Veranstaltungen organisieren wir auf Anfrage gemeinsam mit unseren Technikpartnern die passende Ausstattung.</p>
+
+      <h2>Firmenfeiern, bei denen wir gespielt haben</h2>
+      <ul>
+        <li>Wiederkehrende Firmenfeier im Festzelt in Zürich</li>
+        <li>Weihnachtsfeier von ALPLA in Hard am Bodensee</li>
+        <li>Nestlé-Sommerfest im Golfclub Oberstaufen und eine Nestlé-Firmenfeier in Lech</li>
+        <li>Eröffnung eines Autohauses in Zürich</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap narrow">
+      <h2>Reinhören</h2>
+      <AudioList tracks={tracks} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Firmenfeier anfragen</h2>
+      <p>Planen Sie eine Weihnachtsfeier, ein Sommerfest oder ein Firmenjubiläum? Schicken Sie uns Ihren Termin, den Veranstaltungsort und die ungefähre Gästezahl. Wir prüfen die Verfügbarkeit und schicken Ihnen ein unverbindliches Angebot.</p>
+      <a class="btn" href={inquiryUrl}>Firmenfeier unverbindlich anfragen</a>
+    </div>
+  </section>
+</Base>
