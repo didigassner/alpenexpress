@@ -2,7 +2,7 @@
 import { u } from '../lib/url';
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import logo from '../assets/img/logo.png';
+import logo from '../assets/img/alpenexpress-logo-weiss.webp';
 import { nav, site } from '../data/site';
 
 const path = Astro.url.pathname;
@@ -78,8 +78,18 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
     min-height: 72px;
   }
 
+  .header__logo {
+    display: inline-flex;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #142d52;
+  }
+
   .header__logo img {
-    width: clamp(150px, 30vw, 200px);
+    filter: drop-shadow(0 2px 2px #0008);
+    width: clamp(126px, 25vw, 168px);
+    max-height: 80px;
+    object-fit: contain;
   }
 
   .header__nav {
