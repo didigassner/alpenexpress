@@ -14,6 +14,7 @@ export const site = {
   city: 'Ludesch',
   region: 'Vorarlberg',
   country: 'Österreich',
+  instagram: 'https://www.instagram.com/alpenexpress_didie/',
   facebook: 'https://www.facebook.com/Stimmungsmusik/',
   youtube: 'https://www.youtube.com/@alpenexpress-didie2015',
 };
