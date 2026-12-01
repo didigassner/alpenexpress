@@ -148,6 +148,37 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     if (zurueckZu) zurueckZu.scrollIntoView({ block: 'center' });
   };
 
+  let audio: AudioContext | undefined;
+
+  const antwortTon = async () => {
+    if (!window.AudioContext) return;
+
+    try {
+      audio ??= new AudioContext();
+      if (audio.state === 'suspended') await audio.resume();
+      if (audio.state !== 'running') return;
+
+      const start = audio.currentTime;
+      const ton = audio.createOscillator();
+      const lautstaerke = audio.createGain();
+      ton.frequency.setValueAtTime(660, start);
+      ton.frequency.setValueAtTime(880, start + 0.06);
+      lautstaerke.gain.setValueAtTime(0.001, start);
+      lautstaerke.gain.linearRampToValueAtTime(0.08, start + 0.014);
+      lautstaerke.gain.exponentialRampToValueAtTime(0.001, start + 0.17);
+      ton.connect(lautstaerke);
+      lautstaerke.connect(audio.destination);
+      ton.start(start);
+      ton.stop(start + 0.18);
+      ton.addEventListener('ended', () => {
+        ton.disconnect();
+        lautstaerke.disconnect();
+      }, { once: true });
+    } catch {
+      // Die Fragenhilfe funktioniert auch, wenn der Browser Audio blockiert.
+    }
+  };
+
   const zu = (offen: boolean) => {
     if (!oeffnen || !fenster) return;
     fenster.hidden = !offen;
@@ -158,6 +189,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     if (offen) {
       herkunft.clear();
       ansichtZeigen('themen');
+      void antwortTon();
     } else {
       oeffnen.focus();
     }
@@ -182,6 +214,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     const offen = frage.getAttribute('aria-expanded') === 'true';
     frage.setAttribute('aria-expanded', offen ? 'false' : 'true');
     antwort.hidden = offen;
+    if (!offen) void antwortTon();
     if (!offen) antwort.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   });
 
