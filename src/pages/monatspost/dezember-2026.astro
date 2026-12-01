@@ -1,13 +1,20 @@
 ---
 import { u } from '../../lib/url';
 import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
+import { Image } from 'astro:assets';
+import auftritt from '../../assets/img/monatspost-auftritt.jpg';
 ---
 
 <Base title="Alpenexpress-Monatspost – November 2026" description="November-Ausgabe der Alpenexpress-Monatspost zum Online-Lesen, veröffentlicht am 1. Dezember 2026.">
-  <PageHero title="Alpenexpress-Monatspost" lead="Ausgabe 1 · November 2026 · veröffentlicht am 1. Dezember 2026" />
-  <article class="section">
+  <header class="monatspost-kopf">
     <div class="wrap narrow">
+      <h1>Alpenexpress-Monatspost</h1>
+      <p>Ausgabe 1 · November 2026 · veröffentlicht am 1. Dezember 2026</p>
+    </div>
+  </header>
+  <article class="section section--white monatspost">
+    <div class="wrap narrow">
+      <Image src={auftritt} alt="Didi Martin und ein Bandkollege bei einem Live-Auftritt" class="auftrittsfoto" widths={[480, 720, 848]} sizes="(max-width: 720px) 100vw, 720px" />
       <p>Servus, liebe Musikfreunde! Schön, dass ihr bei unserer ersten Alpenexpress-Monatspost dabei seid. Zum Start schauen wir auf ein paar schöne Auftritte zurück und verraten euch, was es bei uns Neues gibt.</p>
       <h2>Rückblick</h2>
       <p>Ende Oktober war ich wieder als Alleinunterhalter beim FC Rüti in der Schweiz zu Gast. Auch bei meinen früheren Auftritten dort habe ich solo gespielt. Danke für euer Vertrauen und für den schönen Abend mit euch!</p>
@@ -18,6 +25,11 @@ import PageHero from '../../components/PageHero.astro';
       <p>Am Samstag, 5. Dezember, spielen wir ab 20 Uhr im Duo beim Tanz- und Stimmungsabend im Gasthaus Sternen in Kriessern (Schweiz). Wir freuen uns auf euch!</p>
       <h2>Aktuelles</h2>
       <p>Auf unserer Homepage gibt’s Verstärkung: Alpi ist da! Wenn ihr wissen wollt, welche Besetzung zu eurem Fest passt, welche Musik wir spielen oder wie lange wir spielen können, klickt auf Alpi. Dort findet ihr Antworten auf diese und weitere Fragen.</p>
+      <aside class="frage-des-monats" aria-labelledby="frage-des-monats">
+        <h3 id="frage-des-monats">Alpis Frage des Monats</h3>
+        <p><strong>Wie lange spielt die Alpenexpress Partyband?</strong> Je nach Anlass sind bis zu sechs Stunden möglich.</p>
+        <a href={u('/#haeufige-fragen')}>Alle häufigen Fragen ansehen</a>
+      </aside>
       <p>Was wolltet ihr die Alpenexpress Partyband schon immer fragen? Schreibt uns eure Frage an Alpi per E-Mail an office@alpenexpress.at. In der nächsten Monatspost beantworten wir eine davon.</p>
       <p>Alpi lässt euch ausrichten: «Servus, liebe Musikfreunde! Ich wünsche euch eine schöne Adventszeit und freu mich auf eure Fragen. Euer Alpi»</p>
       <p>Wie hat euch unser Auftritt gefallen? Unter «Aktuelles» auf alpenexpress.at findet ihr «Auftritt bewerten». Wir freuen uns auf eure Rückmeldung! Wenn ihr zustimmt und Didi den Text freigibt, kann er ohne Namen und Kontaktdaten auf der Website erscheinen.</p>
@@ -29,3 +41,39 @@ import PageHero from '../../components/PageHero.astro';
     </div>
   </article>
 </Base>
+
+<style>
+  .monatspost-kopf {
+    background: #34597b;
+    color: #fff;
+    padding: clamp(32px, 7vw, 64px) 0;
+  }
+
+  .monatspost-kopf h1 {
+    color: inherit;
+    overflow-wrap: anywhere;
+  }
+
+  .monatspost-kopf p {
+    margin-bottom: 0;
+  }
+
+  .auftrittsfoto {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 24px;
+  }
+
+  .monatspost h2,
+  .frage-des-monats h3 {
+    color: #34597b;
+  }
+
+  .frage-des-monats {
+    border-left: 4px solid #34597b;
+    background: #f0f4f8;
+    padding: 18px 22px;
+    margin: 24px 0;
+  }
+</style>
