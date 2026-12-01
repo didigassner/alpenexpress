@@ -16,7 +16,9 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
   <div class="alpi__hintergrund" hidden></div>
   <div id="alpi-fenster" class="alpi__fenster" role="dialog" aria-modal="true" aria-labelledby="alpi-titel" hidden>
     <div class="alpi__kopf">
-      <Image class="alpi__bild alpi__bild--kopf" src={alpiBild} alt="" width={56} height={56} densities={[1, 2]} />
+      <span class="alpi__bild--kopf" aria-hidden="true" style={`--alpi-hutgruss: url('${u('/img/alpi-hutgruss.webp')}')`}>
+        <Image class="alpi__bild" src={alpiBild} alt="" width={56} height={56} densities={[1, 2]} />
+      </span>
       <div class="alpi__titel">
         <p id="alpi-titel">Alpi</p>
         <p class="alpi__kennzeichnung">Fragenhilfe mit festen Antworten</p>
@@ -266,18 +268,31 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .alpi__fenster:not([hidden]) .alpi__bild--kopf {
-      animation: alpi-gruessen 550ms ease-out;
-      transform-origin: 50% 80%;
+    .alpi__fenster:not([hidden]) .alpi__bild--kopf::after {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      content: '';
+      background-image: var(--alpi-hutgruss);
+      background-size: 900% 100%;
+      background-repeat: no-repeat;
+      animation: alpi-hutgruss 2.07s steps(8, end);
     }
 
-    @keyframes alpi-gruessen {
-      40% { transform: rotate(-15deg); }
-      75% { transform: rotate(4deg); }
+    @keyframes alpi-hutgruss {
+      from { background-position: 0 0; }
+      to { background-position: 100% 0; }
     }
   }
 
+  .alpi__bild--kopf > .alpi__bild {
+    width: 100%;
+    height: 100%;
+  }
+
   .alpi__bild--kopf {
+    position: relative;
+    flex: none;
     width: 56px;
     height: 56px;
   }
