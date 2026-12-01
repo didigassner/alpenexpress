@@ -103,7 +103,7 @@ const website = {
   <body>
     <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
     <Header />
-    <main id="inhalt">
+    <main id="inhalt" tabindex="-1">
       <slot />
     </main>
     {!noContactBand && <ContactBand />}
