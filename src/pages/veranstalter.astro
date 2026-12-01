@@ -7,7 +7,11 @@ import didiSchwarzWeiss from '../assets/img/didie-martin.jpg';
 import { Image } from 'astro:assets';
 import { u } from '../lib/url';
 
-const logos = ['Originalblau', 'Weiss', 'Schwarz'];
+const logos = [
+  { nummer: 'L2', farbe: 'Originalblau' },
+  { nummer: 'L3', farbe: 'Weiss' },
+  { nummer: 'L4', farbe: 'Schwarz' },
+];
 const datei = (name: string) => u(`/werbematerial/${name}`);
 ---
 
@@ -15,16 +19,17 @@ const datei = (name: string) => u(`/werbematerial/${name}`);
   <PageHero title="Download für Veranstalter" lead="Hier findest du unsere Logos und Pressefotos für die Ankündigung deines Anlasses." />
   <section class="section">
     <div class="wrap">
+      <p>Wenn dein Auftritt gebucht ist, antworte auf deine Buchungsbestätigung und nenne die Nummern der gewünschten Pressefotos und Logos. Wir schicken dir die passenden Dateien per E-Mail.</p>
       <h2>Logos</h2>
       <p>Für deine Werbung stehen die drei offiziellen Logofarben zur Verfügung.</p>
       <div class="downloads">
-        {logos.map((farbe) => {
+        {logos.map(({ nummer, farbe }) => {
           const url = datei(`Alpenexpress-Logo-${farbe}.png`);
           return (
             <article>
               <img class:list={['logo', { 'logo--hell': farbe === 'Schwarz' }]} src={url} alt={`Alpenexpress-Logo in ${farbe}`} width="3125" height="1875" />
               <div>
-                <h3>{farbe}</h3>
+                <h3>Logo {nummer} – {farbe}</h3>
                 <p>3.125 × 1.875 Pixel<br />PNG mit transparentem Hintergrund</p>
                 <a class="btn" href={url} download>Logo in {farbe} herunterladen</a>
               </div>
@@ -37,21 +42,21 @@ const datei = (name: string) => u(`/werbematerial/${name}`);
         <article>
           <Image src={didiSchwarzWeiss} alt="Didi Martin mit Käppi und aufgestütztem Kinn" width={480} loading="lazy" />
           <div>
-            <h3>Alpenexpress solo – Didi Martin mit Käppi</h3>
+            <h3>Foto 6 – Alpenexpress solo – Didi Martin mit Käppi</h3>
             <p>Bildvorschau</p>
           </div>
         </article>
         <article>
           <img src={didiSolo.src} alt="Solo-Porträt von Didi Martin" width={didiSolo.width} height={didiSolo.height} loading="lazy" />
           <div>
-            <h3>Alpenexpress solo – Didi Martin</h3>
+            <h3>Foto 5 – Alpenexpress solo – Didi Martin</h3>
             <p>Bildvorschau</p>
           </div>
         </article>
         <article>
           <img src={duoSilvio.src} alt="Duo Didi und Silvio" width={duoSilvio.width} height={duoSilvio.height} loading="lazy" />
           <div>
-            <h3>Alpenexpress im Duo – Silvio und Didi</h3>
+            <h3>Foto 3 – Alpenexpress im Duo – Silvio und Didi</h3>
             <a class="btn" href={duoSilvio.src} download="Alpenexpress-Duo-Didi-und-Silvio.webp">Pressefoto herunterladen</a>
           </div>
         </article>
