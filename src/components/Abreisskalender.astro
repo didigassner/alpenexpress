@@ -5,7 +5,7 @@
 import { kommendeTermine, datumsTeile } from '../data/termine';
 import { site } from '../data/site';
 
-const liste = kommendeTermine();
+const liste = kommendeTermine().slice(0, 1);
 const anzahl = liste.length;
 ---
 
@@ -19,7 +19,7 @@ const anzahl = liste.length;
         <div class="blatt blatt--leer">
           <p class="blatt__kopf">Termine</p>
           <p class="blatt__leer-text">
-            Neue Termine folgen bald – jetzt anfragen: <a href={`mailto:${site.email}`}>{site.email}</a>
+            Weitere Termine auf Anfrage: <a href={`mailto:${site.email}`}>{site.email}</a>
           </p>
         </div>
       </div>
