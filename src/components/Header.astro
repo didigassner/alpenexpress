@@ -1,8 +1,6 @@
 ---
 import { u } from '../lib/url';
-import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import logo from '../assets/img/alpenexpress-logo-weiss.webp';
 import zeichen from '../assets/img/alpenexpress-stahlblau-zeichen.webp';
 import schrift from '../assets/img/alpenexpress-stahlblau-schrift.webp';
 import { nav, site } from '../data/site';
@@ -13,13 +11,11 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
 
 <header class="header">
   <div class="wrap header__inner">
-    <a href={u('/')} class:list={['header__logo', { 'header__logo--stahlblau': path === u('/') }]} aria-label={`${site.name} – zur Startseite`}>
-      {path === u('/') ? (
-        <span class="header__stahlblau" aria-hidden="true">
-          <img class="header__zeichen" src={zeichen.src} alt="" width="42" height="43" />
-          <img class="header__schrift" src={schrift.src} alt="" width="108" height="19" />
-        </span>
-      ) : <Image src={logo} alt="" width={200} loading="eager" />}
+    <a href={u('/')} class="header__logo" aria-label={`${site.name} – zur Startseite`}>
+      <span class="header__stahlblau" aria-hidden="true">
+        <img class:list={['header__zeichen', { 'header__zeichen--animiert': path === u('/') }]} src={zeichen.src} alt="" width="42" height="43" />
+        <img class="header__schrift" src={schrift.src} alt="" width="108" height="19" />
+      </span>
     </a>
 
     <button class="header__toggle" type="button" aria-expanded="false" aria-controls="hauptnavigation">
@@ -89,7 +85,7 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
     display: inline-flex;
     padding: 8px 12px;
     border-radius: 10px;
-    background: #142d52;
+    background: #fff;
   }
 
   .header__logo img {
@@ -205,13 +201,12 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
       padding-left: 14px;
     }
   }
-  .header__logo--stahlblau { background: #fff; }
   .header__stahlblau { display: grid; justify-items: center; gap: 5px; }
   .header__stahlblau img { filter: none; max-height: none; }
   .header__stahlblau .header__zeichen { width: 42px; height: auto; }
   .header__stahlblau .header__schrift { width: 108px; height: auto; }
   @media (prefers-reduced-motion: no-preference) {
-    .header__zeichen { animation: zeichen-drehen 2s ease-in-out 1; }
+    .header__zeichen--animiert { animation: zeichen-drehen 2s ease-in-out 1; }
   }
   @keyframes zeichen-drehen { to { transform: rotate(360deg); } }
 </style>
