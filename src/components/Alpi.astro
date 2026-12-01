@@ -198,7 +198,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
   const kontaktUrl = kontakt?.href;
   const lieblingstitel = wurzel?.querySelector<HTMLElement>('[data-alpi-lieblingstitel]');
   const norm = (text: string) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/g, ' ').trim();
-  const ignorieren = new Set('habt ihr haben sie wir spielt spielen spielst du auch song songs lied lieder titel musik von im in fur zum zur bitte mir kannst kann zeig zeigen an alle ganze gesamte welche was gibt es ich suche nach ein eine'.split(' '));
+  const ignorieren = new Set('habt ihr haben sie wir spielt spielen spielst du auch song songs lied lieder titel musik von im in fur zum zur bitte mir kannst kann zeig zeigen an alle ganze gesamte welche was gibt es ich suche nach ein eine den das'.split(' '));
   const gleichbedeutend: Record<string, string> = { balladen: 'ballade', partyhits: 'party' };
   let treffer: string[] = [];
 
@@ -250,13 +250,19 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     if (treffer.length && (brauttanz || persoenlich) && alle?.hidden) {
       status.textContent = 'Hier sind die passenden Titel aus unserem Repertoire.';
     }
+    const einzelnerTitel = !termin && !brauttanz && !persoenlich && treffer.length === 1
+      && norm(treffer[0]) === begriffe.join(' ');
+    if (einzelnerTitel && liste) {
+      status.textContent = 'Ja, den spielen wir.';
+      liste.hidden = true;
+    }
     if (!treffer.length) {
       const frageKnopf = [...(wurzel?.querySelectorAll<HTMLButtonElement>('.alpi__frage') ?? [])]
         .find((button) => passend(button.textContent ?? ''));
       const antwort = document.getElementById(frageKnopf?.getAttribute('aria-controls') ?? '')?.querySelector('p')?.textContent?.trim();
       status.textContent = termin
         ? 'Didi prüft persönlich, ob Ihr Wunschtermin noch frei ist. Er antwortet in der Regel innerhalb einer Stunde.'
-        : antwort ?? 'Ich finde dazu keinen passenden Eintrag. Wenn ein Lied hier fehlt, kann es trotzdem in unserem Repertoire sein. Wir erweitern unsere Auswahl immer wieder. Fragen Sie Didi gerne nach Ihrem Wunschtitel.';
+        : antwort ?? 'Den Titel finde ich gerade nicht in unserer Songliste. Das heisst aber nicht, dass wir ihn nicht im Programm haben. Unser Repertoire wird immer wieder erweitert. Fragen Sie gerne bei Didi nach.';
     }
     void antwortTon();
   };
