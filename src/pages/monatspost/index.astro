@@ -9,23 +9,19 @@ const ausgaben = [
     datum: '2026-12-01',
     datumText: '1. Dezember 2026',
     lesen: '/monatspost/dezember-2026/',
-    pdf: '/monatspost/2026-11.pdf',
   },
 ];
 ---
 
-<Base title="Alpenexpress-Monatspost – Archiv" description="Alle Ausgaben der Alpenexpress-Monatspost online lesen oder als PDF herunterladen.">
-  <PageHero title="Monatspost-Archiv" lead="Hier finden Sie die Ausgaben der Alpenexpress-Monatspost zum Lesen und Herunterladen." />
+<Base title="Alpenexpress-Monatspost – Archiv" description="Alle Ausgaben der Alpenexpress-Monatspost online lesen.">
+  <PageHero title="Monatspost-Archiv" lead="Hier finden Sie die Ausgaben der Alpenexpress-Monatspost zum Online-Lesen." />
   <section class="section">
     <div class="wrap narrow">
       {ausgaben.map((ausgabe) => (
         <article class="card">
           <h2>{ausgabe.titel}</h2>
           <p>Veröffentlicht am <time datetime={ausgabe.datum}>{ausgabe.datumText}</time></p>
-          <ul>
-            <li><a href={u(ausgabe.lesen)}>{ausgabe.titel} online lesen</a></li>
-            <li><a href={u(ausgabe.pdf)}>{ausgabe.titel} als PDF herunterladen</a></li>
-          </ul>
+          <p><a href={u(ausgabe.lesen)}>{ausgabe.titel} online lesen</a></p>
         </article>
       ))}
     </div>

@@ -1,0 +1,58 @@
+<div class="wrap narrow monatspost-aktionen">
+        <div class="btn-row">
+          <button type="button" class="btn" id="monatspost-teilen">Teilen</button>
+          <button type="button" class="btn btn--ghost" id="monatspost-drucken">Drucken</button>
+        </div>
+        <p id="monatspost-status" role="status"></p>
+        <label id="monatspost-linkfeld" hidden>
+          Link zum Teilen
+          <input type="url" readonly />
+        </label>
+      </div>
+
+<script>
+  const linkField = document.querySelector<HTMLElement>('#monatspost-linkfeld');
+  const status = document.querySelector<HTMLElement>('#monatspost-status');
+  document.querySelector('#monatspost-teilen')?.addEventListener('click', async () => {
+    const url = new URL(location.pathname, location.origin).href;
+    try {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'Alpenexpress-Monatspost', url });
+          return;
+        } catch (error) {
+          if (error instanceof DOMException && error.name === 'AbortError') return;
+        }
+      }
+      await navigator.clipboard.writeText(url);
+      if (status) status.textContent = 'Link kopiert.';
+    } catch {
+      const input = linkField?.querySelector('input');
+      if (linkField && input) {
+        linkField.hidden = false;
+        input.value = url;
+        input.focus();
+        input.select();
+      }
+    }
+  });
+  document.querySelector('#monatspost-drucken')?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+  .monatspost-aktionen {
+    margin-top: 20px;
+    margin-bottom: 32px;
+  }
+
+  .monatspost-aktionen p:empty {
+    display: none;
+  }
+
+  @media print {
+    :global(body > :not(main)),
+    .monatspost-aktionen {
+      display: none !important;
+    }
+  }
+</style>

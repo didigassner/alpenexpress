@@ -8,6 +8,7 @@ import ContactBand from '../components/ContactBand.astro';
 import { site } from '../data/site';
 import { ALPI_ENABLED } from '../data/alpi';
 import Alpi from '../components/Alpi.astro';
+import MonatspostAktionen from '../components/MonatspostAktionen.astro';
 import ogDefault from '../assets/img/didie-martin.jpg';
 
 interface Props {
@@ -105,6 +106,7 @@ const website = {
     <Header />
     <main id="inhalt" tabindex="-1">
       <slot />
+      {Astro.url.pathname.replace(/\/$/, '').startsWith(u('/monatspost/')) && <MonatspostAktionen />}
     </main>
     {!noContactBand && <ContactBand />}
     <Footer />

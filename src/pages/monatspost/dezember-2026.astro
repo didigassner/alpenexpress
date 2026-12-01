@@ -37,12 +37,30 @@ import auftritt from '../../assets/img/monatspost-auftritt.jpg';
       <p>Wir wünschen euch und euren Familien eine schöne Adventszeit, frohe Weihnachten und einen guten Rutsch ins neue Jahr!</p>
       <p>Musikalische Grüße aus Ludesch Didi und die Alpenexpress Partyband</p>
       <p><strong>Die Dezember-Ausgabe der Alpenexpress-Monatspost erscheint am <time datetime="2027-01-01">1. Jänner 2027</time>.</strong></p>
-      <p><a class="btn" href={u('/monatspost/2026-11.pdf')}>November-Ausgabe 2026 als PDF herunterladen</a></p>
+
     </div>
   </article>
 </Base>
 
 <style>
+  @media print {
+    .monatspost-kopf {
+      background: white;
+      color: #182639;
+      padding: 0;
+    }
+
+    .auftrittsfoto {
+      max-height: 75mm;
+      width: auto;
+      max-width: 100%;
+    }
+
+    .frage-des-monats {
+      break-inside: avoid;
+    }
+  }
+
   .monatspost-kopf {
     background: #34597b;
     color: #fff;
