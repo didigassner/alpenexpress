@@ -213,7 +213,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     liste.hidden = auswahl.length === 0;
     alle.hidden = vollstaendig || treffer.length <= auswahl.length;
     if (auswahl.length) {
-      status.textContent = alle.hidden ? 'Hier sind die passenden Titel.' : 'Hier sind fünf Beispiele. Wir haben noch viele mehr!';
+      status.textContent = alle.hidden ? 'Hier sind die Treffer aus unserer Songliste.' : 'Hier sind fünf Beispiele. Wir haben noch viele mehr!';
     }
   };
 
@@ -222,6 +222,16 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     const frage = norm(suche.value);
     if (!frage) return;
     const begriffe = frage.split(' ').filter((wort) => !ignorieren.has(wort)).map((wort) => gleichbedeutend[wort] ?? wort);
+    const privat = /\b(privat(?:leben|adresse|nummer)?|familienstand|partnerin|ehefrau|ehemann|verheiratet|beziehung|hausadresse|wohnadresse|wohnst|wohnt|geburtsdatum)\b/.test(frage);
+    if (privat) {
+      treffer = [];
+      zeigen(false);
+      if (lieblingstitel) lieblingstitel.hidden = true;
+      kontakt.hidden = true;
+      status.textContent = 'Ich beantworte Fragen zur Alpenexpress Partyband und zu unserem öffentlichen Musikangebot.';
+      void antwortTon();
+      return;
+    }
     const termin = /\b(wunschtermin|termin|verfugbarkeit|buchung)\b/.test(frage);
     const brauttanz = /\b(brauttanz|hochzeitstanz|eroffnungstanz|showtanz)\b/.test(frage);
     const persoenlich = /\b(lieblingstitel|lieblingslied|wunschtitel|wunschlied|personlich\w*)\b/.test(frage);
@@ -248,7 +258,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     if (lieblingstitel) lieblingstitel.hidden = termin || (!brauttanz && !persoenlich);
     zeigen(brauttanz || persoenlich || /\b(alle|ganze|gesamte|vollstandig)\b/.test(frage));
     if (treffer.length && (brauttanz || persoenlich) && alle?.hidden) {
-      status.textContent = 'Hier sind die passenden Titel aus unserem Repertoire.';
+      status.textContent = 'Hier sind die Titel aus der erfragten Kategorie.';
     }
     const einzelnerTitel = !termin && !brauttanz && !persoenlich && treffer.length === 1
       && norm(treffer[0]).split(' ').filter((wort) => !ignorieren.has(wort)).join(' ') === begriffe.join(' ');

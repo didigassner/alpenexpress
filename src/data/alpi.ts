@@ -76,7 +76,7 @@ export const alpiThemen: AlpiThema[] = [
       {
         frage: 'Spielt ihr auch beim Frühschoppen?',
         antwort:
-          'Ja. Dafür eignet sich unser Duo mit Didi und Silvio, etwa mit volkstümlicher Musik, Schlagern und Country.',
+          'Ja, wir spielen bei Frühschoppen. Zu unserem Repertoire gehören volkstümliche Musik, Schlager und Country.',
       },
       {
         frage: "Spielt ihr auch auf Oktoberfesten?",
@@ -85,7 +85,7 @@ export const alpiThemen: AlpiThema[] = [
       {
         frage: 'Welche Besetzung passt zum Zeltfest?',
         antwort:
-          'Wenn Sie Tanzmusik und ein breites Partyprogramm möchten, bietet sich das Trio an. Bei grösseren Festen klären wir die Beschallung vorab mit Ihnen.',
+          'Wir spielen im Duo und im Trio. Welche Besetzung und Beschallung für Ihr Zeltfest möglich sind, klärt Didi persönlich mit Ihnen.',
       },
     ],
   },
@@ -117,12 +117,12 @@ export const alpiThemen: AlpiThema[] = [
       {
         frage: 'Welches Duo passt zu unserem Fest?',
         antwort:
-          'Didi und Silvio passen gut zu Frühschoppen und Tanzabenden.',
+          'Unser Duo besteht aus Didi und Silvio. Welche Besetzung für Ihr Fest infrage kommt, klärt Didi persönlich mit Ihnen.',
       },
       {
-        frage: 'Wann empfiehlt sich das Trio?',
+        frage: 'Was bietet das Trio?',
         antwort:
-          'Wenn Sie beide musikalischen Schwerpunkte an einem Abend möchten, ist das Trio die vielseitigste Besetzung.',
+          'Das Trio ist auf Anfrage buchbar. Informationen zur Besetzung finden Sie auf der Website.',
       },
     ],
   },
