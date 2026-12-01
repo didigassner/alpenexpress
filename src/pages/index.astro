@@ -1,4 +1,5 @@
 ---
+import { hotelSpecialActive } from '../data/hotel-special';
 import { u } from '../lib/url';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
@@ -27,7 +28,7 @@ const occasions = [
   {
     title: 'Hotels, Tanzveranstaltungen und Après-Ski',
     text: 'Tanzmusik, Stimmungslieder und aktuelle Hits für Hotelgäste, Tanzabende und Après-Ski – etwa bei der Weihnachtsfeier im Hotel Flexen in Zürs oder beim Tanz- und Stimmungsabend im Gasthaus Sternen in Kriessern. Après-Ski unter anderem in Golm, Silvretta Nova, Laterns sowie in der Schweiz in Lenzerheide, St. Moritz, Davos, Luzern, Seelisberg und auf der Rigi.',
-    link: { href: u('/hotel-special/'), label: 'Zum Hotel-Special 2027' },
+    link: { href: u('/hotel-special/'), label: 'Hotel & Silvester' },
   },
 ];
 
@@ -136,6 +137,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     </div>
   </section>
 
+  {hotelSpecialActive && (
   <section class="hotel-hinweis" id="hotel-special" aria-labelledby="hotel-hinweis-titel">
     <div class="wrap hotel-hinweis__inner">
       <Image src={hotelSpecial} alt="" class="hotel-hinweis__bild" widths={[240, 480]} sizes="160px" />
@@ -144,9 +146,10 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
         <h2 id="hotel-hinweis-titel">Hotel-Special 2027</h2>
         <p>Live-Musik für Hotelgäste mit einem exklusiven Vorteil für Hotels.</p>
       </div>
-      <a class="btn btn--gold" href={u('/hotel-special/')}>Hotel-Vorteil anfordern <Icon name="arrow" /></a>
+      <a class="btn btn--hotel" href={u('/hotel-special/')}>Hotel-Vorteil anfordern <Icon name="arrow" /></a>
     </div>
   </section>
+  )}
 
   <section class="section intro">
     <div class="wrap grid grid--2">
@@ -298,20 +301,20 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
 <style>
   .monatspost-download {
     background: #881824;
-    color: #ffeb75;
+    color: #ffffff;
     border-color: #881824;
   }
 
   .monatspost-download:hover,
   .monatspost-download:focus-visible {
     background: #64111b;
-    color: #ffeb75;
+    color: #ffffff;
   }
 
   .hotel-hinweis {
     background: var(--ink-2);
     color: #fff;
-    border-top: 4px solid var(--gold);
+    border-top: 4px solid var(--on-dark);
     padding-block: clamp(16px, 2.5vw, 24px);
   }
 
@@ -335,7 +338,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
   }
 
   .hotel-hinweis .eyebrow {
-    color: var(--gold);
+    color: var(--on-dark);
   }
 
   .hotel-hinweis p {
@@ -343,14 +346,14 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     color: #e9e6df;
   }
 
-  .btn--gold {
-    background: var(--gold);
-    color: var(--ink);
+  .btn--hotel {
+    background: var(--accent);
+    color: #fff;
     font-size: 1.05rem;
   }
 
-  .btn--gold:hover {
-    background: #ffc65a;
+  .btn--hotel:hover {
+    background: var(--accent-dark);
     color: var(--ink);
   }
 
@@ -420,7 +423,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
     letter-spacing: 0.02em;
     line-height: 1.1;
-    color: var(--gold);
+    color: var(--on-dark);
     margin-bottom: 0.35em;
   }
 
@@ -472,7 +475,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
   }
 
   .hero .eyebrow {
-    color: var(--gold);
+    color: var(--on-dark);
   }
 
   .hero .lead {

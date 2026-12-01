@@ -231,7 +231,7 @@ const Huelle = aufklappen ? 'details' : 'div';
   .anfrage__senden:focus-visible {
     outline: 4px solid var(--ink);
     outline-offset: 3px;
-    box-shadow: 0 0 0 7px var(--gold);
+    box-shadow: 0 0 0 7px var(--on-dark);
   }
 
   .anfrage--aufklappbar[open] > summary {
@@ -310,7 +310,7 @@ const Huelle = aufklappen ? 'details' : 'div';
   .anfrage__feld input:focus-visible,
   .anfrage__feld select:focus-visible,
   .anfrage__feld textarea:focus-visible {
-    outline: 3px solid var(--gold);
+    outline: 3px solid var(--on-dark);
     outline-offset: 2px;
     border-color: var(--ink);
   }
@@ -402,7 +402,7 @@ const Huelle = aufklappen ? 'details' : 'div';
     font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
     font-weight: 750;
     line-height: 1.25;
-    background: var(--gold);
+    background: var(--on-dark);
     color: var(--ink);
     border-color: var(--ink);
     box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
@@ -436,6 +436,6 @@ const Huelle = aufklappen ? 'details' : 'div';
 
   :global(.section--dark) .anfrage__mail a,
   :global(.hotel-special) .anfrage__mail a {
-    color: var(--gold);
+    color: var(--on-dark);
   }
 </style>
