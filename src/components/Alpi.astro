@@ -35,6 +35,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
           <p data-alpi-status role="status"></p>
           <ul data-alpi-treffer hidden></ul>
           <button type="button" data-alpi-alle hidden>Alle passenden Titel anzeigen</button>
+          <p data-alpi-lieblingstitel hidden>Die angezeigten Titel spielen wir selbst. Auf Wunsch können Sie uns Ihren persönlichen Lieblingstitel als MP3 zukommen lassen. Dann spielen wir Ihre Originalaufnahme ab. Das vereinbaren Sie direkt mit Didi.</p>
           <a data-alpi-kontakt href={u('/kontakt/')} data-termin={u('/wunschtermin/')} hidden>Didi kontaktieren</a>
         </div>
         <ul class="alpi__themen">
@@ -195,6 +196,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
   const alle = wurzel?.querySelector<HTMLButtonElement>('[data-alpi-alle]');
   const kontakt = wurzel?.querySelector<HTMLAnchorElement>('[data-alpi-kontakt]');
   const kontaktUrl = kontakt?.href;
+  const lieblingstitel = wurzel?.querySelector<HTMLElement>('[data-alpi-lieblingstitel]');
   const norm = (text: string) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const ignorieren = new Set('habt ihr haben sie wir spielt spielen spielst du auch song songs lied lieder titel musik von im in fur zum zur bitte mir kannst kann zeig zeigen an alle ganze gesamte welche was gibt es ich suche nach ein eine'.split(' '));
   const gleichbedeutend: Record<string, string> = { balladen: 'ballade', partyhits: 'party' };
@@ -221,20 +223,40 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     if (!frage) return;
     const begriffe = frage.split(' ').filter((wort) => !ignorieren.has(wort)).map((wort) => gleichbedeutend[wort] ?? wort);
     const termin = /\b(wunschtermin|termin|verfugbarkeit|buchung)\b/.test(frage);
+    const brauttanz = /\b(brauttanz|hochzeitstanz|eroffnungstanz)\b/.test(frage);
+    const persoenlich = /\b(lieblingstitel|lieblingslied|wunschtitel|wunschlied|personlich\w*)\b/.test(frage);
     const songs = Array.from(wurzel?.querySelectorAll<HTMLElement>('[data-song]') ?? []);
     const passend = (text: string) => begriffe.length > 0 && begriffe.every((wort) => norm(text).includes(wort));
-    const passendeSongs = termin ? [] : songs.filter((song) => passend([song.dataset.song, song.dataset.interpret, song.dataset.kategorie].join(' ')));
-    treffer = [...new Set(passendeSongs.map((song) => song.dataset.song ?? '').filter(Boolean))];
+    const genannt = persoenlich || brauttanz
+      ? songs.filter((song) => {
+        const titel = norm(song.dataset.song ?? '');
+        return titel.length >= 3 && ` ${frage} `.includes(` ${titel} `);
+      }).sort((a, b) => (b.dataset.song?.length ?? 0) - (a.dataset.song?.length ?? 0))[0]
+      : undefined;
+    const kategorien = (genannt?.dataset.kategorie ?? '').split(';').map(norm).filter(Boolean);
+    const passendeSongs = termin ? [] : songs.filter((song) => {
+      if (brauttanz) return /\b(hochzeitslieder|hochzeit pop ballade)\b/.test(norm(song.dataset.kategorie ?? ''));
+      if (persoenlich && kategorien.length) {
+        return (song.dataset.kategorie ?? '').split(';').map(norm).some((kategorie) => kategorien.includes(kategorie));
+      }
+      return passend([song.dataset.song, song.dataset.interpret, song.dataset.kategorie].join(' '));
+    });
+    const auswahl = genannt && !termin ? [genannt, ...passendeSongs] : passendeSongs;
+    treffer = [...new Set(auswahl.map((song) => song.dataset.song ?? '').filter(Boolean))];
     kontakt.href = (termin ? kontakt.dataset.termin : kontaktUrl) ?? kontakt.href;
-    kontakt.hidden = treffer.length > 0;
-    zeigen(/\b(alle|ganze|gesamte|vollstandig)\b/.test(frage));
+    kontakt.hidden = treffer.length > 0 && !brauttanz && !persoenlich;
+    if (lieblingstitel) lieblingstitel.hidden = termin || (!brauttanz && !persoenlich);
+    zeigen(brauttanz || persoenlich || /\b(alle|ganze|gesamte|vollstandig)\b/.test(frage));
+    if (treffer.length && (brauttanz || persoenlich) && alle?.hidden) {
+      status.textContent = 'Hier sind die passenden Titel aus unserem Repertoire.';
+    }
     if (!treffer.length) {
       const frageKnopf = [...(wurzel?.querySelectorAll<HTMLButtonElement>('.alpi__frage') ?? [])]
         .find((button) => passend(button.textContent ?? ''));
       const antwort = document.getElementById(frageKnopf?.getAttribute('aria-controls') ?? '')?.querySelector('p')?.textContent?.trim();
       status.textContent = termin
         ? 'Didi prüft persönlich, ob Ihr Wunschtermin noch frei ist. Er antwortet in der Regel innerhalb einer Stunde.'
-        : antwort ?? 'Ich finde dazu keinen passenden Eintrag. Falls Sie ein Lied suchen: Unser Repertoire wird immer wieder erweitert. Fragen Sie Didi gerne nach Ihrem Wunschtitel.';
+        : antwort ?? 'Ich finde dazu keinen passenden Eintrag. Wenn ein Lied hier fehlt, kann es trotzdem in unserem Repertoire sein. Wir erweitern unsere Auswahl immer wieder. Fragen Sie Didi gerne nach Ihrem Wunschtitel.';
     }
     void antwortTon();
   };
