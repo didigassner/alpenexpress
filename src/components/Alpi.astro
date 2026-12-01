@@ -35,7 +35,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
           <p data-alpi-status role="status"></p>
           <ul data-alpi-treffer hidden></ul>
           <button type="button" data-alpi-alle hidden>Alle passenden Titel anzeigen</button>
-          <p data-alpi-lieblingstitel hidden>Die angezeigten Titel spielen wir selbst. Auf Wunsch können Sie uns Ihren persönlichen Lieblingstitel als MP3 zukommen lassen. Dann spielen wir Ihre Originalaufnahme ab. Das vereinbaren Sie direkt mit Didi.</p>
+          <p data-alpi-lieblingstitel hidden>Die angezeigten Titel spielen wir selbst. Wenn Sie für Ihren Braut- oder einstudierten Showtanz eine bestimmte Originalaufnahme möchten, können Sie uns den Titel als MP3 zukommen lassen. Dann spielen wir genau diese Aufnahme ab. Das vereinbaren Sie direkt mit Didi.</p>
           <a data-alpi-kontakt href={u('/kontakt/')} data-termin={u('/wunschtermin/')} hidden>Didi kontaktieren</a>
         </div>
         <ul class="alpi__themen">
@@ -223,7 +223,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     if (!frage) return;
     const begriffe = frage.split(' ').filter((wort) => !ignorieren.has(wort)).map((wort) => gleichbedeutend[wort] ?? wort);
     const termin = /\b(wunschtermin|termin|verfugbarkeit|buchung)\b/.test(frage);
-    const brauttanz = /\b(brauttanz|hochzeitstanz|eroffnungstanz)\b/.test(frage);
+    const brauttanz = /\b(brauttanz|hochzeitstanz|eroffnungstanz|showtanz)\b/.test(frage);
     const persoenlich = /\b(lieblingstitel|lieblingslied|wunschtitel|wunschlied|personlich\w*)\b/.test(frage);
     const songs = Array.from(wurzel?.querySelectorAll<HTMLElement>('[data-song]') ?? []);
     const passend = (text: string) => begriffe.length > 0 && begriffe.every((wort) => norm(text).includes(wort));
