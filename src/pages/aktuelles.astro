@@ -22,6 +22,7 @@ const meldungen = aktuellesNeueste();
             <time datetime={meldung.date}>{meldungDatum.format(new Date(`${meldung.date}T12:00:00`))}</time>
             <h2>{meldung.title}</h2>
             <p>{meldung.text}</p>
+            {meldung.leseHref && <p><a href={u(meldung.leseHref)}>Monatspost online lesen</a></p>}
             <p>
               <a href={u(meldung.href)}>
                 {meldung.link}
