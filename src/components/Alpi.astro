@@ -221,20 +221,28 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     if (!frage) return;
     const begriffe = frage.split(' ').filter((wort) => !ignorieren.has(wort)).map((wort) => gleichbedeutend[wort] ?? wort);
     const termin = /\b(wunschtermin|termin|verfugbarkeit|buchung)\b/.test(frage);
+    const brauttanz = /\b(brauttanz|hochzeitstanz|eroffnungstanz)\b/.test(frage);
+    const persoenlich = /\b(lieblingstitel|lieblingslied|wunschtitel|wunschlied|personlich\w*)\b/.test(frage);
     const songs = Array.from(wurzel?.querySelectorAll<HTMLElement>('[data-song]') ?? []);
     const passend = (text: string) => begriffe.length > 0 && begriffe.every((wort) => norm(text).includes(wort));
-    const passendeSongs = termin ? [] : songs.filter((song) => passend([song.dataset.song, song.dataset.interpret, song.dataset.kategorie].join(' ')));
+    const passendeSongs = termin ? [] : songs.filter((song) => {
+      if (brauttanz) return /\b(hochzeitslieder|hochzeit pop ballade)\b/.test(norm(song.dataset.kategorie ?? ''));
+      return passend([song.dataset.song, song.dataset.interpret, song.dataset.kategorie].join(' '));
+    });
     treffer = [...new Set(passendeSongs.map((song) => song.dataset.song ?? '').filter(Boolean))];
     kontakt.href = (termin ? kontakt.dataset.termin : kontaktUrl) ?? kontakt.href;
-    kontakt.hidden = treffer.length > 0;
-    zeigen(/\b(alle|ganze|gesamte|vollstandig)\b/.test(frage));
+    kontakt.hidden = treffer.length > 0 && !brauttanz && !persoenlich;
+    zeigen(persoenlich || /\b(alle|ganze|gesamte|vollstandig)\b/.test(frage));
+    if (treffer.length && (brauttanz || persoenlich) && alle?.hidden) {
+      status.textContent = 'Hier sind passende Titel aus unserem Repertoire. Für einen persönlichen Lieblingstitel hilft Ihnen Didi gerne weiter.';
+    }
     if (!treffer.length) {
       const frageKnopf = [...(wurzel?.querySelectorAll<HTMLButtonElement>('.alpi__frage') ?? [])]
         .find((button) => passend(button.textContent ?? ''));
       const antwort = document.getElementById(frageKnopf?.getAttribute('aria-controls') ?? '')?.querySelector('p')?.textContent?.trim();
       status.textContent = termin
         ? 'Didi prüft persönlich, ob Ihr Wunschtermin noch frei ist. Er antwortet in der Regel innerhalb einer Stunde.'
-        : antwort ?? 'Ich finde dazu keinen passenden Eintrag. Falls Sie ein Lied suchen: Unser Repertoire wird immer wieder erweitert. Fragen Sie Didi gerne nach Ihrem Wunschtitel.';
+        : antwort ?? 'Ich finde dazu keinen passenden Eintrag. Wenn ein Lied hier fehlt, kann es trotzdem in unserem Repertoire sein. Wir erweitern unsere Auswahl immer wieder. Fragen Sie Didi gerne nach Ihrem Wunschtitel.';
     }
     void antwortTon();
   };
