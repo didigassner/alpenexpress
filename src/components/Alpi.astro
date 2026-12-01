@@ -232,6 +232,19 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
       void antwortTon();
       return;
     }
+    const dritterMusiker = /\b(dritt\w*|neu\w*)\s+(mann|musiker|gitarrist|mitglied)\b/.test(frage)
+      || (/\bwer\b/.test(frage) && /\btrio\b/.test(frage))
+      ;
+    const vorJanner = new Date() < new Date('2027-01-01T00:00:00+01:00');
+    if (vorJanner && dritterMusiker) {
+      treffer = [];
+      zeigen(false);
+      if (lieblingstitel) lieblingstitel.hidden = true;
+      kontakt.hidden = true;
+      status.textContent = 'Oh, das darf ich noch nicht verraten. Das soll eine Überraschung bleiben. Ab 1. Jänner 2027 erfahren Sie, wer der dritte Musiker ist.';
+      void antwortTon();
+      return;
+    }
     const termin = /\b(wunschtermin|termin|verfugbarkeit|buchung)\b/.test(frage);
     const brauttanz = /\b(brauttanz|hochzeitstanz|eroffnungstanz|showtanz)\b/.test(frage);
     const persoenlich = /\b(lieblingstitel|lieblingslied|wunschtitel|wunschlied|personlich\w*)\b/.test(frage);
