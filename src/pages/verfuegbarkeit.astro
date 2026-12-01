@@ -2,18 +2,18 @@
 import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import Verfuegbarkeit from '../components/Verfuegbarkeit.astro';
+import Abreisskalender from '../components/Abreisskalender.astro';
 import Icon from '../components/Icon.astro';
 ---
 
 <Base
-  title="Belegte Termine"
-  description="Bereits belegte Termine der Alpenexpress Partyband."
+  title="Nächster öffentlicher Termin"
+  description="Der nächste öffentliche Auftritt der Alpenexpress Partyband."
 >
   <PageHero
     eyebrow="Verfügbarkeit"
-    title="Belegte Termine"
-    lead="Hier siehst du die bereits belegten Termine. Frag deinen Wunschtermin gerne bei uns an."
+    title="Nächster öffentlicher Termin"
+    lead="Weitere Termine auf Anfrage."
   >
     <div class="btn-row hero-links">
       <a class="btn" href={u('/kontakt/')}>Unverbindlich anfragen <Icon name="arrow" /></a>
@@ -22,7 +22,7 @@ import Icon from '../components/Icon.astro';
 
   <section class="section">
     <div class="wrap">
-      <Verfuegbarkeit />
+      <Abreisskalender />
     </div>
   </section>
 </Base>
