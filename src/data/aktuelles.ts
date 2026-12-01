@@ -11,7 +11,7 @@ export type Meldung = {
 
 export const aktuelles: Meldung[] = [
   {
-    date: '2026-12-06',
+    date: '2026-12-01',
     title: 'Alpenexpress-Monatspost',
     text: 'In unserer ersten Ausgabe erzählen wir von den letzten Auftritten und verraten, was es bei der Alpenexpress Partyband Neues gibt.',
     href: '/monatspost/aktuell.pdf',
