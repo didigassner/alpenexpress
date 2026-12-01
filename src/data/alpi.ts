@@ -171,10 +171,9 @@ export const alpiThemen: AlpiThema[] = [
       {
         frage: 'Ist mein Termin noch frei?',
         antwort:
-          'Auf der Terminseite sehen Sie den nächsten öffentlichen Auftritt. Ob Ihr Wunschtermin möglich ist, bestätigt Ihnen Didi persönlich.',
+          'Schön, dass Sie uns für Ihr Fest im Blick haben! Bei uns kommen laufend neue Buchungen rein. Didi prüft deshalb persönlich, ob Ihr Wunschtermin noch frei ist. Schicken Sie ihm bitte Datum und Ort Ihrer Feier. Er antwortet Ihnen in der Regel innerhalb einer Stunde.',
         aktionen: [
-          { typ: 'link', label: 'Kalender ansehen', href: '/verfuegbarkeit/' },
-          { typ: 'link', label: 'Didi kontaktieren', href: '/kontakt/' },
+          { typ: 'link', label: 'Wunschtermin bei Didi anfragen', href: '/wunschtermin/' },
         ],
       },
     ],
