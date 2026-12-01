@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Anfrage from '../components/Anfrage.astro';
+---
+
+<Base title="Wunschtermin bei Didi anfragen" description="Frag deinen Wunschtermin unverbindlich bei der Alpenexpress Partyband an." noContactBand>
+  <PageHero title="Wunschtermin bei Didi anfragen" lead="Schick uns Datum und Ort deiner Feier. Didi prüft persönlich, ob dein Wunschtermin noch frei ist." />
+  <section class="section">
+    <div class="wrap narrow">
+      <Anfrage typ="wunschtermin" mailAlternative={false} />
+    </div>
+  </section>
+</Base>
