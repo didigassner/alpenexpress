@@ -24,6 +24,7 @@ export const nav = [
   { href: u('/didie/'), label: 'Über uns' },
   { href: u('/duo/'), label: 'Duo & Trio' },
   { href: u('/hochzeit/'), label: 'Hochzeit' },
+  { href: u('/firmenfeiern/'), label: 'Firmenfeiern' },
   { href: u('/repertoire/'), label: 'Repertoire' },
   { href: u('/mediathek/'), label: 'Hörproben & Videos' },
   { href: u('/rueckblick/'), label: 'Rückblick' },
