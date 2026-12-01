@@ -29,6 +29,10 @@ export const alpiThemen: AlpiThema[] = [
     titel: 'Hochzeit',
     fragen: [
       {
+        frage: "Spielt ihr auch bei der kirchlichen Trauung?",
+        antwort: "Ja, Trauung und Empfang können Sie mit Didi gesondert vereinbaren.",
+      },
+      {
         frage: 'Könnt ihr schon beim Sektempfang spielen?',
         antwort:
           'Ja, auf Wunsch begleiten wir auch die Trauung oder den Sektempfang. Wir stimmen mit Ihnen ab, wann die Musik beginnen soll.',
@@ -50,6 +54,10 @@ export const alpiThemen: AlpiThema[] = [
     titel: 'Firmenfeier',
     fragen: [
       {
+        frage: "Spielt ihr bei Weihnachtsfeiern und Firmenjubiläen?",
+        antwort: "Ja. Vom Empfang über dezente Musik beim Essen bis zur Tanzmusik stimmen wir den Ablauf auf Ihren Anlass ab.",
+      },
+      {
         frage: 'Könnt ihr zum Essen leise spielen?',
         antwort:
           'Ja. Beim Empfang und beim Essen spielen wir auf Wunsch dezent. Danach können wir zum Tanz oder zur Party überleiten.',
@@ -69,6 +77,10 @@ export const alpiThemen: AlpiThema[] = [
         frage: 'Spielt ihr auch beim Frühschoppen?',
         antwort:
           'Ja. Dafür eignet sich unser Duo mit Didi und Silvio, etwa mit volkstümlicher Musik, Schlagern und Country.',
+      },
+      {
+        frage: "Spielt ihr auch auf Oktoberfesten?",
+        antwort: "Ja, wir begleiten Oktoberfeste mit Tanzmusik, volkstümlicher Musik und Partyhits. Didi bespricht mit Ihnen die passende Besetzung.",
       },
       {
         frage: 'Welche Besetzung passt zum Zeltfest?',
@@ -119,6 +131,10 @@ export const alpiThemen: AlpiThema[] = [
     titel: 'Musik und Hörproben',
     fragen: [
       {
+        frage: "Ist eure Musik live?",
+        antwort: "Wir verbinden Livegesang und live gespielte Instrumente mit moderner Begleittechnik. Unser Akustik-Trio spielt mit drei Stimmen, Gitarre und Cajón ohne vorbereitete Begleitungen.",
+      },
+      {
         frage: 'Welche Musik spielt ihr?',
         antwort:
           'Unser Programm reicht von Oldies, Schlagern und Country über Austropop und Rock bis zu zeitgemässen Partysongs. Je nach Anlass spielen wir auch volkstümliche Musik und Schweizer Mundartlieder.',
@@ -147,8 +163,16 @@ export const alpiThemen: AlpiThema[] = [
     titel: 'Spielzeit und Technik',
     fragen: [
       {
+        frage: "Spielt ihr auch im Freien?",
+        antwort: "Ja, wenn der Spielbereich überdacht, trocken und seitlich wettergeschützt ist. Didi klärt die Details gerne persönlich mit Ihnen.",
+      },
+      {
         frage: 'Wie lange spielt ihr?',
         antwort: 'Bis zu sechs Stunden. Den Ablauf und die Pausen stimmen wir mit Ihnen ab.',
+      },
+      {
+        frage: "Wie viele Gäste könnt ihr beschallen?",
+        antwort: "Mit unserer Anlage begleiten wir Veranstaltungen mit bis zu 500 Gästen, abhängig von den örtlichen Gegebenheiten. Grössere Veranstaltungen stimmen Sie bitte mit Didi ab.",
       },
       {
         frage: 'Wie viel Platz und Strom braucht ihr?',
@@ -168,6 +192,10 @@ export const alpiThemen: AlpiThema[] = [
     hinweis:
       'Sie möchten wissen, ob Ihr Termin frei ist, oder haben noch eine Frage? Über ‚Didi kontaktieren‘ gelangen Sie direkt zum Anfrageformular.',
     fragen: [
+      {
+        frage: "Was kostet ein Auftritt?",
+        antwort: "Didi erstellt Ihnen ein individuelles, unverbindliches Angebot. Dauer, Ort und Besetzung spielen dabei eine Rolle.",
+      },
       {
         frage: 'Ist mein Termin noch frei?',
         antwort:
