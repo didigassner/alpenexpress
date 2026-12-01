@@ -4,7 +4,7 @@
 export const ALPI_ENABLED = true;
 
 export const ALPI_GRUSS =
-  'Servus! Ich bin Alpi von der Alpenexpress Partyband. Wobei darf ich Ihnen helfen?';
+  'Servus, ich bin der Alpi von der Alpenexpress Partyband! Wie kann ich Ihnen helfen?';
 
 export type AlpiAktion =
   | { typ: 'link'; label: string; href: string }
