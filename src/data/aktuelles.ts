@@ -11,11 +11,11 @@ export type Meldung = {
 
 export const aktuelles: Meldung[] = [
   {
-    date: '2026-11-30',
-    title: 'Alpenexpress-Post',
-    text: 'Hier findest du unsere nächsten Auftritte, Rückblicke und Neuigkeiten von der Alpenexpress Partyband. Schau gerne wieder vorbei.',
-    href: '/aktuelles/',
-    link: 'Zur Übersicht',
+    date: '2026-12-01',
+    title: 'Alpenexpress-Monatspost',
+    text: 'In unserer ersten Ausgabe erzählen wir von den letzten Auftritten und verraten, was es bei der Alpenexpress Partyband Neues gibt.',
+    href: '/monatspost/aktuell.pdf',
+    link: 'Alpenexpress-Monatspost herunterladen',
   },
   {
     date: '2026-11-30',
