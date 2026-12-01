@@ -4,13 +4,8 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { repertoire } from '../data/repertoire';
 
-const slug = (s: string) =>
-  s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-
-const split = (song: string) => {
-  const [title, artist] = song.split(' – ');
-  return { title, artist };
-};
+import { Image } from 'astro:assets';
+import alpiBild from '../assets/img/alpi.jpg';
 ---
 
 <Base
@@ -21,42 +16,32 @@ const split = (song: string) => {
     eyebrow="Repertoire"
     title="Von AC/DC bis ins Zillertal"
     lead="Stimmungsvoll, vielseitig, tanzbar. Das Programm richten wir nach Publikum und Stimmung aus, ohne starre Abfolge. Hier siehst du einen Ausschnitt. Jede Woche kommen neue Titel dazu."
-  >
-    <nav class="jump" aria-label="Stilrichtungen">
-      <ul class="tags">
-        {repertoire.map((g) => <li><a href={`#${slug(g.genre)}`}>{g.genre}</a></li>)}
-      </ul>
-    </nav>
-  </PageHero>
+  />
 
   <section class="section">
     <div class="wrap">
       <div class="search">
-        <label for="song-suche">Lied oder Interpret suchen</label>
+        <label for="song-suche">Lied, Interpret oder Gesang suchen</label>
         <input id="song-suche" type="search" placeholder="z. B. Gabalier oder Hulapalu" autocomplete="off" />
         <p class="search__empty" hidden>Nichts gefunden? Fehlt ein Titel, heisst das nicht, dass wir ihn nicht spielen. Sonderwünsche gibt es nach Absprache.</p>
       </div>
 
-      <div class="genres">
-        {
-          repertoire.map((g) => (
-            <section class="card genre" id={slug(g.genre)} aria-labelledby={`${slug(g.genre)}-h`}>
-              <h2 id={`${slug(g.genre)}-h`}>{g.genre}</h2>
-              <ul>
-                {g.songs.map((s) => {
-                  const { title, artist } = split(s);
-                  return (
-                    <li>
-                      {title}
-                      {artist && <span> – {artist}</span>}
-                    </li>
-                  );
-                })}
-                <li class="more">und vieles mehr …</li>
-              </ul>
-            </section>
-          ))
-        }
+      <div class="grid grid--2 align-start">
+        <aside>
+          <Image src={alpiBild} alt="Alpi mit grünem Trachtenhut und blauem Janker" width={180} loading="lazy" />
+        </aside>
+        <section class="card genre" aria-labelledby="titelliste">
+          <h2 id="titelliste">Alphabetische Songliste</h2>
+          <ul>
+            {repertoire.map(({ title, artist, singer }) => (
+              <li>
+                {title}
+                {artist && <span> – {artist}</span>}
+                {singer && <span> · Gesang: {singer}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
 
       <div class="card wish">
