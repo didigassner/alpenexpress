@@ -33,6 +33,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
           <input id="alpi-suchfrage" type="search" placeholder="Zum Beispiel: Spielt ihr Country?" maxlength="160" />
           <button type="button" class="btn" data-alpi-suchen>Frage stellen</button>
           <p data-alpi-status role="status"></p>
+          <a class="btn" href={`${u('/repertoire/')}#titelliste`} data-alpi-repertoire hidden>Songliste öffnen</a>
           <ul data-alpi-treffer hidden></ul>
           <button type="button" data-alpi-alle hidden>Alle passenden Titel anzeigen</button>
           <p data-alpi-lieblingstitel hidden>Die angezeigten Titel spielen wir selbst. Wenn Sie für Ihren Braut- oder einstudierten Showtanz eine bestimmte Originalaufnahme möchten, können Sie uns den Titel als MP3 zukommen lassen. Dann spielen wir genau diese Aufnahme ab. Das vereinbaren Sie direkt mit Didi.</p>
@@ -196,6 +197,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
   const alle = wurzel?.querySelector<HTMLButtonElement>('[data-alpi-alle]');
   const kontakt = wurzel?.querySelector<HTMLAnchorElement>('[data-alpi-kontakt]');
   const kontaktUrl = kontakt?.href;
+  const repertoireLink = wurzel?.querySelector<HTMLAnchorElement>('[data-alpi-repertoire]');
   const lieblingstitel = wurzel?.querySelector<HTMLElement>('[data-alpi-lieblingstitel]');
   const norm = (text: string) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const ignorieren = new Set('habt ihr haben sie wir spielt spielen spielst du auch song songs lied lieder titel musik von im in fur zum zur bitte mir kannst kann zeig zeigen an alle ganze gesamte welche was gibt es ich suche nach ein eine den das'.split(' '));
@@ -221,6 +223,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     if (!suche || !status || !kontakt) return;
     const frage = norm(suche.value);
     if (!frage) return;
+    if (repertoireLink) repertoireLink.hidden = true;
     const begriffe = frage.split(' ').filter((wort) => !ignorieren.has(wort)).map((wort) => gleichbedeutend[wort] ?? wort);
     const privat = /\b(privat(?:leben|adresse|nummer)?|familienstand|partnerin|ehefrau|ehemann|verheiratet|beziehung|hausadresse|wohnadresse|wohnst|wohnt|geburtsdatum)\b/.test(frage);
     if (privat) {
@@ -248,6 +251,17 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     const termin = /\b(wunschtermin|termin|verfugbarkeit|buchung)\b/.test(frage);
     const brauttanz = /\b(brauttanz|hochzeitstanz|eroffnungstanz|showtanz)\b/.test(frage);
     const persoenlich = /\b(lieblingstitel|lieblingslied|wunschtitel|wunschlied|personlich\w*)\b/.test(frage);
+    const songliste = /\b(song\s*liste|repertoire(?:\s*liste)?|titel\s*liste|lieder\s*liste|programm)\b/.test(frage);
+    if (songliste && !termin && !brauttanz && !persoenlich) {
+      treffer = [];
+      zeigen(false);
+      if (lieblingstitel) lieblingstitel.hidden = true;
+      kontakt.hidden = true;
+      if (repertoireLink) repertoireLink.hidden = false;
+      status.textContent = 'Ja, hier finden Sie unsere alphabetische Songliste.';
+      void antwortTon();
+      return;
+    }
     const songs = Array.from(wurzel?.querySelectorAll<HTMLElement>('[data-song]') ?? []);
     const passend = (text: string) => begriffe.length > 0 && begriffe.every((wort) => norm(text).includes(wort));
     const genannt = persoenlich || brauttanz
