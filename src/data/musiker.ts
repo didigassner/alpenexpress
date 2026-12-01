@@ -17,11 +17,4 @@ export const musiker = [
       'Silvio ist in Salzburg geboren und lebt in Hohenems. Schon mit acht Jahren stand er gemeinsam mit seinem Vater auf der Bühne. Er ist ausgebildeter Schlagzeuger, Bassist und Sänger. Seine Schwerpunkte sind Schlager, volkstümliche Musik sowie Tanz- und Unterhaltungsmusik.',
     ],
   },
-  {
-    name: 'Alex',
-    rolle: 'Gitarre und Gesang',
-    absaetze: [
-      'Alex kommt aus Leoben in der Steiermark und lebt heute in Feldkirch. Er singt und spielt E- und Akustikgitarre. Seine Schwerpunkte reichen von Austropop, Rock und Country bis zu Pop und zeitgemässen Partysongs. Er hat ein Gespür dafür, welche Musik im richtigen Moment zum Publikum passt.',
-    ],
-  },
 ];
