@@ -1,4 +1,5 @@
 ---
+import { hotelSpecialActive } from '../data/hotel-special';
 import { u } from '../lib/url';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
@@ -27,7 +28,7 @@ const occasions = [
   {
     title: 'Hotels, Tanzveranstaltungen und Après-Ski',
     text: 'Tanzmusik, Stimmungslieder und aktuelle Hits für Hotelgäste, Tanzabende und Après-Ski – etwa bei der Weihnachtsfeier im Hotel Flexen in Zürs oder beim Tanz- und Stimmungsabend im Gasthaus Sternen in Kriessern. Après-Ski unter anderem in Golm, Silvretta Nova, Laterns sowie in der Schweiz in Lenzerheide, St. Moritz, Davos, Luzern, Seelisberg und auf der Rigi.',
-    link: { href: u('/hotel-special/'), label: 'Zum Hotel-Special 2027' },
+    link: { href: u('/hotel-special/'), label: 'Hotel & Silvester' },
   },
 ];
 
@@ -136,6 +137,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     </div>
   </section>
 
+  {hotelSpecialActive && (
   <section class="hotel-hinweis" id="hotel-special" aria-labelledby="hotel-hinweis-titel">
     <div class="wrap hotel-hinweis__inner">
       <Image src={hotelSpecial} alt="" class="hotel-hinweis__bild" widths={[240, 480]} sizes="160px" />
@@ -147,6 +149,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
       <a class="btn btn--hotel" href={u('/hotel-special/')}>Hotel-Vorteil anfordern <Icon name="arrow" /></a>
     </div>
   </section>
+  )}
 
   <section class="section intro">
     <div class="wrap grid grid--2">

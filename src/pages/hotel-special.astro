@@ -1,4 +1,5 @@
 ---
+import { hotelSpecialActive } from '../data/hotel-special';
 import { u } from '../lib/url';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
@@ -9,15 +10,16 @@ import hotelSpecial from '../assets/img/hotel-special-2027.webp';
 ---
 
 <Base
-  title="Hotel-Special 2027 – Live-Musik für Hotels und Silvester"
-  description="Das Alpenexpress Hotel-Special 2027: Live-Musik für Hotelgäste mit einem exklusiven Vorteil für Hotels. Das Informationsblatt erhalten Sie auf Anfrage per E-Mail."
+  title="Live-Musik für Hotels und Silvester in der Schweiz"
+  description="Live-Musik für Schweizer Hotels: dezente Begleitung zum Dinner und Tanzmusik im Duo oder Trio."
 >
   <PageHero
     eyebrow="Für Hotels"
-    title="Alpenexpress Hotel-Special 2027"
-    lead="Live-Musik, die Ihre Gäste begeistert – mit einem exklusiven Vorteil für Hotels."
+    title={hotelSpecialActive ? "Alpenexpress Hotel-Special 2027" : "Live-Musik für Hotels und Silvester"}
+    lead={hotelSpecialActive ? "Live-Musik für Ihre Hotelgäste mit einem exklusiven Hotelvorteil." : "Live-Musik für Ihre Hotelgäste – vom Dinner bis zum Tanz."}
   />
 
+  {hotelSpecialActive && (
   <section class="section hotel-special" aria-labelledby="hotel-angebot-titel">
     <div class="wrap">
       <div class="hotel-special__inner">
@@ -35,6 +37,7 @@ import hotelSpecial from '../assets/img/hotel-special-2027.webp';
           <p>
             Tanzmusik, Stimmungslieder und aktuelle Hits für Ihre Hotelgäste, für Tanzabende und Après-Ski – im Duo oder Trio, mit eigener Ton- und Lichtanlage.
           </p>
+          <p>Vom 1. Jänner bis einschliesslich 31. März 2027 bieten wir Schweizer Hotels insgesamt sechs Buchungen zum Vorteilspreis an.</p>
           <p class="hotel-special__hinweis">
             Das Informationsblatt senden wir Ihnen nach Ihrer Anfrage persönlich per E-Mail zu. Die Anfrage gilt nur für dieses Angebot – keine weitere Werbung.
           </p>
@@ -45,6 +48,7 @@ import hotelSpecial from '../assets/img/hotel-special-2027.webp';
       <Anfrage typ="hotel-special" hervorgehoben />
     </div>
   </section>
+  )}
 
   <section class="section hotel-silvester" aria-labelledby="hotel-silvester-titel">
     <div class="wrap narrow">
@@ -73,6 +77,8 @@ import hotelSpecial from '../assets/img/hotel-special-2027.webp';
   .hotel-silvester .btn--silver {
     background: linear-gradient(145deg, #f8fafc, #cbd5df);
     color: var(--ink);
+    border: 1px solid #fff;
+    box-shadow: inset 0 1px 0 #fff, 0 3px 0 #8795a4, 0 5px 10px #0005;
   }
 
   .hotel-silvester .btn--silver:hover {
