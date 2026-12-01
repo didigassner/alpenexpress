@@ -107,6 +107,32 @@ const neuesteMeldungen = aktuellesNeueste(2);
     </div>
   </section>
 
+  <section class="section" aria-labelledby="aktuelles-titel">
+    <div class="wrap">
+      <span class="eyebrow">Neuigkeiten</span>
+      <h2 id="aktuelles-titel">Aktuelles</h2>
+      <div class="grid grid--2">
+        {
+          neuesteMeldungen.map((meldung) => (
+            <article class="card">
+              <time datetime={meldung.date}>{meldungDatum.format(new Date(`${meldung.date}T12:00:00`))}</time>
+              <h3>{meldung.title}</h3>
+              <p>{meldung.text}</p>
+              <p>
+                <a class={meldung.href === '/monatspost/aktuell.pdf' ? 'btn monatspost-download' : undefined} href={u(meldung.href)}>
+                  {meldung.link} <Icon name="arrow" class="inline-icon" />
+                </a>
+              </p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="aktuelles-mehr">
+        <a href={u('/aktuelles/')}>Alle Meldungen</a>
+      </p>
+    </div>
+  </section>
+
   <section class="hotel-hinweis" id="hotel-special" aria-labelledby="hotel-hinweis-titel">
     <div class="wrap hotel-hinweis__inner">
       <Image src={hotelSpecial} alt="" class="hotel-hinweis__bild" widths={[240, 480]} sizes="160px" />
@@ -165,32 +191,6 @@ const neuesteMeldungen = aktuellesNeueste(2);
           ))
         }
       </ul>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="aktuelles-titel">
-    <div class="wrap">
-      <span class="eyebrow">Neuigkeiten</span>
-      <h2 id="aktuelles-titel">Aktuelles</h2>
-      <div class="grid grid--2">
-        {
-          neuesteMeldungen.map((meldung) => (
-            <article class="card">
-              <time datetime={meldung.date}>{meldungDatum.format(new Date(`${meldung.date}T12:00:00`))}</time>
-              <h3>{meldung.title}</h3>
-              <p>{meldung.text}</p>
-              <p>
-                <a href={u(meldung.href)}>
-                  {meldung.link} <Icon name="arrow" class="inline-icon" />
-                </a>
-              </p>
-            </article>
-          ))
-        }
-      </div>
-      <p class="aktuelles-mehr">
-        <a href={u('/aktuelles/')}>Alle Meldungen</a>
-      </p>
     </div>
   </section>
 
@@ -302,6 +302,18 @@ const neuesteMeldungen = aktuellesNeueste(2);
 </Base>
 
 <style>
+  .monatspost-download {
+    background: #881824;
+    color: #ffeb75;
+    border-color: #881824;
+  }
+
+  .monatspost-download:hover,
+  .monatspost-download:focus-visible {
+    background: #64111b;
+    color: #ffeb75;
+  }
+
   .hotel-hinweis {
     background: var(--ink-2);
     color: #fff;
