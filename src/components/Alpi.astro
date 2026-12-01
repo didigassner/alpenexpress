@@ -251,7 +251,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
       status.textContent = 'Hier sind die passenden Titel aus unserem Repertoire.';
     }
     const einzelnerTitel = !termin && !brauttanz && !persoenlich && treffer.length === 1
-      && norm(treffer[0]) === begriffe.join(' ');
+      && norm(treffer[0]).split(' ').filter((wort) => !ignorieren.has(wort)).join(' ') === begriffe.join(' ');
     if (einzelnerTitel && liste) {
       status.textContent = 'Ja, den spielen wir.';
       liste.hidden = true;
