@@ -205,6 +205,12 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
   .header__stahlblau img { filter: none; max-height: none; }
   .header__stahlblau .header__zeichen { width: 42px; height: auto; }
   .header__stahlblau .header__schrift { width: 108px; height: auto; }
+  .header__stahlblau .header__zeichen--animiert {
+    filter: brightness(1.12)
+      drop-shadow(0 -1px 0 rgb(255 255 255 / 75%))
+      drop-shadow(0 1px 0 rgb(17 42 60 / 75%))
+      drop-shadow(0 2px 2px rgb(17 42 60 / 35%));
+  }
   @media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
     .header__zeichen--animiert { animation: zeichen-drehen 2s ease-in-out 1; }
   }
