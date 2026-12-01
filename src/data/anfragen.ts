@@ -11,35 +11,43 @@ import { defineAnfragen } from '../lib/anfragen';
 
 export const ANLAESSE = ['Hochzeit', 'Geburtstag', 'Firmenfeier', 'Weihnachtsfeier', 'Vereinsfest / Zeltfest', 'Jubiläum', 'Anderer Anlass'];
 
-export const anfragen = defineAnfragen({
-  kontakt: {
-    titel: 'Anfrage Auftritt',
-    ton: 'du',
-    betreff: 'Anfrage',
-    betreffFelder: ['anlass', 'datum'],
-    knopf: 'Anfrage senden',
-    danke: {
-      titel: 'Danke – wir melden uns bei dir!',
-      text: 'Deine Anfrage ist bei uns angekommen. Du bekommst so bald wie möglich eine Antwort.',
+const kontaktAnfrage = {
+  titel: 'Anfrage Auftritt',
+  ton: 'du',
+  betreff: 'Anfrage',
+  betreffFelder: ['anlass', 'datum'],
+  knopf: 'Anfrage senden',
+  danke: {
+    titel: 'Danke – wir melden uns bei dir!',
+    text: 'Deine Anfrage ist bei uns angekommen. Du bekommst so bald wie möglich eine Antwort.',
+  },
+  felder: [
+    { name: 'name', typ: 'text', label: 'Dein Name', pflicht: true, max: 100, halb: true, autocomplete: 'name' },
+    { name: 'email', typ: 'email', label: 'Deine E-Mail', pflicht: true, halb: true, autocomplete: 'email' },
+    { name: 'telefon', typ: 'telefon', label: 'Telefon (optional)', halb: true, autocomplete: 'tel' },
+    { name: 'anlass', typ: 'liste', label: 'Anlass', pflicht: true, optionen: ANLAESSE, halb: true },
+    { name: 'datum', typ: 'datum', label: 'Datum', pflicht: true, halb: true },
+    { name: 'gaeste', typ: 'zahl', label: 'Anzahl Gäste (ca.)', halb: true },
+    { name: 'ort', typ: 'text', label: 'Ort / Location', pflicht: true, max: 150 },
+    {
+      name: 'besetzung',
+      typ: 'auswahl',
+      label: 'Besetzung',
+      pflicht: true,
+      optionen: ['Duo', 'Trio', 'Solo (auf Anfrage)', 'Noch offen – bitte beraten'],
+      vorgabe: 'Noch offen – bitte beraten',
     },
-    felder: [
-      { name: 'name', typ: 'text', label: 'Dein Name', pflicht: true, max: 100, halb: true, autocomplete: 'name' },
-      { name: 'email', typ: 'email', label: 'Deine E-Mail', pflicht: true, halb: true, autocomplete: 'email' },
-      { name: 'telefon', typ: 'telefon', label: 'Telefon (optional)', halb: true, autocomplete: 'tel' },
-      { name: 'anlass', typ: 'liste', label: 'Anlass', pflicht: true, optionen: ANLAESSE, halb: true },
-      { name: 'datum', typ: 'datum', label: 'Datum', pflicht: true, halb: true },
-      { name: 'gaeste', typ: 'zahl', label: 'Anzahl Gäste (ca.)', halb: true },
-      { name: 'ort', typ: 'text', label: 'Ort / Location', pflicht: true, max: 150 },
-      {
-        name: 'besetzung',
-        typ: 'auswahl',
-        label: 'Besetzung',
-        pflicht: true,
-        optionen: ['Duo', 'Trio', 'Solo (auf Anfrage)', 'Noch offen – bitte beraten'],
-        vorgabe: 'Noch offen – bitte beraten',
-      },
-      { name: 'nachricht', typ: 'langtext', label: 'Deine Nachricht', hinweis: 'Zeitrahmen, Musikwünsche, Fragen …' },
-    ],
+    { name: 'nachricht', typ: 'langtext', label: 'Deine Nachricht', hinweis: 'Zeitrahmen, Musikwünsche, Fragen …' },
+  ],
+} satisfies Parameters<typeof defineAnfragen>[0][string];
+
+export const anfragen = defineAnfragen({
+  kontakt: kontaktAnfrage,
+
+  wunschtermin: {
+    ...kontaktAnfrage,
+    titel: 'Wunschtermin bei Didi anfragen',
+    betreff: 'Wunschtermin',
   },
 
   'hotel-special': {
