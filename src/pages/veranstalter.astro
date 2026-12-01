@@ -1,13 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import duoSilvio from '../assets/img/alpenexpress-duo-bass.webp';
 import { u } from '../lib/url';
 
 const logos = ['Originalblau', 'Weiss', 'Schwarz'];
-const fotos = [
-  { nr: 1, breite: 1075, hoehe: 800 },
-  { nr: 2, breite: 1067, hoehe: 800 },
-];
 const datei = (name: string) => u(`/werbematerial/${name}`);
 ---
 
@@ -34,19 +31,13 @@ const datei = (name: string) => u(`/werbematerial/${name}`);
       </div>
       <h2>Pressefotos</h2>
       <div class="downloads">
-        {fotos.map(({ nr, breite, hoehe }) => {
-          const url = datei(`Alpenexpress-Pressefoto-${nr}.jpg`);
-          return (
-            <article>
-              <img src={url} alt={`Pressefoto ${nr} der Alpenexpress Partyband`} width={breite} height={hoehe} loading="lazy" />
-              <div>
-                <h3>Pressefoto {nr}</h3>
-                <p>{breite} × {hoehe} Pixel · JPG</p>
-                <a class="btn" href={url} download>Pressefoto {nr} herunterladen</a>
-              </div>
-            </article>
-          );
-        })}
+        <article>
+          <img src={duoSilvio.src} alt="Duo Didi und Silvio" width={duoSilvio.width} height={duoSilvio.height} loading="lazy" />
+          <div>
+            <h3>Duo Didi und Silvio</h3>
+            <a class="btn" href={duoSilvio.src} download="Alpenexpress-Duo-Didi-und-Silvio.webp">Pressefoto herunterladen</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
