@@ -205,7 +205,7 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
   .header__stahlblau img { filter: none; max-height: none; }
   .header__stahlblau .header__zeichen { width: 42px; height: auto; }
   .header__stahlblau .header__schrift { width: 108px; height: auto; }
-  @media (prefers-reduced-motion: no-preference) {
+  @media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
     .header__zeichen--animiert { animation: zeichen-drehen 2s ease-in-out 1; }
   }
   @keyframes zeichen-drehen { to { transform: rotate(360deg); } }
