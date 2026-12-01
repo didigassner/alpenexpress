@@ -100,12 +100,12 @@ export const alpiThemen: AlpiThema[] = [
       {
         frage: 'Wer spielt bei Alpenexpress?',
         antwort:
-          'Alex spielt Gitarre, Didi Keyboard und Silvio Bass. In der Live-Formation übernimmt Silvio auf Wunsch das Schlagzeug. Alle drei singen.',
+          'Didi spielt Keyboard und Silvio Bass oder Schlagzeug. Beide singen.',
       },
       {
         frage: 'Welches Duo passt zu unserem Fest?',
         antwort:
-          'Didi und Silvio passen gut zu Frühschoppen und Tanzabenden. Didi und Alex passen gut zu Feiern mit Austropop, Rock und Partymusik.',
+          'Didi und Silvio passen gut zu Frühschoppen und Tanzabenden.',
       },
       {
         frage: 'Wann empfiehlt sich das Trio?',

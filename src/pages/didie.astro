@@ -7,6 +7,9 @@ import Anfrage from '../components/Anfrage.astro';
 import didie from '../assets/img/didie-martin.jpg';
 import coverIchDenk from '../assets/img/didi-martin-ich-denk-an-dich.webp';
 import coverIrgendwann from '../assets/img/dietmar-gassner-irgendwann.webp';
+import didiPortraet from '../assets/img/didi-biografie.webp';
+import silvioPortraet from '../assets/img/silvio-biografie.webp';
+import alpiBild from '../assets/img/alpi.jpg';
 import { musiker } from '../data/musiker';
 
 const traits = ['Aktuell', 'Top-Repertoire', 'Vielseitig', 'Professionell', 'Zuverlässig', 'Sympathisch', 'Humorvoll', 'Empfehlenswert'];
@@ -78,7 +81,7 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
       <span class="eyebrow">Die Band</span>
       <h2 id="musiker">Unsere Musiker</h2>
 
-      <p>Didi Martin, Alex und Silvio wohnen in Vorarlberg. Ihre Schwerpunkte ergänzen einander und sind keine starren Grenzen.</p>
+      <p>Didi Martin und Silvio wohnen in Vorarlberg. Ihre Schwerpunkte ergänzen einander und sind keine starren Grenzen.</p>
 
       {
         musiker.map((person) => (
@@ -86,6 +89,7 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
             <h3>
               {person.name} – {person.rolle}
             </h3>
+            <Image src={person.name === 'Didi Martin' ? didiPortraet : silvioPortraet} alt={`Porträt von ${person.name}`} class="photo" width={320} loading="lazy" />
             {person.absaetze.map((absatz) => (
               <p>{absatz}</p>
             ))}
@@ -103,6 +107,11 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
           </article>
         ))
       }
+      <article>
+        <h3>Alpi</h3>
+        <Image src={alpiBild} alt="Alpi mit grünem Trachtenhut und blauem Janker" class="photo" width={180} loading="lazy" />
+        <p>Servus, ich bin Alpi! Ab Jänner stellen wir euch unser neues Bandmitglied vor.</p>
+      </article>
     </div>
   </section>
 

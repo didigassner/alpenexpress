@@ -7,7 +7,6 @@ import AudioList from '../components/AudioList.astro';
 import Icon from '../components/Icon.astro';
 import didie from '../assets/img/didie-martin.jpg';
 import duoBass from '../assets/img/alpenexpress-duo-bass.webp';
-import trioHemd from '../assets/img/alpenexpress-trio-hemd.webp';
 
 const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
 ---
@@ -28,22 +27,12 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
     <div class="wrap">
       <span class="eyebrow">Im Duo oder Trio</span>
       <h2 id="besetzung-titel">Im Duo oder Trio – zu zweit oder zu dritt</h2>
-      <p class="schmal">Im Duo spielt Didi Martin mit Alex an der Gitarre oder mit Silvio am Bass, im Trio spielen alle drei.</p>
+      <p class="schmal">Im Duo spielt Didi Martin mit Silvio am Bass, das Trio ist auf Anfrage buchbar.</p>
       <div class="grid grid--2 align-start">
         <figure>
           <Image
             src={duoBass}
             alt="Die Alpenexpress Partyband im Duo: Didi Martin am Keyboard, mit Silvio am Bass"
-            class="photo"
-            widths={[480, 800, 1200]}
-            sizes="(max-width: 760px) 100vw, 560px"
-            loading="eager"
-          />
-        </figure>
-        <figure>
-          <Image
-            src={trioHemd}
-            alt="Die Alpenexpress Partyband als Trio im Hemd: Didi Martin am Keyboard, mit Silvio am Bass und Alex an der Gitarre"
             class="photo"
             widths={[480, 800, 1200]}
             sizes="(max-width: 760px) 100vw, 560px"
@@ -117,7 +106,7 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
   <section class="section section--white" aria-labelledby="akustik-titel">
     <div class="wrap schmal">
       <h2 id="akustik-titel">Alpenexpress Akustik für Sektempfang und Apéro</h2>
-      <p>Für den Sektempfang oder das Apéro gibt es das Akustik-Trio separat dazu, bis zu 60 Minuten. Didi Martin singt, Alex spielt Gitarre und singt, Silvio spielt Cajón und singt.</p>
+      <p>Für den Sektempfang oder das Apéro gibt es das Akustik-Trio separat dazu, bis zu 60 Minuten. Die genaue Besetzung besprichst du mit Didi Martin.</p>
       <p>Eine abwechslungsreiche Mischung aus Austropop, Rock- und Popklassikern, Oldies, Country und gefühlvollen Balladen, in akustischen Arrangements mit drei Stimmen, Gitarre und Cajón.</p>
     </div>
   </section>
@@ -172,12 +161,12 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
             <h3>Für die Hochzeit</h3>
             <ul>
               <li>Perfect – Ed Sheeran, gesungen von Didi Martin</li>
-              <li>A Thousand Years – Christina Perri, gesungen von Alex</li>
+              <li>A Thousand Years – Christina Perri</li>
             </ul>
           </div>
         </div>
         <p class="einige">… um nur einige zu nennen.</p>
-        <p>Dazu viele weitere Kirchen- und Hochzeitslieder, von gefühlvollen Balladen wie The Rose oder Und wenn ein Lied über Klassiker von Elvis, Bryan Adams und Eric Clapton bis zu deutschsprachigen Liebesliedern von Silbermond, Peter Maffay oder Christina Stürmer. Gesungen von Didi Martin und Alex. Sagt uns einfach eure Wunschlieder.</p>
+        <p>Dazu viele weitere Kirchen- und Hochzeitslieder, von gefühlvollen Balladen wie The Rose oder Und wenn ein Lied über Klassiker von Elvis, Bryan Adams und Eric Clapton bis zu deutschsprachigen Liebesliedern von Silbermond, Peter Maffay oder Christina Stürmer. Sagt uns einfach eure Wunschlieder.</p>
       </div>
       <div>
         <Image src={didie} alt="Didi Martin von der Alpenexpress Partyband" class="photo" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 560px" />

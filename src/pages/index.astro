@@ -6,7 +6,7 @@ import Icon from '../components/Icon.astro';
 import Testimonials from '../components/Testimonials.astro';
 import AudioList from '../components/AudioList.astro';
 import didie from '../assets/img/didie-martin.jpg';
-import trio from '../assets/img/alpenexpress-trio-hemd.webp';
+import duoFoto from '../assets/img/alpenexpress-duo-bass.webp';
 import hotelSpecial from '../assets/img/hotel-special-2027.webp';
 import { site } from '../data/site';
 import { buchungAntwort } from '../data/buchung';
@@ -33,7 +33,7 @@ const occasions = [
 ];
 
 const staerken = [
-  { title: 'Duo, Trio oder Solo', text: 'Duo mit Alex oder mit Silvio, Trio mit allen drei, Solo auf Anfrage.' },
+  { title: 'Duo, Trio oder Solo', text: 'Duo mit Silvio, Trio auf Anfrage, Solo auf Anfrage.' },
   { title: 'Vielseitiges Repertoire', text: 'Oldies, Schlager, Party und zeitgemässe Hits. Die Listen sind nur ein Ausschnitt.' },
   { title: 'Bis zu 6 Stunden Musik', text: 'Bis zu sechs Stunden Live-Musik, nahezu durchgehend, mit wenigen kurzen Pausen.' },
   { title: 'Bis 500 Gäste', text: 'Für Feste und Veranstaltungen mit bis zu 500 Gästen. Grössere Veranstaltungen sind aus technischen Gründen auf Anfrage ebenfalls möglich. Für grössere Veranstaltungen organisieren wir auf Anfrage gemeinsam mit unseren Technikpartnern die passende Ton- und Lichttechnik. Was du vor Ort brauchst, stimmen wir mit dir ab.' },
@@ -47,7 +47,7 @@ const faq = [
   },
   {
     q: 'Duo oder Trio – was passt zu meinem Fest?',
-    a: `Im Duo spielt Didi Martin am Keyboard entweder mit Alex an der Gitarre oder mit Silvio am Bass. Im Trio spielen Didi Martin, Alex und Silvio zusammen. Solo ist Didi Martin auf Anfrage buchbar. Didi Martin, Alex und Silvio wohnen in Vorarlberg. Welche Besetzung zu deinem Fest passt, besprichst du persönlich mit Didi Martin. Diese Beratung gibt es nur auf persönliche Anfrage, über das Anfrageformular oder per E-Mail an ${site.email}.`,
+    a: `Im Duo spielt Didi Martin am Keyboard mit Silvio am Bass. Das Trio ist auf Anfrage buchbar. Solo ist Didi Martin auf Anfrage buchbar. Didi Martin und Silvio wohnen in Vorarlberg. Welche Besetzung zu deinem Fest passt, besprichst du persönlich mit Didi Martin. Diese Beratung gibt es nur auf persönliche Anfrage, über das Anfrageformular oder per E-Mail an ${site.email}.`,
   },
   {
     q: 'Kannst du auch mein Wunschlied spielen?',
@@ -129,7 +129,7 @@ const neuesteMeldungen = aktuellesNeueste(2);
         </p>
         <a href={u('/didie/')}>Mehr über uns <Icon name="arrow" class="inline-icon" /></a>
       </div>
-      <Image src={trio} alt="Die Alpenexpress Partyband als Trio vor blauem Hintergrund: links Silvio am Bass, in der Mitte Didi Martin am Keyboard am Mikrofon, rechts Alex an der Gitarre. Alle drei tragen weisse Hemden und schwarze Hosen." class="photo" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 560px" />
+      <Image src={duoFoto} alt="Didi Martin am Keyboard und Silvio am Bass" class="photo" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 560px" />
     </div>
   </section>
 

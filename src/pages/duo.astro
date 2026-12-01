@@ -5,32 +5,18 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import didie from '../assets/img/didie-martin.jpg';
-import duoGitarre from '../assets/img/alpenexpress-duo-gitarre.webp';
 import duoBass from '../assets/img/alpenexpress-duo-bass.webp';
-import trioLederhosen from '../assets/img/alpenexpress-trio-lederhosen.webp';
-import trioHemd from '../assets/img/alpenexpress-trio-hemd.webp';
 ---
 
 <Base
   title="Duo & Trio – die Besetzungen für jedes Fest"
-  description="Die Alpenexpress Partyband im Duo mit Alex oder Silvio, im Trio mit allen drei oder solo auf Anfrage. Alle drei wohnen in Vorarlberg. Die Besetzung besprichst du persönlich mit Didi Martin."
+  description="Die Alpenexpress Partyband im Duo mit Silvio, im Trio auf Anfrage oder solo auf Anfrage. Didi Martin und Silvio wohnen in Vorarlberg. Die Besetzung besprichst du persönlich mit Didi Martin."
 >
-  <PageHero eyebrow="Duo & Trio" title="Im Duo oder Trio – die passende Besetzung für dein Fest" lead="Im Duo spielt Didi Martin am Keyboard entweder mit Alex an der Gitarre oder mit Silvio am Bass. Im Trio spielen alle drei. Solo ist Didi Martin auf Anfrage buchbar." />
+  <PageHero eyebrow="Duo & Trio" title="Im Duo oder Trio – die passende Besetzung für dein Fest" lead="Im Duo spielt Didi Martin am Keyboard mit Silvio am Bass. Das Trio ist auf Anfrage buchbar. Solo ist Didi Martin auf Anfrage buchbar." />
 
   <section class="section">
     <div class="wrap band-block">
       <div class="grid grid--2 align-start">
-        <figure>
-          <Image
-            src={duoGitarre}
-            alt="Die Alpenexpress Partyband im Duo vor dunkelblauem Hintergrund: links Alex an der Gitarre, mit heller Schirmmütze, weissem Hemd und heller E-Gitarre, rechts Didi Martin am Keyboard, mit schwarzer Schirmmütze und Umhänge-Keyboard an einem Standmikrofon. Beide tragen schwarze Hosen."
-            class="photo"
-            widths={[480, 800, 1200]}
-            sizes="(max-width: 760px) 100vw, 560px"
-            loading="lazy"
-          />
-          <figcaption>Die Alpenexpress Partyband im Duo: Didi Martin am Keyboard, mit Alex an der Gitarre</figcaption>
-        </figure>
         <figure>
           <Image
             src={duoBass}
@@ -47,7 +33,7 @@ import trioHemd from '../assets/img/alpenexpress-trio-hemd.webp';
         <span class="eyebrow">Unser Motto</span>
         <h2>Spitzenunterhaltung zu fairen Preisen</h2>
         <p>
-          Im Duo spielt Didi Martin am Keyboard entweder mit Alex an der Gitarre oder mit Silvio am Bass. Beide Duo-Besetzungen haben zwei Gesangsstimmen. Gemeinsam bereichern wir deine Veranstaltung mit mitreissender Live-Musik – von der dezenten Musik bis zur ausgelassenen Party.
+          Im Duo spielt Didi Martin am Keyboard mit Silvio am Bass. Das Duo hat zwei Gesangsstimmen. Gemeinsam bereichern wir deine Veranstaltung mit mitreissender Live-Musik – von der dezenten Musik bis zur ausgelassenen Party.
         </p>
         <p>Das Duo ist deine Garantie für:</p>
         <ul class="checklist">
@@ -56,7 +42,7 @@ import trioHemd from '../assets/img/alpenexpress-trio-hemd.webp';
           <li>Live-Gitarre oder Bassgitarre</li>
           <li>Eigene Ton- und Lichtanlage</li>
         </ul>
-        <p>Didi Martin, Alex und Silvio wohnen in Vorarlberg. Welche Besetzung zu deinem Fest passt, besprichst du persönlich mit Didi Martin. Diese Beratung gibt es nur auf persönliche Anfrage, über das <a href={u('/kontakt/')}>Anfrageformular</a> oder per E-Mail an <a href="mailto:office@alpenexpress.at">office@alpenexpress.at</a>.</p>
+        <p>Didi Martin und Silvio wohnen in Vorarlberg. Welche Besetzung zu deinem Fest passt, besprichst du persönlich mit Didi Martin. Diese Beratung gibt es nur auf persönliche Anfrage, über das <a href={u('/kontakt/')}>Anfrageformular</a> oder per E-Mail an <a href="mailto:office@alpenexpress.at">office@alpenexpress.at</a>.</p>
         <div class="btn-row">
           <a class="btn" href={u('/kontakt/')}>Duo anfragen <Icon name="arrow" /></a>
           <a class="btn btn--ghost" href={u('/hochzeit/')}>Das Duo auf Hochzeiten</a>
@@ -71,35 +57,13 @@ import trioHemd from '../assets/img/alpenexpress-trio-hemd.webp';
         <span class="eyebrow">Alpenexpress Partyband im Trio</span>
         <h2>Noch mehr Power für grosse Feste</h2>
         <p>
-          Im Trio spielen Didi Martin, Alex und Silvio zusammen: Keyboard, Bassgitarre, Gitarre und drei Gesangsstimmen – mit noch vollerem Live-Sound und Stimmung bis zum Schluss. Das passt für Zeltfeste, Vereinsfeste, Firmenevents und grosse Hochzeiten.
+          Unser Trio bietet drei Gesangsstimmen und vollen Live-Sound. Das passt für Zeltfeste, Vereinsfeste, Firmenevents und grosse Hochzeiten.
         </p>
         <div class="btn-row">
           <a class="btn" href={u('/kontakt/')}>Trio anfragen <Icon name="arrow" /></a>
         </div>
       </div>
       <div class="grid grid--2 align-start">
-        <figure>
-          <Image
-            src={trioLederhosen}
-            alt="Die Alpenexpress Partyband als Trio vor kräftig blauem Hintergrund: links Silvio am Bass, mit Schiebermütze und blauem E-Bass, in der Mitte Didi Martin am Keyboard mit Umhänge-Keyboard am Mikrofon, rechts Alex an der Gitarre, mit heller Schirmmütze und E-Gitarre. Alle drei tragen schwarze T-Shirts und Lederhosen."
-            class="photo"
-            widths={[480, 800, 1200]}
-            sizes="(max-width: 760px) 100vw, 560px"
-            loading="lazy"
-          />
-          <figcaption>Die Alpenexpress Partyband als Trio in Lederhosen: Didi Martin am Keyboard, mit Silvio am Bass und Alex an der Gitarre</figcaption>
-        </figure>
-        <figure>
-          <Image
-            src={trioHemd}
-            alt="Die Alpenexpress Partyband als Trio vor blauem Hintergrund: links Silvio am Bass, mit Schiebermütze und blauem E-Bass, in der Mitte Didi Martin am Keyboard mit Umhänge-Keyboard am Mikrofon, rechts Alex an der Gitarre, mit heller Schirmmütze und E-Gitarre. Alle drei tragen weisse Hemden und schwarze Hosen."
-            class="photo"
-            widths={[480, 800, 1200]}
-            sizes="(max-width: 760px) 100vw, 560px"
-            loading="lazy"
-          />
-          <figcaption>Die Alpenexpress Partyband als Trio im Hemd: Didi Martin am Keyboard, mit Silvio am Bass und Alex an der Gitarre</figcaption>
-        </figure>
       </div>
     </div>
   </section>
