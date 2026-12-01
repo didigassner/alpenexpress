@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { u } from '../lib/url';
+---
+<Base title="Live-Musik für Anlässe" description="Alpenexpress Partyband für Firmenfeiern, Oktoberfeste, Tanzabende und Hotels.">
+  <PageHero title="Anlässe" lead="Live-Musik im Duo oder Trio für deinen Anlass." />
+  <section class="section"><div class="wrap grid grid--2">
+    {[["firmenfeiern","Firmenfeiern","Live-Musik vom Empfang bis zur Party."],["oktoberfest-schweiz","Oktoberfest in der Schweiz","Volkstümliche Musik und Partyhits für Festzelte, Vereine und Firmen."],["tanzmusik-rheintal","Tanzmusik im St. Galler Rheintal","Schlager und Oldies für Tanzabende."],["hotel-special","Hotel & Silvester","Live-Musik für Hotelgäste, vom Dinner bis zum Tanz."]].map(([path, title, lead]) => (
+      <article><h2><a href={u('/' + path + '/')}>{title}</a></h2><p>{lead}</p></article>
+    ))}
+  </div></section>
+</Base>

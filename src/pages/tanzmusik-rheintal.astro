@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { u } from '../lib/url';
+import { Image } from 'astro:assets';
+import AudioList from '../components/AudioList.astro';
+import { audio } from '../data/media';
+import photo from '../assets/img/alpenexpress-duo-bass.webp';
+const files = ["tanz-mit-mir-corinna.mp3","warum-hast-du-nicht-nein-gesagt.mp3"];
+const tracks = files.flatMap((file) => audio.flatMap((group) => group.tracks).filter((track) => track.file === file));
+---
+<Base title="Tanzmusik im St. Galler Rheintal" description="Schlager und Oldies für Tanzabende mit der Alpenexpress Partyband im Duo.">
+  <PageHero title="Tanzmusik im St. Galler Rheintal" lead="Schlager und Oldies für Tanzabende mit der Alpenexpress Partyband im Duo.">
+    <div class="btn-row"><a class="btn" href={u('/kontakt/')}>Termin anfragen</a><a href="#hoerproben">Hörproben anhören</a></div>
+  </PageHero>
+  <section class="section"><div class="wrap grid grid--2 align-start">
+    <Image src={photo} alt="Didi Martin am Keyboard und Silvio am Bass" class="photo" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 560px" />
+    <div><h2>Musik, zu der man gern aufsteht</h2><p>Ob Schlager zum Mitsingen oder Oldies für die Tanzfläche – wir spielen im Duo Musik, zu der man gern aufsteht. Im Gasthaus Sternen in Kriessern kannst du uns bei Tanzabenden live erleben.</p></div>
+  </div></section>
+  <section class="section section--white" id="hoerproben"><div class="wrap narrow">
+    <h2>Reinhören</h2><AudioList tracks={tracks} />
+  </div></section>
+</Base>
