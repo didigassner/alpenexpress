@@ -14,6 +14,17 @@ import auftritt from '../../assets/img/monatspost-auftritt.jpg';
   </header>
   <article class="section section--white monatspost">
     <div class="wrap narrow">
+      <div class="monatspost-aktionen">
+        <div class="btn-row">
+          <button type="button" class="btn" id="monatspost-teilen">Teilen</button>
+          <button type="button" class="btn btn--ghost" id="monatspost-drucken">Drucken</button>
+        </div>
+        <p id="monatspost-status" role="status"></p>
+        <label id="monatspost-linkfeld" hidden>
+          Link zum Teilen
+          <input type="url" readonly />
+        </label>
+      </div>
       <Image src={auftritt} alt="Didi Martin und ein Bandkollege bei einem Live-Auftritt" class="auftrittsfoto" widths={[480, 720, 848]} sizes="(max-width: 720px) 100vw, 720px" />
       <p>Servus, liebe Musikfreunde! Schön, dass ihr bei unserer ersten Alpenexpress-Monatspost dabei seid. Zum Start schauen wir auf ein paar schöne Auftritte zurück und verraten euch, was es bei uns Neues gibt.</p>
       <h2>Rückblick</h2>
@@ -37,12 +48,72 @@ import auftritt from '../../assets/img/monatspost-auftritt.jpg';
       <p>Wir wünschen euch und euren Familien eine schöne Adventszeit, frohe Weihnachten und einen guten Rutsch ins neue Jahr!</p>
       <p>Musikalische Grüße aus Ludesch Didi und die Alpenexpress Partyband</p>
       <p><strong>Die Dezember-Ausgabe der Alpenexpress-Monatspost erscheint am <time datetime="2027-01-01">1. Jänner 2027</time>.</strong></p>
-      <p><a class="btn" href={u('/monatspost/2026-11.pdf')}>November-Ausgabe 2026 als PDF herunterladen</a></p>
+
     </div>
   </article>
 </Base>
 
+<script>
+  const linkField = document.querySelector<HTMLElement>('#monatspost-linkfeld');
+  const status = document.querySelector<HTMLElement>('#monatspost-status');
+  document.querySelector('#monatspost-teilen')?.addEventListener('click', async () => {
+    const url = new URL(location.pathname, location.origin).href;
+    try {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'Alpenexpress-Monatspost', url });
+          return;
+        } catch (error) {
+          if (error instanceof DOMException && error.name === 'AbortError') return;
+        }
+      }
+      await navigator.clipboard.writeText(url);
+      if (status) status.textContent = 'Link kopiert.';
+    } catch {
+      const input = linkField?.querySelector('input');
+      if (linkField && input) {
+        linkField.hidden = false;
+        input.value = url;
+        input.focus();
+        input.select();
+      }
+    }
+  });
+  document.querySelector('#monatspost-drucken')?.addEventListener('click', () => window.print());
+</script>
+
 <style>
+  .monatspost-aktionen {
+    margin-bottom: 20px;
+  }
+
+  .monatspost-aktionen p:empty {
+    display: none;
+  }
+
+  @media print {
+    :global(body > :not(main)),
+    .monatspost-aktionen {
+      display: none !important;
+    }
+
+    .monatspost-kopf {
+      background: white;
+      color: #182639;
+      padding: 0;
+    }
+
+    .auftrittsfoto {
+      max-height: 75mm;
+      width: auto;
+      max-width: 100%;
+    }
+
+    .frage-des-monats {
+      break-inside: avoid;
+    }
+  }
+
   .monatspost-kopf {
     background: #34597b;
     color: #fff;
