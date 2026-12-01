@@ -171,7 +171,7 @@ export const alpiThemen: AlpiThema[] = [
       {
         frage: 'Ist mein Termin noch frei?',
         antwort:
-          'Im Kalender sehen Sie, welche Tage voraussichtlich frei sind. Ob Ihr Termin fix möglich ist, bestätigt Ihnen Didi persönlich.',
+          'Im Kalender sehen Sie die bereits belegten Termine. Ob Ihr Wunschtermin möglich ist, bestätigt Ihnen Didi persönlich.',
         aktionen: [
           { typ: 'link', label: 'Kalender ansehen', href: '/verfuegbarkeit/' },
           { typ: 'link', label: 'Didi kontaktieren', href: '/kontakt/' },
