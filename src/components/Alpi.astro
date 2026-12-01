@@ -5,14 +5,6 @@ import alpiBild from '../assets/img/alpi.jpg';
 import { repertoire } from '../data/repertoire';
 import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
 
-const split = (song: string) => {
-  const [title, artist] = song.split(' – ');
-  return { title, artist };
-};
-
-const songs = repertoire
-  .flatMap((gruppe) => gruppe.songs.map(split))
-  .sort((a, b) => a.title.localeCompare(b.title, 'de'));
 ---
 
 <div class="alpi">
@@ -108,13 +100,14 @@ const songs = repertoire
           Zurück
         </button>
         <h2 tabindex="-1">Songliste</h2>
-        <p class="alpi__hinweis">Alphabetische Repertoireliste mit Interpret oder Fassung.</p>
+        <p class="alpi__hinweis">Alphabetische Repertoireliste mit Interpret oder Fassung und Gesang bei Alpenexpress.</p>
         <ul class="alpi__songs">
           {
-            songs.map((song) => (
+            repertoire.map((song) => (
               <li>
                 {song.title}
                 {song.artist && <span> – {song.artist}</span>}
+                {song.singer && <span> · Gesang: {song.singer}</span>}
               </li>
             ))
           }
