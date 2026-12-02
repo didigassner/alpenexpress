@@ -31,9 +31,10 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
       <div class="alpi__ansicht" data-ansicht="themen">
         <p class="alpi__gruss" tabindex="-1">{ALPI_GRUSS}</p>
         <div class="alpi__suche">
-          <label for="alpi-suchfrage">Ihre Frage an Alpi</label>
-          <input id="alpi-suchfrage" type="search" placeholder="Hier weitere Fragen stellen" maxlength="160" />
+          <label for="alpi-suchfrage">Frag Alpi</label>
+          <input id="alpi-suchfrage" type="search" placeholder="Ihre Frage eingeben" aria-describedby="alpi-fragebeispiele" maxlength="160" />
           <button type="button" class="btn" data-alpi-suchen>Frage stellen</button>
+          <p id="alpi-fragebeispiele">Zum Beispiel: Wie lange spielt ihr? Können wir uns ein Lied wünschen?</p>
           <p data-alpi-status role="status"></p>
           <a class="btn" href={`${u('/repertoire/')}#titelliste`} data-alpi-repertoire hidden>Songliste öffnen</a>
           <ul data-alpi-treffer hidden></ul>
@@ -573,9 +574,14 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
   .alpi__portraets { display: flex; gap: .75rem; }
   .alpi__portraets img { max-width: 42%; height: auto; object-fit: contain; }
   .alpi__portraets img[hidden] { display: none; }
-  .alpi__suche { margin-block: 1rem; }
+  .alpi__suche {
+    --alpi-stahlblau: #3a6077;
+    margin-block: 1rem;
+  }
   .alpi__suche label { display: block; font-weight: 700; }
-  .alpi__suche input { width: 100%; min-height: 48px; margin-block: .4rem; padding: .5rem; font: inherit; }
+  .alpi__suche input { width: 100%; min-height: 48px; margin-block: .4rem; padding: .5rem; font: inherit; border: 2px solid var(--alpi-stahlblau); border-radius: .4rem; background: #fff; color: #14191e; }
+  .alpi__suche [data-alpi-suchen] { background: var(--alpi-stahlblau); border-color: var(--alpi-stahlblau); color: #fff; }
+  .alpi__suche input:focus-visible, .alpi__suche [data-alpi-suchen]:focus-visible { outline: 3px solid var(--alpi-stahlblau); outline-offset: 3px; }
 
   /* Seite dahinter scrollt nicht mit, solange Alpi offen ist. */
   :global(html.alpi-offen) {
