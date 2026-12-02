@@ -14,6 +14,7 @@ export function wunschlisteEinrichten(besetzungErmitteln: () => string | undefin
 
   const titel = new Set<string>();
   const songs = Array.from(document.querySelectorAll<HTMLInputElement>('[data-wunsch-song]'));
+  const gesangNachTitel = new Map(songs.map((song) => [song.value, song.dataset.gesang]));
   const ueberschrift = () => `Meine Songauswahl für ${anlass.value}`;
   let datei: Promise<File> | undefined;
   const bild = (src: string) => {
@@ -90,7 +91,14 @@ export function wunschlisteEinrichten(besetzungErmitteln: () => string | undefin
   anlass.addEventListener('change', aktualisieren);
   anfrage.addEventListener('click', () => {
     const besetzung = besetzungErmitteln() ?? 'Besetzung: noch offen';
-    const nachricht = [besetzung, '', ueberschrift(), '', ...titel].join('\n');
+    const anzahlNachGesang = new Map<string, number>();
+    const wunschtitel = [...titel].map((song) => {
+      const gesang = gesangNachTitel.get(song) || 'offen';
+      anzahlNachGesang.set(gesang, (anzahlNachGesang.get(gesang) ?? 0) + 1);
+      return `– ${song} (Gesang: ${gesang})`;
+    });
+    const gesangsuebersicht = [...anzahlNachGesang].map(([gesang, anzahl]) => `${gesang}: ${anzahl}`).join(', ');
+    const nachricht = [besetzung, `Gesang (${titel.size} Titel): ${gesangsuebersicht}`, '', ueberschrift(), '', ...wunschtitel].join('\n');
     if (nachricht.length > 4000) {
       status.textContent = 'Die Wunschliste ist für das Formular zu lang. Bitte teile sie als Bild.';
       return;
