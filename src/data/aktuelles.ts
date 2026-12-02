@@ -12,6 +12,13 @@ export type Meldung = {
 
 export const aktuelles: Meldung[] = [
   {
+    date: '2026-12-02',
+    title: 'Alpi stellt die neue Song-Wunschliste vor',
+    text: 'Servus, ich bin Alpi! Stell dir aus unserer Songliste deine Wunschmusik fürs Fest zusammen. Du kannst eigene Wunschtitel ergänzen und deine Songauswahl mit mir und dem Alpenexpress-Logo als Bild teilen.',
+    href: '#frag-alpi',
+    link: 'Frag Alpi und öffne die Songliste',
+  },
+  {
     date: '2026-12-01',
     title: 'Alpenexpress-Monatspost – November-Ausgabe',
     text: 'In unserer ersten Ausgabe erzählen wir von den letzten Auftritten und verraten, was es bei der Alpenexpress Partyband Neues gibt.',
