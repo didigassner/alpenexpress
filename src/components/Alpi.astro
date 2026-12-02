@@ -154,6 +154,11 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
           <button type="button" class="btn" data-wunsch-teilen disabled>Wunschliste teilen</button>
           <p data-wunsch-status role="status"></p>
         </section>
+        <label for="alpi-song-sortierung">Wie möchten Sie die Songliste anzeigen?</label>
+        <select id="alpi-song-sortierung">
+          <option value="titel">Nach Titel A–Z</option>
+          <option value="interpret">Nach Interpret A–Z</option>
+        </select>
         <ul class="alpi__songs">
           {
             repertoire.map((song) => (
@@ -173,6 +178,26 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
 <script>
   import { wunschlisteEinrichten } from "../lib/alpi-wunschliste";
   wunschlisteEinrichten();
+
+  const songListe = document.querySelector<HTMLUListElement>('.alpi__songs');
+  const sortierung = document.querySelector<HTMLSelectElement>('#alpi-song-sortierung');
+  const deutsch = new Intl.Collator('de', { sensitivity: 'base', numeric: true });
+  const sortiereSongs = () => {
+    if (!songListe || !sortierung) return;
+    const songs = Array.from(songListe.querySelectorAll<HTMLLIElement>('[data-song]'));
+    songs.sort((a, b) => {
+      if (sortierung.value === 'interpret') {
+        const aName = a.dataset.interpret || '';
+        const bName = b.dataset.interpret || '';
+        const nachInterpret = Number(!aName) - Number(!bName) || deutsch.compare(aName, bName);
+        if (nachInterpret) return nachInterpret;
+      }
+      return deutsch.compare(a.dataset.song ?? '', b.dataset.song ?? '');
+    });
+    songListe.append(...songs);
+  };
+  sortierung?.addEventListener('change', sortiereSongs);
+  sortiereSongs();
 
   const besetzung = document.querySelector<HTMLElement>('[data-besetzung]');
   const formation = besetzung?.querySelector<HTMLSelectElement>('[data-formation]');
@@ -429,7 +454,10 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
 
   // Die Visitenkarte öffnet Alpi direkt über diesen Anker.
   const alpiDirektOeffnen = () => {
-    if (window.location.hash === '#frag-alpi') zu(true);
+    if (window.location.hash === '#frag-alpi' || window.location.hash === '#alpi-songliste') {
+      zu(true);
+      if (window.location.hash === '#alpi-songliste') ansichtZeigen('songliste');
+    }
   };
   alpiDirektOeffnen();
   window.addEventListener('hashchange', alpiDirektOeffnen);
