@@ -59,6 +59,21 @@ import { buchungSchritte } from '../data/buchung';
     </div>
   </section>
   <script>
+    import { wunschlisteAnfrageKey } from '../lib/alpi-wunschliste';
+
+    const nachricht = document.querySelector<HTMLTextAreaElement>('#anfrage textarea[name="nachricht"]');
+    if (nachricht && location.hash === '#anfrage') {
+      try {
+        const wunschliste = sessionStorage.getItem(wunschlisteAnfrageKey);
+        if (wunschliste) {
+          sessionStorage.removeItem(wunschlisteAnfrageKey);
+          if (!nachricht.value) nachricht.value = wunschliste;
+        }
+      } catch {
+        // Das Anfrageformular bleibt verfügbar, wenn der Browser den Speicher sperrt.
+      }
+    }
+
     const feld = document.querySelector('input[name="datum"]');
     const wert = new URLSearchParams(location.search).get('datum');
     if (feld instanceof HTMLInputElement && wert && /^\d{4}-\d{2}-\d{2}$/.test(wert)) {
