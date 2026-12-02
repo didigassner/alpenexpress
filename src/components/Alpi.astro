@@ -30,7 +30,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
         <p class="alpi__gruss" tabindex="-1">{ALPI_GRUSS}</p>
         <div class="alpi__suche">
           <label for="alpi-suchfrage">Ihre Frage an Alpi</label>
-          <input id="alpi-suchfrage" type="search" placeholder="Zum Beispiel: Spielt ihr Country?" maxlength="160" />
+          <input id="alpi-suchfrage" type="search" placeholder="Hier weitere Fragen stellen" maxlength="160" />
           <button type="button" class="btn" data-alpi-suchen>Frage stellen</button>
           <p data-alpi-status role="status"></p>
           <a class="btn" href={`${u('/repertoire/')}#titelliste`} data-alpi-repertoire hidden>Songliste öffnen</a>
