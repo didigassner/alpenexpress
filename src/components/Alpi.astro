@@ -183,7 +183,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
           <button type="button" class="btn" data-wunsch-merken disabled>Wunschliste für später merken</button>
           <button type="button" class="btn" data-wunsch-vergessen hidden>Gespeicherte Wunschliste löschen</button>
           <p>Wenn du die Wunschliste für später merkst, bleibt sie nur in diesem Browser gespeichert.</p>
-          <button type="button" class="btn" data-wunsch-anfrage={u('/kontakt/#anfrage')} disabled>Unverbindliche Anfrage</button>
+          <a class="btn" data-wunsch-anfrage href={u('/kontakt/#anfrage')} hidden>Unverbindliche Anfrage</a>
           <p>Die Anfrage ist unverbindlich. Du kannst deine Nachricht vor dem Senden prüfen.</p>
           <p data-wunsch-status role="status"></p>
         </section>
@@ -567,7 +567,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
 </script>
 
 <style>
-  .alpi [data-stilwahl][hidden], .alpi [data-wunschliste][hidden], .alpi__songs[hidden] { display: none; }
+  .alpi [data-wunsch-anfrage][hidden], .alpi [data-stilwahl][hidden], .alpi [data-wunschliste][hidden], .alpi__songs[hidden] { display: none; }
   .alpi__besetzung { margin-block: 1rem; padding: 1rem; border: 1px solid currentColor; border-radius: .5rem; }
   .alpi__besetzung label { display: block; margin-block: .5rem; }
   .alpi__portraets { display: flex; gap: .75rem; }
