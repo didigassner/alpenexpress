@@ -2,6 +2,7 @@
 @import '@fontsource/bebas-neue';
 
 :root {
+  --stahlblau: #3e6580;
   --ink: #16181d;
   --ink-2: #23262e;
   --paper: #f7f4ee;
@@ -91,7 +92,7 @@ main h1::after {
   width: 2.75rem;
   height: 2px;
   margin-top: 0.6rem;
-  background: #3e6580;
+  background: var(--stahlblau);
 }
 
 h2 {
