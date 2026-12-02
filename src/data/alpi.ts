@@ -45,6 +45,10 @@ export const alpiThemen: AlpiThema[] = [
         frage: "Spielt ihr beim Brautverzug?",
         antwort: "Ja, gerne! Für euren Brautverzug bringen wir eine zweite Anlage mit und spielen Partymusik. Erfahrungsgemäss reicht für den Brautverzug etwa eine Stunde. So seid ihr bald wieder bei euren Gästen und könnt gemeinsam weiterfeiern. Wenn ihr mehr oder weniger Zeit wünscht, stimmen wir das vorher mit euch ab.",
       },
+      {
+        frage: "Wie erreiche ich Didi für eine Hochzeitsanfrage?",
+        antwort: "Per WhatsApp erreichen Sie Didi am schnellsten. Auf E-Mails antwortet er innerhalb von 24 Stunden.",
+      },
     ],
   },
   {
@@ -196,7 +200,23 @@ export const alpiThemen: AlpiThema[] = [
       },
       {
         frage: "Wann braucht ihr eine Übernachtung?",
-        antwort: "Ob wir übernachten, besprechen wir vorab mit Ihnen. Entscheidend sind die einfache Fahrzeit ab Ludesch und unsere gesamte Anwesenheit vor Ort, vom Aufbau bis zum Abbau. Bei einer Anfahrt von mehr als zweieinhalb Stunden kommt es auch darauf an, wann wir die Heimfahrt antreten können. Geht der Auftritt bis drei Uhr früh, übernachten wir auf jeden Fall. Wenn wir übernachten, bitten wir um ein Einzelzimmer pro Musiker.",
+        antwort: "Wenn die einfache Fahrzeit ab Ludesch mehr als zwei Stunden beträgt, besprechen wir vorab mit Ihnen, ob eine Übernachtung nötig ist.",
+      },
+      {
+        frage: "Können wir besondere Wünsche besprechen?",
+        antwort: "Sagen Sie Didi bitte vor der Buchung, was Ihnen bei Musik, Ablauf oder Technik wichtig ist. Er klärt mit Ihnen, was sich bei Ihrer Veranstaltung umsetzen lässt.",
+      },
+      {
+        frage: "Hilft Didi bei der Planung des Ablaufs?",
+        antwort: "Auf Wunsch bespricht Didi die wichtigsten Programmpunkte und Übergänge vorab mit Ihnen.",
+      },
+      {
+        frage: "Wie stimmt ihr die Lautstärke mit Rücksicht auf Anwohner ab?",
+        antwort: "Bitte klären Sie als Veranstalter vorab, welche Lautstärke und Spielzeiten am Veranstaltungsort möglich sind, und teilen Sie Didi die Vorgaben vor dem Auftritt mit. Wir richten die Lautstärke danach aus.",
+      },
+      {
+        frage: "Was ist in der Gage enthalten?",
+        antwort: "In der Gage sind die Fahrtkosten, die vereinbarte Spielzeit, die vereinbarte Ton- und Lichttechnik sowie Auf- und Abbau enthalten. Eine notwendige Übernachtung vereinbaren wir separat.",
       },
     ],
   },
@@ -208,14 +228,34 @@ export const alpiThemen: AlpiThema[] = [
     fragen: [
       {
         frage: "Was kostet ein Auftritt?",
-        antwort: "Didi erstellt Ihnen ein individuelles, unverbindliches Angebot. Dauer, Ort und Besetzung spielen dabei eine Rolle.",
+        antwort: "Die Kosten hängen vom Fahrweg, von der Spielzeit und der Besetzung ab. Ob Solo, Duo oder Trio, klären Sie direkt mit Didi. Danach bekommen Sie ein individuelles, unverbindliches Angebot.",
       },
       {
         frage: "Ist mein Termin noch frei?",
-        antwort: "Ihr Wunschtermin könnte schon während unseres Gesprächs vergeben werden. Bei wichtigen Terminanfragen schreiben Sie Didi bitte immer per WhatsApp. Dort antwortet er Ihnen sofort persönlich. Auf eine E-Mail bekommen Sie innerhalb von 24 Stunden eine Antwort.",
+        antwort: "Ihr Wunschtermin könnte schon während unseres Gesprächs vergeben werden. Per WhatsApp erreichen Sie Didi am schnellsten. Auf E-Mails antwortet er innerhalb von 24 Stunden.",
         aktionen: [
           { typ: 'termin', label: 'Terminanfrage vorbereiten' },
         ],
+      },
+      {
+        frage: "Welche Angaben braucht Didi für ein Angebot?",
+        antwort: "Für ein Angebot nennen Sie Didi bitte das Datum, die Veranstaltungsart, den Veranstaltungsort und die gewünschte Spielzeit. Falls Sie schon wissen, ob Sie Solo, Duo oder Trio möchten, sagen Sie ihm das gerne dazu.",
+      },
+      {
+        frage: "Ist meine Terminanfrage schon eine Buchung?",
+        antwort: "Terminanfragen sind immer unverbindlich. Mit Didis Zusage ist Ihr Termin bestätigt. Verbindlich gebucht ist er erst mit dem Vertrag.",
+      },
+      {
+        frage: "Bekommen wir einen Vertrag und eine Rechnung?",
+        antwort: "Ja, Sie erhalten einen Vertrag und eine Rechnung. Die vereinbarte Zahlungsart steht im Vertrag.",
+      },
+      {
+        frage: "Wann ist die Gage zu bezahlen?",
+        antwort: "Die Zahlungsbedingungen vereinbaren Sie direkt mit Didi. Die Details stehen im Angebot und im Vertrag.",
+      },
+      {
+        frage: "Was passiert, wenn wir den Termin verschieben oder absagen müssen?",
+        antwort: "Melden Sie sich bitte so früh wie möglich direkt bei Didi. Bei einer Verschiebung prüft er, ob Ihr neuer Termin frei ist. Muss der Auftritt wegen höherer Gewalt oder eines Todesfalls im engsten Familienkreis ausfallen, verrechnen wir keine Stornogebühr und zahlen eine bereits geleistete Anzahlung vollständig zurück. In allen anderen Fällen gelten die Vertragsbedingungen.",
       },
     ],
   },
