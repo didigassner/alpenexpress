@@ -114,11 +114,29 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
         </button>
         <h2 tabindex="-1">Songliste</h2>
         <p class="alpi__hinweis">Alphabetische Repertoireliste mit Interpret oder Fassung und Gesang bei Alpenexpress.</p>
+        <section data-wunschliste data-logo={u('/werbematerial/Alpenexpress-Logo-Originalblau.png')} data-alpi={alpiBild.src}>
+          <h3>Meine Songauswahl</h3>
+          <label>Anlass
+            <select data-wunschanlass>
+              <option value="meine Feier">Feier</option>
+              <option value="meine Hochzeit">Hochzeit</option>
+              <option value="meinen Geburtstag">Geburtstag</option>
+              <option value="meine Firmenfeier">Firmenfeier</option>
+              <option value="mein Vereinsfest">Vereinsfest</option>
+            </select>
+          </label>
+          <label>Weiterer Wunschtitel <input type="text" data-wunschtitel maxlength="160" /></label>
+          <button type="button" class="btn" data-wunsch-hinzufuegen>Titel hinzufügen</button>
+          <ul data-wunsch-auswahl></ul>
+          <button type="button" class="btn" data-wunsch-kopieren disabled>Wunschliste kopieren</button>
+          <button type="button" class="btn" data-wunsch-teilen disabled>Wunschliste teilen</button>
+          <p data-wunsch-status role="status"></p>
+        </section>
         <ul class="alpi__songs">
           {
             repertoire.map((song) => (
               <li data-song={song.title} data-interpret={song.artist} data-kategorie={songKategorien(song.title)}>
-                {song.title}
+                <label><input type="checkbox" data-wunsch-song value={song.title} /> {song.title}</label>
                 {song.artist && <span> – {song.artist}</span>}
                 {song.singer && <span> · Gesang: {song.singer}</span>}
               </li>
@@ -131,6 +149,8 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
 </div>
 
 <script>
+  import { wunschlisteEinrichten } from "../lib/alpi-wunschliste";
+  wunschlisteEinrichten();
   const wurzel = document.querySelector<HTMLElement>('.alpi');
   const oeffnen = wurzel?.querySelector<HTMLButtonElement>('.alpi__oeffnen');
   const fenster = wurzel?.querySelector<HTMLElement>('.alpi__fenster');
@@ -138,7 +158,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
   const schliessen = wurzel?.querySelector<HTMLButtonElement>('.alpi__schliessen');
   const inhalt = wurzel?.querySelector<HTMLElement>('.alpi__inhalt');
 
-  const fokusierbar = 'button:not([disabled]), a[href]';
+  const fokusierbar = 'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled])';
   // Merkt sich, über welchen Knopf eine Ansicht geöffnet wurde, damit «Zurück» dort wieder ankommt.
   const herkunft = new Map<string, HTMLElement>();
   let aktuelleAnsicht = 'themen';
