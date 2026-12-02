@@ -116,6 +116,34 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
         </button>
         <h2 tabindex="-1">Songliste</h2>
         <p class="alpi__hinweis">Alphabetische Repertoireliste mit Interpret oder Fassung und Gesang bei Alpenexpress.</p>
+        <label for="alpi-song-sortierung">Wie möchten Sie die Songliste anzeigen?</label>
+        <select id="alpi-song-sortierung">
+          <option value="titel">Nach Titel A–Z</option>
+          <option value="interpret">Nach Interpret A–Z</option>
+          <option value="stil">Stilrichtungen wählen</option>
+        </select>
+        <section data-stilwahl hidden>
+          <p>Die Stilwahl gibt Ihnen eine erste Orientierung. Für einen genaueren Vorschlag wählen Sie Ihre Wunschtitel in der Songliste aus und lassen Sie Alpi Ihre Auswahl auswerten.</p>
+          <button type="button" class="btn" data-stil-zur-songliste>Wunschtitel auswählen</button>
+          <fieldset>
+            <legend>Welche Musikstile wünschen Sie sich?</legend>
+            {[
+              ['Après-Ski', 'rock'], ['Austropop', 'rock'], ['Balladen', 'tanz'],
+              ['Country', 'tanz'], ['Disco', 'rock'], ['Evergreens', 'tanz'],
+              ['Foxtrott / Discofox', 'tanz'], ['Hardrock', 'rock'],
+              ['Italo-Pop', 'rock'], ['Jive', 'tanz'], ['Line Dance', 'tanz'],
+              ['Neue Deutsche Welle', 'rock'], ['Oldies', 'tanz'], ['Partymusik', 'rock'],
+              ['Polka', 'tanz'], ['Pop', 'rock'], ['Reggae', 'rock'], ['Rock', 'rock'],
+              ['Rock ’n’ Roll', 'rock'], ['Rumba', 'tanz'], ['Schlager', 'tanz'],
+              ['Schweizer Mundart', 'tanz'], ['Tango', 'tanz'], ['Tanzmusik', 'tanz'],
+              ['Volksmusik', 'tanz'], ['Walzer', 'tanz'],
+            ].map(([name, duo]) => (
+              <div><label><input type="checkbox" value={duo} /> {name}</label></div>
+            ))}
+          </fieldset>
+          <button type="button" class="btn" data-stil-empfehlung>Passendes Duo anzeigen</button>
+          <p data-stil-ergebnis role="status"></p>
+        </section>
         <section data-wunschliste data-logo={u('/werbematerial/Alpenexpress-Logo-Originalblau.png')} data-alpi={alpiBild.src}>
           <h3>Meine Songauswahl</h3>
           <div class="alpi__besetzung" data-besetzung>
@@ -154,11 +182,6 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
           <button type="button" class="btn" data-wunsch-teilen disabled>Wunschliste teilen</button>
           <p data-wunsch-status role="status"></p>
         </section>
-        <label for="alpi-song-sortierung">Wie möchten Sie die Songliste anzeigen?</label>
-        <select id="alpi-song-sortierung">
-          <option value="titel">Nach Titel A–Z</option>
-          <option value="interpret">Nach Interpret A–Z</option>
-        </select>
         <ul class="alpi__songs">
           {
             repertoire.map((song) => (
@@ -196,8 +219,23 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     });
     songListe.append(...songs);
   };
-  sortierung?.addEventListener('change', sortiereSongs);
-  sortiereSongs();
+  const stilwahl = document.querySelector<HTMLElement>('[data-stilwahl]');
+  const wunschliste = document.querySelector<HTMLElement>('[data-wunschliste]');
+  const ansichtAktualisieren = () => {
+    const nurStile = sortierung?.value === 'stil';
+    if (stilwahl) stilwahl.hidden = !nurStile;
+    if (wunschliste) wunschliste.hidden = nurStile;
+    if (songListe) songListe.hidden = nurStile;
+    if (!nurStile) sortiereSongs();
+  };
+  sortierung?.addEventListener('change', ansichtAktualisieren);
+  stilwahl?.querySelector('[data-stil-zur-songliste]')?.addEventListener('click', () => {
+    if (!sortierung) return;
+    sortierung.value = 'titel';
+    ansichtAktualisieren();
+    document.querySelector<HTMLInputElement>('[data-wunsch-song]')?.focus();
+  });
+  ansichtAktualisieren();
 
   const besetzung = document.querySelector<HTMLElement>('[data-besetzung]');
   const formation = besetzung?.querySelector<HTMLSelectElement>('[data-formation]');
@@ -210,6 +248,21 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     tanz: ['Didi und Silvio', 'Freuen Sie sich auf ausgewählte Klassiker und einen stilvollen Abend auf der Tanzfläche. Auch Line Dance gehört zum Programm.'],
     rock: ['Didi und Alex', 'Freuen Sie sich auf tanzbare Klassiker, kräftigen Rock und Hardrock.'],
   } as const;
+
+  const stilErgebnis = stilwahl?.querySelector<HTMLElement>('[data-stil-ergebnis]');
+  stilwahl?.addEventListener('change', () => {
+    if (stilErgebnis) stilErgebnis.textContent = '';
+  });
+  stilwahl?.querySelector('[data-stil-empfehlung]')?.addEventListener('click', () => {
+    if (!stilErgebnis || !stilwahl) return;
+    const auswahl = [...stilwahl.querySelectorAll<HTMLInputElement>('input:checked')];
+    if (!auswahl.length) {
+      stilErgebnis.textContent = 'Wählen Sie mindestens eine Stilrichtung aus.';
+      return;
+    }
+    const duo = auswahl.some((stil) => stil.value === 'rock') ? duoTexte.rock : duoTexte.tanz;
+    stilErgebnis.textContent = `Für Ihre Stilwahl empfiehlt Alpi das Duo mit ${duo[0]}. ${duo[1]}`;
+  });
 
   grossesFest?.addEventListener('change', () => {
     if (!formation) return;
@@ -507,6 +560,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
 </script>
 
 <style>
+  .alpi [data-stilwahl][hidden], .alpi [data-wunschliste][hidden], .alpi__songs[hidden] { display: none; }
   .alpi__besetzung { margin-block: 1rem; padding: 1rem; border: 1px solid currentColor; border-radius: .5rem; }
   .alpi__besetzung label { display: block; margin-block: .5rem; }
   .alpi__portraets { display: flex; gap: .75rem; }
