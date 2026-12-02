@@ -129,6 +129,10 @@ export const alpiThemen: AlpiThema[] = [
         frage: "Spielt ihr auch akustisch?",
         antwort: "Ja, gerne. Akustische Hintergrundmusik bieten wir ausschliesslich im Trio und nur auf Anfrage an, sofern es keine Terminkollision mit einem anderen Auftritt gibt. Wir begleiten Ihren Apéro oder Ihr Dinner mit Gitarre, Gesang und Schlagzeug, bis zu 60 Minuten.",
       },
+      {
+        frage: "Was passiert, wenn kurzfristig ein Musiker ausfällt?",
+        antwort: "Fällt kurzfristig ein Musiker aus, stellt Didi einen Ersatzmusiker für den Auftritt.",
+      },
     ],
   },
   {
