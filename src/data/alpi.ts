@@ -8,7 +8,8 @@ export const ALPI_GRUSS =
 
 export type AlpiAktion =
   | { typ: 'link'; label: string; href: string }
-  | { typ: 'songliste'; label: string };
+  | { typ: 'songliste'; label: string }
+  | { typ: 'termin'; label: string };
 
 export type AlpiFrage = {
   frage: string;
@@ -33,19 +34,16 @@ export const alpiThemen: AlpiThema[] = [
         antwort: "Ja, Trauung und Empfang können Sie mit Didi gesondert vereinbaren.",
       },
       {
-        frage: 'Könnt ihr schon beim Sektempfang spielen?',
-        antwort:
-          'Ja, auf Wunsch begleiten wir Ihren Sektempfang musikalisch. Den Beginn stimmen wir mit Ihnen ab. Gerne spielen wir auch bei Ihrer Trauung. Teilen Sie uns Ihre Wunschlieder dafür bitte frühzeitig mit, damit wir sie gemeinsam abstimmen und vorbereiten können.',
+        frage: "Könnt ihr schon beim Sektempfang spielen?",
+        antwort: "Ja, gerne. Auf Wunsch spielen wir auch bei eurer Trauung. Den Beginn und eure Wunschlieder besprechen wir am besten frühzeitig.",
       },
       {
-        frage: 'Können wir uns ein Lied für den Brauttanz wünschen?',
-        antwort:
-          'Ja. Teilen Sie Didi Ihren Wunschtitel vorab mit. Er klärt mit Ihnen, wie wir ihn einplanen können.',
+        frage: "Können wir uns ein Lied für den Brauttanz wünschen?",
+        antwort: "Sehr gerne! Gebt euer Wunschlied für den Brauttanz einfach bei der Buchung an. Ihr könnt es auch nachreichen, spätestens vier Wochen vor eurer Hochzeit. Habt ihr euren Brauttanz oder einen Showtanz zu einer bestimmten Aufnahme einstudiert? Dann spielen wir gerne genau die Version ab, mit der ihr geprobt habt, auch wenn es euer eigener Song ist. Schickt uns dafür eure MP3-Datei. Bei einer Live-Version können Tempo, Einsätze und Übergänge von der Aufnahme abweichen. Mit eurer Aufnahme könnt ihr euch auf genau den Ablauf verlassen, den ihr geprobt habt.",
       },
       {
-        frage: 'Spielt ihr beim Brautverzug?',
-        antwort:
-          'Ja, auf Wunsch. Dafür planen wir eine zweite Anlage ein und besprechen den Ablauf separat.',
+        frage: "Spielt ihr beim Brautverzug?",
+        antwort: "Ja, gerne! Für euren Brautverzug bringen wir eine zweite Anlage mit und spielen Partymusik. Erfahrungsgemäss reicht für den Brautverzug etwa eine Stunde. So seid ihr bald wieder bei euren Gästen und könnt gemeinsam weiterfeiern. Wenn ihr mehr oder weniger Zeit wünscht, stimmen wir das vorher mit euch ab.",
       },
     ],
   },
@@ -58,14 +56,12 @@ export const alpiThemen: AlpiThema[] = [
         antwort: "Ja. Vom Empfang über dezente Musik beim Essen bis zur Tanzmusik stimmen wir den Ablauf auf Ihren Anlass ab.",
       },
       {
-        frage: 'Könnt ihr zum Essen leise spielen?',
-        antwort:
-          'Ja. Beim Empfang und beim Essen spielen wir auf Wunsch dezent. Danach können wir zum Tanz oder zur Party überleiten.',
+        frage: "Könnt ihr zum Essen leise spielen?",
+        antwort: "Wir richten uns ganz nach Ihrem Ablauf. Zum Empfang oder Essen spielen wir dezent, später gerne Tanz oder Party, je nachdem, was Sie möchten.",
       },
       {
-        frage: 'Können wir eure Technik für Ansprachen und Präsentationen nutzen?',
-        antwort:
-          'Ja. Wir haben Mikrofone für Ansprachen und einen Beamer für Präsentationen auf einer Leinwand. Die nötigen Kabel und einen Laptop-Halter haben wir ebenfalls. Sagen Sie Didi vorab, was Sie brauchen, damit er die Technik für Ihre Veranstaltung einplanen kann.',
+        frage: "Können wir eure Technik für Ansprachen und Präsentationen nutzen?",
+        antwort: "Ja. Wir haben Mikrofone für Ansprachen und einen Beamer für Präsentationen auf einer Leinwand. Kabel und Laptop-Halter sind ebenfalls vorhanden. Sagen Sie Didi einfach vorher, was Sie brauchen.",
       },
     ],
   },
@@ -74,18 +70,16 @@ export const alpiThemen: AlpiThema[] = [
     titel: 'Vereinsfest',
     fragen: [
       {
-        frage: 'Spielt ihr beim Frühschoppen und beim Dämmerschoppen?',
-        antwort:
-          'Ja, bei beiden Anlässen spielen wir gerne im Duo mit Didi und Silvio oder im Trio. Das Programm stimmen wir auf Ihr Fest ab.',
+        frage: "Spielt ihr beim Frühschoppen und beim Dämmerschoppen?",
+        antwort: "Sehr gerne. Wir spielen beim Früh- und Dämmerschoppen im Duo mit Didi und Silvio oder im Trio. Welche Lieder wir spielen, entscheiden wir vor Ort, je nachdem, was zum Publikum passt. Auf Musikwünsche gehen wir gerne ein.",
       },
       {
         frage: "Spielt ihr auch auf Oktoberfesten?",
         antwort: "Ja, wir begleiten Oktoberfeste mit Tanzmusik, volkstümlicher Musik und Partyhits. Didi bespricht mit Ihnen die passende Besetzung.",
       },
       {
-        frage: 'Welche Besetzung passt zum Zeltfest?',
-        antwort:
-          'Bei großen Zelt- und Vereinsfesten spielen wir ausschliesslich im Trio. Die Beschallung stimmen wir vorab mit Ihnen ab.',
+        frage: "Welche Besetzung passt zum Zeltfest?",
+        antwort: "Bei grösseren Veranstaltungen spielen wir ausschliesslich im Trio. Oft ist schon eine Tonanlage vor Ort. Falls Sie zusätzliche Ton- oder Lichttechnik brauchen, organisieren wir diese gerne mit einem unserer Veranstaltungstechnik-Partner. Was Sie brauchen, besprechen wir vorab mit Ihnen.",
       },
     ],
   },
@@ -94,14 +88,16 @@ export const alpiThemen: AlpiThema[] = [
     titel: 'Hotel und Silvester',
     fragen: [
       {
-        frage: 'Spielt ihr beim Galadinner und danach zum Tanz?',
-        antwort:
-          'Ja. Wir können das Dinner dezent begleiten und später mit Tanzmusik und Partysongs weitermachen.',
+        frage: "Spielt ihr beim Galadinner und danach zum Tanz?",
+        antwort: "Ja, sehr gerne. Beim Galadinner begleiten wir Sie mit dezenter Live-Musik. Danach spielen wir auf Wunsch Tanzmusik und Partysongs. Für den ganzen Abend richten wir uns auf der Bühne oder an einem festen Platz im Saal ein.",
       },
       {
-        frage: 'Wie frage ich für Silvester an?',
-        antwort:
-          'Reservieren Sie Ihren Silvestertermin am besten so früh wie möglich direkt bei Didi. Teilen Sie ihm mit, für welches Jahr Sie planen, wo Sie feiern und von wann bis wann Sie Musik möchten. Gemeinsam besprechen Sie dann, wie wir Ihren Silvesterabend musikalisch gestalten können.',
+        frage: "Wie frage ich für Silvester an?",
+        antwort: "Melden Sie sich möglichst früh bei Didi. Er braucht nur das Jahr, den Ort und die gewünschte Spielzeit, um den Abend mit Ihnen zu planen.",
+      },
+      {
+        frage: "Können Sie auch mehrtägig spielen, zum Beispiel über Silvester?",
+        antwort: "Ja, auf jeden Fall, sehr gerne. Wir spielen auch an mehreren Tagen für Sie, gerne auch über Silvester. Meistens bieten wir uns aus Kostengründen als Duo an, auf Wunsch auch im Trio. Welche Tage und Spielzeiten Sie sich wünschen, besprechen Sie direkt mit Didi.",
       },
     ],
   },
@@ -110,19 +106,24 @@ export const alpiThemen: AlpiThema[] = [
     titel: 'Besetzung',
     fragen: [
       {
-        frage: 'Wer spielt bei Alpenexpress?',
-        antwort:
-          'Didi spielt Keyboard und Silvio Bass oder Schlagzeug. Beide singen.',
+        frage: "Wer spielt bei Alpenexpress?",
+        antwort: "Didi spielt Keyboard und singt. Silvio singt und spielt Bass oder Schlagzeug. Im Trio kommt ein dritter Musiker dazu. Er spielt Gitarre und singt. Wer das ist, verrate ich Ihnen am 1. Jänner 2027!",
       },
       {
-        frage: 'Welches Duo passt zu unserem Fest?',
-        antwort:
-          'Unser Duo besteht aus Didi und Silvio. Welche Besetzung für Ihr Fest infrage kommt, klärt Didi persönlich mit Ihnen.',
+        frage: "Welches Duo passt zu unserem Fest?",
+        antwort: "Wir beraten Sie gern zur passenden Besetzung.",
       },
       {
-        frage: 'Wann empfiehlt sich das Trio?',
-        antwort:
-          'Im Trio bekommen Sie das gesamte musikalische Paket der Alpenexpress Partyband. Unser großes Programm im Trio reicht von Volksmusik bis Hard Rock.',
+        frage: "Wann empfiehlt sich das Trio?",
+        antwort: "Wenn Sie sich besonders viel musikalische Abwechslung wünschen. Im Trio spielen wir von Volksmusik bis Hard Rock.",
+      },
+      {
+        frage: "Kann man Didi auch als Solisten buchen?",
+        antwort: "Ja, sehr gerne. Didi spielt solo auf Anfrage, sofern am selben Termin kein Auftritt im Duo oder Trio geplant ist.",
+      },
+      {
+        frage: "Spielt ihr auch akustisch?",
+        antwort: "Ja, gerne. Akustische Hintergrundmusik bieten wir ausschliesslich im Trio und nur auf Anfrage an, sofern es keine Terminkollision mit einem anderen Auftritt gibt. Wir begleiten Ihren Apéro oder Ihr Dinner mit Gitarre, Gesang und Schlagzeug, bis zu 60 Minuten.",
       },
     ],
   },
@@ -135,27 +136,29 @@ export const alpiThemen: AlpiThema[] = [
         antwort: "Wir verbinden Livegesang und live gespielte Instrumente mit moderner Begleittechnik. Unser Akustik-Trio spielt mit drei Stimmen, Gitarre und Cajón ohne vorbereitete Begleitungen.",
       },
       {
-        frage: 'Welche Musik spielt ihr?',
-        antwort:
-          'Wir stimmen die Musik auf Ihr Publikum und Ihren Anlass ab, ob Geburtstag, Hochzeit, Tanznachmittag für Pensionistinnen und Pensionisten, gediegener Tanzabend oder ein Fußballturnier wie ein Pfingstturnier oder ein Schweizer Grümpelturnier. Mal stehen Schlager, Evergreens und Tanzrhythmen im Vordergrund, mal Rock, Pop und Partymusik.',
+        frage: "Welche Musik spielt ihr?",
+        antwort: "Wir spielen, was zu Ihrem Fest und zu Ihren Gästen passt. Das reicht von Schlagern, Evergreens und Tanzmusik bis zu Rock, Pop und Partymusik. Wenn Sie Didi eine Wunschliste geschickt haben, berücksichtigen wir Ihre Wünsche bei der Musikauswahl.",
       },
       {
-        frage: 'Wo können wir euch hören?',
-        antwort:
-          'Unter „Hörproben anhören“ bekommen Sie einen ehrlichen Eindruck davon, wie wir spielen. Wie die Aufnahmen klingen, hängt auch von den Lautsprechern Ihres Smartphones oder PCs ab. Vor Ort erleben Sie den vollen Live-Klang. Wenn wir bei einer öffentlichen Veranstaltung in Ihrer Nähe spielen, freuen wir uns, wenn Sie vorbeikommen.',
+        frage: "Wo können wir euch hören?",
+        antwort: "Unter „Hörproben & Videos“ finden Sie Hörproben und im Bereich „Videos“ auch unsere YouTube-Videos. Wenn wir in Ihrer Nähe öffentlich auftreten, schauen Sie gerne vorbei. Live erleben Sie den vollen Klang.",
         aktionen: [{ typ: 'link', label: 'Hörproben anhören', href: '/mediathek/' }],
       },
       {
-        frage: 'Wo finden wir eure Songliste?',
-        antwort:
-          'Über „Songliste anzeigen“ öffnet sich die alphabetische Repertoireliste direkt bei Alpi. Zu den Titeln stehen Interpret oder Fassung und wer das Lied bei Alpenexpress singt. Über „Zurück“ gelangen Sie wieder zu Alpis Fragen.',
-        aktionen: [{ typ: 'songliste', label: 'Songliste anzeigen' }],
+        frage: "Wo finden wir eure Songliste?",
+        antwort: "Tippen Sie auf der Startseite auf „Songliste öffnen“. Dann öffnet Alpi die Liste. Suchen Sie nach einem Lied und setzen Sie ein Häkchen daneben. Damit landet das Lied auf Ihrer persönlichen Wunschliste.",
+        aktionen: [{ typ: 'songliste', label: 'Songliste öffnen' }],
       },
       {
         frage: 'Können wir uns ein Lied wünschen?',
         antwort:
           'Ja, gerne. Geben Sie Ihren Wunschtitel in Alpis Fragebalken ein. Wenn der Titel in der Songliste steht, zeigt Alpi ihn Ihnen an. Falls er dort nicht aufscheint, können wir ihn möglicherweise trotzdem spielen. Fragen Sie dafür am besten direkt bei Didi nach. Weitere Fragen können Sie Alpi direkt im Fragebalken stellen.',
-        aktionen: [{ typ: 'songliste', label: 'Songliste anzeigen' }],
+        aktionen: [{ typ: 'songliste', label: 'Songliste öffnen' }],
+      },
+      {
+        frage: "Wie funktionieren die Songliste und die Wunschliste?",
+        antwort: "Suchen Sie Ihr Lieblingslied und setzen Sie ein Häkchen. Schon ist es auf Ihrer Wunschliste. Sie finden Ihr Wunschlied nicht in der Songliste? Tragen Sie den Titel einfach als Wunsch ein. Er kann trotzdem schon in unserem Programm sein. Wir aktualisieren unsere Songlisten jede Woche. Sie können die Wunschliste als Bild teilen. Bei einer unverbindlichen Anfrage steht sie schon in Ihrer Nachricht. Vor dem Absenden können Sie alles noch einmal anschauen.",
+        aktionen: [{ typ: 'songliste', label: 'Songliste öffnen' }],
       },
     ],
   },
@@ -168,23 +171,32 @@ export const alpiThemen: AlpiThema[] = [
         antwort: "Ja, wenn der Spielbereich überdacht, trocken und seitlich wettergeschützt ist. Didi klärt die Details gerne persönlich mit Ihnen.",
       },
       {
-        frage: 'Wie lange spielt ihr?',
-        antwort:
-          'Wir spielen bis zu sechs Stunden. Wenn Sie eine längere Spielzeit wünschen, vereinbaren wir das separat. Den Ablauf stimmen wir mit Ihnen ab.',
+        frage: "Wie lange spielt ihr?",
+        antwort: "Wir spielen bis zu sechs Stunden. Nach Absprache spielen wir gerne auch länger.",
       },
       {
         frage: "Wie viele Gäste könnt ihr beschallen?",
         antwort: "Mit unserer Anlage begleiten wir Veranstaltungen mit bis zu 500 Gästen, abhängig von den örtlichen Gegebenheiten. Grössere Veranstaltungen stimmen Sie bitte mit Didi ab.",
       },
       {
-        frage: 'Wie viel Platz und Strom braucht ihr?',
-        antwort:
-          'Für das Duo brauchen wir etwa 3 mal 2 Meter, für das Trio 4 mal 3 Meter. Dazu kommt ein Stromanschluss mit 230 Volt und 16 Ampere.',
+        frage: "Wie viel Platz und Strom braucht ihr?",
+        antwort: "Für das Duo etwa 3 mal 2 Meter, für das Trio 4 mal 3 Meter. Dazu brauchen wir einen Anschluss mit 230 Volt und 16 Ampere.",
       },
       {
-        frage: 'Wie früh baut ihr auf?',
-        antwort:
-          'Planen Sie beim Duo etwa zwei Stunden und beim Trio etwa drei Stunden vor Spielbeginn ein.',
+        frage: "Wann baut ihr auf?",
+        antwort: "Wir sind je nach Besetzung zwei bis drei Stunden vor Spielbeginn vor Ort, um aufzubauen, uns einzurichten und den Soundcheck zu machen.",
+      },
+      {
+        frage: "Was braucht ihr bei einem Auftritt im Freien?",
+        antwort: "Bei jedem Auftritt im Freien stellt der Veranstalter einen überdachten Spielbereich bereit, der uns und unsere Technik vor Wind, Regen und direkter Sonne schützt. Das kann zum Beispiel ein geeignetes Zelt sein.",
+      },
+      {
+        frage: "Braucht ihr einen Parkplatz?",
+        antwort: "Ja, bitte reservieren Sie als Veranstalter bei jeder Veranstaltung einen festen Parkplatz für unseren kleinen Transporter in Bühnennähe.",
+      },
+      {
+        frage: "Wann braucht ihr eine Übernachtung?",
+        antwort: "Ob wir übernachten, besprechen wir vorab mit Ihnen. Entscheidend sind die einfache Fahrzeit ab Ludesch und unsere gesamte Anwesenheit vor Ort, vom Aufbau bis zum Abbau. Bei einer Anfahrt von mehr als zweieinhalb Stunden kommt es auch darauf an, wann wir die Heimfahrt antreten können. Geht der Auftritt bis drei Uhr früh, übernachten wir auf jeden Fall. Wenn wir übernachten, bitten wir um ein Einzelzimmer pro Musiker.",
       },
     ],
   },
@@ -199,11 +211,10 @@ export const alpiThemen: AlpiThema[] = [
         antwort: "Didi erstellt Ihnen ein individuelles, unverbindliches Angebot. Dauer, Ort und Besetzung spielen dabei eine Rolle.",
       },
       {
-        frage: 'Ist mein Termin noch frei?',
-        antwort:
-          'Ob Ihr Wunschtermin noch frei ist, erfahren Sie direkt bei Didi. Die Verfügbarkeit kann sich jederzeit ändern, auch während wir hier sprechen. Fragen Sie deshalb am besten gleich bei Didi nach.',
+        frage: "Ist mein Termin noch frei?",
+        antwort: "Ihr Wunschtermin könnte schon während unseres Gesprächs vergeben werden. Bei wichtigen Terminanfragen schreiben Sie Didi bitte immer per WhatsApp. Dort antwortet er Ihnen sofort persönlich. Auf eine E-Mail bekommen Sie innerhalb von 24 Stunden eine Antwort.",
         aktionen: [
-          { typ: 'link', label: 'Wunschtermin bei Didi anfragen', href: '/wunschtermin/' },
+          { typ: 'termin', label: 'Terminanfrage vorbereiten' },
         ],
       },
     ],

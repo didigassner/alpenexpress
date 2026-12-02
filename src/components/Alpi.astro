@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { u } from '../lib/url';
+import { site } from '../data/site';
 import alpiBild from '../assets/img/alpi.jpg';
 import didiPortraet from '../assets/img/didi-biografie.webp';
 import silvioPortraet from '../assets/img/silvio-biografie.webp';
@@ -89,8 +90,8 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
                       {eintrag.aktionen && eintrag.aktionen.length > 0 && (
                         <p class="alpi__aktionen">
                           {eintrag.aktionen.map((aktion) =>
-                            aktion.typ === 'songliste' ? (
-                              <button class="btn" type="button" data-ziel="songliste">
+                            aktion.typ !== 'link' ? (
+                              <button class="btn" type="button" data-ziel={aktion.typ}>
                                 {aktion.label}
                               </button>
                             ) : (
@@ -109,6 +110,20 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
           </div>
         ))
       }
+
+      <div class="alpi__ansicht" data-ansicht="termin" data-whatsapp={site.whatsappHref} hidden>
+        <button class="alpi__zurueck" type="button" data-alpi-termin-zurueck>Zurück</button>
+        <h2 tabindex="-1">Wunschtermin anfragen</h2>
+        <p>Für welchen Termin und welche Veranstaltung suchen Sie Musik?</p>
+        <p><label>Wunschdatum <input type="date" data-alpi-datum required /></label></p>
+        <p><label>Veranstaltungsart <input type="text" data-alpi-anlass required maxlength="80" placeholder="z. B. Hochzeit" /></label></p>
+        <p>Möchten Sie Ihre vorbereitete Anfrage in WhatsApp öffnen? Beim Klick werden Datum und Veranstaltungsart an WhatsApp übergeben. Ihren Namen ergänzen Sie dort vor dem Senden.</p>
+        <p class="alpi__aktionen">
+          <button type="button" class="btn" data-alpi-whatsapp>Didi per WhatsApp kontaktieren</button>
+          <a class="btn" href={`mailto:${site.email}`}>Didi per E-Mail kontaktieren</a>
+        </p>
+        <p><a href={u('/datenschutz/#alpi')}>Datenschutz bei Alpi</a></p>
+      </div>
 
       <div class="alpi__ansicht" data-ansicht="songliste" hidden>
         <button class="alpi__zurueck" type="button" data-ziel="thema-musik">
@@ -338,6 +353,32 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     if (zurueckZu) zurueckZu.scrollIntoView({ block: 'center' });
   };
 
+  const terminAnsicht = wurzel?.querySelector<HTMLElement>('[data-ansicht="termin"]');
+  const terminDatum = terminAnsicht?.querySelector<HTMLInputElement>('[data-alpi-datum]');
+  const terminAnlass = terminAnsicht?.querySelector<HTMLInputElement>('[data-alpi-anlass]');
+  terminAnsicht?.querySelector('[data-alpi-termin-zurueck]')?.addEventListener('click', () => ansichtZeigen('thema-kontakt'));
+  terminAnsicht?.querySelector('[data-alpi-whatsapp]')?.addEventListener('click', () => {
+    const whatsapp = terminAnsicht.dataset.whatsapp;
+    if (!whatsapp || !terminDatum?.reportValidity() || !terminAnlass) return;
+    terminAnlass.value = terminAnlass.value.trim();
+    if (!terminAnlass.reportValidity()) return;
+    const datum = terminDatum.value.split('-').reverse().join('.');
+    const nachricht = [
+      `Wichtige Terminanfrage – ${datum}`,
+      '',
+      'Hallo Didi,',
+      `ist unser Wunschtermin am ${datum} noch frei?`,
+      `Veranstaltungsart: ${terminAnlass.value}`,
+      'Bitte um schnelle Rückmeldung.',
+      '',
+      'Liebe Grüsse',
+      '[Name]',
+    ].join('\n');
+    const ziel = new URL(whatsapp);
+    ziel.searchParams.set('text', nachricht);
+    window.location.assign(ziel);
+  });
+
   let audio: AudioContext | undefined;
 
   const antwortTon = async () => {
@@ -427,6 +468,14 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
       return;
     }
     const termin = /\b(wunschtermin|termin|verfugbarkeit|buchung)\b/.test(frage);
+    if (termin && terminDatum && terminAnlass) {
+      const datum = suche.value.match(/\b(?:(\d{4}-\d{2}-\d{2})|(\d{1,2})\.(\d{1,2})\.(\d{4}))\b/);
+      if (datum) terminDatum.value = datum[1] ?? `${datum[4]}-${datum[3].padStart(2, '0')}-${datum[2].padStart(2, '0')}`;
+      const anlass = suche.value.match(/\b(hochzeit|geburtstag|firmenfeier|vereinsfest|weihnachtsfeier|silvester)\b/i);
+      if (anlass) terminAnlass.value = anlass[0][0].toUpperCase() + anlass[0].slice(1).toLowerCase();
+      ansichtZeigen('termin');
+      return;
+    }
     const brauttanz = /\b(brauttanz|hochzeitstanz|eroffnungstanz|showtanz)\b/.test(frage);
     const persoenlich = /\b(lieblingstitel|lieblingslied|wunschtitel|wunschlied|personlich\w*)\b/.test(frage);
     const songliste = /\b(song\s*liste|repertoire(?:\s*liste)?|titel\s*liste|lieder\s*liste|programm)\b/.test(frage);
@@ -476,7 +525,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
         .find((button) => passend(button.textContent ?? ''));
       const antwort = document.getElementById(frageKnopf?.getAttribute('aria-controls') ?? '')?.querySelector('p')?.textContent?.trim();
       status.textContent = termin
-        ? 'Didi prüft persönlich, ob Ihr Wunschtermin noch frei ist. Er antwortet in der Regel innerhalb einer Stunde.'
+        ? 'Didi prüft persönlich, ob Ihr Wunschtermin noch frei ist.'
         : antwort ?? 'Den Titel finde ich gerade nicht in unserer Songliste. Das heisst aber nicht, dass wir ihn nicht im Programm haben. Unser Repertoire wird immer wieder erweitert. Fragen Sie gerne bei Didi nach.';
     }
     void antwortTon();
