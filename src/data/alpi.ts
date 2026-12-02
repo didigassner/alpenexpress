@@ -49,6 +49,10 @@ export const alpiThemen: AlpiThema[] = [
         frage: "Wie erreiche ich Didi für eine Hochzeitsanfrage?",
         antwort: "Per WhatsApp erreichen Sie Didi am schnellsten. Auf E-Mails antwortet er innerhalb von 24 Stunden.",
       },
+      {
+        frage: "Könnt ihr bei derselben Hochzeit an mehreren Orten spielen?",
+        antwort: "Ja, nach Absprache spielen wir zum Beispiel beim Apéro draussen und später im Saal. Bitte stimmen Sie die Spielorte und Zeiten vorab mit Didi ab. Wir planen die passende Technik und halten die Vereinbarung im Vertrag fest.",
+      },
     ],
   },
   {
@@ -128,6 +132,10 @@ export const alpiThemen: AlpiThema[] = [
       {
         frage: "Spielt ihr auch akustisch?",
         antwort: "Ja, gerne. Akustische Hintergrundmusik bieten wir ausschliesslich im Trio und nur auf Anfrage an, sofern es keine Terminkollision mit einem anderen Auftritt gibt. Wir begleiten Ihren Apéro oder Ihr Dinner mit Gitarre, Gesang und Schlagzeug, bis zu 60 Minuten.",
+      },
+      {
+        frage: "Was passiert, wenn kurzfristig ein Musiker ausfällt?",
+        antwort: "Fällt kurzfristig ein Musiker aus, stellt Didi einen Ersatzmusiker für den Auftritt.",
       },
     ],
   },
@@ -217,6 +225,30 @@ export const alpiThemen: AlpiThema[] = [
       {
         frage: "Was ist in der Gage enthalten?",
         antwort: "In der Gage sind die Fahrtkosten, die vereinbarte Spielzeit, die vereinbarte Ton- und Lichttechnik sowie Auf- und Abbau enthalten. Eine notwendige Übernachtung vereinbaren wir separat.",
+      },
+      {
+        frage: "Läuft in den Spielpausen Musik weiter?",
+        antwort: "Ja, wenn nichts anderes vereinbart ist, sorgt die Band in den Spielpausen für Hintergrundmusik.",
+      },
+      {
+        frage: "Können wir die Band mit einem DJ kombinieren?",
+        antwort: "Ja, während unserer vereinbarten Spielzeit kann ein DJ nach Absprache unsere Tonanlage nutzen. Nach unserem Auftritt bauen wir unsere Anlage ab. Wenn der DJ danach weiterspielt, sorgt er für seine eigene Ton- und Lichttechnik. Auf Wunsch können Sie Ton- oder Lichttechnik mit Techniker separat bei Didi buchen.",
+      },
+      {
+        frage: "Welche Verpflegung braucht die Band?",
+        antwort: "Bitte stellen Sie für jedes Mitglied unserer Crew ein Essen und alkoholfreie Getränke bereit. Dazu gehören alle Musiker und alle Techniker, die je nach Grösse der Veranstaltung mitkommen.",
+      },
+      {
+        frage: "Was braucht die Band für die Anlieferung?",
+        antwort: "Bitte halten Sie eine Zufahrt zum Ausladen frei und informieren Sie uns vorab über Stufen oder längere Tragewege. Bei längeren Tragewegen stellen Sie bitte Helfer für den Transport zur Bühne und zurück bereit. Den Auf- und Abbau übernehmen wir selbst.",
+      },
+      {
+        frage: "Braucht ihr eine Garderobe?",
+        antwort: "Eine Garderobe für die Künstler stellt der Veranstalter nach Absprache mit Didi zur Verfügung. Die Vereinbarung halten wir im Vertrag fest.",
+      },
+      {
+        frage: "Wer kümmert sich um die Sicherheit am Veranstaltungsort?",
+        antwort: "Bitte klären Sie als Veranstalter die Sicherheitsvorkehrungen vor Ort und teilen Sie Didi vorab mit, was die Band beachten muss.",
       },
     ],
   },
