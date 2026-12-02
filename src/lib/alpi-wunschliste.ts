@@ -1,12 +1,16 @@
-export function wunschlisteEinrichten() {
+export const wunschlisteAnfrageKey = "alpenexpress-wunschliste-anfrage";
+
+export function wunschlisteEinrichten(besetzungErmitteln: () => string | undefined) {
   const panel = document.querySelector<HTMLElement>('[data-wunschliste]');
   const liste = panel?.querySelector<HTMLUListElement>('[data-wunsch-auswahl]');
   const anlass = panel?.querySelector<HTMLSelectElement>('[data-wunschanlass]');
   const eingabe = panel?.querySelector<HTMLInputElement>('[data-wunschtitel]');
   const kopieren = panel?.querySelector<HTMLButtonElement>('[data-wunsch-kopieren]');
   const teilen = panel?.querySelector<HTMLButtonElement>('[data-wunsch-teilen]');
+  const anfrage = panel?.querySelector<HTMLButtonElement>('[data-wunsch-anfrage]');
+  const anfrageUrl = anfrage?.dataset.wunschAnfrage;
   const status = panel?.querySelector<HTMLElement>('[data-wunsch-status]');
-  if (!panel || !liste || !anlass || !eingabe || !kopieren || !teilen || !status) return;
+  if (!panel || !liste || !anlass || !eingabe || !kopieren || !teilen || !anfrage || !anfrageUrl || !status) return;
 
   const titel = new Set<string>();
   const songs = Array.from(document.querySelectorAll<HTMLInputElement>('[data-wunsch-song]'));
@@ -57,7 +61,7 @@ export function wunschlisteEinrichten() {
       return row;
     }));
     songs.forEach((song) => { song.checked = titel.has(song.value); });
-    kopieren.disabled = teilen.disabled = !titel.size;
+    kopieren.disabled = teilen.disabled = anfrage.disabled = !titel.size;
     datei = undefined;
     if (titel.size) {
       const vorbereitet = teilenDatei(ueberschrift(), [...titel]);
@@ -84,6 +88,21 @@ export function wunschlisteEinrichten() {
     if (event.key === 'Enter') hinzufuegen();
   });
   anlass.addEventListener('change', aktualisieren);
+  anfrage.addEventListener('click', () => {
+    const besetzung = besetzungErmitteln() ?? 'Besetzung: noch offen';
+    const nachricht = [besetzung, '', ueberschrift(), '', ...titel].join('\n');
+    if (nachricht.length > 4000) {
+      status.textContent = 'Die Wunschliste ist für das Formular zu lang. Bitte teile sie als Bild.';
+      return;
+    }
+    try {
+      sessionStorage.setItem(wunschlisteAnfrageKey, nachricht);
+    } catch {
+      status.textContent = 'Die Wunschliste konnte nicht übernommen werden. Bitte kopiere oder teile sie.';
+      return;
+    }
+    window.location.assign(anfrageUrl);
+  });
   kopieren.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText([ueberschrift(), '', ...titel].join('\n'));
