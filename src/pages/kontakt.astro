@@ -55,6 +55,15 @@ import { buchungSchritte } from '../data/buchung';
         <h2>Anfrage senden</h2>
         <p class="hint">Fülle aus, was du schon weisst – wir antworten innerhalb von 24 Stunden.</p>
         <Anfrage typ="kontakt" mailAlternative={false} />
+        <template id="anfrage-fragen">
+          <div class="anfrage__feld">
+            <label><input type="checkbox" aria-controls="offene-fragen" /> Ich habe noch Fragen</label>
+            <label id="offene-fragen" hidden>
+              Deine offenen Fragen
+              <textarea rows="3" maxlength="4000" disabled></textarea>
+            </label>
+          </div>
+        </template>
       </div>
     </div>
   </section>
@@ -72,6 +81,33 @@ import { buchungSchritte } from '../data/buchung';
       } catch {
         // Das Anfrageformular bleibt verfügbar, wenn der Browser den Speicher sperrt.
       }
+    }
+
+    const vorlage = document.querySelector<HTMLTemplateElement>('#anfrage-fragen');
+    if (nachricht?.form && vorlage) {
+      const fragenBlock = vorlage.content.firstElementChild!.cloneNode(true) as HTMLElement;
+      const schalter = fragenBlock.querySelector('input')!;
+      const fragen = fragenBlock.querySelector('textarea')!;
+      const fragenLabel = fragen.closest('label')!;
+
+      nachricht.closest('label')?.before(fragenBlock);
+      const mitFragen = () => {
+        const frage = schalter.checked ? fragen.value.trim() : '';
+        return frage ? [nachricht.value.trim(), 'Offene Fragen: ' + frage].filter(Boolean).join('\n\n') : nachricht.value;
+      };
+      const pruefen = () => {
+        fragen.setCustomValidity(mitFragen().length > nachricht.maxLength
+          ? 'Bitte kürze die Fragen oder die Nachricht, damit beides in die Anfrage passt.' : '');
+      };
+      schalter.addEventListener('change', () => {
+        fragenLabel.hidden = fragen.disabled = !schalter.checked;
+        pruefen();
+      });
+      nachricht.addEventListener('input', pruefen);
+      fragen.addEventListener('input', pruefen);
+      nachricht.form.addEventListener('formdata', (event) => {
+        event.formData.set(nachricht.name, mitFragen());
+      });
     }
 
     const feld = document.querySelector('input[name="datum"]');
