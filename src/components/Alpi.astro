@@ -119,7 +119,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
         <p><label>Veranstaltungsart <input type="text" data-alpi-anlass required maxlength="80" placeholder="z. B. Hochzeit" /></label></p>
         <p>Möchten Sie Ihre vorbereitete Anfrage in WhatsApp öffnen? Beim Klick werden Datum und Veranstaltungsart an WhatsApp übergeben. Ihren Namen ergänzen Sie dort vor dem Senden.</p>
         <p class="alpi__aktionen">
-          <button type="button" class="btn" data-alpi-whatsapp>Didi per WhatsApp kontaktieren</button>
+          <a class="btn" data-alpi-whatsapp href={site.whatsappHref} rel="noreferrer">Didi per WhatsApp kontaktieren</a>
           <a class="btn" href={`mailto:${site.email}`}>Didi per E-Mail kontaktieren</a>
         </p>
         <p><a href={u('/datenschutz/#alpi')}>Datenschutz bei Alpi</a></p>
@@ -357,11 +357,18 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
   const terminDatum = terminAnsicht?.querySelector<HTMLInputElement>('[data-alpi-datum]');
   const terminAnlass = terminAnsicht?.querySelector<HTMLInputElement>('[data-alpi-anlass]');
   terminAnsicht?.querySelector('[data-alpi-termin-zurueck]')?.addEventListener('click', () => ansichtZeigen('thema-kontakt'));
-  terminAnsicht?.querySelector('[data-alpi-whatsapp]')?.addEventListener('click', () => {
-    const whatsapp = terminAnsicht.dataset.whatsapp;
-    if (!whatsapp || !terminDatum?.reportValidity() || !terminAnlass) return;
+  const whatsappLink = terminAnsicht?.querySelector<HTMLAnchorElement>('[data-alpi-whatsapp]');
+  whatsappLink?.addEventListener('click', (event) => {
+    const whatsapp = terminAnsicht?.dataset.whatsapp;
+    if (!whatsapp || !terminDatum?.reportValidity() || !terminAnlass) {
+      event.preventDefault();
+      return;
+    }
     terminAnlass.value = terminAnlass.value.trim();
-    if (!terminAnlass.reportValidity()) return;
+    if (!terminAnlass.reportValidity()) {
+      event.preventDefault();
+      return;
+    }
     const datum = terminDatum.value.split('-').reverse().join('.');
     const nachricht = [
       `Wichtige Terminanfrage – ${datum}`,
@@ -376,7 +383,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     ].join('\n');
     const ziel = new URL(whatsapp);
     ziel.searchParams.set('text', nachricht);
-    window.location.assign(ziel);
+    whatsappLink.href = ziel.href;
   });
 
   let audio: AudioContext | undefined;
