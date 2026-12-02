@@ -49,6 +49,10 @@ export const alpiThemen: AlpiThema[] = [
         frage: "Wie erreiche ich Didi für eine Hochzeitsanfrage?",
         antwort: "Per WhatsApp erreichen Sie Didi am schnellsten. Auf E-Mails antwortet er innerhalb von 24 Stunden.",
       },
+      {
+        frage: "Könnt ihr bei derselben Hochzeit an mehreren Orten spielen?",
+        antwort: "Ja, nach Absprache spielen wir zum Beispiel beim Apéro draussen und später im Saal. Bitte stimmen Sie die Spielorte und Zeiten vorab mit Didi ab. Wir planen die passende Technik und halten die Vereinbarung im Vertrag fest.",
+      },
     ],
   },
   {
