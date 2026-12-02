@@ -1,0 +1,116 @@
+export function wunschlisteEinrichten() {
+  const panel = document.querySelector<HTMLElement>('[data-wunschliste]');
+  const liste = panel?.querySelector<HTMLUListElement>('[data-wunsch-auswahl]');
+  const anlass = panel?.querySelector<HTMLSelectElement>('[data-wunschanlass]');
+  const eingabe = panel?.querySelector<HTMLInputElement>('[data-wunschtitel]');
+  const kopieren = panel?.querySelector<HTMLButtonElement>('[data-wunsch-kopieren]');
+  const teilen = panel?.querySelector<HTMLButtonElement>('[data-wunsch-teilen]');
+  const status = panel?.querySelector<HTMLElement>('[data-wunsch-status]');
+  if (!panel || !liste || !anlass || !eingabe || !kopieren || !teilen || !status) return;
+
+  const titel = new Set<string>();
+  const songs = Array.from(document.querySelectorAll<HTMLInputElement>('[data-wunsch-song]'));
+  const ueberschrift = () => `Meine Songauswahl für ${anlass.value}`;
+  let datei: Promise<File> | undefined;
+  const bild = (src: string) => {
+    const img = new Image();
+    img.src = src;
+    return img.decode().then(() => img);
+  };
+
+  const teilenDatei = async (kopf: string, auswahl: string[]) => {
+    const [logo, alpi] = await Promise.all([bild(panel.dataset.logo!), bild(panel.dataset.alpi!)]);
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Bild konnte nicht erstellt werden');
+    const zeilen = auswahl.flatMap((song) => song.match(/.{1,44}(?:\s|$)|.{1,44}/gu) ?? [song]);
+    canvas.width = 1000;
+    canvas.height = 260 + zeilen.length * 38;
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const skala = Math.min(350 / logo.naturalWidth, 86 / logo.naturalHeight);
+    ctx.drawImage(logo, 48, 28, logo.naturalWidth * skala, logo.naturalHeight * skala);
+    ctx.drawImage(alpi, 48, 124, 92, 92);
+    ctx.fillStyle = '#152c43';
+    ctx.font = 'bold 36px sans-serif';
+    ctx.fillText(kopf, 164, 181, 790);
+    ctx.font = '28px sans-serif';
+    zeilen.forEach((zeile, i) => ctx.fillText(zeile.trim(), 48, 250 + i * 38, 900));
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve));
+    if (!blob) throw new Error('Bild konnte nicht erstellt werden');
+    return new File([blob], 'Alpenexpress-Songauswahl.png', { type: 'image/png' });
+  };
+
+  const aktualisieren = () => {
+    liste.replaceChildren(...Array.from(titel, (song) => {
+      const row = document.createElement('li');
+      const entfernen = document.createElement('button');
+      entfernen.type = 'button';
+      entfernen.textContent = 'Entfernen';
+      entfernen.setAttribute('aria-label', `${song} entfernen`);
+      entfernen.onclick = () => {
+        titel.delete(song);
+        aktualisieren();
+        eingabe.focus();
+      };
+      row.append(song, ' ', entfernen);
+      return row;
+    }));
+    songs.forEach((song) => { song.checked = titel.has(song.value); });
+    kopieren.disabled = teilen.disabled = !titel.size;
+    datei = undefined;
+    if (titel.size) {
+      const vorbereitet = teilenDatei(ueberschrift(), [...titel]);
+      vorbereitet.catch(() => {});
+      datei = vorbereitet;
+    }
+  };
+
+  const hinzufuegen = () => {
+    const song = eingabe.value.trim();
+    if (!song) return;
+    titel.add(song);
+    eingabe.value = '';
+    aktualisieren();
+  };
+
+  songs.forEach((song) => song.addEventListener('change', () => {
+    if (song.checked) titel.add(song.value);
+    else titel.delete(song.value);
+    aktualisieren();
+  }));
+  panel.querySelector('[data-wunsch-hinzufuegen]')?.addEventListener('click', hinzufuegen);
+  eingabe.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') hinzufuegen();
+  });
+  anlass.addEventListener('change', aktualisieren);
+  kopieren.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText([ueberschrift(), '', ...titel].join('\n'));
+      status.textContent = 'Wunschliste kopiert.';
+    } catch {
+      status.textContent = 'Die Wunschliste konnte nicht kopiert werden.';
+    }
+  });
+  teilen.addEventListener('click', async () => {
+    try {
+      const file = await datei;
+      if (!file) return;
+      if (navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file] });
+        return;
+      }
+      const url = URL.createObjectURL(file);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = file.name;
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      status.textContent = 'Wunschliste als Bild heruntergeladen.';
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === 'AbortError')) {
+        status.textContent = 'Die Wunschliste konnte nicht geteilt werden.';
+      }
+    }
+  });
+}
