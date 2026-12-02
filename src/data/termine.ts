@@ -18,13 +18,14 @@ export type Termin = {
 // Vergangene Termine werden beim Build automatisch ausgeblendet.
 export const termine: Termin[] = [
   {
-    title: 'Tanzabend',
+    title: 'Tanzabend im Hölzernen Himmel',
     date: '2026-12-05T20:00',
     time: 'ab 20 Uhr',
-    location: 'Gasthaus Sternen',
+    location: 'Gasthof Sternen',
     place: 'Kriessern, Schweiz',
+    text: 'Reservierungen erbeten.',
     flyer: flyerSternen2026,
-    flyerAlt: 'Flyer: Tanz- und Stimmungsabend mit der Alpenexpress Partyband im Duo, Samstag, 5. Dezember 2026, ab 20 Uhr, Gasthaus Sternen, Kriessern (CH)',
+    flyerAlt: 'Flyer: Tanzabend im Hölzernen Himmel mit der Alpenexpress Partyband im Duo, Samstag, 5. Dezember 2026, ab 20 Uhr, Gasthof Sternen, Kriessern (CH). Reservierungen erbeten.',
   },
   {
     title: 'Helden der Berge',
