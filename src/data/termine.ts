@@ -32,7 +32,7 @@ export const termine: Termin[] = [
     time: 'ab 20 Uhr',
     location: 'Schindlersaal',
     place: 'Kennelbach',
-    text: 'Öffentlicher Auftritt am 30. Jänner 2027 in Kennelbach. Weitere Angaben folgen, sobald der vollständige Terminplan vorliegt.',
+    text: 'Alpenexpress Partyband live im Trio',
   },
 ];
 
