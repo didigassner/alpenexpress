@@ -154,7 +154,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
               <select data-formation>
                 <option value="">Alpi um Empfehlung bitten</option>
                 <option value="tanz">Duo mit Didi und Silvio</option>
-                <option value="rock">Duo mit Didi und Alex</option>
+                <option value="rock">Duo für Rock und Party</option>
                 <option value="trio">Trio</option>
               </select>
             </label>
@@ -163,7 +163,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
             <div class="alpi__portraets">
               <Image src={didiPortraet} width={110} alt="Didi Martin" data-portraet="didi" hidden />
               <Image src={silvioPortraet} width={110} alt="Silvio" data-portraet="silvio" hidden />
-              <Image src={alpiBild} width={110} alt="Alpi als Platzhalter für Alex’ Porträt" data-portraet="platzhalter" hidden />
+              <Image src={alpiBild} width={110} alt="Alpi" data-portraet="platzhalter" hidden />
             </div>
           </div>
           <label>Anlass
@@ -250,7 +250,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
   const trioText = 'Das Trio deckt unser gesamtes Musikprogramm von Volksmusik bis Hardrock ab und kann für jede Veranstaltung angefragt werden.';
   const duoTexte = {
     tanz: ['Didi und Silvio', 'Freuen Sie sich auf ausgewählte Klassiker und einen stilvollen Abend auf der Tanzfläche. Auch Line Dance gehört zum Programm.'],
-    rock: ['Didi und Alex', 'Freuen Sie sich auf tanzbare Klassiker, kräftigen Rock und Hardrock.'],
+    rock: ['Duo für Rock und Party', 'Freuen Sie sich auf tanzbare Klassiker, kräftigen Rock und Hardrock.'],
   } as const;
 
   const stilErgebnis = stilwahl?.querySelector<HTMLElement>('[data-stil-ergebnis]');
