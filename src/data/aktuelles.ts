@@ -14,7 +14,7 @@ export const aktuelles: Meldung[] = [
   {
     date: '2026-12-02',
     title: 'Alpi stellt die neue Song-Wunschliste vor',
-    text: 'Servus, ich bin Alpi! Sucht eure Lieblingslieder in unserer Songliste nach Titel oder Interpret. Wenn euch ein Lied fehlt, könnt ihr es als eigenen Wunschtitel ergänzen. Eure fertige Wunschliste könnt ihr mit mir und dem Alpenexpress-Logo als Bild teilen. Wenn ihr erst einmal eine musikalische Richtung im Kopf habt, wählt eure Lieblingsstile aus. Ich schlage euch dazu ein passendes Duo vor.',
+    text: 'Servus, ich bin Alpi! Neu bei der Alpenexpress Partyband ist die Song-Wunschliste für euer Fest. Gebt einen Liedtitel ein. So seht ihr, ob wir das Lied im Repertoire haben. Hakt eure Lieblingslieder an oder schreibt fehlende Titel als Wunsch dazu. Klickt danach auf «Auftritt anfragen». Eure Wunschliste und die passende Besetzung stehen dann schon in eurer Nachricht an uns. Ihr könnt eure Liste auch als Bild mit mir und dem Alpenexpress-Logo teilen. Wenn ihr erst eine Musikrichtung im Kopf habt, wählt zum Beispiel Schlager, Austropop oder Rock. Ich zeige euch, welches Duo dazu passt.',
     href: '/#alpi-songliste',
     link: 'Song-Wunschliste öffnen',
   },
