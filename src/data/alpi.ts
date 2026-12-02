@@ -35,7 +35,7 @@ export const alpiThemen: AlpiThema[] = [
       {
         frage: 'Könnt ihr schon beim Sektempfang spielen?',
         antwort:
-          'Ja, auf Wunsch begleiten wir auch die Trauung oder den Sektempfang. Wir stimmen mit Ihnen ab, wann die Musik beginnen soll.',
+          'Ja, auf Wunsch begleiten wir Ihren Sektempfang musikalisch. Den Beginn stimmen wir mit Ihnen ab. Gerne spielen wir auch bei Ihrer Trauung. Teilen Sie uns Ihre Wunschlieder dafür bitte frühzeitig mit, damit wir sie gemeinsam abstimmen und vorbereiten können.',
       },
       {
         frage: 'Können wir uns ein Lied für den Brauttanz wünschen?',
@@ -63,9 +63,9 @@ export const alpiThemen: AlpiThema[] = [
           'Ja. Beim Empfang und beim Essen spielen wir auf Wunsch dezent. Danach können wir zum Tanz oder zur Party überleiten.',
       },
       {
-        frage: 'Können wir ein Mikrofon für Ansprachen nutzen?',
+        frage: 'Können wir eure Technik für Ansprachen und Präsentationen nutzen?',
         antwort:
-          'Teilen Sie Didi vorab mit, wann und wie viele Mikrofone Sie brauchen. Er stimmt die Technik mit Ihnen ab.',
+          'Ja. Wir haben Mikrofone für Ansprachen und einen Beamer für Präsentationen auf einer Leinwand. Die nötigen Kabel und einen Laptop-Halter haben wir ebenfalls. Sagen Sie Didi vorab, was Sie brauchen, damit er die Technik für Ihre Veranstaltung einplanen kann.',
       },
     ],
   },
@@ -74,9 +74,9 @@ export const alpiThemen: AlpiThema[] = [
     titel: 'Vereinsfest',
     fragen: [
       {
-        frage: 'Spielt ihr auch beim Frühschoppen?',
+        frage: 'Spielt ihr beim Frühschoppen und beim Dämmerschoppen?',
         antwort:
-          'Ja, wir spielen bei Frühschoppen. Zu unserem Repertoire gehören volkstümliche Musik, Schlager und Country.',
+          'Ja, bei beiden Anlässen spielen wir gerne im Duo mit Didi und Silvio oder im Trio. Das Programm stimmen wir auf Ihr Fest ab.',
       },
       {
         frage: "Spielt ihr auch auf Oktoberfesten?",
@@ -85,7 +85,7 @@ export const alpiThemen: AlpiThema[] = [
       {
         frage: 'Welche Besetzung passt zum Zeltfest?',
         antwort:
-          'Wir spielen im Duo und im Trio. Welche Besetzung und Beschallung für Ihr Zeltfest möglich sind, klärt Didi persönlich mit Ihnen.',
+          'Bei großen Zelt- und Vereinsfesten spielen wir ausschliesslich im Trio. Die Beschallung stimmen wir vorab mit Ihnen ab.',
       },
     ],
   },
@@ -101,7 +101,7 @@ export const alpiThemen: AlpiThema[] = [
       {
         frage: 'Wie frage ich für Silvester an?',
         antwort:
-          'Nennen Sie Didi den Termin, den Ort und die gewünschte Spielzeit. Er prüft die Verfügbarkeit und bespricht mit Ihnen die passende Besetzung.',
+          'Reservieren Sie Ihren Silvestertermin am besten so früh wie möglich direkt bei Didi. Teilen Sie ihm mit, für welches Jahr Sie planen, wo Sie feiern und von wann bis wann Sie Musik möchten. Gemeinsam besprechen Sie dann, wie wir Ihren Silvesterabend musikalisch gestalten können.',
       },
     ],
   },
@@ -120,9 +120,9 @@ export const alpiThemen: AlpiThema[] = [
           'Unser Duo besteht aus Didi und Silvio. Welche Besetzung für Ihr Fest infrage kommt, klärt Didi persönlich mit Ihnen.',
       },
       {
-        frage: 'Was bietet das Trio?',
+        frage: 'Wann empfiehlt sich das Trio?',
         antwort:
-          'Das Trio ist auf Anfrage buchbar. Informationen zur Besetzung finden Sie auf der Website.',
+          'Im Trio bekommen Sie das gesamte musikalische Paket der Alpenexpress Partyband. Unser großes Programm im Trio reicht von Volksmusik bis Hard Rock.',
       },
     ],
   },
@@ -137,11 +137,12 @@ export const alpiThemen: AlpiThema[] = [
       {
         frage: 'Welche Musik spielt ihr?',
         antwort:
-          'Unser Programm reicht von Oldies, Schlagern und Country über Austropop und Rock bis zu zeitgemässen Partysongs. Je nach Anlass spielen wir auch volkstümliche Musik und Schweizer Mundartlieder.',
+          'Wir stimmen die Musik auf Ihr Publikum und Ihren Anlass ab, ob Geburtstag, Hochzeit, Tanznachmittag für Pensionistinnen und Pensionisten, gediegener Tanzabend oder ein Fußballturnier wie ein Pfingstturnier oder ein Schweizer Grümpelturnier. Mal stehen Schlager, Evergreens und Tanzrhythmen im Vordergrund, mal Rock, Pop und Partymusik.',
       },
       {
         frage: 'Wo können wir euch hören?',
-        antwort: 'Über „Hörproben anhören“ gelangen Sie zu den Hörproben auf unserer Homepage.',
+        antwort:
+          'Unter „Hörproben anhören“ bekommen Sie einen ehrlichen Eindruck davon, wie wir spielen. Wie die Aufnahmen klingen, hängt auch von den Lautsprechern Ihres Smartphones oder PCs ab. Vor Ort erleben Sie den vollen Live-Klang. Wenn wir bei einer öffentlichen Veranstaltung in Ihrer Nähe spielen, freuen wir uns, wenn Sie vorbeikommen.',
         aktionen: [{ typ: 'link', label: 'Hörproben anhören', href: '/mediathek/' }],
       },
       {
@@ -153,7 +154,7 @@ export const alpiThemen: AlpiThema[] = [
       {
         frage: 'Können wir uns ein Lied wünschen?',
         antwort:
-          'Schauen Sie gerne in unsere Songliste. Wenn Ihr Wunschlied fehlt, fragen Sie Didi vorab. Er klärt mit Ihnen, ob wir es für Ihren Anlass einplanen können.',
+          'Ja, gerne. Geben Sie Ihren Wunschtitel in Alpis Fragebalken ein. Wenn der Titel in der Songliste steht, zeigt Alpi ihn Ihnen an. Falls er dort nicht aufscheint, können wir ihn möglicherweise trotzdem spielen. Fragen Sie dafür am besten direkt bei Didi nach. Weitere Fragen können Sie Alpi direkt im Fragebalken stellen.',
         aktionen: [{ typ: 'songliste', label: 'Songliste anzeigen' }],
       },
     ],
@@ -168,7 +169,8 @@ export const alpiThemen: AlpiThema[] = [
       },
       {
         frage: 'Wie lange spielt ihr?',
-        antwort: 'Bis zu sechs Stunden. Den Ablauf und die Pausen stimmen wir mit Ihnen ab.',
+        antwort:
+          'Wir spielen bis zu sechs Stunden. Wenn Sie eine längere Spielzeit wünschen, vereinbaren wir das separat. Den Ablauf stimmen wir mit Ihnen ab.',
       },
       {
         frage: "Wie viele Gäste könnt ihr beschallen?",
@@ -199,7 +201,7 @@ export const alpiThemen: AlpiThema[] = [
       {
         frage: 'Ist mein Termin noch frei?',
         antwort:
-          'Schön, dass Sie uns für Ihr Fest im Blick haben! Bei uns kommen laufend neue Buchungen rein. Didi prüft deshalb persönlich, ob Ihr Wunschtermin noch frei ist. Schicken Sie ihm bitte Datum und Ort Ihrer Feier. Er antwortet Ihnen in der Regel innerhalb einer Stunde.',
+          'Ob Ihr Wunschtermin noch frei ist, erfahren Sie direkt bei Didi. Die Verfügbarkeit kann sich jederzeit ändern, auch während wir hier sprechen. Fragen Sie deshalb am besten gleich bei Didi nach.',
         aktionen: [
           { typ: 'link', label: 'Wunschtermin bei Didi anfragen', href: '/wunschtermin/' },
         ],
