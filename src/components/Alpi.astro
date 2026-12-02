@@ -180,13 +180,18 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
           <ul data-wunsch-auswahl></ul>
           <button type="button" class="btn" data-wunsch-kopieren disabled>Wunschliste kopieren</button>
           <button type="button" class="btn" data-wunsch-teilen disabled>Wunschliste teilen</button>
+          <button type="button" class="btn" data-wunsch-merken disabled>Wunschliste für später merken</button>
+          <button type="button" class="btn" data-wunsch-vergessen hidden>Gespeicherte Wunschliste löschen</button>
+          <p>Wenn du die Wunschliste für später merkst, bleibt sie nur in diesem Browser gespeichert.</p>
+          <a class="btn" data-wunsch-anfrage href={u('/kontakt/#anfrage')} hidden>Unverbindliche Anfrage</a>
+          <p>Die Anfrage ist unverbindlich. Du kannst deine Nachricht vor dem Senden prüfen.</p>
           <p data-wunsch-status role="status"></p>
         </section>
         <ul class="alpi__songs">
           {
             repertoire.map((song) => (
               <li data-song={song.title} data-interpret={song.artist} data-kategorie={songKategorien(song.title)}>
-                <label><input type="checkbox" data-wunsch-song value={song.title} /> {song.title}</label>
+                <label><input type="checkbox" data-wunsch-song data-gesang={song.singer} value={song.title} /> {song.title}</label>
                 {song.artist && <span> – {song.artist}</span>}
                 {song.singer && <span> · Gesang: {song.singer}</span>}
               </li>
@@ -200,7 +205,6 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
 
 <script>
   import { wunschlisteEinrichten } from "../lib/alpi-wunschliste";
-  wunschlisteEinrichten();
 
   const songListe = document.querySelector<HTMLUListElement>('.alpi__songs');
   const sortierung = document.querySelector<HTMLSelectElement>('#alpi-song-sortierung');
@@ -272,7 +276,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     if (grossesFest.checked) formation.value = 'trio';
   });
 
-  besetzung?.querySelector('[data-besetzung-anzeigen]')?.addEventListener('click', () => {
+  const besetzungAnzeigen = () => {
     if (!formation || !besetzungText || !portraets) return;
     const gewuenscht = formation.value;
     const stile = musikstile?.value.trim() ?? '';
@@ -292,7 +296,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     const auswahl = grossesFest?.checked ? 'trio' : gewuenscht || passend;
     if (auswahl === 'trio') {
       besetzungText.textContent = (gewuenscht ? 'Schön, dass Sie sich für das Trio entschieden haben! ' : 'Für Ihre Musikauswahl empfehlen wir das Trio. ') + trioText;
-      return;
+      return gewuenscht ? 'Gewünschte Besetzung: Trio' : 'Alpis Empfehlung: Trio';
     }
     if (auswahl !== 'tanz' && auswahl !== 'rock') return;
     const [namen, programmText] = duoTexte[auswahl];
@@ -301,7 +305,10 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
       foto.hidden = !(foto.dataset.portraet === 'didi' || (auswahl === 'tanz' && foto.dataset.portraet === 'silvio')
         || (auswahl === 'rock' && foto.dataset.portraet === 'platzhalter' && Date.now() < Date.parse('2027-01-01T00:00:00+01:00')));
     }
-  });
+    return gewuenscht ? `Gewünschte Besetzung: Duo mit ${namen}` : `Alpis Empfehlung: Duo mit ${namen}`;
+  };
+  besetzung?.querySelector('[data-besetzung-anzeigen]')?.addEventListener('click', besetzungAnzeigen);
+  wunschlisteEinrichten(besetzungAnzeigen);
   const wurzel = document.querySelector<HTMLElement>('.alpi');
   const oeffnen = wurzel?.querySelector<HTMLButtonElement>('.alpi__oeffnen');
   const fenster = wurzel?.querySelector<HTMLElement>('.alpi__fenster');
@@ -560,7 +567,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
 </script>
 
 <style>
-  .alpi [data-stilwahl][hidden], .alpi [data-wunschliste][hidden], .alpi__songs[hidden] { display: none; }
+  .alpi [data-wunsch-anfrage][hidden], .alpi [data-stilwahl][hidden], .alpi [data-wunschliste][hidden], .alpi__songs[hidden] { display: none; }
   .alpi__besetzung { margin-block: 1rem; padding: 1rem; border: 1px solid currentColor; border-radius: .5rem; }
   .alpi__besetzung label { display: block; margin-block: .5rem; }
   .alpi__portraets { display: flex; gap: .75rem; }
