@@ -180,6 +180,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
           <ul data-wunsch-auswahl></ul>
           <button type="button" class="btn" data-wunsch-kopieren disabled>Wunschliste kopieren</button>
           <button type="button" class="btn" data-wunsch-teilen disabled>Wunschliste teilen</button>
+          <button type="button" class="btn" data-wunsch-anfrage={u('/kontakt/#anfrage')} disabled>Auftritt anfragen</button>
           <p data-wunsch-status role="status"></p>
         </section>
         <ul class="alpi__songs">
@@ -200,7 +201,6 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
 
 <script>
   import { wunschlisteEinrichten } from "../lib/alpi-wunschliste";
-  wunschlisteEinrichten();
 
   const songListe = document.querySelector<HTMLUListElement>('.alpi__songs');
   const sortierung = document.querySelector<HTMLSelectElement>('#alpi-song-sortierung');
@@ -272,7 +272,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     if (grossesFest.checked) formation.value = 'trio';
   });
 
-  besetzung?.querySelector('[data-besetzung-anzeigen]')?.addEventListener('click', () => {
+  const besetzungAnzeigen = () => {
     if (!formation || !besetzungText || !portraets) return;
     const gewuenscht = formation.value;
     const stile = musikstile?.value.trim() ?? '';
@@ -292,7 +292,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     const auswahl = grossesFest?.checked ? 'trio' : gewuenscht || passend;
     if (auswahl === 'trio') {
       besetzungText.textContent = (gewuenscht ? 'Schön, dass Sie sich für das Trio entschieden haben! ' : 'Für Ihre Musikauswahl empfehlen wir das Trio. ') + trioText;
-      return;
+      return gewuenscht ? 'Gewünschte Besetzung: Trio' : 'Alpis Empfehlung: Trio';
     }
     if (auswahl !== 'tanz' && auswahl !== 'rock') return;
     const [namen, programmText] = duoTexte[auswahl];
@@ -301,7 +301,10 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
       foto.hidden = !(foto.dataset.portraet === 'didi' || (auswahl === 'tanz' && foto.dataset.portraet === 'silvio')
         || (auswahl === 'rock' && foto.dataset.portraet === 'platzhalter' && Date.now() < Date.parse('2027-01-01T00:00:00+01:00')));
     }
-  });
+    return gewuenscht ? `Gewünschte Besetzung: Duo mit ${namen}` : `Alpis Empfehlung: Duo mit ${namen}`;
+  };
+  besetzung?.querySelector('[data-besetzung-anzeigen]')?.addEventListener('click', besetzungAnzeigen);
+  wunschlisteEinrichten(besetzungAnzeigen);
   const wurzel = document.querySelector<HTMLElement>('.alpi');
   const oeffnen = wurzel?.querySelector<HTMLButtonElement>('.alpi__oeffnen');
   const fenster = wurzel?.querySelector<HTMLElement>('.alpi__fenster');
