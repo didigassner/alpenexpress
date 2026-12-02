@@ -187,7 +187,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
           {
             repertoire.map((song) => (
               <li data-song={song.title} data-interpret={song.artist} data-kategorie={songKategorien(song.title)}>
-                <label><input type="checkbox" data-wunsch-song value={song.title} /> {song.title}</label>
+                <label><input type="checkbox" data-wunsch-song data-gesang={song.singer} value={song.title} /> {song.title}</label>
                 {song.artist && <span> – {song.artist}</span>}
                 {song.singer && <span> · Gesang: {song.singer}</span>}
               </li>
