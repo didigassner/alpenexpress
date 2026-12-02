@@ -27,12 +27,12 @@ export const termine: Termin[] = [
     flyerAlt: 'Flyer: Tanz- und Stimmungsabend mit der Alpenexpress Partyband im Duo, Samstag, 5. Dezember 2026, ab 20 Uhr, Gasthaus Sternen, Kriessern (CH)',
   },
   {
-    title: 'Öffentlicher Auftritt',
+    title: 'Helden der Berge',
     date: '2027-01-30T20:00',
     time: 'ab 20 Uhr',
     location: 'Schindlersaal',
     place: 'Kennelbach',
-    text: 'Öffentlicher Auftritt am 30. Jänner 2027 in Kennelbach. Weitere Angaben folgen, sobald der vollständige Terminplan vorliegt.',
+    text: 'Alpenexpress Partyband live im Trio',
   },
 ];
 
