@@ -9,12 +9,11 @@ export function wunschlisteEinrichten(besetzungErmitteln: () => string | undefin
   const eingabe = panel?.querySelector<HTMLInputElement>('[data-wunschtitel]');
   const kopieren = panel?.querySelector<HTMLButtonElement>('[data-wunsch-kopieren]');
   const teilen = panel?.querySelector<HTMLButtonElement>('[data-wunsch-teilen]');
-  const anfrage = panel?.querySelector<HTMLButtonElement>('[data-wunsch-anfrage]');
-  const anfrageUrl = anfrage?.dataset.wunschAnfrage;
+  const anfrage = panel?.querySelector<HTMLAnchorElement>('[data-wunsch-anfrage]');
   const merken = panel?.querySelector<HTMLButtonElement>('[data-wunsch-merken]');
   const vergessen = panel?.querySelector<HTMLButtonElement>('[data-wunsch-vergessen]');
   const status = panel?.querySelector<HTMLElement>('[data-wunsch-status]');
-  if (!panel || !liste || !anlass || !eingabe || !kopieren || !teilen || !anfrage || !anfrageUrl || !merken || !vergessen || !status) return;
+  if (!panel || !liste || !anlass || !eingabe || !kopieren || !teilen || !anfrage || !merken || !vergessen || !status) return;
 
   const titel = new Set<string>();
   const songs = Array.from(document.querySelectorAll<HTMLInputElement>('[data-wunsch-song]'));
@@ -66,7 +65,8 @@ export function wunschlisteEinrichten(besetzungErmitteln: () => string | undefin
       return row;
     }));
     songs.forEach((song) => { song.checked = titel.has(song.value); });
-    kopieren.disabled = teilen.disabled = merken.disabled = anfrage.disabled = !titel.size;
+    kopieren.disabled = teilen.disabled = merken.disabled = !titel.size;
+    anfrage.hidden = !titel.size;
     datei = undefined;
     if (titel.size) {
       const vorbereitet = teilenDatei(ueberschrift(), [...titel]);
@@ -129,7 +129,7 @@ export function wunschlisteEinrichten(besetzungErmitteln: () => string | undefin
     }
   });
 
-  anfrage.addEventListener('click', () => {
+  anfrage.addEventListener('click', (event) => {
     const besetzung = besetzungErmitteln() ?? 'Besetzung: noch offen';
     const anzahlNachGesang = new Map<string, number>();
     const wunschtitel = [...titel].map((song) => {
@@ -140,16 +140,17 @@ export function wunschlisteEinrichten(besetzungErmitteln: () => string | undefin
     const gesangsuebersicht = [...anzahlNachGesang].map(([gesang, anzahl]) => `${gesang}: ${anzahl}`).join(', ');
     const nachricht = [besetzung, `Gesang (${titel.size} Titel): ${gesangsuebersicht}`, '', ueberschrift(), '', ...wunschtitel].join('\n');
     if (nachricht.length > 4000) {
+      event.preventDefault();
       status.textContent = 'Die Wunschliste ist für das Formular zu lang. Bitte teile sie als Bild.';
       return;
     }
     try {
       sessionStorage.setItem(wunschlisteAnfrageKey, nachricht);
     } catch {
+      event.preventDefault();
       status.textContent = 'Die Wunschliste konnte nicht übernommen werden. Bitte kopiere oder teile sie.';
       return;
     }
-    window.location.assign(anfrageUrl);
   });
   kopieren.addEventListener('click', async () => {
     try {
