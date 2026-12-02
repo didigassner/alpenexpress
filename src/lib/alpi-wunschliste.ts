@@ -1,5 +1,7 @@
 export const wunschlisteAnfrageKey = "alpenexpress-wunschliste-anfrage";
 
+const gespeicherteWunschlisteKey = 'alpenexpress-gespeicherte-wunschliste';
+
 export function wunschlisteEinrichten(besetzungErmitteln: () => string | undefined) {
   const panel = document.querySelector<HTMLElement>('[data-wunschliste]');
   const liste = panel?.querySelector<HTMLUListElement>('[data-wunsch-auswahl]');
@@ -9,8 +11,10 @@ export function wunschlisteEinrichten(besetzungErmitteln: () => string | undefin
   const teilen = panel?.querySelector<HTMLButtonElement>('[data-wunsch-teilen]');
   const anfrage = panel?.querySelector<HTMLButtonElement>('[data-wunsch-anfrage]');
   const anfrageUrl = anfrage?.dataset.wunschAnfrage;
+  const merken = panel?.querySelector<HTMLButtonElement>('[data-wunsch-merken]');
+  const vergessen = panel?.querySelector<HTMLButtonElement>('[data-wunsch-vergessen]');
   const status = panel?.querySelector<HTMLElement>('[data-wunsch-status]');
-  if (!panel || !liste || !anlass || !eingabe || !kopieren || !teilen || !anfrage || !anfrageUrl || !status) return;
+  if (!panel || !liste || !anlass || !eingabe || !kopieren || !teilen || !anfrage || !anfrageUrl || !merken || !vergessen || !status) return;
 
   const titel = new Set<string>();
   const songs = Array.from(document.querySelectorAll<HTMLInputElement>('[data-wunsch-song]'));
@@ -62,7 +66,7 @@ export function wunschlisteEinrichten(besetzungErmitteln: () => string | undefin
       return row;
     }));
     songs.forEach((song) => { song.checked = titel.has(song.value); });
-    kopieren.disabled = teilen.disabled = anfrage.disabled = !titel.size;
+    kopieren.disabled = teilen.disabled = merken.disabled = anfrage.disabled = !titel.size;
     datei = undefined;
     if (titel.size) {
       const vorbereitet = teilenDatei(ueberschrift(), [...titel]);
@@ -89,6 +93,42 @@ export function wunschlisteEinrichten(besetzungErmitteln: () => string | undefin
     if (event.key === 'Enter') hinzufuegen();
   });
   anlass.addEventListener('change', aktualisieren);
+  try {
+    const gespeichert = JSON.parse(localStorage.getItem(gespeicherteWunschlisteKey) ?? 'null');
+    if (gespeichert && Array.isArray(gespeichert.titel)) {
+      for (const song of gespeichert.titel) {
+        if (typeof song === 'string') titel.add(song);
+      }
+      if ([...anlass.options].some((option) => option.value === gespeichert.anlass)) {
+        anlass.value = gespeichert.anlass;
+      }
+      vergessen.hidden = false;
+      aktualisieren();
+    }
+  } catch {
+    // Teilen und Anfragen bleiben verfügbar, wenn der Browser das Merken blockiert.
+  }
+
+  merken.addEventListener('click', () => {
+    try {
+      localStorage.setItem(gespeicherteWunschlisteKey, JSON.stringify({ titel: [...titel], anlass: anlass.value }));
+      vergessen.hidden = false;
+      status.textContent = 'Wunschliste in diesem Browser gespeichert.';
+    } catch {
+      status.textContent = 'Die Wunschliste konnte in diesem Browser nicht gespeichert werden.';
+    }
+  });
+  vergessen.addEventListener('click', () => {
+    try {
+      localStorage.removeItem(gespeicherteWunschlisteKey);
+      vergessen.hidden = true;
+      (merken.disabled ? eingabe : merken).focus();
+      status.textContent = 'Gespeicherte Wunschliste gelöscht.';
+    } catch {
+      status.textContent = 'Die gespeicherte Wunschliste konnte nicht gelöscht werden.';
+    }
+  });
+
   anfrage.addEventListener('click', () => {
     const besetzung = besetzungErmitteln() ?? 'Besetzung: noch offen';
     const anzahlNachGesang = new Map<string, number>();
