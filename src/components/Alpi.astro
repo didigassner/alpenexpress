@@ -2,6 +2,8 @@
 import { Image } from 'astro:assets';
 import { u } from '../lib/url';
 import alpiBild from '../assets/img/alpi.jpg';
+import didiPortraet from '../assets/img/didi-biografie.webp';
+import silvioPortraet from '../assets/img/silvio-biografie.webp';
 import { songKategorien } from '../data/alpi-kategorien';
 import { repertoire } from '../data/repertoire';
 import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
@@ -116,6 +118,26 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
         <p class="alpi__hinweis">Alphabetische Repertoireliste mit Interpret oder Fassung und Gesang bei Alpenexpress.</p>
         <section data-wunschliste data-logo={u('/werbematerial/Alpenexpress-Logo-Originalblau.png')} data-alpi={alpiBild.src}>
           <h3>Meine Songauswahl</h3>
+          <div class="alpi__besetzung" data-besetzung>
+            <h4>Passende Besetzung finden</h4>
+            <label>Musikstile (optional) <input type="text" data-musikstile /></label>
+            <label><input type="checkbox" data-grosses-fest /> Grosse Veranstaltung</label>
+            <label>Gewünschte Besetzung
+              <select data-formation>
+                <option value="">Alpi um Empfehlung bitten</option>
+                <option value="tanz">Duo mit Didi und Silvio</option>
+                <option value="rock">Duo mit Didi und Alex</option>
+                <option value="trio">Trio</option>
+              </select>
+            </label>
+            <button type="button" class="btn" data-besetzung-anzeigen>Besetzung anzeigen</button>
+            <p data-besetzung-text role="status"></p>
+            <div class="alpi__portraets">
+              <Image src={didiPortraet} width={110} alt="Didi Martin" data-portraet="didi" hidden />
+              <Image src={silvioPortraet} width={110} alt="Silvio" data-portraet="silvio" hidden />
+              <Image src={alpiBild} width={110} alt="Alpi als Platzhalter für Alex’ Porträt" data-portraet="platzhalter" hidden />
+            </div>
+          </div>
           <label>Anlass
             <select data-wunschanlass>
               <option value="meine Feier">Feier</option>
@@ -151,6 +173,57 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
 <script>
   import { wunschlisteEinrichten } from "../lib/alpi-wunschliste";
   wunschlisteEinrichten();
+
+  const besetzung = document.querySelector<HTMLElement>('[data-besetzung]');
+  const formation = besetzung?.querySelector<HTMLSelectElement>('[data-formation]');
+  const musikstile = besetzung?.querySelector<HTMLInputElement>('[data-musikstile]');
+  const grossesFest = besetzung?.querySelector<HTMLInputElement>('[data-grosses-fest]');
+  const besetzungText = besetzung?.querySelector<HTMLElement>('[data-besetzung-text]');
+  const portraets = besetzung?.querySelectorAll<HTMLImageElement>('[data-portraet]');
+  const trioText = 'Das Trio deckt unser gesamtes Musikprogramm von Volksmusik bis Hardrock ab und kann für jede Veranstaltung angefragt werden.';
+  const duoTexte = {
+    tanz: ['Didi und Silvio', 'Freuen Sie sich auf ausgewählte Klassiker und einen stilvollen Abend auf der Tanzfläche. Auch Line Dance gehört zum Programm.'],
+    rock: ['Didi und Alex', 'Freuen Sie sich auf tanzbare Klassiker, kräftigen Rock und Hardrock.'],
+  } as const;
+
+  grossesFest?.addEventListener('change', () => {
+    if (!formation) return;
+    for (const option of formation.options) {
+      option.disabled = grossesFest.checked && (option.value === 'tanz' || option.value === 'rock');
+    }
+    if (grossesFest.checked) formation.value = 'trio';
+  });
+
+  besetzung?.querySelector('[data-besetzung-anzeigen]')?.addEventListener('click', () => {
+    if (!formation || !besetzungText || !portraets) return;
+    const gewuenscht = formation.value;
+    const stile = musikstile?.value.trim() ?? '';
+    const gewaehlteSongs = Array.from(document.querySelectorAll<HTMLInputElement>('[data-wunsch-song]:checked'));
+    const kategorien = gewaehlteSongs
+      .filter((song) => !/^(?:the )?wanderer$/i.test(song.value.trim()))
+      .map((song) => song.closest('li')?.dataset.kategorie ?? '');
+    const programm = [stile, ...kategorien].join(' ');
+    const rock = /\b(?:hard\s*rock|rock)\b/i.test(programm);
+    const breit = rock && /\b(?:volksmusik|volkstümlich\w*|tango)\b/i.test(programm);
+    for (const foto of portraets) foto.hidden = true;
+    if (!gewuenscht && !grossesFest?.checked && !stile && !gewaehlteSongs.length) {
+      besetzungText.textContent = 'Wählen Sie Songtitel aus oder geben Sie Ihre Musikstile ein.';
+      return;
+    }
+    const passend = grossesFest?.checked || breit ? 'trio' : rock || /\b(?:pop|austropop|party)\b/i.test(programm) ? 'rock' : 'tanz';
+    const auswahl = grossesFest?.checked ? 'trio' : gewuenscht || passend;
+    if (auswahl === 'trio') {
+      besetzungText.textContent = (gewuenscht ? 'Schön, dass Sie sich für das Trio entschieden haben! ' : 'Für Ihre Musikauswahl empfehlen wir das Trio. ') + trioText;
+      return;
+    }
+    if (auswahl !== 'tanz' && auswahl !== 'rock') return;
+    const [namen, programmText] = duoTexte[auswahl];
+    besetzungText.textContent = (gewuenscht ? `Schön, dass Sie sich für das Duo mit ${namen} entschieden haben! ` : `Für Ihre Musikauswahl empfehlen wir das Duo mit ${namen}. `) + programmText;
+    for (const foto of portraets) {
+      foto.hidden = !(foto.dataset.portraet === 'didi' || (auswahl === 'tanz' && foto.dataset.portraet === 'silvio')
+        || (auswahl === 'rock' && foto.dataset.portraet === 'platzhalter' && Date.now() < Date.parse('2027-01-01T00:00:00+01:00')));
+    }
+  });
   const wurzel = document.querySelector<HTMLElement>('.alpi');
   const oeffnen = wurzel?.querySelector<HTMLButtonElement>('.alpi__oeffnen');
   const fenster = wurzel?.querySelector<HTMLElement>('.alpi__fenster');
@@ -406,6 +479,11 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
 </script>
 
 <style>
+  .alpi__besetzung { margin-block: 1rem; padding: 1rem; border: 1px solid currentColor; border-radius: .5rem; }
+  .alpi__besetzung label { display: block; margin-block: .5rem; }
+  .alpi__portraets { display: flex; gap: .75rem; }
+  .alpi__portraets img { max-width: 42%; height: auto; object-fit: contain; }
+  .alpi__portraets img[hidden] { display: none; }
   .alpi__suche { margin-block: 1rem; }
   .alpi__suche label { display: block; font-weight: 700; }
   .alpi__suche input { width: 100%; min-height: 48px; margin-block: .4rem; padding: .5rem; font: inherit; }
