@@ -123,6 +123,8 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
           <option value="stil">Stilrichtungen wählen</option>
         </select>
         <section data-stilwahl hidden>
+          <p>Die Stilwahl gibt Ihnen eine erste Orientierung. Für einen genaueren Vorschlag wählen Sie Ihre Wunschtitel in der Songliste aus und lassen Sie Alpi Ihre Auswahl auswerten.</p>
+          <button type="button" class="btn" data-stil-zur-songliste>Wunschtitel auswählen</button>
           <fieldset>
             <legend>Welche Musikstile wünschen Sie sich?</legend>
             {[
@@ -227,6 +229,12 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     if (!nurStile) sortiereSongs();
   };
   sortierung?.addEventListener('change', ansichtAktualisieren);
+  stilwahl?.querySelector('[data-stil-zur-songliste]')?.addEventListener('click', () => {
+    if (!sortierung) return;
+    sortierung.value = 'titel';
+    ansichtAktualisieren();
+    document.querySelector<HTMLInputElement>('[data-wunsch-song]')?.focus();
+  });
   ansichtAktualisieren();
 
   const besetzung = document.querySelector<HTMLElement>('[data-besetzung]');
