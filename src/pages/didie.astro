@@ -7,6 +7,7 @@ import Anfrage from '../components/Anfrage.astro';
 import didie from '../assets/img/didie-martin.jpg';
 import coverIchDenk from '../assets/img/didi-martin-ich-denk-an-dich.webp';
 import coverIrgendwann from '../assets/img/dietmar-gassner-irgendwann.webp';
+import soloLogo from '../assets/img/alpenexpress-didi-solo-logo.png';
 import didiPortraet from '../assets/img/didi-biografie-santina.webp';
 import silvioPortraet from '../assets/img/silvio-biografie.webp';
 import alpiBild from '../assets/img/alpi.jpg';
@@ -96,6 +97,7 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
             {person.name === 'Didi Martin' && (
               <>
                 <p>Die Tonträger stehen weiter unten: die Maxi-CD „Irgendwann“ unter dem bürgerlichen Namen Dietmar Gassner bei Titan, und das Album „Ich denk an dich“ unter dem Künstlernamen Didi Martin bei Tyrolis. Die Hommage an Roy Black initiierten Günter Behrle und Tyrolis-Chef Christian Rasinger, gemeinsam mit Didi Martin, der dabei selbst als Produzent mitwirkte. Auch auf einer Gemeinschaftsproduktion von „Meine Melodie“ war er als Interpret vertreten.</p>
+                <Image src={soloLogo} alt="Alpenexpress Didi – Live-Musik für Tanz und Party" width={220} loading="lazy" />
                 <p>Didi Martin ist auf Anfrage auch mit einem abendfüllenden Soloprogramm buchbar. Elvis-Titel können auf Wunsch eingebaut werden.</p>
                 <p class="hint">Die Anfrage ist unverbindlich und separat von der Partyband.</p>
                 <Anfrage typ="soloprogramm" aufklappen="Soloprogramm anfragen" />
