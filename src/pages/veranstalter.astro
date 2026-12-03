@@ -1,68 +1,29 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import duoSilvio from '../assets/img/alpenexpress-duo-bass.webp';
-import didiSchwarzWeiss from '../assets/img/didie-martin.jpg';
-import { Image } from 'astro:assets';
 import { u } from '../lib/url';
 
-const logos = [
-  { nummer: 'L2', farbe: 'Originalblau' },
-  { nummer: 'L3', farbe: 'Weiss' },
-  { nummer: 'L4', farbe: 'Schwarz' },
-];
-const datei = (name: string) => u(`/werbematerial/${name}`);
+const logos = ['Originalblau', 'Weiss', 'Schwarz'];
 ---
 
 <Base title="Download für Veranstalter" description="Offizielle Logos und Pressefotos der Alpenexpress Partyband für deine Veranstaltungswerbung.">
-  <PageHero title="Download für Veranstalter" lead="Hier findest du unsere Logos und Pressefotos für die Ankündigung deines Anlasses." />
+  <PageHero title="Für Veranstalter" lead="Offizielle Logos und Pressefotos für deine Veranstaltungswerbung." />
   <section class="section">
     <div class="wrap">
-      <p>Für gebuchte Auftritte erhältst du die Pressefotos in Druckauflösung über einen persönlichen Downloadlink. Antworte dazu auf deine Buchungsbestätigung. Der Link ist bis sieben Tage nach dem Auftritt gültig.</p>
-      <h2>Logos</h2>
-      <p>Für deine Werbung stehen die drei offiziellen Logofarben zur Verfügung.</p>
-      <div class="downloads">
-        {logos.map(({ nummer, farbe }) => {
-          const url = datei(`Alpenexpress-Logo-${farbe}.png`);
-          return (
-            <article>
-              <img class:list={['logo', { 'logo--hell': farbe === 'Schwarz' }]} src={url} alt={`Alpenexpress-Logo in ${farbe}`} width="3125" height="1875" />
-              <div>
-                <h3>Logo {nummer} – {farbe}</h3>
-                <p>3.125 × 1.875 Pixel<br />PNG mit transparentem Hintergrund</p>
-                <a class="btn" href={url} download>Logo in {farbe} herunterladen</a>
-              </div>
-            </article>
-          );
-        })}
-      </div>
       <h2>Pressefotos</h2>
-      <div class="downloads pressefotos">
-        <article>
-          <Image src={didiSchwarzWeiss} alt="Didi Martin mit Käppi und aufgestütztem Kinn" width={480} loading="lazy" />
-          <div>
-            <h3>Foto 1 – Alpenexpress solo – Didi Martin mit Käppi</h3>
-            <p>Bildvorschau</p>
-          </div>
-        </article>
-        <article>
-          <Image src={duoSilvio} alt="Duo Didi und Silvio" width={480} loading="lazy" />
-          <div>
-            <h3>Foto 2 – Alpenexpress im Duo – Silvio und Didi</h3>
-            <p>Bildvorschau</p>
-          </div>
-        </article>
-      </div>
+      <p>Du hast die Alpenexpress Partyband gebucht und brauchst Pressefotos in Druckauflösung? Antworte einfach auf deine Buchungsbestätigung. Wir schicken dir einen persönlichen Downloadlink, der bis sieben Tage nach deinem Anlass gültig ist.</p>
+
+      <h2>Logos</h2>
+      <p>Alle drei Logos sind PNG-Dateien mit transparentem Hintergrund und haben 3.125 × 1.875 Pixel.</p>
+      <ul class="logo-downloads">
+        {logos.map(farbe => (
+          <li><a href={u(`/werbematerial/Alpenexpress-Logo-${farbe}.png`)} download>Logo in {farbe} herunterladen</a></li>
+        ))}
+      </ul>
     </div>
   </section>
 </Base>
 
 <style>
-  .downloads { display: grid; gap: 1.25rem; margin-block: 1.25rem 2.5rem; }
-  article { display: grid; gap: 1.25rem; align-items: center; border: 1px solid #d6dae0; border-radius: .75rem; padding: 1rem; }
-  img { display: block; width: 100%; height: auto; border-radius: .4rem; }
-  .logo { background: #101725; }
-  .logo--hell { background: #f0f3f6; }
-  @media (min-width: 40rem) { article { grid-template-columns: minmax(0, 17rem) 1fr; } }
-  .pressefotos img { filter: grayscale(1); }
+  .logo-downloads li + li { margin-block-start: .5rem; }
 </style>
