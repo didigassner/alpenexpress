@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Anfrage from '../components/Anfrage.astro';
 import PageHero from '../components/PageHero.astro';
 ---
 
@@ -8,7 +9,10 @@ import PageHero from '../components/PageHero.astro';
   <section class="section">
     <div class="wrap">
       <h2>Werbematerial anfordern</h2>
-      <p>Du hast die Alpenexpress Partyband gebucht? Antworte auf deine Buchungsbestätigung, um das Werbematerial für deine gebuchte Besetzung anzufordern.</p>
+      <p>Du hast die Alpenexpress Partyband gebucht? Wähle deine Besetzung, um das passende Werbematerial anzufordern. Du kannst auch direkt auf deine Buchungsbestätigung antworten.</p>
+      <Anfrage typ="werbematerial-solo" aufklappen="Werbematerial für Alleinunterhalter anfordern" />
+      <Anfrage typ="werbematerial-duo" aufklappen="Werbematerial fürs Duo anfordern" />
+      <Anfrage typ="werbematerial-trio" aufklappen="Werbematerial fürs Trio anfordern" />
       <p>Für die Bewerbung Ihres gebuchten Auftritts: nur die bereitgestellten Logos und freigegebenen Fotos verwenden. Logos nicht ändern.</p>
     </div>
   </section>
