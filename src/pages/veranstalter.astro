@@ -1,29 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { u } from '../lib/url';
-
-const logos = ['Originalblau', 'Weiss', 'Schwarz'];
 ---
 
-<Base title="Download für Veranstalter" description="Offizielle Logos und Pressefotos der Alpenexpress Partyband für deine Veranstaltungswerbung.">
-  <PageHero title="Für Veranstalter" lead="Offizielle Logos und Pressefotos für deine Veranstaltungswerbung." />
+<Base title="Für Veranstalter" description="Offizielles Werbematerial für gebuchte Auftritte der Alpenexpress Partyband anfordern.">
+  <PageHero title="Für Veranstalter" lead="Offizielle Logos, Pressefotos und Unterlagen für deinen gebuchten Auftritt." />
   <section class="section">
     <div class="wrap">
-      <h2>Pressefotos</h2>
-      <p>Du hast die Alpenexpress Partyband gebucht und brauchst Pressefotos in Druckauflösung? Antworte einfach auf deine Buchungsbestätigung. Wir schicken dir einen persönlichen Downloadlink, der bis sieben Tage nach deinem Anlass gültig ist.</p>
-
-      <h2>Logos</h2>
-      <p>Alle drei Logos sind PNG-Dateien mit transparentem Hintergrund und haben 3.125 × 1.875 Pixel.</p>
-      <ul class="logo-downloads">
-        {logos.map(farbe => (
-          <li><a href={u(`/werbematerial/Alpenexpress-Logo-${farbe}.png`)} download>Logo in {farbe} herunterladen</a></li>
-        ))}
-      </ul>
+      <h2>Werbematerial anfordern</h2>
+      <p>Du hast die Alpenexpress Partyband gebucht? Antworte auf deine Buchungsbestätigung, um das Werbematerial für deine gebuchte Besetzung anzufordern.</p>
+      <p>Für die Bewerbung Ihres gebuchten Auftritts: nur die bereitgestellten Logos und freigegebenen Fotos verwenden. Logos nicht ändern.</p>
     </div>
   </section>
 </Base>
-
-<style>
-  .logo-downloads li + li { margin-block-start: .5rem; }
-</style>
