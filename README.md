@@ -56,3 +56,25 @@ Formulare werden nur beschrieben, nicht programmiert. `src/data/anfragen.ts` leg
 
 `anfrage.php` kennt selbst keine Formulare mehr. Fest im Skript und nicht über die JSON änderbar sind Empfänger, Absender, erlaubte Feldtypen, Höchstlängen, Anzahl Felder, Rate-Limit, Honeypot und Origin-Prüfung. Der Betreff setzt sich nur aus dem festen Text und Werten aus Auswahllisten oder Datum zusammen. Neue Formulare des Webmaster-Bots brauchen damit keine Änderung an geschützten Dateien.
 
+
+## Geschützte Pressefotos
+
+Für jede Buchung eine ZIP-Datei mit den freigegebenen Druckfotos zusammenstellen.
+Ausserhalb des Repo-Verzeichnisses erzeugt der folgende Befehl einen Buchungsordner
+sowie einen zufälligen Link. Mit `--code` erzeugt er zusätzlich einen separaten Code.
+
+```bash
+node scripts/pressepaket.mjs 2027-01-30 pressefotos.zip /pfad/zur/ausgabe --code
+```
+
+Den erzeugten Buchungsordner über den Hosting-Dateizugang in `presse-privat/`
+ablegen. PHP muss darin beide Dateien lesen können. Der automatische Deploy
+behält dort vorhandene Buchungsordner bei. Buchungsordner und Links gehören
+nicht in GitHub. Der Link läuft nach dem siebten Kalendertag nach dem Auftritt
+in der Zeitzone Wien ab. Ein abgelaufener Buchungsordner kann auf dem Hosting
+entfernt werden.
+
+Vor der ersten Freigabe den direkten Zugriff auf eine tatsächlich vorhandene
+ZIP-Datei (403), einen gültigen Download, einen abgelaufenen Link und den Download
+mit sowie ohne korrekten Code prüfen. Der Varnish-Cache muss für diesen Endpunkt
+deaktiviert bleiben. Den Formular-Endpunkt prüft der vorhandene Smoke-Test.
