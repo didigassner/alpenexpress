@@ -4,3 +4,7 @@ dist/
 .DS_Store
 .deploy.env
 backup/
+
+# Pressepakete enthalten private Buchungsdateien.
+/public/presse-privat/*
+!/public/presse-privat/.htaccess

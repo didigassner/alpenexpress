@@ -16,12 +16,15 @@ ErrorDocument 404 /404.html
   # Alte WordPress-Endpunkte: endgültig weg
   RewriteRule ^(wp-admin|wp-login\.php|xmlrpc\.php|wp-json|wp-includes|wp-cron\.php)(/.*)?$ - [G,L]
 
+  # Private Pressepakete werden ausschliesslich über das Downloadskript ausgeliefert.
+  RewriteRule ^presse-privat(?:/|$) - [F,NC,L]
+
   # Fehlenden Schrägstrich selbst ergänzen: Hinter dem Proxy des Hosters baut mod_dir sonst http://…:443/
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^(.*[^/])$ https://www.alpenexpress.at/$1/ [R=301,L]
 
-  # Einzige PHP-Datei ist das Anfrageformular: übrig gebliebene WordPress-Dateien sind nicht mehr ausführbar
-  RewriteRule ^anfrage\.php$ - [L]
+  # Nur die ausdrücklich freigegebenen PHP-Endpunkte zulassen.
+  RewriteRule ^(?:anfrage|presse-download)\.php$ - [L]
   RewriteRule \.php$ - [G,L]
 
   # Formular-Whitelist für anfrage.php, wird nur serverseitig gelesen

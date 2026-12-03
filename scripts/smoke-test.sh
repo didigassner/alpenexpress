@@ -29,6 +29,8 @@ check /anfrage/kontakt/danke/ 200
 
 # Die Formular-Whitelist liest nur anfrage.php, von aussen ist sie gesperrt
 check /anfragen.json 403
+check /presse-privat/test.zip 403
+check /presse-download.php 404
 
 # Alte URLs zeigen auf die neuen Seiten, und zwar absolut per https (siehe .htaccess)
 check /band-2/ 301 /didie/

@@ -67,7 +67,7 @@ get -r $SFTP_PATH/. ."
     # Verzeichnisse vorab anlegen ("-" = Fehler ignorieren, falls schon vorhanden), dann Dateien hochladen.
     batch="-mkdir $target"$'\n'"cd $target"$'\n'
     while IFS= read -r d; do batch+="-mkdir ${d#dist/}"$'\n'; done < <(find dist -mindepth 1 -type d | sort)
-    while IFS= read -r f; do batch+="put \"$f\" \"${f#dist/}\""$'\n'; done < <(find dist -type f ! -name .htaccess | sort)
+    while IFS= read -r f; do batch+="put \"$f\" \"${f#dist/}\""$'\n'; done < <(find dist -type f ! -path dist/.htaccess | sort)
     # .htaccess zuletzt: erst wenn alle neuen Dateien da sind, greifen die Weiterleitungen
     batch+="put dist/.htaccess .htaccess"$'\n'
 

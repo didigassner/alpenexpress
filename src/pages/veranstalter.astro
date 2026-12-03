@@ -18,7 +18,7 @@ const datei = (name: string) => u(`/werbematerial/${name}`);
   <PageHero title="Download für Veranstalter" lead="Hier findest du unsere Logos und Pressefotos für die Ankündigung deines Anlasses." />
   <section class="section">
     <div class="wrap">
-      <p>Wenn dein Auftritt gebucht ist, antworte auf deine Buchungsbestätigung und nenne die Nummern der gewünschten Pressefotos und Logos. Wir schicken dir die passenden Dateien per E-Mail.</p>
+      <p>Für gebuchte Auftritte erhältst du die Pressefotos in Druckauflösung über einen persönlichen Downloadlink. Antworte dazu auf deine Buchungsbestätigung. Der Link ist bis sieben Tage nach dem Auftritt gültig.</p>
       <h2>Logos</h2>
       <p>Für deine Werbung stehen die drei offiziellen Logofarben zur Verfügung.</p>
       <div class="downloads">
@@ -46,10 +46,10 @@ const datei = (name: string) => u(`/werbematerial/${name}`);
           </div>
         </article>
         <article>
-          <img src={duoSilvio.src} alt="Duo Didi und Silvio" width={duoSilvio.width} height={duoSilvio.height} loading="lazy" />
+          <Image src={duoSilvio} alt="Duo Didi und Silvio" width={480} loading="lazy" />
           <div>
             <h3>Foto 2 – Alpenexpress im Duo – Silvio und Didi</h3>
-            <a class="btn" href={duoSilvio.src} download="Alpenexpress-Duo-Didi-und-Silvio.webp">Pressefoto herunterladen</a>
+            <p>Bildvorschau</p>
           </div>
         </article>
       </div>
