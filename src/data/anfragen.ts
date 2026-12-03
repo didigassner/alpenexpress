@@ -41,7 +41,31 @@ const kontaktAnfrage = {
   ],
 } satisfies Parameters<typeof defineAnfragen>[0][string];
 
+function werbematerialAnfrage(besetzung: string) {
+  return {
+    titel: `Werbematerial ${besetzung}`,
+    ton: 'du',
+    betreff: `Werbematerial ${besetzung}`,
+    betreffFelder: ['datum'],
+    knopf: 'Anfrage senden',
+    danke: {
+      titel: 'Danke für deine Anfrage!',
+      text: 'Didi prüft deine Buchung und meldet sich bei dir.',
+    },
+    felder: [
+      { name: 'name', typ: 'text', label: 'Dein Name', pflicht: true, max: 100, halb: true, autocomplete: 'name' },
+      { name: 'email', typ: 'email', label: 'Deine E-Mail', pflicht: true, halb: true, autocomplete: 'email' },
+      { name: 'datum', typ: 'datum', label: 'Veranstaltungsdatum', pflicht: true, halb: true },
+      { name: 'ort', typ: 'text', label: 'Veranstaltungsort', pflicht: true, max: 150, halb: true },
+    ],
+  } satisfies Parameters<typeof defineAnfragen>[0][string];
+}
+
 export const anfragen = defineAnfragen({
+  'werbematerial-solo': werbematerialAnfrage('Alleinunterhalter'),
+  'werbematerial-duo': werbematerialAnfrage('Duo'),
+  'werbematerial-trio': werbematerialAnfrage('Trio'),
+
   kontakt: kontaktAnfrage,
 
   wunschtermin: {
