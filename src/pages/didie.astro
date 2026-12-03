@@ -7,7 +7,7 @@ import Anfrage from '../components/Anfrage.astro';
 import didie from '../assets/img/didie-martin.jpg';
 import coverIchDenk from '../assets/img/didi-martin-ich-denk-an-dich.webp';
 import coverIrgendwann from '../assets/img/dietmar-gassner-irgendwann.webp';
-import didiPortraet from '../assets/img/didi-biografie.webp';
+import didiPortraet from '../assets/img/didi-biografie-santina.webp';
 import silvioPortraet from '../assets/img/silvio-biografie.webp';
 import alpiBild from '../assets/img/alpi.jpg';
 import { musiker } from '../data/musiker';
@@ -89,7 +89,7 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
             <h3>
               {person.name} – {person.rolle}
             </h3>
-            <Image src={person.name === 'Didi Martin' ? didiPortraet : silvioPortraet} alt={`Porträt von ${person.name}`} class="photo" width={320} loading="lazy" />
+            <Image src={person.name === 'Didi Martin' ? didiPortraet : silvioPortraet} alt={person.name === 'Didi Martin' ? 'Schwarz-Weiss-Porträt von Didi Martin mit Käppi' : `Porträt von ${person.name}`} class="photo" width={320} loading="lazy" />
             {person.absaetze.map((absatz) => (
               <p>{absatz}</p>
             ))}
