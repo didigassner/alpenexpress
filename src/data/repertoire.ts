@@ -845,11 +845,6 @@ const songs = [
     "singer": "Didi"
   },
   {
-    "title": "Halli Hallo",
-    "artist": "Andreas Gabalier",
-    "singer": "Didi"
-  },
-  {
     "title": "Halt mich",
     "artist": "Herbert Grönemeyer",
     "singer": "Didi"
