@@ -11,10 +11,11 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
 
 <header class="header">
   <div class="wrap header__inner">
-    <a href={u('/')} class="header__logo" aria-label={`${site.name} – zur Startseite`}>
+    <a href={u('/')} class="header__logo" aria-label={`${site.person} & ${site.name} – ${site.slogan} – zur Startseite`}>
       <span class="header__stahlblau" aria-hidden="true">
         <img class:list={['header__zeichen', { 'header__zeichen--animiert': path === u('/') }]} src={zeichen.src} alt="" width="42" height="43" />
         <img class="header__schrift" src={schrift.src} alt="" width="108" height="19" />
+        <span class="header__slogan">{site.slogan}</span>
       </span>
     </a>
 
@@ -202,6 +203,7 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
     }
   }
   .header__stahlblau { display: grid; justify-items: center; gap: 5px; }
+  .header__slogan { color: #34566e; font-size: .69rem; font-weight: 700; text-align: center; white-space: nowrap; }
   .header__stahlblau img { filter: none; max-height: none; }
   .header__stahlblau .header__zeichen { width: 42px; height: auto; }
   .header__stahlblau .header__schrift { width: 108px; height: auto; }
