@@ -17,24 +17,6 @@ import Abreisskalender from '../components/Abreisskalender.astro';
 import { termine } from '../data/termine';
 import { aktuellesNeueste } from '../data/aktuelles';
 
-const occasions = [
-  {
-    title: 'Hochzeiten und Geburtstage',
-    text: 'Kirchliche Trauung mit Gesang und Instrumentalbegleitung, Sektempfang oder Apéro, dezente Musik beim Essen, Hochzeitstanz und Abendprogramm. Kirche und Empfang sind nicht automatisch in den sechs Stunden enthalten. Bei Geburtstagen und Jubiläen holen wir die Gäste vom ersten Lied an auf die Tanzfläche.',
-    link: { href: u('/hochzeit/'), label: 'Mehr zur Hochzeitsmusik' },
-  },
-  {
-    title: 'Firmenfeiern, Vereinsfeste und Zeltfeste',
-    text: 'Dezente Hintergrundmusik zum Essen, danach Stimmung – bei Firmen- und Weihnachtsfeiern genauso wie bei Oktoberfest, Grümpelturnier, Funkenfest oder Saisonabschluss. Partykracher und Mitsinglieder bis zum Schluss, für grosse Feste auch im Trio.',
-    link: { href: u('/firmenfeiern/'), label: 'Live-Musik für Firmenfeiern' },
-  },
-  {
-    title: 'Hotels, Tanzveranstaltungen und Après-Ski',
-    text: 'Tanzmusik, Stimmungslieder und aktuelle Hits für Hotelgäste, Tanzabende und Après-Ski – etwa bei der Weihnachtsfeier im Hotel Flexen in Zürs oder beim Tanz- und Stimmungsabend im Gasthaus Sternen in Kriessern. Après-Ski unter anderem in Golm, Silvretta Nova, Laterns sowie in der Schweiz in Lenzerheide, St. Moritz, Davos, Luzern, Seelisberg und auf der Rigi.',
-    link: { href: u('/hotel-special/'), label: 'Hotel & Silvester' },
-  },
-];
-
 const staerken = [
   { title: 'Duo, Trio oder Solo', text: 'Duo mit Silvio, Trio auf Anfrage, Solo auf Anfrage.' },
   { title: 'Vielseitiges Repertoire', text: 'Oldies, Schlager, Party und zeitgemässe Hits. Die Listen sind nur ein Ausschnitt.' },
@@ -200,23 +182,9 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     <div class="wrap">
       <span class="eyebrow">Für jeden Anlass</span>
       <h2 class="stahlblaue-linie">Anlässe für die Alpenexpress Partyband</h2>
-      <div class="grid grid--3 occasions">
-        {
-          occasions.map((o) => (
-            <div class="card occasion">
-              <h3>{o.title}</h3>
-              <p>{o.text}</p>
-              <p class="occasion__link">
-                <a href={o.link.href}>
-                  {o.link.label} <Icon name="arrow" class="inline-icon" />
-                </a>
-              </p>
-            </div>
-          ))
-        }
-      </div>
       <div class="btn-row occasions-cta">
-        <a class="btn" href={u('/kontakt/')}>Unverbindlich anfragen <Icon name="arrow" /></a>
+        <a class="btn" href={u('/hochzeit/')}>Hochzeitsmusik <Icon name="arrow" /></a>
+        <a class="btn" href={u('/anlaesse/')}>Weitere Anlässe <Icon name="arrow" /></a>
       </div>
     </div>
   </section>
@@ -610,22 +578,8 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     align-items: start;
   }
 
-  .occasions {
-    margin-top: 32px;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  }
-
-  .occasion {
-    border-top: 4px solid var(--accent);
-  }
-
   .occasions-cta {
     margin-top: 32px;
-  }
-
-  .occasion p {
-    color: var(--muted);
-    margin: 0;
   }
 
   .more {
