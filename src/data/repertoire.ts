@@ -675,11 +675,6 @@ const songs = [
     "singer": "Alex"
   },
   {
-    "title": "Erst ein Cappuccino",
-    "artist": "Christina Bach",
-    "singer": "Didi"
-  },
-  {
     "title": "Es geht mir gut",
     "artist": "Marius Müller-Westernhagen",
     "singer": "Didi oder Silvio"
