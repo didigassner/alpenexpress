@@ -7,7 +7,6 @@ import Icon from '../components/Icon.astro';
 import ContactBand from '../components/ContactBand.astro';
 import Testimonials from '../components/Testimonials.astro';
 import AudioList from '../components/AudioList.astro';
-import alpiFanclub from '../assets/img/alpi.jpg';
 import didie from '../assets/img/didie-martin.jpg';
 import duoFoto from '../assets/img/alpenexpress-duo-bass.webp';
 import hotelSpecial from '../assets/img/hotel-special-2027.webp';
@@ -327,30 +326,14 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
 </script>
   <section class="section section--white" id="fanclub" aria-labelledby="fanclub-titel">
     <div class="wrap">
-      <span class="eyebrow">Gemeinsam Musik erleben</span>
       <h2 id="fanclub-titel" class="stahlblaue-linie">Alpenexpress-Fanclub</h2>
-      <p class="lead">Du magst die Musik von Didi und Alpenexpress? Wir bauen eine Gemeinschaft für unsere Fans auf. Die Mitgliedschaft soll kostenlos und unverbindlich sein.</p>
-      <div class="grid grid--2">
-        <article class="card">
-          <h3>Fan werden</h3>
-          <p>Gemeinsame Auftrittsbesuche, Fanclubtreffen, persönliche Begegnungen mit Didi und der Band sowie besondere Fanaktionen sind geplant.</p>
-          <a class="btn" href={u('/fanbereich/')}>Zum Fanbereich</a>
-        </article>
-      </div>
-      <p>Die Kontaktaufnahme ist freiwillig und noch keine Anmeldung. Informationen zu Veranstaltungen und VIP-Erlebnissen folgen nach deren Organisation.</p>
-        <article class="card fanclub-aufruf" aria-labelledby="fanclubleitung-titel">
-          <Image src={alpiFanclub} alt="Alpi" width={96} class="fanclub-aufruf__alpi" />
-          <h3 id="fanclubleitung-titel">Alpi sucht eine Fanclubleitung</h3>
-          <p>Lust, den Alpenexpress-Fanclub mit aufzubauen und zu leiten? Die ersten gemeinsamen Auftrittsbesuche und ein Fantreffen wären ein schöner Anfang. Lass uns klein anfangen und gemeinsam schauen, was daraus wächst. Ob du schon eine Idee hast oder einfach neugierig bist, Didi und ich freuen uns über jede Nachricht.</p>
-          <a class="btn" href={`mailto:${site.email}`}>Bei Didi melden</a>
-        </article>
+      <p>Gemeinsame Auftrittsbesuche, Fantreffen und mehr.</p>
+      <a class="btn" href={u('/fanbereich/#fanclub')}>Zum Fanbereich</a>
     </div>
   </section>
 </Base>
 
 <style>
-  .fanclub-aufruf { margin-top: 1.5rem; border: 2px solid #3c6279; }
-  .fanclub-aufruf__alpi { float: right; width: clamp(56px, 17vw, 96px); height: auto; margin: 0 0 .75rem 1rem; border-radius: 12px; }
 
   .live-trailer {
     margin-top: 24px;
