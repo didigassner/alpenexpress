@@ -4,7 +4,7 @@
 export const musiker = [
   {
     name: 'Didi Martin',
-    rolle: 'Gesang, Keyboard, Bandleitung und Management',
+    rolle: 'Frontmann, Entertainer, Gesang, Keyboard, Bandleitung und Management',
     absaetze: [
       'Didi Martin ist in Götzis geboren. Bereits in jungen Jahren entdeckte er seine Leidenschaft für die Musik. Mit sieben Jahren begann er zu singen und trat schon früh in der Region als Kinderstar auf. Überregional bekannt wurde er durch seinen Auftritt als Roy-Black-Interpret in der Rudi-Carrell-Show.',
       'Es folgten Produktionen mit Günter Behrle. Im damaligen musikalischen Umfeld waren Kurt Hertha und Rolf Arland, das Management lag bei Hans R. Bayerlein. Rund zehn bis elf Jahre war er Solokünstler, unter anderem mit Liedern von Roy Black und Elvis Presley. Danach spielte er Partymusik mit dem Duo C’est la vie, als Alleinunterhalter und heute mit der Alpenexpress Partyband. Er singt, spielt Keyboard, leitet die Band und führt das gesamte Management. Seine Schwerpunkte sind Country, Pop, Schlager, Rock ’n’ Roll, Party und aktuelle Hits.',
