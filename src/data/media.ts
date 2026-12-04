@@ -66,10 +66,10 @@ const thumbs = import.meta.glob<{ default: ImageMetadata }>('../assets/videos/*.
 const thumb = (id: string) => thumbs[`../assets/videos/${id}.jpg`].default;
 
 export const videos = [
+  { id: 'F94a59je3LI', title: 'Hulapalu – live in Sarmenstorf' },
   { id: 'sYjQiiSS4tQ', title: 'Saisonabschluss beim FC Alberschwende 2019' },
   { id: 'E99iDxwBtpg', title: 'ORF-2-Bericht: Faschingsball in Marul' },
   { id: 'YQJfq_TQ73A', title: "Rockin' All Over the World" },
-  { id: 'F94a59je3LI', title: 'Hulapalu – live in Sarmenstorf' },
   { id: 'xk2A2gi0Rm0', title: 'Pure Lust am Leben' },
   { id: 'cNX84YvBHPk', title: 'Die immer lacht' },
   { id: '2riXWLYOjRg', title: 'Vogulisi' },
