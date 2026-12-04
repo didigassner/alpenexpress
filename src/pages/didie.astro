@@ -95,7 +95,6 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
     <div class="wrap grid grid--2 align-start">
       <div>
         <h2>Soloprogramm und Roy-Black-Hommage</h2>
-        <p>Die Tonträger stehen weiter unten: die Maxi-CD „Irgendwann“ unter dem bürgerlichen Namen Dietmar Gassner bei Titan, und das Album „Ich denk an dich“ unter dem Künstlernamen Didi Martin bei Tyrolis. Die Hommage an Roy Black initiierten Günter Behrle und Tyrolis-Chef Christian Rasinger, gemeinsam mit Didi Martin, der dabei selbst als Produzent mitwirkte. Auch auf einer Gemeinschaftsproduktion von „Meine Melodie“ war er als Interpret vertreten.</p>
         <p>Didi Martin ist auf Anfrage auch mit einem abendfüllenden Soloprogramm buchbar. Elvis-Titel können auf Wunsch eingebaut werden.</p>
         <p class="hint">Die Anfrage ist unverbindlich und separat von der Partyband.</p>
         <Anfrage typ="soloprogramm" aufklappen="Soloprogramm anfragen" />
@@ -117,6 +116,7 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
   <section class="section section--white" aria-labelledby="historie">
     <div class="wrap prose">
       <h2 id="historie">Historie</h2>
+      {musiker.find((person) => person.name === 'Didi Martin')?.absaetze.slice(1).map((absatz) => <p>{absatz}</p>)}
       <ul>
         <li><strong>März 1992:</strong> Auftritt als Roy-Black-Interpret in der Rudi-Carrell-Show. Bei einem gemeinsamen Abendessen nach der Sendung entstand ein weiteres Foto mit Rudi Carrell.</li>
         <li><strong>Mitte der 1990er-Jahre:</strong> Presseaufnahmen von einer Après-Ski-Party am Sonnenkopf mit Elfi Graf und Andrea Maria Tratter. «Frau mit Herz» und «7 Tage» berichteten über Didi Martins Arbeit als Roy-Black-Interpret.</li>
@@ -142,6 +142,7 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
     <div class="wrap prose musiker">
       <span class="eyebrow">CD-Produktionen</span>
       <h2 id="cds">Die CDs</h2>
+      <p>Die Hommage an Roy Black initiierten Günter Behrle und Tyrolis-Chef Christian Rasinger, gemeinsam mit Didi Martin, der dabei selbst als Produzent mitwirkte. Auch auf einer Gemeinschaftsproduktion von „Meine Melodie“ war er als Interpret vertreten.</p>
 
       <article class="cd">
         <figure>
