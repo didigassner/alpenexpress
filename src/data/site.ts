@@ -3,6 +3,7 @@ import { u } from '../lib/url';
 export const site = {
   name: 'Alpenexpress Partyband',
   claim: 'Didi Martin & Alpenexpress Partyband – Solo, Duo und Trio',
+  slogan: 'Helden der Generationen',
   url: 'https://www.alpenexpress.at',
   person: 'Didi Martin',
   phone: '+43 664 197 55 15',
