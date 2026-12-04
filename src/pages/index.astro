@@ -98,6 +98,10 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     <div class="wrap hero__content">
       <span class="eyebrow">Didi Martin – Frontmann &amp; Entertainer · Solo, Duo und Trio</span>
       <h1>Didi Martin &amp; Alpenexpress Partyband – Helden der Generationen</h1>
+      <div class="btn-row">
+        <a class="btn" href={u('/kontakt/')}>Auftritt anfragen <Icon name="arrow" /></a>
+        <a class="btn btn--ghost" href="#live-trailer">Live-Trailer ansehen</a>
+      </div>
       <p>Entdecken Sie unsere Songliste und stellen Sie Ihre Wunschmusik fürs Fest zusammen.</p>
       <a class="btn" href="#alpi-songliste">Songliste öffnen</a>
       {aktuelleMonatspost?.leseHref && <a class="btn monatspost-download" href={u(aktuelleMonatspost.leseHref)}>Neu: Alpenexpress-Monatspost öffnen</a>}
@@ -107,9 +111,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
         Live-Musik im Duo oder Trio, solo auf Anfrage, für Hochzeiten, Geburtstage, Firmenfeiern, Vereins- und Zeltfeste, Hotels, Tanzveranstaltungen und Après-Ski – in Vorarlberg, der Ostschweiz, Graubünden, Liechtenstein, Süddeutschland, im Allgäu und im Bodenseeraum.
       </p>
       <div class="btn-row">
-        <a class="btn" href={u('/kontakt/')}>Auftritt anfragen <Icon name="arrow" /></a>
         <a class="btn btn--ghost" href={u('/mediathek/')}>Hörproben anhören</a>
-        <a class="btn btn--ghost" href="#live-trailer">Live-Trailer ansehen</a>
         <a class="btn btn--ghost" href="#fanclub">Zum Fanclub</a>
       </div>
     </div>
