@@ -990,11 +990,6 @@ const songs = [
     "singer": "Didi"
   },
   {
-    "title": "I Promised Myself",
-    "artist": "Nick Kamen",
-    "singer": "Didi"
-  },
-  {
     "title": "I Shot the Sheriff",
     "artist": "Bob Marley & The Wailers",
     "singer": "Alex"
