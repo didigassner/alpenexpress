@@ -20,6 +20,12 @@ import alpiBild from '../assets/img/alpi.jpg';
 
   <section class="section">
     <div class="wrap">
+      <section class="wish-intro" aria-labelledby="wunschliste-titel">
+        <h2 id="wunschliste-titel">Song-Wunschliste für dein Fest</h2>
+        <p>Such nach einem Lied und hake deine Favoriten an. Fehlt ein Titel, kannst du ihn als Wunsch dazuschreiben. Danach kannst du deine Liste teilen oder für eine unverbindliche Anfrage verwenden.</p>
+        <a class="btn" href={u('/#alpi-songliste')}>Song-Wunschliste öffnen</a>
+      </section>
+
       <div class="search">
         <label for="song-suche">Lied, Interpret oder Gesang suchen</label>
         <input id="song-suche" type="search" placeholder="z. B. Gabalier oder Hulapalu" autocomplete="off" />
@@ -95,6 +101,11 @@ import alpiBild from '../assets/img/alpi.jpg';
 
   .jump a:hover {
     color: var(--on-dark);
+  }
+
+  .wish-intro {
+    max-width: 640px;
+    margin-bottom: 32px;
   }
 
   .search {
