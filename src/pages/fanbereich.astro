@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import alpi from '../assets/img/alpi.jpg';
+import { site } from '../data/site';
 import Anfrage from '../components/Anfrage.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
@@ -17,11 +20,17 @@ const ausgabe = aktuellesNeueste().find((meldung) => meldung.leseHref);
         <p>Neuigkeiten von der Band, Rückblicke und eine Vorschau auf kommende Auftritte.</p>
         <a class="btn" href={u(ausgabe?.leseHref ?? '/#aktuelles-titelbereich')}>Monatspost öffnen</a>
       </article>
-      <article class="card">
+      <article class="card" id="fanclub">
         <h2>Alpenexpress-Fanclub</h2>
+        <p>Wir planen gemeinsame Auftrittsbesuche, Fantreffen, persönliche Begegnungen mit Didi und der Band sowie besondere Fanaktionen. Die Mitgliedschaft soll kostenlos sein.</p>
         <p>Mit dem Absenden meldest du unverbindlich dein Interesse. Didi meldet sich bei dir.</p>
         <Anfrage typ="fanclub-interesse" aufklappen="Ich möchte beim Fanclub mitmachen" />
-        <p><a href={u('/#fanclub')}>Mehr über den Fanclub</a></p>
+      </article>
+      <article class="card">
+        <Image src={alpi} alt="Alpi" width={96} loading="lazy" />
+        <h2>Alpi sucht eine Fanclubleitung</h2>
+        <p>Hast du Lust, den Fanclub mit aufzubauen und ein erstes Treffen zu organisieren? Didi und ich freuen uns auf deine Ideen.</p>
+        <a class="btn" href={`mailto:${site.email}`}>Bei Didi melden</a>
       </article>
     </div>
   </section>
