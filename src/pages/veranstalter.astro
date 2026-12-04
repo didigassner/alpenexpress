@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import Anfrage from '../components/Anfrage.astro';
 import PageHero from '../components/PageHero.astro';
@@ -8,7 +9,15 @@ import PageHero from '../components/PageHero.astro';
   <PageHero title="Für Veranstalter" lead="Offizielle Logos, Pressefotos und Unterlagen für deinen gebuchten Auftritt." />
   <section class="section">
     <div class="wrap">
-      <h2>Werbematerial anfordern</h2>
+      <h2>Bandlogos herunterladen</h2>
+      <p>Wähle die Farbe, die zur Gestaltung deines Plakats passt.</p>
+      <ul>
+        <li><a href={u('/marke/alpenexpress-helden-der-generationen-stahlblau.svg')} download>Logo in Stahlblau (SVG)</a></li>
+        <li><a href={u('/marke/alpenexpress-helden-der-generationen-weiss.svg')} download>Logo in Weiss (SVG)</a></li>
+        <li><a href={u('/marke/alpenexpress-helden-der-generationen-schwarz.svg')} download>Logo in Schwarz (SVG)</a></li>
+      </ul>
+
+      <h2>Weiteres Werbematerial anfordern</h2>
       <p>Wähle deine gebuchte Besetzung oder antworte direkt auf deine Buchungsbestätigung.</p>
       <Anfrage typ="werbematerial-solo" aufklappen="Werbematerial für Solo anfordern" />
       <Anfrage typ="werbematerial-duo" aufklappen="Werbematerial für Duo anfordern" />
