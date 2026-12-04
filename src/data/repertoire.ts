@@ -1405,11 +1405,6 @@ const songs = [
     "singer": "Didi"
   },
   {
-    "title": "Millionen Lichter",
-    "artist": "Christina Stürmer",
-    "singer": "Didi"
-  },
-  {
     "title": "Mir san a bayrische Band",
     "artist": "Spider Murphy Gang",
     "singer": "Didi"
