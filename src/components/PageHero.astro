@@ -21,6 +21,12 @@ const { eyebrow, title, lead } = Astro.props;
 </section>
 
 <style>
+  .hero-with-media {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 24px;
+  }
+
   @media (min-width: 860px) {
     .hero-with-media {
       display: grid;
