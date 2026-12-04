@@ -111,5 +111,6 @@ const website = {
     {!noContactBand && <ContactBand />}
     <Footer />
     {ALPI_ENABLED && <Alpi />}
+    {!isPreview && <script is:inline src="/klickstatistik.js" defer></script>}
   </body>
 </html>
