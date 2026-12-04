@@ -6,6 +6,7 @@ import PageHero from '../components/PageHero.astro';
 import AudioList from '../components/AudioList.astro';
 import Icon from '../components/Icon.astro';
 import didie from '../assets/img/didie-martin.jpg';
+import brautpaar from '../assets/img/brautpaar-blumenstrauss.webp';
 import duoBass from '../assets/img/alpenexpress-duo-bass.webp';
 
 const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
@@ -22,6 +23,16 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
       <a class="btn" href={anfrage}>Jetzt unverbindlich anfragen <Icon name="arrow" /></a>
     </div>
     <p class="hero-hinweis">Hochzeitstermine sind begrenzt, fragt am besten früh an.</p>
+    <Image
+      slot="media"
+      src={brautpaar}
+      alt="Lächelndes Brautpaar mit einem cremeweissen Blumenstrauss vor einem Holzhaus in den Bergen"
+      class="wedding-portrait"
+      widths={[480, 760, 1100, 1448]}
+      sizes="(min-width: 860px) 46vw, 100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
   </PageHero>
 
   <section class="section" aria-labelledby="hoerproben-titel">
@@ -182,6 +193,18 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
 </Base>
 
 <style>
+  .wedding-portrait {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-block-start: 24px;
+    border-radius: var(--radius, 12px);
+  }
+
+  @media (min-width: 860px) {
+    .wedding-portrait { margin-block-start: 0; }
+  }
+
   .align-start {
     align-items: start;
   }
