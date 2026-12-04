@@ -875,11 +875,6 @@ const songs = [
     "singer": "Didi"
   },
   {
-    "title": "Helikopter",
-    "artist": "Peter Wackel",
-    "singer": "Didi"
-  },
-  {
     "title": "Hello Again",
     "artist": "Howard Carpendale",
     "singer": "Didi oder Silvio"
