@@ -27,15 +27,15 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
 ---
 
 <Base
-  title="Über uns"
+  title="Didi Martin – Frontmann, Management & Band"
   description="Wir sind die Alpenexpress Partyband – Musik, die Generationen verbindet! Live-Musik für Hochzeiten, Firmenfeiern, Zeltfeste, Oktoberfeste und Après-Ski."
 >
-  <PageHero eyebrow="Über uns" title="Wir sind die Alpenexpress Partyband – Musik, die Generationen verbindet!" />
+  <PageHero eyebrow="Über uns" title="Didi Martin & Alpenexpress – Helden der Berge" />
 
   <section class="section">
     <div class="wrap prose intro">
       <p>
-        Musik für jede Generation! Wir sind die Alpenexpress Partyband aus Vorarlberg und spielen als Duo oder Trio Tanzmusik, Oldies und Partyhits für Hochzeiten, Firmenfeiern und Feste in der gesamten Schweiz und darüber hinaus. Vielfältiges Repertoire. Bekannt für TOP Stimmung und immer wieder gerne gebucht, mit eigener Ton- und Lichtanlage und angenehmer Lautstärke.
+        Musik für jede Generation! Didi Martin ist das Gesicht, der Frontmann und Manager der Alpenexpress Partyband aus Vorarlberg. Gemeinsam mit seinen Musikerkollegen spielt er im Duo oder Trio Tanzmusik, Oldies und Partyhits für Hochzeiten, Firmenfeiern und Feste in der gesamten Schweiz und darüber hinaus. Vielfältiges Repertoire. Bekannt für TOP Stimmung und immer wieder gerne gebucht, mit eigener Ton- und Lichtanlage und angenehmer Lautstärke.
       </p>
     </div>
   </section>
@@ -44,7 +44,7 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
     <div class="wrap grid grid--2 align-start">
       <div>
         <span class="eyebrow">Didi Martin</span>
-        <h2>Musik für Jung und Alt</h2>
+        <h2>Didi Martin – Frontmann und Entertainer</h2>
         <p>
           Immer wieder ein Genuss: Wenn Didi Martin auf Wunsch des Publikums Songs von Elvis Presley singt – so, wie er es schon in zahlreichen Fernsehsendungen getan hat.
         </p>
@@ -79,13 +79,13 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
   <section class="section section--white" aria-labelledby="musiker">
     <div class="wrap prose musiker">
       <span class="eyebrow">Die Band</span>
-      <h2 id="musiker">Unsere Musiker</h2>
+      <h2 id="musiker">Didi Martin und seine Band – Biografien</h2>
 
-      <p>Didi Martin und Silvio wohnen in Vorarlberg. Ihre Schwerpunkte ergänzen einander und sind keine starren Grenzen.</p>
+      <p>Didi Martin steht bei jeder Besetzung im Mittelpunkt. Seine Musikerkollegen ergänzen ihn mit ihren eigenen musikalischen Stärken.</p>
 
       {
         musiker.map((person) => (
-          <article>
+          <article class:list={[{ "frontmann": person.name === "Didi Martin" }]}>
             <h3>
               {person.name} – {person.rolle}
             </h3>
@@ -210,6 +210,7 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
     margin-bottom: 0.4em;
   }
 
+  .frontmann { border-top: 3px solid var(--stahlblau); padding-top: 24px; }
   .hint {
     color: var(--muted);
     font-size: 0.95em;
