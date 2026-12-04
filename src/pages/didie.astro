@@ -4,7 +4,6 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Anfrage from '../components/Anfrage.astro';
-import didie from '../assets/img/didie-martin.jpg';
 import coverIchDenk from '../assets/img/didi-martin-ich-denk-an-dich.webp';
 import coverIrgendwann from '../assets/img/dietmar-gassner-irgendwann.webp';
 import didiPortraet from '../assets/img/didi-biografie-santina.webp';
@@ -32,7 +31,7 @@ const historieBilder = [
 
 const kurzprofile: Record<string, { text: string; wohnort: string; sternzeichen: string }> = {
   'Didi Martin': {
-    text: 'Schon als Kind sang er beim Turnverein Lieder von Heintje. Später wurde er als Roy-Black-Interpret in der Rudi-Carrell-Show überregional bekannt. Heute leitet er die Alpenexpress Partyband. In seiner Freizeit kocht und backt er leidenschaftlich gern.',
+    text: 'Schon als Kind sang er beim Turnverein Lieder von Heintje. Heute leitet er die Alpenexpress Partyband. In seiner Freizeit kocht und backt er leidenschaftlich gern.',
     wohnort: 'Ludesch',
     sternzeichen: 'Steinbock',
   },
@@ -43,9 +42,7 @@ const kurzprofile: Record<string, { text: string; wohnort: string; sternzeichen:
   },
 };
 
-const traits = ['Aktuell', 'Top-Repertoire', 'Vielseitig', 'Professionell', 'Zuverlässig', 'Sympathisch', 'Humorvoll', 'Empfehlenswert'];
-
-const tv = ['Rudi Carrell Show', 'Die Goldene Eins', 'Tritsch Tratsch (ORF)', 'Wunschbox', '3nach9', 'Aktuelle Schaubude', 'Musik für Sie', 'Traumshow', 'Aber bitte mit Schlager', 'Barbara Karlich Show'];
+const tv = ['Die Goldene Eins', 'Tritsch Tratsch (ORF)', 'Wunschbox', '3nach9', 'Aktuelle Schaubude', 'Musik für Sie', 'Traumshow', 'Aber bitte mit Schlager', 'Barbara Karlich Show'];
 
 const stations = ['ORF', 'TW1', '3sat', 'Sat.1', 'SF 2', 'RTL', 'WDR'];
 
@@ -62,50 +59,6 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
   description="Wir sind die Alpenexpress Partyband – Helden der Generationen! Live-Musik für Hochzeiten, Firmenfeiern, Zeltfeste, Oktoberfeste und Après-Ski."
 >
   <PageHero eyebrow="Über uns" title="Didi Martin & Alpenexpress – Helden der Generationen" />
-
-  <section class="section">
-    <div class="wrap prose intro">
-      <p>
-        Musik für jede Generation! Didi Martin ist das Gesicht, der Frontmann und Manager der Alpenexpress Partyband aus Vorarlberg. Gemeinsam mit seinen Musikerkollegen spielt er im Duo oder Trio Tanzmusik, Oldies und Partyhits für Hochzeiten, Firmenfeiern und Feste in der gesamten Schweiz und darüber hinaus. Vielfältiges Repertoire. Bekannt für TOP Stimmung und immer wieder gerne gebucht, mit eigener Ton- und Lichtanlage und angenehmer Lautstärke.
-      </p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap grid grid--2 align-start">
-      <div>
-        <span class="eyebrow">Didi Martin</span>
-        <h2>Didi Martin – Frontmann und Entertainer</h2>
-        <p>
-          Immer wieder ein Genuss: Wenn Didi Martin auf Wunsch des Publikums Songs von Elvis Presley singt – so, wie er es schon in zahlreichen Fernsehsendungen getan hat.
-        </p>
-        <ul class="tags">
-          {traits.map((t) => <li>{t}</li>)}
-        </ul>
-      </div>
-      <Image src={didie} alt="Porträt von Didi Martin mit Schirmmütze" class="photo" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 560px" />
-    </div>
-  </section>
-
-  <section class="section section--dark">
-    <div class="wrap grid grid--2 align-start">
-      <div>
-        <span class="eyebrow">Elvis-Show</span>
-        <h2>Einer der bekanntesten Elvis-Interpreten</h2>
-        <p>
-          Didi Martin gilt nach wie vor als einer der besten und bekanntesten Elvis-Presley-Interpreten im deutschsprachigen Raum. Elvis-Titel sind Teil seines abendfüllenden Soloprogramms und können auf Wunsch eingebaut werden. Bekannt wurde er durch die legendäre Rudi Carrell Show – als Roy-Black-Interpret, vergleichbar mit heutigen Castingshows.
-        </p>
-      </div>
-      <div>
-        <span class="eyebrow">Funk & Fernsehen</span>
-        <h2>TV-Auftritte</h2>
-        <ul class="tags">
-          {tv.map((t) => <li>{t}</li>)}
-        </ul>
-        <p class="stations">Gesendet u. a. auf {stations.join(', ')}.</p>
-      </div>
-    </div>
-  </section>
 
   <section class="section section--white" aria-labelledby="musiker">
     <div class="wrap prose musiker">
@@ -127,18 +80,6 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
                 <p>Wohnort: {kurzprofile[person.name].wohnort}<br />Sternzeichen: {kurzprofile[person.name].sternzeichen}</p>
               </>
             ) : person.absaetze.map((absatz) => <p>{absatz}</p>)}
-            {person.name === 'Didi Martin' && (
-              <>
-                {person.absaetze.slice(1).map((absatz) => <p>{absatz}</p>)}
-                <p>Die Tonträger stehen weiter unten: die Maxi-CD „Irgendwann“ unter dem bürgerlichen Namen Dietmar Gassner bei Titan, und das Album „Ich denk an dich“ unter dem Künstlernamen Didi Martin bei Tyrolis. Die Hommage an Roy Black initiierten Günter Behrle und Tyrolis-Chef Christian Rasinger, gemeinsam mit Didi Martin, der dabei selbst als Produzent mitwirkte. Auch auf einer Gemeinschaftsproduktion von „Meine Melodie“ war er als Interpret vertreten.</p>
-                <p>Didi Martin ist auf Anfrage auch mit einem abendfüllenden Soloprogramm buchbar. Elvis-Titel können auf Wunsch eingebaut werden.</p>
-                <p class="hint">Die Anfrage ist unverbindlich und separat von der Partyband.</p>
-                <Anfrage typ="soloprogramm" aufklappen="Soloprogramm anfragen" />
-                <p>Auch heute ist Didi Martin auf Anfrage mit seiner Roy-Black-Hommage live zu erleben. Dieses separat buchbare Programm umfasst nach Vereinbarung zwei musikalische Auftritte von jeweils rund 20 Minuten.</p>
-                <p class="hint">Die Anfrage ist unverbindlich und separat von der Partyband.</p>
-                <Anfrage typ="roy-black" aufklappen="Roy-Black-Hommage anfragen" />
-              </>
-            )}
           </article>
         ))
       }
@@ -150,9 +91,32 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
     </div>
   </section>
 
+  <section class="section section--dark">
+    <div class="wrap grid grid--2 align-start">
+      <div>
+        <h2>Soloprogramm und Roy-Black-Hommage</h2>
+        <p>Didi Martin ist auf Anfrage auch mit einem abendfüllenden Soloprogramm buchbar. Elvis-Titel können auf Wunsch eingebaut werden.</p>
+        <p class="hint">Die Anfrage ist unverbindlich und separat von der Partyband.</p>
+        <Anfrage typ="soloprogramm" aufklappen="Soloprogramm anfragen" />
+        <p>Auch heute ist Didi Martin auf Anfrage mit seiner Roy-Black-Hommage live zu erleben. Dieses separat buchbare Programm umfasst nach Vereinbarung zwei musikalische Auftritte von jeweils rund 20 Minuten.</p>
+        <p class="hint">Die Anfrage ist unverbindlich und separat von der Partyband.</p>
+        <Anfrage typ="roy-black" aufklappen="Roy-Black-Hommage anfragen" />
+      </div>
+      <div>
+        <span class="eyebrow">Funk & Fernsehen</span>
+        <h2>TV-Auftritte</h2>
+        <ul class="tags">
+          {tv.map((t) => <li>{t}</li>)}
+        </ul>
+        <p class="stations">Gesendet u. a. auf {stations.join(', ')}.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--white" aria-labelledby="historie">
     <div class="wrap prose">
       <h2 id="historie">Historie</h2>
+      {musiker.find((person) => person.name === 'Didi Martin')?.absaetze.slice(1).map((absatz) => <p>{absatz}</p>)}
       <ul>
         <li><strong>März 1992:</strong> Auftritt als Roy-Black-Interpret in der Rudi-Carrell-Show. Bei einem gemeinsamen Abendessen nach der Sendung entstand ein weiteres Foto mit Rudi Carrell.</li>
         <li><strong>Mitte der 1990er-Jahre:</strong> Presseaufnahmen von einer Après-Ski-Party am Sonnenkopf mit Elfi Graf und Andrea Maria Tratter. «Frau mit Herz» und «7 Tage» berichteten über Didi Martins Arbeit als Roy-Black-Interpret.</li>
@@ -178,6 +142,7 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
     <div class="wrap prose musiker">
       <span class="eyebrow">CD-Produktionen</span>
       <h2 id="cds">Die CDs</h2>
+      <p>Die Hommage an Roy Black initiierten Günter Behrle und Tyrolis-Chef Christian Rasinger, gemeinsam mit Didi Martin, der dabei selbst als Produzent mitwirkte. Auch auf einer Gemeinschaftsproduktion von „Meine Melodie“ war er als Interpret vertreten.</p>
 
       <article class="cd">
         <figure>
@@ -234,8 +199,6 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
         {clients.map((c) => <li>{c}</li>)}
       </ul>
 
-      <h2 class="spaced">Private Feiern</h2>
-      <p class="lead">Hochzeiten, Geburtstage, Jubiläen und Familienfeste – einen Eindruck davon findest du im <a href={u('/rueckblick/')}>Rückblick</a>.</p>
     </div>
   </section>
 </Base>
@@ -243,10 +206,6 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
 <style>
   .historie-bilder figure { margin: 0; }
   .historie-bilder figcaption { margin-top: 0.5rem; }
-
-  .intro {
-    padding-bottom: 0;
-  }
 
   .align-start {
     align-items: start;
