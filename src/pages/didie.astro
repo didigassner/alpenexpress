@@ -30,6 +30,19 @@ const historieBilder = [
   "Dietmar Gassner mit Mikrofon vor violetten Blumen. Pressefoto aus «7 Tage».",
 ];
 
+const kurzprofile: Record<string, { text: string; wohnort: string; sternzeichen: string }> = {
+  'Didi Martin': {
+    text: 'Schon als Kind sang er beim Turnverein Lieder von Heintje. Später wurde er als Roy-Black-Interpret in der Rudi-Carrell-Show überregional bekannt. Heute leitet er die Alpenexpress Partyband. In seiner Freizeit kocht und backt er leidenschaftlich gern.',
+    wohnort: 'Ludesch',
+    sternzeichen: 'Steinbock',
+  },
+  Silvio: {
+    text: 'Seine ersten Auftritte hatte er mit seinem Vater. Der ausgebildete Schlagzeuger singt und spielt bei der Alpenexpress Partyband auch Bass.',
+    wohnort: 'Hohenems',
+    sternzeichen: 'Steinbock',
+  },
+};
+
 const traits = ['Aktuell', 'Top-Repertoire', 'Vielseitig', 'Professionell', 'Zuverlässig', 'Sympathisch', 'Humorvoll', 'Empfehlenswert'];
 
 const tv = ['Rudi Carrell Show', 'Die Goldene Eins', 'Tritsch Tratsch (ORF)', 'Wunschbox', '3nach9', 'Aktuelle Schaubude', 'Musik für Sie', 'Traumshow', 'Aber bitte mit Schlager', 'Barbara Karlich Show'];
@@ -99,20 +112,24 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
       <span class="eyebrow">Die Band</span>
       <h2 id="musiker">Didi Martin und seine Band – Biografien</h2>
 
-      <p>Didi Martin steht bei jeder Besetzung im Mittelpunkt. Seine Musikerkollegen ergänzen ihn mit ihren eigenen musikalischen Stärken.</p>
+      <p>Uns verbindet die Freude daran, gemeinsam Musik zu machen.</p>
 
       {
         musiker.map((person) => (
           <article class:list={[{ "frontmann": person.name === "Didi Martin" }]}>
             <h3>
-              {person.name} – {person.rolle}
+              {person.name} – {person.name === 'Didi Martin' ? 'Frontmann, Gesang und Keyboard' : person.rolle}
             </h3>
             <Image src={person.name === 'Didi Martin' ? didiPortraet : silvioPortraet} alt={person.name === 'Didi Martin' ? 'Schwarz-Weiss-Porträt von Didi Martin mit Käppi' : `Porträt von ${person.name}`} class="photo" width={320} loading="lazy" />
-            {person.absaetze.map((absatz) => (
-              <p>{absatz}</p>
-            ))}
+            {kurzprofile[person.name] ? (
+              <>
+                <p>{kurzprofile[person.name].text}</p>
+                <p>Wohnort: {kurzprofile[person.name].wohnort}<br />Sternzeichen: {kurzprofile[person.name].sternzeichen}</p>
+              </>
+            ) : person.absaetze.map((absatz) => <p>{absatz}</p>)}
             {person.name === 'Didi Martin' && (
               <>
+                {person.absaetze.slice(1).map((absatz) => <p>{absatz}</p>)}
                 <p>Die Tonträger stehen weiter unten: die Maxi-CD „Irgendwann“ unter dem bürgerlichen Namen Dietmar Gassner bei Titan, und das Album „Ich denk an dich“ unter dem Künstlernamen Didi Martin bei Tyrolis. Die Hommage an Roy Black initiierten Günter Behrle und Tyrolis-Chef Christian Rasinger, gemeinsam mit Didi Martin, der dabei selbst als Produzent mitwirkte. Auch auf einer Gemeinschaftsproduktion von „Meine Melodie“ war er als Interpret vertreten.</p>
                 <p>Didi Martin ist auf Anfrage auch mit einem abendfüllenden Soloprogramm buchbar. Elvis-Titel können auf Wunsch eingebaut werden.</p>
                 <p class="hint">Die Anfrage ist unverbindlich und separat von der Partyband.</p>
