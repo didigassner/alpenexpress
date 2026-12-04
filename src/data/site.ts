@@ -2,7 +2,7 @@ import { u } from '../lib/url';
 
 export const site = {
   name: 'Alpenexpress Partyband',
-  claim: 'Partyband aus Vorarlberg – im Duo oder Trio',
+  claim: 'Didi Martin & Alpenexpress Partyband – Solo, Duo und Trio',
   url: 'https://www.alpenexpress.at',
   person: 'Didi Martin',
   phone: '+43 664 197 55 15',
@@ -21,8 +21,8 @@ export const site = {
 
 export const nav = [
   { href: u('/'), label: 'Start' },
-  { href: u('/didie/'), label: 'Über uns' },
-  { href: u('/duo/'), label: 'Duo & Trio' },
+  { href: u('/didie/'), label: 'Didi & Band' },
+  { href: u('/duo/'), label: 'Solo, Duo & Trio' },
   { href: u('/hochzeit/'), label: 'Hochzeit' },
   { href: u('/anlaesse/'), label: 'Anlässe' },
   { href: u('/repertoire/'), label: 'Repertoire' },
