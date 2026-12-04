@@ -260,6 +260,11 @@ const songs = [
     "singer": "Alex"
   },
   {
+    "title": "Braungebrannte Haut",
+    "artist": "Nik P.",
+    "singer": "Didi"
+  },
+  {
     "title": "Breakfast at Tiffany's",
     "artist": "Deep Blue Something",
     "singer": "Alex"
@@ -362,6 +367,11 @@ const songs = [
   {
     "title": "Columbo",
     "artist": "Wanda",
+    "singer": "Didi"
+  },
+  {
+    "title": "Come On Let's Dance",
+    "artist": "Nik P.",
     "singer": "Didi"
   },
   {
@@ -547,6 +557,11 @@ const songs = [
   {
     "title": "Do You Speak English?",
     "artist": "Liane & Reiner Kirsten (Referenzfassung)",
+    "singer": "Didi"
+  },
+  {
+    "title": "Does Your Mother Know",
+    "artist": "ABBA",
     "singer": "Didi"
   },
   {
@@ -760,6 +775,11 @@ const songs = [
     "singer": "Didi"
   },
   {
+    "title": "Geboren um dich zu lieben",
+    "artist": "Nik P.",
+    "singer": "Didi"
+  },
+  {
     "title": "Geh Alte, schau mi net so deppert an",
     "artist": "Die jungen Zillertaler",
     "singer": "Didi"
@@ -775,14 +795,14 @@ const songs = [
     "singer": "Didi"
   },
   {
-    "title": "Gell, du bleibst heut Nacht bei mir",
-    "artist": "SDS",
-    "singer": "Didi oder Silvio"
+    "title": "Gloria",
+    "artist": "Nik P.",
+    "singer": "Didi"
   },
   {
     "title": "Gö, du bleibst heut Nacht bei mir",
     "artist": "STS",
-    "singer": "Didi"
+    "singer": "Didi oder Silvio oder Alex"
   },
   {
     "title": "Goggaler",
