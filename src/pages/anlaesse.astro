@@ -3,15 +3,23 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { u } from '../lib/url';
 ---
-<Base title="Live-Musik für Anlässe" description="Alpenexpress Partyband für Firmenfeiern, Oktoberfeste, Tanzabende und Hotels.">
+<Base title="Live-Musik für Anlässe" description="Alpenexpress Partyband für Firmenfeiern, Oktoberfeste, Tanzabende Hotels und Après-Ski.">
   <PageHero title="Anlässe" lead="Live-Musik im Duo oder Trio für deinen Anlass." />
   <section class="section"><div class="wrap grid grid--2">
-    {([["firmenfeiern","Firmenfeiern","Live-Musik vom Empfang bis zur Party.", { path: "/rueckblick/weihnachtsfeier-zuers/", title: "Weihnachtsfeier in Zürs" }],["oktoberfest-schweiz","Oktoberfest in der Schweiz","Volkstümliche Musik und Partyhits für Festzelte, Vereine und Firmen.", { path: "/rueckblick/oktoberfest-sarmenstorf-2018/", title: "Oktoberfest in Sarmenstorf" }],["tanzmusik-rheintal","Tanzmusik im St. Galler Rheintal","Schlager und Oldies für Tanzabende."],["hotel-special","Hotel & Silvester","Live-Musik für Hotelgäste, vom Dinner bis zum Tanz."]] as const).map(([path, title, lead, example]) => (
+    {([["firmenfeiern","Firmenfeiern und Jubiläen","Live-Musik vom Empfang bis zur Party für Firmenfeiern sowie Firmen- und Vereinsjubiläen.", { path: "/rueckblick/weihnachtsfeier-zuers/", title: "Weihnachtsfeier in Zürs" }],["oktoberfest-schweiz","Oktoberfest in der Schweiz","Volkstümliche Musik und Partyhits für Festzelte, Vereine und Firmen.", { path: "/rueckblick/oktoberfest-sarmenstorf-2018/", title: "Oktoberfest in Sarmenstorf" }],["tanzmusik-rheintal","Tanzmusik im St. Galler Rheintal","Schlager und Oldies für Tanzabende."],["hotel-special","Hotel & Silvester","Live-Musik für Hotelgäste, vom Dinner bis zum Tanz."]] as const).map(([path, title, lead, example]) => (
       <article>
         <h2><a href={u('/' + path + '/')}>{title}</a></h2>
         <p>{lead}</p>
         {example && <p><a href={u(example.path)}>{example.title} im Rückblick</a></p>}
       </article>
     ))}
+    <article>
+      <h2>Vereins- und Zeltfeste</h2>
+      <p>Tanzmusik und Partyhits für Vereinsfeiern, Turniere und Feste im Zelt.</p>
+    </article>
+    <article>
+      <h2>Après-Ski</h2>
+      <p>Stimmungslieder und Partyhits für Après-Ski-Veranstaltungen.</p>
+    </article>
   </div></section>
 </Base>
