@@ -30,8 +30,8 @@ export const alpiThemen: AlpiThema[] = [
     titel: 'Fanclub',
     fragen: [
       {
-        frage: 'Wie kann ich beim Alpenexpress-Fanclub mitmachen?',
-        antwort: 'Lust, den Alpenexpress-Fanclub mit aufzubauen? Du kannst mit Didi gemeinsame Auftrittsbesuche und ein erstes Fantreffen planen. Das Mitmachen ist freiwillig.',
+        frage: 'Wie kann ich den Alpenexpress-Fanclub mit aufbauen und leiten?',
+        antwort: 'Lust, den Alpenexpress-Fanclub mit aufzubauen und zu leiten? Du kannst mit Didi gemeinsame Auftrittsbesuche und ein erstes Fantreffen planen. Das Mitmachen ist freiwillig.',
         aktionen: [{ typ: 'link', label: 'Zum Fanclub-Aufruf', href: '/#fanclubleitung-titel' }],
       },
     ],
