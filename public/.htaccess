@@ -20,8 +20,8 @@ ErrorDocument 404 /404.html
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^(.*[^/])$ https://www.alpenexpress.at/$1/ [R=301,L]
 
-  # Einzige PHP-Datei ist das Anfrageformular: übrig gebliebene WordPress-Dateien sind nicht mehr ausführbar
-  RewriteRule ^anfrage\.php$ - [L]
+  # Nur die ausdrücklich zugelassenen PHP-Endpunkte ausführen
+  RewriteRule ^(anfrage|klickstatistik)\.php$ - [L]
   RewriteRule \.php$ - [G,L]
 
   # Formular-Whitelist für anfrage.php, wird nur serverseitig gelesen
