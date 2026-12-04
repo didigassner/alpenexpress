@@ -1075,11 +1075,6 @@ const songs = [
     "singer": "Didi und Silvio"
   },
   {
-    "title": "In der Nacht",
-    "artist": "Nockalm Quintett",
-    "singer": "Didi"
-  },
-  {
     "title": "Irgendwann bleib i dann dort",
     "artist": "STS",
     "singer": "Didi oder Alex"
