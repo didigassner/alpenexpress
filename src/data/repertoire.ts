@@ -272,7 +272,7 @@ const songs = [
   {
     "title": "Bubi, Bubi, noch einmal",
     "artist": "Klaus & Ferdl",
-    "singer": "Didi oder Silvio"
+    "singer": "Silvio"
   },
   {
     "title": "Budapest",
@@ -298,11 +298,6 @@ const songs = [
     "title": "Burgenländerin",
     "artist": "Diverse Interpreten",
     "singer": "Didi oder Silvio"
-  },
-  {
-    "title": "Burning Love",
-    "artist": "Elvis Presley",
-    "singer": "Didi"
   },
   {
     "title": "Butterfly",
