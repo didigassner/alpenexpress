@@ -62,7 +62,7 @@ const songs = [
   {
     "title": "Ai Se Eu Te Pego",
     "artist": "Michel Teló",
-    "singer": "Didi oder Alex"
+    "singer": "Alex"
   },
   {
     "title": "Albany",
@@ -107,7 +107,7 @@ const songs = [
   {
     "title": "Amigos-Party-Hitmix",
     "artist": "Die Amigos",
-    "singer": "Didi oder Silvio"
+    "singer": "Silvio"
   },
   {
     "title": "Amoi seg’ ma uns wieder",
