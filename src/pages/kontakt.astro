@@ -110,8 +110,15 @@ import { buchungSchritte } from '../data/buchung';
       });
     }
 
+    const parameter = new URLSearchParams(location.search);
+    const anlass = parameter.get('anlass');
+    const anlassFeld = document.querySelector<HTMLSelectElement>('#anfrage select[name="anlass"]');
+    if (anlassFeld && !anlassFeld.value && anlass && Array.from(anlassFeld.options).some((option) => option.value === anlass)) {
+      anlassFeld.value = anlass;
+    }
+
     const feld = document.querySelector('input[name="datum"]');
-    const wert = new URLSearchParams(location.search).get('datum');
+    const wert = parameter.get('datum');
     if (feld instanceof HTMLInputElement && wert && /^\d{4}-\d{2}-\d{2}$/.test(wert)) {
       feld.value = wert;
     }

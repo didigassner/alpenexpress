@@ -24,6 +24,24 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
     <p class="hero-hinweis">Hochzeitstermine sind begrenzt, fragt am besten früh an.</p>
   </PageHero>
 
+  <section class="section" aria-labelledby="hoerproben-titel">
+    <div class="wrap grid grid--2 align-start">
+      <div>
+        <h2 id="hoerproben-titel">Hörproben für eure Hochzeit</h2>
+        <AudioList
+          tracks={[
+            { title: 'Auf das, was da noch kommt', artist: 'Lotte & Max Giesinger', file: 'auf-das-was-da-noch-kommt.mp3' },
+            { title: 'So soll es bleiben', artist: 'Ich + Ich', file: 'so-soll-es-bleiben.mp3' },
+          ]}
+        />
+      </div>
+      <blockquote class="card wedding-quote">
+        „Es hat jeder geschwärmt, wie angenehm und gut die Musik war – also nicht zu laut!“
+        <footer>Juliane, nach ihrer Hochzeit</footer>
+      </blockquote>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="besetzung-titel">
     <div class="wrap">
       <span class="eyebrow">Im Duo oder Trio</span>
@@ -51,8 +69,6 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
         <li>Musik für jede Generation, von der Oma bis zu den Trauzeugen.</li>
         <li>Eigene Ton- und Lichtanlage.</li>
         <li>Angenehme Lautstärke.</li>
-        <li>Vielfältiges Repertoire.</li>
-        <li>Bekannt für TOP Stimmung.</li>
       </ul>
     </div>
   </section>
@@ -107,7 +123,7 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
   <section class="section section--white" aria-labelledby="akustik-titel">
     <div class="wrap schmal">
       <h2 id="akustik-titel">Alpenexpress Akustik für Sektempfang und Apéro</h2>
-      <p>Für den Sektempfang oder das Apéro gibt es das Akustik-Trio separat dazu, bis zu 60 Minuten. Die genaue Besetzung besprichst du mit Didi Martin.</p>
+      <p>Für den Sektempfang oder das Apéro gibt es das Akustik-Trio separat dazu, bis zu 60 Minuten. Die genaue Besetzung besprecht ihr mit Didi Martin.</p>
       <p>Eine abwechslungsreiche Mischung aus Austropop, Rock- und Popklassikern, Oldies, Country und gefühlvollen Balladen, in akustischen Arrangements mit drei Stimmen, Gitarre und Cajón.</p>
     </div>
   </section>
@@ -129,26 +145,14 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
   <section class="section section--white" aria-labelledby="mitdenken-titel">
     <div class="wrap schmal">
       <h2 id="mitdenken-titel">Wir denken mit</h2>
-      <p>Beim Essen bleibt die Musik dezent, später steigern wir die Stimmung.</p>
-      <p>Wir denken an den Brauttanz oder einen einstudierten Showtanz, an Spiele und Überraschungen, an die Hochzeitstorte, an Ansprachen und das Mikrofon, an Ambiente-Licht und Deko.</p>
-      <p>Mit der Alpenexpress Partyband erlebt ihr keine bösen Überraschungen, sondern professionelle Musik vom ersten bis zum letzten Ton. Denn Überraschungen sollten von euren Gästen kommen: Spiele, Reden und kleine Einlagen stimmen wir gerne vorab mit euren Trauzeugen ab. Überraschungen sind schliesslich für das Brautpaar gedacht – nicht für die Technik!</p>
-      <p>Tipp: Spiele und Einlagen stimmt ihr vorab mit den Trauzeugen und mit Didi Martin ab, damit nichts doppelt kommt und genug Zeit zum Tanzen bleibt.</p>
-      <p>Tipp: Dankesworte an die Gäste, wir schaffen dafür gern einen ruhigen Moment.</p>
-      <p>Gibt es besondere Menschen, denen ihr an diesem Tag mit einem persönlichen Lied eine Freude machen möchtet?</p>
+      <p>Wir stimmen Spiele, Einlagen und Überraschungen gern vorab mit euren Trauzeugen ab. Auch für Dankesworte oder ein persönliches Lied für eure Gäste finden wir einen passenden Moment.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap grid grid--2 align-start">
       <div>
-        <span class="eyebrow">Reinhören</span>
-        <h2>Hochzeitslieder</h2>
-        <AudioList
-          tracks={[
-            { title: 'Auf das, was da noch kommt', artist: 'Lotte & Max Giesinger', file: 'auf-das-was-da-noch-kommt.mp3' },
-            { title: 'So soll es bleiben', artist: 'Ich + Ich', file: 'so-soll-es-bleiben.mp3' },
-          ]}
-        />
+        <h2>Liedideen für Kirche und Hochzeit</h2>
         <div class="highlights">
           <div class="card">
             <h3>Für die Kirche</h3>
@@ -170,10 +174,6 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
       </div>
       <div>
         <Image src={didie} alt="Didi Martin von der Alpenexpress Partyband" class="photo" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 560px" />
-        <blockquote class="card wedding-quote">
-          „Es hat jeder geschwärmt, wie angenehm und gut die Musik war – also nicht zu laut!“
-          <footer>Juliane, nach ihrer Hochzeit</footer>
-        </blockquote>
         <p>Wir freuen uns auf eure Anfrage – und darauf, euer Fest zu einem unvergesslichen Erlebnis zu machen.<br /><strong>Euer Didie</strong></p>
         <a class="btn" href={anfrage}>Hochzeit anfragen <Icon name="arrow" /></a>
       </div>
@@ -275,7 +275,7 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
   }
 
   .wedding-quote {
-    margin: 24px 0;
+    margin: 0;
     font-size: 1.1rem;
   }
 
