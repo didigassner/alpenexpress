@@ -12,6 +12,7 @@ import hotelSpecial from '../assets/img/hotel-special-2027.webp';
 import { site } from '../data/site';
 import { buchungAntwort } from '../data/buchung';
 import Abreisskalender from '../components/Abreisskalender.astro';
+import { termine } from '../data/termine';
 import { aktuellesNeueste } from '../data/aktuelles';
 
 const occasions = [
@@ -203,7 +204,13 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     </div>
   </section>
 
-  <section class="section section--white termine" id="termine" aria-labelledby="termine-titel">
+  <section class="section section--white termine" id="termine" aria-label="Nächster öffentlicher Termin">
+    <div class="wrap termin-countdown" hidden data-termine={JSON.stringify(termine.map(t => ({ date: t.date, flyer: t.flyer?.src ?? null, title: t.title, time: t.time, location: t.location, place: t.place })))}>
+      <h2>Nächster öffentlicher Termin</h2>
+      <p class="termin-countdown__zeit" aria-live="off"></p>
+      <a class="termin-countdown__link" hidden target="_blank" rel="noopener">Flyer ansehen</a>
+      <p class="termin-countdown__details" hidden></p>
+    </div>
     <div class="wrap grid grid--2 termine__inner">
       <div>
         <span class="eyebrow">Live erleben</span>
@@ -305,6 +312,46 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
       </div>
     </div>
   </section>
+<script>
+  const banner = document.querySelector<HTMLElement>(".termin-countdown");
+  const normal = document.querySelector<HTMLElement>(".termine__inner");
+  if (banner && normal) {
+    type PublicEvent = { date: string; flyer: string | null; title: string; time: string; location: string; place?: string };
+    const events: PublicEvent[] = JSON.parse(banner.dataset.termine ?? "[]");
+    const clock = banner.querySelector<HTMLElement>(".termin-countdown__zeit")!;
+    const link = banner.querySelector<HTMLAnchorElement>(".termin-countdown__link")!;
+    const details = banner.querySelector<HTMLElement>(".termin-countdown__details")!;
+    // Convert the event local time (Europe/Vienna) to an instant, independent of the visitor time zone.
+    const fmt = new Intl.DateTimeFormat("en-GB", {timeZone:"Europe/Vienna", year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+    function instant(iso: string) {
+      const wall = Date.parse(iso + "Z");
+      let guess = wall;
+      for (let i = 0; i < 3; i++) {
+        const parts = Object.fromEntries(fmt.formatToParts(new Date(guess)).map(p=>[p.type,p.value]));
+        const asUtc = Date.UTC(+parts.year,+parts.month-1,+parts.day,+parts.hour,+parts.minute,+parts.second);
+        guess += wall - asUtc;
+      }
+      return guess;
+    }
+    const ordered = events.map(event=>({event, start:instant(event.date)})).filter(x=>Number.isFinite(x.start)).sort((a,b)=>a.start-b.start);
+    function render() {
+      const now = Date.now();
+      const next = ordered.find(x=>x.start > now);
+      const active = !!next && next.start - now <= 48*60*60*1000;
+      banner!.hidden = !active;
+      normal!.hidden = active;
+      if (!active || !next) return;
+      const mins = Math.ceil((next.start-now)/60000);
+      clock.textContent = `Noch ${Math.floor(mins/60)} Stunden und ${mins%60} Minuten`;
+      link.hidden = !next.event.flyer;
+      details.hidden = !!next.event.flyer;
+      if(next.event.flyer) link.href = next.event.flyer;
+      else { link.removeAttribute("href"); details.textContent = `${next.event.title} · ${new Intl.DateTimeFormat("de-AT",{timeZone:"Europe/Vienna",dateStyle:"long"}).format(next.start)} · ${next.event.time} · ${next.event.location}${next.event.place ? ", "+next.event.place : ""}`; }
+    }
+    render();
+    window.setInterval(render, 1000);
+  }
+</script>
 </Base>
 
 <style>
@@ -503,6 +550,13 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     margin-bottom: 28px;
   }
 
+  .termin-countdown[hidden], .termine__inner[hidden], .termin-countdown__link[hidden], .termin-countdown__details[hidden] { display: none !important; }
+  .termin-countdown { background: #ffe000; color: #111214; border: 6px solid #111214; border-radius: 16px; padding: clamp(24px, 5vw, 52px); text-align: center; animation: termin-puls 2s ease-in-out 3; }
+  .termin-countdown h2 { color: #111214; }
+  .termin-countdown__zeit { font-size: clamp(1.7rem, 5vw, 3rem); font-weight: 800; }
+  .termin-countdown__link { display: inline-block; color: #ffe000; background: #111214; border-radius: 8px; font-size: 1.4rem; font-weight: 750; padding: .8em 1.5em; text-decoration: underline; }
+  @keyframes termin-puls { 0%,100% { box-shadow: 0 0 0 0 #111214; } 50% { box-shadow: 0 0 0 8px #111214; } }
+  @media (prefers-reduced-motion: reduce) { .termin-countdown { animation: none; } }
   .termine__inner {
     align-items: center;
   }
