@@ -216,6 +216,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
       <div>
         <span class="eyebrow">Live erleben</span>
         <h2 id="termine-titel">Nächster öffentlicher Termin</h2>
+        <p class="termin-vorschau" hidden></p>
         <p class="termine__text">Komm vorbei und tanz mit! Hier siehst du, wo wir als Nächstes öffentlich spielen.</p>
         <p class="termine__text">Weitere Termine auf Anfrage.</p>
         <a class="btn" href={u('/kontakt/')}>Die Band für dein Fest anfragen <Icon name="arrow" /></a>
@@ -340,6 +341,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
   if (banner && normal) {
     type PublicEvent = { date: string; flyer: string | null; title: string; time: string; location: string; place?: string };
     const events: PublicEvent[] = JSON.parse(banner.dataset.termine ?? "[]");
+    const preview = normal.querySelector<HTMLElement>(".termin-vorschau");
     const clock = banner.querySelector<HTMLElement>(".termin-countdown__zeit")!;
     const link = banner.querySelector<HTMLAnchorElement>(".termin-countdown__link")!;
     const details = banner.querySelector<HTMLElement>(".termin-countdown__details")!;
@@ -359,7 +361,12 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     function render() {
       const now = Date.now();
       const next = ordered.find(x=>x.start > now);
-      const active = !!next && next.start - now <= 48*60*60*1000;
+      const hours = next ? (next.start - now) / 3_600_000 : Infinity;
+      const active = hours <= 48;
+      if (preview) {
+        preview.hidden = active || hours > 14 * 24;
+        preview.textContent = hours <= 7 * 24 ? "In einer Woche" : "In zwei Wochen";
+      }
       banner!.hidden = !active;
       normal!.hidden = active;
       if (!active || !next) return;
@@ -572,6 +579,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     margin-bottom: 28px;
   }
 
+  .termin-vorschau { font-weight: 700; }
   .termin-countdown[hidden], .termine__inner[hidden], .termin-countdown__link[hidden], .termin-countdown__details[hidden] { display: none !important; }
   .termin-countdown { background: #ffe000; color: #111214; border: 6px solid #111214; border-radius: 16px; padding: clamp(24px, 5vw, 52px); text-align: center; animation: termin-puls 2s ease-in-out 3; }
   .termin-countdown h2 { color: #111214; }
