@@ -1,6 +1,7 @@
 ---
 import { u } from '../lib/url';
 import { Image } from 'astro:assets';
+import Anfrage from '../components/Anfrage.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
@@ -44,16 +45,8 @@ import duoBass from '../assets/img/alpenexpress-duo-bass.webp';
         <span class="eyebrow">Unser Motto</span>
         <h2>Didi Martin mit Alpenexpress im Duo</h2>
         <p>
-          Im Duo spielt Didi Martin am Keyboard mit Silvio am Bass. Das Duo hat zwei Gesangsstimmen. Gemeinsam bereichern wir deine Veranstaltung mit mitreissender Live-Musik – von der dezenten Musik bis zur ausgelassenen Party.
+          Vom Essen bis zur Party passen wir Musik und Lautstärke an dein Fest an. Die passende Ton- und Lichtanlage bringen wir mit.
         </p>
-        <p>Das Duo ist deine Garantie für:</p>
-        <ul class="checklist">
-          <li>Zufriedenheit bei jedem Event</li>
-          <li>Professionelle Unterhaltung für Jung und Alt</li>
-          <li>Live-Gitarre oder Bassgitarre</li>
-          <li>Eigene Ton- und Lichtanlage</li>
-        </ul>
-        <p>Didi Martin und Silvio wohnen in Vorarlberg. Welche Besetzung zu deinem Fest passt, besprichst du persönlich mit Didi Martin. Diese Beratung gibt es nur auf persönliche Anfrage, über das <a href={u('/kontakt/')}>Anfrageformular</a> oder per E-Mail an <a href="mailto:office@alpenexpress.at">office@alpenexpress.at</a>.</p>
         <div class="btn-row">
           <a class="btn" href={u('/kontakt/')}>Duo anfragen <Icon name="arrow" /></a>
           <a class="btn btn--ghost" href={u('/hochzeit/')}>Das Duo auf Hochzeiten</a>
@@ -85,8 +78,9 @@ import duoBass from '../assets/img/alpenexpress-duo-bass.webp';
         <span class="eyebrow">Auf Anfrage</span>
         <h2>Didi Martin als Alleinunterhalter</h2>
         <p>
-          Didi Martin spielt auf Anfrage auch solo, mit Gesang und Keyboard. Bei Partys, Tanzabenden und kleineren Zeltfesten spielt er von Volksmusik bis Rock. Das abendfüllende Soloprogramm kannst du auf der Seite <a href={u('/didie/')}>Über uns</a> anfragen. Elvis-Titel können auf Wunsch eingebaut werden.
+          Didi Martin spielt auf Anfrage auch solo, mit Gesang und Keyboard. Bei Partys, Tanzabenden und kleineren Zeltfesten spielt er von Volksmusik bis Rock. Das Soloprogramm ist abendfüllend. Elvis-Titel können auf Wunsch eingebaut werden.
         </p>
+        <Anfrage typ="soloprogramm" aufklappen="Solo anfragen" />
       </div>
       <Image
         src={didie}
