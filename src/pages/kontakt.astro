@@ -15,15 +15,6 @@ import { buchungSchritte } from '../data/buchung';
 >
   <PageHero eyebrow="Kontakt" title="Lass uns über dein Fest reden" lead="Wir informieren und unterstützen dich gerne bei allen Fragen zu deinem bevorstehenden Fest – kostenlos und unverbindlich." />
 
-  <section class="section ablauf" aria-labelledby="buchung-titel">
-    <div class="wrap narrow">
-      <h2 id="buchung-titel">So läuft eine Buchung ab</h2>
-      <ol>
-        {buchungSchritte.map((schritt) => <li>{schritt}</li>)}
-      </ol>
-    </div>
-  </section>
-
   <section class="section">
     <div class="wrap contact">
       <aside class="contact__direct">
@@ -67,6 +58,15 @@ import { buchungSchritte } from '../data/buchung';
       </div>
     </div>
   </section>
+  <section class="section ablauf" aria-labelledby="buchung-titel">
+    <div class="wrap narrow">
+      <h2 id="buchung-titel">So läuft eine Buchung ab</h2>
+      <ol>
+        {buchungSchritte.map((schritt) => <li>{schritt}</li>)}
+      </ol>
+    </div>
+  </section>
+
   <script>
     import { wunschlisteAnfrageKey } from '../lib/alpi-wunschliste';
 
@@ -119,10 +119,6 @@ import { buchungSchritte } from '../data/buchung';
 </Base>
 
 <style>
-  .ablauf {
-    padding-bottom: 0;
-  }
-
   .ablauf ol {
     margin: 0;
     padding-left: 1.3em;
