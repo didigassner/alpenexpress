@@ -4,6 +4,7 @@ import { u } from '../lib/url';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import ContactBand from '../components/ContactBand.astro';
 import Testimonials from '../components/Testimonials.astro';
 import AudioList from '../components/AudioList.astro';
 import alpiFanclub from '../assets/img/alpi.jpg';
@@ -91,6 +92,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
   title="Partyband Vorarlberg & Ostschweiz – Alpenexpress Duo & Trio"
   description="Partyband im Duo oder Trio, solo auf Anfrage, für Hochzeiten, Geburtstage, Firmenfeiern, Zeltfeste, Hotels und Tanzabende in Vorarlberg, der Ostschweiz, Graubünden, Liechtenstein und Süddeutschland."
   jsonLd={[faqJsonLd]}
+  noContactBand
 >
   <section class="hero">
     <Image src={didie} alt="Didi Martin von der Alpenexpress Partyband" class="hero__img" widths={[640, 1024, 1600, 2200]} sizes="100vw" loading="eager" fetchpriority="high" />
@@ -129,6 +131,8 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
 
   <Testimonials limit={3} />
 
+  <ContactBand />
+
   {hotelSpecialActive && (
   <section class="hotel-hinweis" id="hotel-special" aria-labelledby="hotel-hinweis-titel">
     <div class="wrap hotel-hinweis__inner">
@@ -152,12 +156,6 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
           Ich bin Didi Martin, Frontmann, Entertainer und musikalischer Leiter der Alpenexpress Partyband aus Vorarlberg. Gemeinsam mit meinen Musikerkollegen spiele ich im Duo oder Trio Tanzmusik, Oldies und Partyhits für Hochzeiten, Firmenfeiern und Feste in der gesamten Schweiz und darüber hinaus. Vielfältiges Repertoire. Bekannt für TOP Stimmung und immer wieder gerne gebucht, mit eigener Ton- und Lichtanlage und angenehmer Lautstärke.
         </p>
         <a href={u('/didie/')}>Mehr über Didi und die Band <Icon name="arrow" class="inline-icon" /></a>
-        <article class="card fanclub-aufruf" aria-labelledby="fanclubleitung-titel">
-          <Image src={alpiFanclub} alt="Alpi" width={96} class="fanclub-aufruf__alpi" />
-          <h3 id="fanclubleitung-titel">Alpi sucht eine Fanclubleitung</h3>
-          <p>Lust, den Alpenexpress-Fanclub mit aufzubauen und zu leiten? Die ersten gemeinsamen Auftrittsbesuche und ein Fantreffen wären ein schöner Anfang. Lass uns klein anfangen und gemeinsam schauen, was daraus wächst. Ob du schon eine Idee hast oder einfach neugierig bist, Didi und ich freuen uns über jede Nachricht.</p>
-          <a class="btn" href={`mailto:${site.email}`}>Bei Didi melden</a>
-        </article>
       </div>
       <Image src={duoFoto} alt="Didi Martin am Keyboard und Silvio am Bass" class="photo" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 560px" />
     </div>
@@ -297,22 +295,6 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     </div>
   </section>
 
-  <section class="section section--white" id="fanclub" aria-labelledby="fanclub-titel">
-    <div class="wrap">
-      <span class="eyebrow">Gemeinsam Musik erleben</span>
-      <h2 id="fanclub-titel" class="stahlblaue-linie">Alpenexpress-Fanclub</h2>
-      <p class="lead">Du magst die Musik von Didi und Alpenexpress? Wir bauen eine Gemeinschaft für unsere Fans auf. Die Mitgliedschaft soll kostenlos und unverbindlich sein.</p>
-      <div class="grid grid--2">
-        <article class="card">
-          <h3>Fan werden</h3>
-          <p>Gemeinsame Auftrittsbesuche, Fanclubtreffen, persönliche Begegnungen mit Didi und der Band sowie besondere Fanaktionen sind geplant.</p>
-          <a class="btn" href={`mailto:${site.email}?subject=Alpenexpress%20Fanclub%20-%20Interesse`}>Interesse am Fanclub melden</a>
-        </article>
-      </div>
-      <p>Die Kontaktaufnahme ist freiwillig und noch keine Anmeldung. Informationen zu Veranstaltungen und VIP-Erlebnissen folgen nach deren Organisation.</p>
-    </div>
-  </section>
-
   <section class="section" id="haeufige-fragen">
     <div class="wrap narrow">
       <span class="eyebrow">Gut zu wissen</span>
@@ -375,6 +357,27 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     window.setInterval(render, 1000);
   }
 </script>
+  <section class="section section--white" id="fanclub" aria-labelledby="fanclub-titel">
+    <div class="wrap">
+      <span class="eyebrow">Gemeinsam Musik erleben</span>
+      <h2 id="fanclub-titel" class="stahlblaue-linie">Alpenexpress-Fanclub</h2>
+      <p class="lead">Du magst die Musik von Didi und Alpenexpress? Wir bauen eine Gemeinschaft für unsere Fans auf. Die Mitgliedschaft soll kostenlos und unverbindlich sein.</p>
+      <div class="grid grid--2">
+        <article class="card">
+          <h3>Fan werden</h3>
+          <p>Gemeinsame Auftrittsbesuche, Fanclubtreffen, persönliche Begegnungen mit Didi und der Band sowie besondere Fanaktionen sind geplant.</p>
+          <a class="btn" href={u('/fanbereich/')}>Zum Fanbereich</a>
+        </article>
+      </div>
+      <p>Die Kontaktaufnahme ist freiwillig und noch keine Anmeldung. Informationen zu Veranstaltungen und VIP-Erlebnissen folgen nach deren Organisation.</p>
+        <article class="card fanclub-aufruf" aria-labelledby="fanclubleitung-titel">
+          <Image src={alpiFanclub} alt="Alpi" width={96} class="fanclub-aufruf__alpi" />
+          <h3 id="fanclubleitung-titel">Alpi sucht eine Fanclubleitung</h3>
+          <p>Lust, den Alpenexpress-Fanclub mit aufzubauen und zu leiten? Die ersten gemeinsamen Auftrittsbesuche und ein Fantreffen wären ein schöner Anfang. Lass uns klein anfangen und gemeinsam schauen, was daraus wächst. Ob du schon eine Idee hast oder einfach neugierig bist, Didi und ich freuen uns über jede Nachricht.</p>
+          <a class="btn" href={`mailto:${site.email}`}>Bei Didi melden</a>
+        </article>
+    </div>
+  </section>
 </Base>
 
 <style>
