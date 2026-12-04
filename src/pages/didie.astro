@@ -6,7 +6,6 @@ import PageHero from '../components/PageHero.astro';
 import Anfrage from '../components/Anfrage.astro';
 import didie from '../assets/img/didie-martin.jpg';
 import coverIchDenk from '../assets/img/didi-martin-ich-denk-an-dich.webp';
-import coverIrgendwann from '../assets/img/dietmar-gassner-irgendwann.webp';
 import didiPortraet from '../assets/img/didi-biografie-santina.webp';
 import silvioPortraet from '../assets/img/silvio-biografie.webp';
 import alpiBild from '../assets/img/alpi.jpg';
@@ -95,7 +94,7 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
             ))}
             {person.name === 'Didi Martin' && (
               <>
-                <p>Die Tonträger stehen weiter unten: die Maxi-CD „Irgendwann“ unter dem bürgerlichen Namen Dietmar Gassner bei Titan, und das Album „Ich denk an dich“ unter dem Künstlernamen Didi Martin bei Tyrolis. Die Hommage an Roy Black initiierten Günter Behrle und Tyrolis-Chef Christian Rasinger, gemeinsam mit Didi Martin, der dabei selbst als Produzent mitwirkte. Auch auf einer Gemeinschaftsproduktion von „Meine Melodie“ war er als Interpret vertreten.</p>
+                <p>Das Album „Ich denk an dich“ erschien unter dem Künstlernamen Didi Martin bei Tyrolis. Die Hommage an Roy Black initiierten Günter Behrle und Tyrolis-Chef Christian Rasinger, gemeinsam mit Didi Martin, der dabei selbst als Produzent mitwirkte. Auch auf einer Gemeinschaftsproduktion von „Meine Melodie“ war er als Interpret vertreten.</p>
                 <p>Didi Martin ist auf Anfrage auch mit einem abendfüllenden Soloprogramm buchbar. Elvis-Titel können auf Wunsch eingebaut werden.</p>
                 <p class="hint">Die Anfrage ist unverbindlich und separat von der Partyband.</p>
                 <Anfrage typ="soloprogramm" aufklappen="Soloprogramm anfragen" />
@@ -118,7 +117,7 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
   <section class="section" aria-labelledby="cds">
     <div class="wrap prose musiker">
       <span class="eyebrow">CD-Produktionen</span>
-      <h2 id="cds">Die CDs</h2>
+      <h2 id="cds">Didi Martin – Ich denk an dich</h2>
 
       <article class="cd">
         <figure>
@@ -139,23 +138,7 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
         </div>
       </article>
 
-      <article class="cd">
-        <figure>
-          <Image
-            src={coverIrgendwann}
-            alt="Cover der Maxi-CD «Irgendwann» von Dietmar Gassner: Dietmar Gassner sitzt in einem hellblauen Hemd und Jeans in einer Blumenwiese, das Foto liegt schräg in einem gelb-orangen Rahmen. Oben steht der Name «Dietmar Gassner», unten der Titel «Irgendwann»."
-            class="photo cd-cover"
-            widths={[280, 400, 500]}
-            sizes="(max-width: 600px) 220px, 240px"
-            loading="lazy"
-          />
-          <figcaption>Cover der Maxi-CD «Irgendwann» von Dietmar Gassner</figcaption>
-        </figure>
-        <div>
-          <h3>«Irgendwann» – Dietmar Gassner</h3>
-          <p>Maxi-CD, erschienen bei Titan. Preis und Versand auf Anfrage.</p>
-        </div>
-      </article>
+      
 
       <Anfrage typ="cd-bestellung" aufklappen="CD direkt hier bestellen" />
     </div>
