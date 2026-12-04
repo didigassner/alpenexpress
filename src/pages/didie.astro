@@ -12,6 +12,24 @@ import silvioPortraet from '../assets/img/silvio-biografie.webp';
 import alpiBild from '../assets/img/alpi.jpg';
 import { musiker } from '../data/musiker';
 
+const historieBilder = [
+  "Didi Martin nach der Rudi-Carrell-Show, März 1992.",
+  "Didi Martin mit Rudi Carrell beim Abendessen nach der Show, März 1992. Im Hintergrund Wolfgang Joop.",
+  "Didi Martin mit Elfi Graf, Andrea Maria Tratter und einem Pressefotografen am Sonnenkopf, ca. 1994.",
+  "«Frau mit Herz», Titelgeschichte über Didi Martin als Roy-Black-Interpret, 1995.",
+  "Titelblatt von «Frau mit Herz», 1995.",
+  "Pressebericht aus Didi Martins eigenem Tonstudio, kurz nach Roy Blacks Tod.",
+  "Didi Martin mit gesenktem Blick im dunklen Anzug. Coverfoto zu «Ich denk an dich», 2013.",
+  "Fotoshooting zu «Ich denk an dich», 2013. Didi Martin im dunklen Anzug, an einen Sessel gelehnt.",
+  "Fotoshooting zu «Ich denk an dich», 2013. Didi Martin in heller Jacke auf einem Holzstuhl.",
+  "Fotoshooting zu «Ich denk an dich», 2013. Didi Martin im weissen Hemd mit verschränkten Armen.",
+  "Didi Martin beim StarPlus-Auftritt in der Nähe von Zürich, 10. Mai 2008.",
+  "Didi Martin gibt nach dem StarPlus-Auftritt Autogramme, Nacht zum 11. Mai 2008.",
+  "«Auf Roy Blacks Spuren». Didi Martin im Tonstudio von Günter Behrle, ca. 1995/96.",
+  "«In meiner Stimme soll Roy Black weiterleben!» Pressebericht in «7 Tage» über Didi Martin.",
+  "Dietmar Gassner mit Mikrofon vor violetten Blumen. Pressefoto aus «7 Tage».",
+];
+
 const traits = ['Aktuell', 'Top-Repertoire', 'Vielseitig', 'Professionell', 'Zuverlässig', 'Sympathisch', 'Humorvoll', 'Empfehlenswert'];
 
 const tv = ['Rudi Carrell Show', 'Die Goldene Eins', 'Tritsch Tratsch (ORF)', 'Wunschbox', '3nach9', 'Aktuelle Schaubude', 'Musik für Sie', 'Traumshow', 'Aber bitte mit Schlager', 'Barbara Karlich Show'];
@@ -115,6 +133,30 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
     </div>
   </section>
 
+  <section class="section section--white" aria-labelledby="historie">
+    <div class="wrap prose">
+      <h2 id="historie">Historie</h2>
+      <ul>
+        <li><strong>März 1992:</strong> Auftritt als Roy-Black-Interpret in der Rudi-Carrell-Show. Bei einem gemeinsamen Abendessen nach der Sendung entstand ein weiteres Foto mit Rudi Carrell.</li>
+        <li><strong>Mitte der 1990er-Jahre:</strong> Presseaufnahmen von einer Après-Ski-Party am Sonnenkopf mit Elfi Graf und Andrea Maria Tratter. «Frau mit Herz» und «7 Tage» berichteten über Didi Martins Arbeit als Roy-Black-Interpret.</li>
+        <li><strong>Um 1995/96:</strong> Der Beitrag «Auf Roy Blacks Spuren» zeigt Didi Martin im Tonstudio von Günter Behrle. Nach seiner Erinnerung erschien der Beitrag zur Veröffentlichung von «Bleib bei mir» auf einer CD der Zeitschrift «Meine Melodie».</li>
+        <li><strong>Mai 2008:</strong> StarPlus-Auftritt in der Nähe von Zürich mit anschliessender Autogrammstunde.</li>
+        <li><strong>2013:</strong> Beim Fotoshooting für <a href="#cds">«Ich denk an dich»</a> entstand das Coverporträt im dunklen Anzug mit gesenktem Blick.</li>
+      </ul>
+      <div class="grid grid--2 historie-bilder">
+        {historieBilder.map((text, index) => {
+          const src = u('/bilder/historie/foto-' + (index + 1) + '.webp');
+          return (
+            <figure>
+              <a href={src}><img src={src} alt={text} loading="lazy" decoding="async" class="photo" /></a>
+              <figcaption>{text}</figcaption>
+            </figure>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="cds">
     <div class="wrap prose musiker">
       <span class="eyebrow">CD-Produktionen</span>
@@ -182,6 +224,9 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
 </Base>
 
 <style>
+  .historie-bilder figure { margin: 0; }
+  .historie-bilder figcaption { margin-top: 0.5rem; }
+
   .intro {
     padding-bottom: 0;
   }
