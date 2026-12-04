@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { aktuellesNeueste } from '../data/aktuelles';
+import { u } from '../lib/url';
+
+const ausgabe = aktuellesNeueste().find((meldung) => meldung.leseHref);
+---
+
+<Base title="Fanbereich" description="Die Alpenexpress-Monatspost und der Fanclub der Alpenexpress Partyband." noContactBand>
+  <PageHero title="Fanbereich" />
+  <section class="section">
+    <div class="wrap grid grid--2">
+      <article class="card">
+        <h2>Alpenexpress-Monatspost</h2>
+        <p>Neuigkeiten von der Band, Rückblicke und eine Vorschau auf kommende Auftritte.</p>
+        <a class="btn" href={u(ausgabe?.leseHref ?? '/#aktuelles-titelbereich')}>Monatspost öffnen</a>
+      </article>
+      <article class="card">
+        <h2>Alpenexpress-Fanclub</h2>
+        <p>Hier erfährst du, wie du beim Fanclub mitmachen kannst.</p>
+        <a class="btn" href={u('/#fanclub')}>Zum Fanclub</a>
+      </article>
+    </div>
+  </section>
+</Base>

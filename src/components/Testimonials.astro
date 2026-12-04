@@ -2,6 +2,11 @@
 import { u } from '../lib/url';
 import Icon from './Icon.astro';
 
+interface Props {
+  limit?: number;
+}
+
+const { limit } = Astro.props;
 const quotes = [
   {
     text: 'Dein Auftritt war – wie immer – super! Tausend Dank dafür! Alle hatten reichlich Spass. Das Fest wird bei allen noch lange in Erinnerung bleiben!',
@@ -33,7 +38,7 @@ const quotes = [
     <p class="lead">Viele Veranstalter buchen uns Jahr für Jahr wieder – das ist für uns das schönste Kompliment.</p>
     <div class="grid quotes">
       {
-        quotes.map((q) => (
+        (limit === undefined ? quotes : quotes.slice(-limit)).map((q) => (
           <figure class="card quote">
             <blockquote>„{q.text}“</blockquote>
             <figcaption>

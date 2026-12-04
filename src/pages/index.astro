@@ -82,7 +82,6 @@ const included = [
   'Tipps für Locations und Catering (A & CH)',
 ];
 
-const genres = ['Oldies', 'Evergreens', 'Schlager', 'Austropop', 'Rock', 'Pop', 'Country', "Rock 'n' Roll", 'NDW', 'Party', 'Après-Ski', 'Volkstümliche Musik', 'Disco', 'Reggae', 'Schweizer Mundart', 'Zeitgemässe Hits'];
 const meldungDatum = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'long', year: 'numeric' });
 const neuesteMeldungen = aktuellesNeueste(2);
 const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref);
@@ -108,36 +107,27 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     </div>
   </section>
 
-  <section class="section" aria-labelledby="aktuelles-titel">
-    <div class="wrap">
-      <span class="eyebrow">Neuigkeiten</span>
-      <h2 id="aktuelles-titel">Aktuelles</h2>
-      <div class="grid grid--2">
-        {
-          neuesteMeldungen.map((meldung) => (
-            <article class="card">
-              <time datetime={meldung.date}>{meldungDatum.format(new Date(`${meldung.date}T12:00:00`))}</time>
-              <h3>{meldung.title}</h3>
-              <p>{meldung.text}</p>
-              {(
-                <p>
-                  <a href={u(meldung.leseHref ?? meldung.href)}>
-                    {meldung.leseHref ? 'Monatspost öffnen' : meldung.link} <Icon name="arrow" class="inline-icon" />
-                  </a>
-                </p>
-              )}
-            </article>
-          ))
-        }
+  <section class="section section--white termine" id="termine" aria-label="Nächster öffentlicher Termin">
+    <div class="wrap termin-countdown" hidden data-termine={JSON.stringify(termine.map(t => ({ date: t.date, flyer: t.flyer?.src ?? null, title: t.title, time: t.time, location: t.location, place: t.place })))}>
+      <h2>Nächster öffentlicher Termin</h2>
+      <p class="termin-countdown__zeit" aria-live="off"></p>
+      <a class="termin-countdown__link" hidden target="_blank" rel="noopener">Flyer ansehen</a>
+      <p class="termin-countdown__details" hidden></p>
+    </div>
+    <div class="wrap grid grid--2 termine__inner">
+      <div>
+        <span class="eyebrow">Live erleben</span>
+        <h2 id="termine-titel">Nächster öffentlicher Termin</h2>
+        <p class="termin-vorschau" hidden></p>
+        <p class="termine__text">Komm vorbei und tanz mit!</p>
+        <p class="termine__text">Weitere Termine auf Anfrage.</p>
+        <a class="btn" href={u('/kontakt/')}>Die Band für dein Fest anfragen <Icon name="arrow" /></a>
       </div>
-      {aktuelleMonatspost?.leseHref && !neuesteMeldungen.some((meldung) => meldung.leseHref === aktuelleMonatspost.leseHref) && (
-        <p><a href={u(aktuelleMonatspost.leseHref)}>Alpenexpress-Monatspost öffnen</a></p>
-      )}
-      <p class="aktuelles-mehr">
-        <a href={u('/aktuelles/')}>Alle Meldungen</a>
-      </p>
+      <Abreisskalender />
     </div>
   </section>
+
+  <Testimonials limit={3} />
 
   {hotelSpecialActive && (
   <section class="hotel-hinweis" id="hotel-special" aria-labelledby="hotel-hinweis-titel">
@@ -208,26 +198,6 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     </div>
   </section>
 
-  <section class="section section--white termine" id="termine" aria-label="Nächster öffentlicher Termin">
-    <div class="wrap termin-countdown" hidden data-termine={JSON.stringify(termine.map(t => ({ date: t.date, flyer: t.flyer?.src ?? null, title: t.title, time: t.time, location: t.location, place: t.place })))}>
-      <h2>Nächster öffentlicher Termin</h2>
-      <p class="termin-countdown__zeit" aria-live="off"></p>
-      <a class="termin-countdown__link" hidden target="_blank" rel="noopener">Flyer ansehen</a>
-      <p class="termin-countdown__details" hidden></p>
-    </div>
-    <div class="wrap grid grid--2 termine__inner">
-      <div>
-        <span class="eyebrow">Live erleben</span>
-        <h2 id="termine-titel">Nächster öffentlicher Termin</h2>
-        <p class="termin-vorschau" hidden></p>
-        <p class="termine__text">Komm vorbei und tanz mit! Hier siehst du, wo wir als Nächstes öffentlich spielen.</p>
-        <p class="termine__text">Weitere Termine auf Anfrage.</p>
-        <a class="btn" href={u('/kontakt/')}>Die Band für dein Fest anfragen <Icon name="arrow" /></a>
-      </div>
-      <Abreisskalender />
-    </div>
-  </section>
-
   <section class="section section--white">
     <div class="wrap">
       <span class="eyebrow">Für jeden Anlass</span>
@@ -267,10 +237,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
       </div>
       <div>
         <h3>Musikwünsche</h3>
-        <p>Das Programm richten wir nach Publikum und Stimmung aus, ohne starre Abfolge. Listen, Videos und Hörproben sind nur Ausschnitte. Jede Woche kommen neue Titel dazu. Fehlt ein Titel in der Liste, heisst das nicht, dass wir ihn nicht spielen.</p>
-        <ul class="tags">
-          {genres.map((g) => <li>{g}</li>)}
-        </ul>
+        <p>Wir richten die Musik nach dem Publikum und der Stimmung aus. Musikwünsche kannst du vor deinem Fest mit uns besprechen.</p>
         <p class="more"><a href={u('/repertoire/')}>Zum Repertoire <Icon name="arrow" class="inline-icon" /></a></p>
       </div>
     </div>
@@ -299,6 +266,37 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     </div>
   </section>
 
+  <section class="section" id="aktuelles-titelbereich" aria-labelledby="aktuelles-titel">
+    <div class="wrap">
+      <span class="eyebrow">Neuigkeiten</span>
+      <h2 id="aktuelles-titel">Aktuelles</h2>
+      <div class="grid grid--2">
+        {
+          neuesteMeldungen.map((meldung) => (
+            <article class="card">
+              <time datetime={meldung.date}>{meldungDatum.format(new Date(`${meldung.date}T12:00:00`))}</time>
+              <h3>{meldung.title}</h3>
+              <p>{meldung.text}</p>
+              {(
+                <p>
+                  <a href={u(meldung.leseHref ?? meldung.href)}>
+                    {meldung.leseHref ? 'Monatspost öffnen' : meldung.link} <Icon name="arrow" class="inline-icon" />
+                  </a>
+                </p>
+              )}
+            </article>
+          ))
+        }
+      </div>
+      {aktuelleMonatspost?.leseHref && !neuesteMeldungen.some((meldung) => meldung.leseHref === aktuelleMonatspost.leseHref) && (
+        <p><a href={u(aktuelleMonatspost.leseHref)}>Alpenexpress-Monatspost öffnen</a></p>
+      )}
+      <p class="aktuelles-mehr">
+        <a href={u('/aktuelles/')}>Alle Meldungen</a>
+      </p>
+    </div>
+  </section>
+
   <section class="section section--white" id="fanclub" aria-labelledby="fanclub-titel">
     <div class="wrap">
       <span class="eyebrow">Gemeinsam Musik erleben</span>
@@ -314,8 +312,6 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
       <p>Die Kontaktaufnahme ist freiwillig und noch keine Anmeldung. Informationen zu Veranstaltungen und VIP-Erlebnissen folgen nach deren Organisation.</p>
     </div>
   </section>
-
-  <Testimonials />
 
   <section class="section" id="haeufige-fragen">
     <div class="wrap narrow">
