@@ -200,11 +200,6 @@ const songs = [
     "singer": "Didi"
   },
   {
-    "title": "Beautiful Noise",
-    "artist": "Neil Diamond",
-    "singer": "Didi"
-  },
-  {
     "title": "Beautiful Rose",
     "artist": "George Baker Selection",
     "singer": "Didi"
