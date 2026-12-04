@@ -6,6 +6,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Testimonials from '../components/Testimonials.astro';
 import AudioList from '../components/AudioList.astro';
+import alpiFanclub from '../assets/img/alpi.jpg';
 import didie from '../assets/img/didie-martin.jpg';
 import duoFoto from '../assets/img/alpenexpress-duo-bass.webp';
 import hotelSpecial from '../assets/img/hotel-special-2027.webp';
@@ -166,6 +167,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
         </p>
         <a href={u('/didie/')}>Mehr über Didi und die Band <Icon name="arrow" class="inline-icon" /></a>
         <article class="card fanclub-aufruf" aria-labelledby="fanclubleitung-titel">
+          <Image src={alpiFanclub} alt="Alpi" width={96} class="fanclub-aufruf__alpi" />
           <h3 id="fanclubleitung-titel">Alpi sucht Verstärkung für den Fanclub</h3>
           <p>Lust, den Alpenexpress-Fanclub mit aufzubauen? Die ersten gemeinsamen Auftrittsbesuche und ein Fantreffen wären ein schöner Anfang. Lass uns klein anfangen und gemeinsam schauen, was daraus wächst. Ob du schon eine Idee hast oder einfach neugierig bist, Didi und ich freuen uns über jede Nachricht.</p>
           <a class="btn" href={`mailto:${site.email}`}>Bei Didi melden</a>
@@ -385,6 +387,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
 
 <style>
   .fanclub-aufruf { margin-top: 1.5rem; border: 2px solid #3c6279; }
+  .fanclub-aufruf__alpi { float: right; width: clamp(56px, 17vw, 96px); height: auto; margin: 0 0 .75rem 1rem; border-radius: 12px; }
 
   .live-trailer {
     margin-top: 24px;
