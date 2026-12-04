@@ -320,11 +320,6 @@ const songs = [
     "singer": "Didi"
   },
   {
-    "title": "Call on Me",
-    "artist": "Eric Prydz",
-    "singer": "Didi"
-  },
-  {
     "title": "Can’t Help Falling in Love",
     "artist": "Elvis Presley",
     "singer": "Didi"
