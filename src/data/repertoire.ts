@@ -1,12 +1,17 @@
 const songs = [
   {
+    "title": "079",
+    "artist": "Lo & Leduc",
+    "singer": "Didi"
+  },
+  {
     "title": "1, 2 oder 3000 Jahre",
     "artist": "Die Paldauer",
     "singer": "Didi"
   },
   {
-    "title": "079",
-    "artist": "Lo & Leduc",
+    "title": "1000 und 1 Nacht",
+    "artist": "Klaus Lage",
     "singer": "Didi"
   },
   {
@@ -15,9 +20,9 @@ const songs = [
     "singer": "Didi oder Silvio"
   },
   {
-    "title": "1000 und 1 Nacht",
-    "artist": "Klaus Lage",
-    "singer": "Didi"
+    "title": "A Sky Full of Stars",
+    "artist": "Coldplay",
+    "singer": "Alex"
   },
   {
     "title": "Aber bitte mit Sahne",
@@ -47,7 +52,7 @@ const songs = [
   {
     "title": "Achy Breaky Heart",
     "artist": "Billy Ray Cyrus",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "Adios Amor",
@@ -57,7 +62,7 @@ const songs = [
   {
     "title": "Ai Se Eu Te Pego",
     "artist": "Michel Teló",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "Albany",
@@ -105,6 +110,11 @@ const songs = [
     "singer": "Didi oder Silvio"
   },
   {
+    "title": "Amoi seg’ ma uns wieder",
+    "artist": "Andreas Gabalier",
+    "singer": "Alex"
+  },
+  {
     "title": "Amore Vero",
     "artist": "Nockalm Quintett",
     "singer": "Didi"
@@ -132,7 +142,7 @@ const songs = [
   {
     "title": "Anita",
     "artist": "Costa Cordalis",
-    "singer": "Didi oder Silvio"
+    "singer": "Didi oder Silvio oder Alex"
   },
   {
     "title": "Arrivederci Claire",
@@ -172,7 +182,7 @@ const songs = [
   {
     "title": "Ausgeliefert",
     "artist": "Hansi Dujmic",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "Bad Moon Rising",
@@ -265,19 +275,34 @@ const songs = [
     "singer": "Didi"
   },
   {
+    "title": "Born to Be Wild",
+    "artist": "Steppenwolf",
+    "singer": "Alex"
+  },
+  {
     "title": "Breakfast at Tiffany's",
     "artist": "Deep Blue Something",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "Brenna tuat's guat",
     "artist": "Hubert von Goisern",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "Bubi, Bubi, noch einmal",
     "artist": "Klaus & Ferdl",
     "singer": "Didi oder Silvio"
+  },
+  {
+    "title": "Budapest",
+    "artist": "George Ezra",
+    "singer": "Alex"
+  },
+  {
+    "title": "Buffalo Soldier",
+    "artist": "Bob Marley & The Wailers",
+    "singer": "Alex"
   },
   {
     "title": "Bummerl (Ana hat immer das Bummerl",
@@ -357,7 +382,7 @@ const songs = [
   {
     "title": "Coco Jamboo",
     "artist": "Mr. President",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "Codo",
@@ -392,7 +417,7 @@ const songs = [
   {
     "title": "Cotton Eye Joe",
     "artist": "Rednex",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "Cotton Fields",
@@ -418,6 +443,11 @@ const songs = [
     "title": "Dahoam is dahoam",
     "artist": "Schürzenjäger",
     "singer": "Didi"
+  },
+  {
+    "title": "Danza Kuduro",
+    "artist": "Don Omar feat. Lucenzo",
+    "singer": "Alex"
   },
   {
     "title": "Darling",
@@ -503,6 +533,11 @@ const songs = [
     "title": "Dich zu lieben",
     "artist": "Roland Kaiser",
     "singer": "Didi"
+  },
+  {
+    "title": "Die Blume aus dem Gemeindebau",
+    "artist": "Wolfgang Ambros",
+    "singer": "Alex"
   },
   {
     "title": "Die Fischer von San Juan",
@@ -592,7 +627,7 @@ const songs = [
   {
     "title": "Du entschuldige, i kenn di",
     "artist": "Peter Cornelius",
-    "singer": "Didi oder Silvio"
+    "singer": "Didi oder Silvio oder Alex"
   },
   {
     "title": "Du hast mich tausendmal belogen",
@@ -655,9 +690,19 @@ const songs = [
     "singer": "Didi"
   },
   {
+    "title": "Engel",
+    "artist": "Rammstein",
+    "singer": "Alex"
+  },
+  {
     "title": "Ententanz",
     "artist": "Frank Zander",
     "singer": "Didi oder Silvio"
+  },
+  {
+    "title": "Entre dos Tierras",
+    "artist": "Héroes del Silencio",
+    "singer": "Alex"
   },
   {
     "title": "Erst ein Cappuccino",
@@ -697,7 +742,7 @@ const songs = [
   {
     "title": "Expresso & Tschianti",
     "artist": "Josh.",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "Fiesta Mexicana",
@@ -717,12 +762,17 @@ const songs = [
   {
     "title": "Fliegerlied",
     "artist": "Tim Toupet",
-    "singer": "Didi oder Silvio"
+    "singer": "Didi oder Silvio oder Alex"
   },
   {
     "title": "Folsom Prison Blues",
     "artist": "Johnny Cash",
     "singer": "Didi"
+  },
+  {
+    "title": "For Whom the Bell Tolls",
+    "artist": "Metallica",
+    "singer": "Alex"
   },
   {
     "title": "Franz der Maurerg’sell",
@@ -737,7 +787,7 @@ const songs = [
   {
     "title": "Fürstenfeld",
     "artist": "STS",
-    "singer": "Didi oder Silvio"
+    "singer": "Didi oder Silvio oder Alex"
   },
   {
     "title": "Ganz in Weiß",
@@ -782,12 +832,12 @@ const songs = [
   {
     "title": "Griechischer Wein",
     "artist": "Udo Jürgens",
-    "singer": "Didi oder Silvio"
+    "singer": "Didi oder Silvio oder Alex"
   },
   {
     "title": "Großvater",
     "artist": "STS",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "Grüezi wohl, Frau Stirnimaa",
@@ -833,6 +883,11 @@ const songs = [
     "title": "Have You Ever Seen the Rain",
     "artist": "Creedence Clearwater Revival",
     "singer": "Didi"
+  },
+  {
+    "title": "Heast as net",
+    "artist": "Hubert von Goisern",
+    "singer": "Alex"
   },
   {
     "title": "Heidi",
@@ -882,7 +937,7 @@ const songs = [
   {
     "title": "Highway to Hell",
     "artist": "AC/DC",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "Hillbilly Country Lilly",
@@ -912,7 +967,7 @@ const songs = [
   {
     "title": "Hulapalu",
     "artist": "Andreas Gabalier",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "Hundert Leben",
@@ -932,12 +987,17 @@ const songs = [
   {
     "title": "I Am from Austria",
     "artist": "Rainhard Fendrich",
-    "singer": "Didi oder Silvio"
+    "singer": "Didi oder Silvio oder Alex"
   },
   {
     "title": "I Don't Want to Talk About It",
     "artist": "Rod Stewart",
     "singer": "Didi"
+  },
+  {
+    "title": "I Gotta Feeling",
+    "artist": "The Black Eyed Peas",
+    "singer": "Alex"
   },
   {
     "title": "I komm heut Nacht auf a Busserl zu dir",
@@ -960,9 +1020,14 @@ const songs = [
     "singer": "Didi"
   },
   {
+    "title": "I Shot the Sheriff",
+    "artist": "Bob Marley & The Wailers",
+    "singer": "Alex"
+  },
+  {
     "title": "I sing a Liad für di",
     "artist": "Andreas Gabalier",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "I Walk the Line",
@@ -1047,7 +1112,7 @@ const songs = [
   {
     "title": "Irgendwann bleib i dann dort",
     "artist": "STS",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "Is This the Way to Amarillo",
@@ -1068,6 +1133,11 @@ const songs = [
     "title": "It's a Real Good Feeling",
     "artist": "Peter Kent",
     "singer": "Didi"
+  },
+  {
+    "title": "It’s My Life",
+    "artist": "Bon Jovi",
+    "singer": "Alex"
   },
   {
     "title": "It's Raining Again",
@@ -1120,6 +1190,11 @@ const songs = [
     "singer": "Didi"
   },
   {
+    "title": "Kalt und kälter",
+    "artist": "STS",
+    "singer": "Alex"
+  },
+  {
     "title": "Kastelruther Spatzen Potpourri",
     "artist": "Kastelruther Spatzen",
     "singer": "Silvio"
@@ -1163,6 +1238,11 @@ const songs = [
     "title": "Knockin' on Heaven's Door",
     "artist": "Bob Dylan",
     "singer": "Didi"
+  },
+  {
+    "title": "Koa Hiatamadl",
+    "artist": "Hubert von Goisern",
+    "singer": "Alex"
   },
   {
     "title": "Komet",
@@ -1247,7 +1327,7 @@ const songs = [
   {
     "title": "Love Is in the Air",
     "artist": "John Paul Young",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "Lovers Live Longer",
@@ -1272,7 +1352,7 @@ const songs = [
   {
     "title": "Macho Macho",
     "artist": "Rainhard Fendrich",
-    "singer": "Didi oder Silvio"
+    "singer": "Didi oder Silvio oder Alex"
   },
   {
     "title": "Major Tom",
@@ -1290,6 +1370,11 @@ const songs = [
     "singer": "Didi"
   },
   {
+    "title": "Mamma Maria",
+    "artist": "Ricchi e Poveri",
+    "singer": "Alex"
+  },
+  {
     "title": "Mamma Maria (deutsch)",
     "artist": "Diana Sorbello",
     "singer": "Silvio"
@@ -1298,6 +1383,11 @@ const songs = [
     "title": "Mamy Blue",
     "artist": "Pop-Tops",
     "singer": "Didi"
+  },
+  {
+    "title": "Märchenprinz",
+    "artist": "EAV",
+    "singer": "Alex"
   },
   {
     "title": "Marie",
@@ -1415,6 +1505,11 @@ const songs = [
     "singer": "Didi"
   },
   {
+    "title": "Narcotic",
+    "artist": "Liquido",
+    "singer": "Alex"
+  },
+  {
     "title": "Nichts von alledem",
     "artist": "Wolfgang Petry",
     "singer": "Didi"
@@ -1423,6 +1518,11 @@ const songs = [
     "title": "Nockalm-Medley",
     "artist": "Nockalm Quintett",
     "singer": "Didi"
+  },
+  {
+    "title": "Nothing Else Matters",
+    "artist": "Metallica",
+    "singer": "Alex"
   },
   {
     "title": "Nur ein Bild von dir",
@@ -1492,7 +1592,7 @@ const songs = [
   {
     "title": "Perfect",
     "artist": "Ed Sheeran",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "Petra Sturzenegger",
@@ -1557,7 +1657,7 @@ const songs = [
   {
     "title": "Ring of Fire",
     "artist": "Johnny Cash",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "Rock mi",
@@ -1580,6 +1680,11 @@ const songs = [
     "singer": "Silvio"
   },
   {
+    "title": "Ruaf mi net an",
+    "artist": "Georg Danzer",
+    "singer": "Alex"
+  },
+  {
     "title": "Sag dankeschön mit roten Rosen",
     "artist": "Friesenmusikanten (Referenzfassung)",
     "singer": "Didi"
@@ -1593,6 +1698,11 @@ const songs = [
     "title": "Samstag Nacht",
     "artist": "Howard Carpendale",
     "singer": "Didi"
+  },
+  {
+    "title": "Sandlerkönig Eberhard",
+    "artist": "EAV",
+    "singer": "Alex"
   },
   {
     "title": "Santa Lucia by Night",
@@ -1627,12 +1737,12 @@ const songs = [
   {
     "title": "Schickeria",
     "artist": "Spider Murphy Gang",
-    "singer": "Didi oder Silvio"
+    "singer": "Didi oder Silvio oder Alex"
   },
   {
     "title": "Schifoan",
     "artist": "Wolfgang Ambros",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "Schlümpfe",
@@ -1692,7 +1802,7 @@ const songs = [
   {
     "title": "Segel im Wind",
     "artist": "Peter Cornelius",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "Seite an Seite",
@@ -1732,12 +1842,12 @@ const songs = [
   {
     "title": "Skandal im Sperrbezirk",
     "artist": "Spider Murphy Gang",
-    "singer": "Didi oder Silvio"
+    "singer": "Didi oder Silvio oder Alex"
   },
   {
     "title": "Smoke on the Water",
     "artist": "Deep Purple",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "So bist du",
@@ -1802,17 +1912,22 @@ const songs = [
   {
     "title": "Steirermen san very good",
     "artist": "Die Stoakogler",
-    "singer": "Didi oder Silvio"
+    "singer": "Didi oder Silvio oder Alex"
   },
   {
     "title": "Sternenhimmel",
     "artist": "Hubert Kah",
-    "singer": "Silvio"
+    "singer": "Silvio oder Alex"
   },
   {
     "title": "Storm in My Heart",
     "artist": "Rockin’ Jukebox (Referenzaufnahme)",
     "singer": "Didi"
+  },
+  {
+    "title": "Strada del Sole",
+    "artist": "Rainhard Fendrich",
+    "singer": "Alex"
   },
   {
     "title": "Strangers in the Night",
@@ -1832,7 +1947,7 @@ const songs = [
   {
     "title": "Summer of ’69",
     "artist": "Bryan Adams",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "Sunshine Reggae",
@@ -1855,6 +1970,11 @@ const songs = [
     "singer": "Didi"
   },
   {
+    "title": "Sweet Home Alabama",
+    "artist": "Lynyrd Skynyrd",
+    "singer": "Alex"
+  },
+  {
     "title": "Sweet Little Rehlein",
     "artist": "Andreas Gabalier",
     "singer": "Didi"
@@ -1867,7 +1987,7 @@ const songs = [
   {
     "title": "Take Me Home, Country Roads",
     "artist": "John Denver (Original); Hermes House Band (Après-Ski-Fassung)",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "Tanz mit mir, Corinna",
@@ -1900,6 +2020,11 @@ const songs = [
     "singer": "Didi"
   },
   {
+    "title": "The Scientist",
+    "artist": "Coldplay",
+    "singer": "Alex"
+  },
+  {
     "title": "The Spanish Night Is Over",
     "artist": "Engelbert",
     "singer": "Didi"
@@ -1907,7 +2032,7 @@ const songs = [
   {
     "title": "The Wanderer",
     "artist": "Status Quo",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "There Goes My Everything",
@@ -1985,6 +2110,11 @@ const songs = [
     "singer": "Didi"
   },
   {
+    "title": "Viva la Vida",
+    "artist": "Coldplay",
+    "singer": "Alex"
+  },
+  {
     "title": "Vo Mello bis ge Schoppernau",
     "artist": "HMBC",
     "singer": "Didi"
@@ -2002,7 +2132,7 @@ const songs = [
   {
     "title": "Wackelkontakt",
     "artist": "Oimara",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "Wahnsinn",
@@ -2042,7 +2172,7 @@ const songs = [
   {
     "title": "We Will Rock You",
     "artist": "Queen",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "Weil ich dich liebe",
@@ -2062,7 +2192,7 @@ const songs = [
   {
     "title": "Weit, weit weg",
     "artist": "Hubert von Goisern",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "Wellerman",
@@ -2083,6 +2213,11 @@ const songs = [
     "title": "Weu'st a Herz hast wia a Bergwerk",
     "artist": "Rainhard Fendrich",
     "singer": "Didi oder Silvio"
+  },
+  {
+    "title": "Weus’d a Herz hast wia a Bergwerk",
+    "artist": "Rainhard Fendrich",
+    "singer": "Alex"
   },
   {
     "title": "What's Up",
@@ -2127,7 +2262,7 @@ const songs = [
   {
     "title": "YMCA",
     "artist": "Village People",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "You Got It",
@@ -2140,14 +2275,19 @@ const songs = [
     "singer": "Didi"
   },
   {
+    "title": "You Shook Me All Night Long",
+    "artist": "AC/DC",
+    "singer": "Alex"
+  },
+  {
     "title": "Your Man",
     "artist": "Josh Turner",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "Zefix",
     "artist": "Chris Steger (Referenzfassung)",
-    "singer": "Didi"
+    "singer": "Didi oder Alex"
   },
   {
     "title": "Zillertaler Hochzeitsmarsch",
