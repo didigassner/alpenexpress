@@ -1170,18 +1170,8 @@ const songs = [
     "singer": "Silvio"
   },
   {
-    "title": "Kawasaki",
-    "artist": "Hecht",
-    "singer": "Didi"
-  },
-  {
     "title": "Keep On Smiling",
     "artist": "Andy Borg (deutsche Version; Original James Lloyd)",
-    "singer": "Didi"
-  },
-  {
-    "title": "Kingston Town",
-    "artist": "UB40",
     "singer": "Didi"
   },
   {
