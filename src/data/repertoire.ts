@@ -225,11 +225,6 @@ const songs = [
     "singer": "Didi oder Silvio"
   },
   {
-    "title": "Bierkapitän",
-    "artist": "Markus Becker & Richard Bier (Ballermann-Referenz)",
-    "singer": "Didi"
-  },
-  {
     "title": "Blue (Da Ba Dee)",
     "artist": "Eiffel 65",
     "singer": "Didi"
@@ -260,11 +255,6 @@ const songs = [
     "singer": "Didi"
   },
   {
-    "title": "Boat on the River",
-    "artist": "Styx",
-    "singer": "Didi"
-  },
-  {
     "title": "Born to Be Wild",
     "artist": "Steppenwolf",
     "singer": "Alex"
@@ -272,7 +262,7 @@ const songs = [
   {
     "title": "Breakfast at Tiffany's",
     "artist": "Deep Blue Something",
-    "singer": "Didi oder Alex"
+    "singer": "Alex"
   },
   {
     "title": "Brenna tuat's guat",
