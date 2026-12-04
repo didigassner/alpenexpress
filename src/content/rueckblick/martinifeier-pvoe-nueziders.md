@@ -1,7 +1,7 @@
 ---
 title: "Martinifeier des PVÖ Nüziders"
 date: 2026-11-10
-description: "Martinifeier im Sonnenbergsaal am 10. November 2026: im Duo, rund 100 Gäste, bei Kaffee und Gebäck."
+description: "Wir spielten im Duo für rund 100 Gäste im Sonnenbergsaal bei Kaffee und Gebäck."
 image: ../../assets/rueckblick/nueziders-martinifeier.jpg
 imageAlt: "Voll besetzter Sonnenbergsaal in Nüziders bei der Martinifeier des PVÖ"
 ---
