@@ -2266,4 +2266,16 @@ const songs = [
   }
 ];
 
-export const repertoire = songs.sort((a, b) => a.title.localeCompare(b.title, "de"));
+// Astro erstellt die öffentliche Liste beim Build. Die geplante Veröffentlichung
+// am 1. Jänner baut die Website nach dem Freischalttermin erneut.
+const alexFreigabe = Date.parse('2027-01-01T00:00:00+01:00');
+const alexSichtbar = Date.now() >= alexFreigabe;
+
+export const repertoire = songs
+  .map((song) => ({
+    ...song,
+    singer: alexSichtbar
+      ? song.singer
+      : song.singer.split(' oder ').filter((name) => name !== 'Alex').join(' oder '),
+  }))
+  .sort((a, b) => a.title.localeCompare(b.title, 'de'));
