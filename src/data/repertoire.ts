@@ -1035,6 +1035,11 @@ const songs = [
     "singer": "Didi"
   },
   {
+    "title": "Ich fühl wie du",
+    "artist": "Peter Maffay",
+    "singer": "Didi"
+  },
+  {
     "title": "Ich möcht’ der Knopf an deiner Bluse sein",
     "artist": "Bata Illic",
     "singer": "Didi"
