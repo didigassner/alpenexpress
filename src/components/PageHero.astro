@@ -8,15 +8,33 @@ const { eyebrow, title, lead } = Astro.props;
 ---
 
 <section class="page-hero">
-  <div class="wrap">
-    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
-    <h1>{title}</h1>
-    <p class="artist-brand">Didi Martin &amp; Alpenexpress Partyband <span aria-hidden="true">·</span> Helden der Generationen</p>
-    {lead && <p class="lead">{lead}</p>}
-    <slot />
+  <div class:list={["wrap", { "hero-with-media": Astro.slots.has("media") }]}>
+    <div>
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h1>{title}</h1>
+      <p class="artist-brand">Didi Martin &amp; Alpenexpress Partyband <span aria-hidden="true">·</span> Helden der Generationen</p>
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+    <slot name="media" />
   </div>
 </section>
 
 <style>
+  .hero-with-media {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 24px;
+  }
+
+  @media (min-width: 860px) {
+    .hero-with-media {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+    }
+  }
+
   .artist-brand { font-weight: 650; font-size: 1rem; margin-block: .4rem 1rem; }
 </style>

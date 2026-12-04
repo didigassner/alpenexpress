@@ -6,7 +6,7 @@ import PageHero from '../components/PageHero.astro';
 import AudioList from '../components/AudioList.astro';
 import Icon from '../components/Icon.astro';
 import didie from '../assets/img/didie-martin.jpg';
-import duoBass from '../assets/img/alpenexpress-duo-bass.webp';
+import brautpaar from '../assets/img/brautpaar-blumenstrauss.webp';
 
 const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
 ---
@@ -15,13 +15,24 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
   title="Hochzeitsband & Hochzeitsmusik in Vorarlberg und der Schweiz"
   description="Live-Musik für eure Hochzeit: kirchliche Trauung, Empfang, Essen, Hochzeitstanz und Abendprogramm. Kirche und Empfang sind nicht automatisch in den sechs Stunden enthalten."
 >
-  <PageHero eyebrow="Die Hochzeitsband" title="Live-Musik für euren grossen Tag" lead="Musik zur Trauung, zum Sektempfang oder Apéro und zum Abendprogramm mit Hochzeitstanz.">
-    <p>Trauung und Sektempfang oder Apéro sind separat buchbar. Dezente Musik beim Essen, Hochzeitstanz und Party gehören im Rahmen der vereinbarten Spielzeit zum Abendprogramm.</p>
+  <PageHero eyebrow="Die Hochzeitsband" title="Live-Musik für euren grossen Tag">
+    <p class="lead">Vom Essen bis zur Party begleiten wir euch mit Live-Musik: erst dezent, dann zum Hochzeitstanz und später zum Feiern.</p>
+    <p>Musik für die Trauung, den Sektempfang oder den Apéro könnt ihr separat dazubuchen.</p>
     <p class="hero-proof">Über hundert zufriedene Paare haben ihre Hochzeit schon mit uns gefeiert.</p>
     <div class="btn-row hero-links">
       <a class="btn" href={anfrage}>Jetzt unverbindlich anfragen <Icon name="arrow" /></a>
     </div>
     <p class="hero-hinweis">Hochzeitstermine sind begrenzt, fragt am besten früh an.</p>
+    <Image
+      slot="media"
+      src={brautpaar}
+      alt="Lächelndes Brautpaar mit einem cremeweissen Blumenstrauss vor einem Holzhaus in den Bergen"
+      class="wedding-portrait"
+      widths={[480, 760, 1100, 1448]}
+      sizes="(min-width: 860px) 46vw, 100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
   </PageHero>
 
   <section class="section" aria-labelledby="hoerproben-titel">
@@ -44,21 +55,8 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
 
   <section class="section" aria-labelledby="besetzung-titel">
     <div class="wrap">
-      <span class="eyebrow">Im Duo oder Trio</span>
-      <h2 id="besetzung-titel">Im Duo oder Trio – zu zweit oder zu dritt</h2>
-      <p class="schmal">Im Duo spielt Didi Martin mit Silvio am Bass, das Trio ist auf Anfrage buchbar.</p>
-      <div class="grid grid--2 align-start">
-        <figure>
-          <Image
-            src={duoBass}
-            alt="Die Alpenexpress Partyband im Duo: Didi Martin am Keyboard, mit Silvio am Bass"
-            class="photo"
-            widths={[480, 800, 1200]}
-            sizes="(max-width: 760px) 100vw, 560px"
-            loading="eager"
-          />
-        </figure>
-      </div>
+      <h2 id="besetzung-titel">Besetzung für eure Hochzeit</h2>
+      <p class="schmal">Solo, Duo oder Trio – eure Wahl.</p>
     </div>
   </section>
 
@@ -76,7 +74,7 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
   <section class="section">
     <div class="wrap grid grid--2 align-start">
       <div>
-        <h2>Trauung, Empfang und Abendprogramm</h2>
+        <h2>Trauung und Empfang</h2>
         <div class="steps">
           <div class="card">
             <h3>Kirche</h3>
@@ -85,14 +83,6 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
           <div class="card">
             <h3>Empfang</h3>
             <p>Live-Musik zum Sektempfang oder Apéro.</p>
-          </div>
-          <div class="card">
-            <h3>Essen</h3>
-            <p>Dezente Musik beim Essen.</p>
-          </div>
-          <div class="card">
-            <h3>Hochzeitstanz und Abend</h3>
-            <p>Hochzeitstanz und Abendprogramm, im Duo oder Trio.</p>
           </div>
         </div>
         <p>Zur standesamtlichen Trauung spielen wir auf Wunsch.</p>
@@ -103,7 +93,6 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
           Wir spielen bis zu sechs Stunden nahezu durchgehend, mit wenigen kurzen Pausen. Beginn und Ende stimmen wir mit euch ab, zum Beispiel von 19 bis 1 Uhr.
         </p>
         <ul class="checklist">
-          <li>Dezente Musik beim Essen gehört zum Abend im Rahmen der Spielzeit.</li>
           <li>Mikrofone und Anschlüsse für Reden und Präsentationen gibt es nach Absprache mit Didi Martin.</li>
           <li>Moderation und die Begleitung von Programmpunkten nur auf Anfrage.</li>
           <li>Euren Musikwunsch, auch zum Hochzeitstanz, gibt es nach Absprache. Zum Einstudieren brauchen wir ausreichend Vorlauf. Eine feste Frist oder eine Zusage im Voraus gibt es nicht.</li>
@@ -182,6 +171,14 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
 </Base>
 
 <style>
+  .wedding-portrait {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius, 12px);
+  }
+
+
   .align-start {
     align-items: start;
   }
