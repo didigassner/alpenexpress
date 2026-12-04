@@ -430,6 +430,11 @@ const songs = [
     "singer": "Silvio"
   },
   {
+    "title": "Das Beste",
+    "artist": "Silbermond",
+    "singer": "Didi"
+  },
+  {
     "title": "Das Leben tanzt Sirtaki",
     "artist": "KLUBBB3 (Referenzfassung)",
     "singer": "Didi"
