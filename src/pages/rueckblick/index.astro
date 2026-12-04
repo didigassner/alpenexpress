@@ -5,6 +5,10 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 
+import alpi from '../../assets/img/alpi.jpg';
+
+// Diese Berichte haben noch kein Foto vom jeweiligen Auftritt.
+const ersatzfoto = new Set(['130-jahre-feuerwehr-loruens', 'siedlungsfest-urdorf']);
 const posts = (await getCollection('rueckblick')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const fmt = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
@@ -23,10 +27,10 @@ const fmt = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'long', ye
             <li>
               <a class="card post" href={u(`/rueckblick/${p.id}/`)}>
                 <div class="post__img">
-                  {p.data.image ? (
+                  {p.data.image && !ersatzfoto.has(p.id) ? (
                     <Image src={p.data.image} alt={p.data.imageAlt ?? p.data.title} widths={[360, 560]} sizes="(max-width: 700px) 100vw, 360px" />
                   ) : (
-                    <img src={u('/marke/alpenexpress-helden-der-generationen.svg')} alt="" width="96" height="71" class="post__placeholder" />
+                    <Image src={alpi} alt="" widths={[360, 560]} sizes="(max-width: 700px) 100vw, 360px" class="post__placeholder" />
                   )}
                 </div>
                 <div class="post__body">
@@ -84,11 +88,7 @@ const fmt = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'long', ye
   }
 
   .post__img img.post__placeholder {
-    width: 96px;
-    height: 96px;
     object-fit: contain;
-    filter: invert(1);
-    opacity: 0.35;
   }
 
   .post__body {
