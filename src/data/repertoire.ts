@@ -145,11 +145,6 @@ const songs = [
     "singer": "Didi oder Silvio oder Alex"
   },
   {
-    "title": "Arrivederci Claire",
-    "artist": "Andy Borg",
-    "singer": "Didi"
-  },
-  {
     "title": "Atemlos",
     "artist": "Helene Fischer",
     "singer": "Didi oder Silvio"
