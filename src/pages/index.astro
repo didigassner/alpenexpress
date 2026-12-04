@@ -165,6 +165,11 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
           Ich bin Didi Martin, Frontmann, Entertainer und musikalischer Leiter der Alpenexpress Partyband aus Vorarlberg. Gemeinsam mit meinen Musikerkollegen spiele ich im Duo oder Trio Tanzmusik, Oldies und Partyhits für Hochzeiten, Firmenfeiern und Feste in der gesamten Schweiz und darüber hinaus. Vielfältiges Repertoire. Bekannt für TOP Stimmung und immer wieder gerne gebucht, mit eigener Ton- und Lichtanlage und angenehmer Lautstärke.
         </p>
         <a href={u('/didie/')}>Mehr über Didi und die Band <Icon name="arrow" class="inline-icon" /></a>
+        <article class="card fanclub-aufruf" aria-labelledby="fanclubleitung-titel">
+          <h3 id="fanclubleitung-titel">Fanclubleitung gesucht</h3>
+          <p>Ich suche jemanden, der Freude an unserer Musik hat und gern Menschen zusammenbringt. Für den Anfang möchten wir gemeinsame Auftrittsbesuche organisieren und zusammen ein erstes Fantreffen planen. Die Aufgabe ist freiwillig. Wie viel Zeit du dafür hast, besprechen wir gemeinsam.</p>
+          <a class="btn" href={`mailto:${site.email}`}>Bei Didi melden</a>
+        </article>
       </div>
       <Image src={duoFoto} alt="Didi Martin am Keyboard und Silvio am Bass" class="photo" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 560px" />
     </div>
@@ -307,11 +312,6 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
           <p>Gemeinsame Auftrittsbesuche, Fanclubtreffen, persönliche Begegnungen mit Didi und der Band sowie besondere Fanaktionen sind geplant.</p>
           <a class="btn" href={`mailto:${site.email}?subject=Alpenexpress%20Fanclub%20-%20Interesse`}>Interesse am Fanclub melden</a>
         </article>
-        <article class="card">
-          <h3>Freiwillige Fanclubleitung gesucht</h3>
-          <p>Du hast Freude an Musik, Menschen und Organisation? Wir suchen jemanden, der eine eigenständige Fangemeinschaft freiwillig und ohne feste Arbeitszeiten mit aufbauen möchte. Es handelt sich nicht um eine Arbeitsstelle. Treffen und Aktionen gestalten wir gemeinsam nach Absprache mit Didi.</p>
-          <a class="btn" href={`mailto:${site.email}?subject=Alpenexpress%20Fanclub%20-%20Leitung`}>Interesse an der Fanclubleitung melden</a>
-        </article>
       </div>
       <p>Die Kontaktaufnahme ist freiwillig und noch keine Anmeldung. Informationen zu Veranstaltungen und VIP-Erlebnissen folgen nach deren Organisation.</p>
     </div>
@@ -384,6 +384,8 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
 </Base>
 
 <style>
+  .fanclub-aufruf { margin-top: 1.5rem; border: 2px solid #3c6279; }
+
   .live-trailer {
     margin-top: 24px;
   }
