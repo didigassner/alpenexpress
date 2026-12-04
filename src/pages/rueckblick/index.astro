@@ -4,7 +4,6 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import logoIcon from '../../assets/img/logo-icon.png';
 
 const posts = (await getCollection('rueckblick')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const fmt = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -27,7 +26,7 @@ const fmt = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'long', ye
                   {p.data.image ? (
                     <Image src={p.data.image} alt={p.data.imageAlt ?? p.data.title} widths={[360, 560]} sizes="(max-width: 700px) 100vw, 360px" />
                   ) : (
-                    <Image src={logoIcon} alt="" width={96} class="post__placeholder" />
+                    <img src={u('/marke/alpenexpress-helden-der-generationen.svg')} alt="" width="96" height="71" class="post__placeholder" />
                   )}
                 </div>
                 <div class="post__body">
