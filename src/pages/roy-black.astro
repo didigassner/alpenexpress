@@ -7,6 +7,22 @@ const fotos = [
   { datei: 'foto-1.webp', text: 'Didi Martin nach der Rudi-Carrell-Show, März 1992.', kurz: 'Nach der Show' },
   { datei: 'foto-2.webp', text: 'Didi Martin und Rudi Carrell beim Abendessen nach der Show, März 1992. Hinten ist Wolfgang Joop zu sehen.', kurz: 'Beim Abendessen nach der Show' },
 ];
+
+type Galeriefoto = { nummer: number; text: string; kurz?: string };
+
+const pressebilder: Galeriefoto[] = [
+  { nummer: 3, text: "Didi Martin mit Elfi Graf, Andrea Maria Tratter und einem Pressefotografen am Sonnenkopf, ca. 1994.", kurz: "Sonnenkopf, ca. 1994" },
+  { nummer: 4, text: "Didi Martin als Roy-Black-Interpret: Titelgeschichte in «Frau mit Herz», 1995.", kurz: "«Frau mit Herz», 1995" },
+  { nummer: 13, text: "«Auf Roy Blacks Spuren»: Didi Martin bei Günter Behrle im Tonstudio, ca. 1995/96.", kurz: "Im Tonstudio, ca. 1995/96" },
+  { nummer: 14, text: "«In meiner Stimme soll Roy Black weiterleben!» Didi Martin in «7 Tage».", kurz: "«7 Tage»" },
+  { nummer: 15, text: "Dietmar Gassner mit Mikrofon vor violetten Blumen. Pressefoto aus «7 Tage»." },
+];
+
+const coverfotos: Galeriefoto[] = [
+  { nummer: 8, text: "«Ich denk an dich», Fotoshooting 2013: Didi Martin im dunklen Anzug am Sessel." },
+  { nummer: 9, text: "«Ich denk an dich», Fotoshooting 2013: Didi Martin in heller Jacke auf einem Holzstuhl." },
+  { nummer: 10, text: "«Ich denk an dich», Fotoshooting 2013: Didi Martin im weissen Hemd, Arme verschränkt." },
+];
 ---
 
 <Base artistPage title="Didi Martin singt die Lieder von Roy Black" description="Didi Martin singt Roy Black live. Eine separat buchbare Hommage mit Fotos aus der Rudi-Carrell-Show und dem Album «Ich denk an dich».">
@@ -55,12 +71,46 @@ const fotos = [
     </div>
   </section>
 
+  <section class="section section--white" aria-labelledby="pressearchiv">
+    <div class="wrap">
+      <h2 id="pressearchiv">Pressebilder aus der damaligen Zeit</h2>
+      <div class="grid grid--2 hommage historie">
+        {pressebilder.map(({ nummer, text, kurz }) => {
+          const src = u('/bilder/historie/foto-' + nummer + '.webp');
+          return (
+            <figure>
+              <a href={src}><img class="photo" src={src} alt={text} loading="lazy" decoding="async" /></a>
+              {kurz && <figcaption>{kurz}</figcaption>}
+            </figure>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="album">
     <div class="wrap prose">
       <h2 id="album">Das Album «Ich denk an dich»</h2>
       <p>Das Album erschien 2013 bei Tyrolis. Darauf singt Didi Martin bekannte Roy-Black-Lieder wie «Du bist nicht allein» und «Das Mädchen Carina». Dazu kommen bis dahin unveröffentlichte Titel.</p>
       <p>«Schön ist es auf der Welt zu sein» singt Didi Martin auf dem Album im Duett mit Alina.</p>
       <a class="btn" href={u('/cd-bestellen/')}>CD bestellen</a>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="coverfotos">
+    <div class="wrap">
+      <h2 id="coverfotos">Aus dem Cover-Fotoshooting von 2013</h2>
+      <div class="grid grid--2 hommage historie">
+        {coverfotos.map(({ nummer, text, kurz }) => {
+          const src = u('/bilder/historie/foto-' + nummer + '.webp');
+          return (
+            <figure>
+              <a href={src}><img class="photo" src={src} alt={text} loading="lazy" decoding="async" /></a>
+              {kurz && <figcaption>{kurz}</figcaption>}
+            </figure>
+          );
+        })}
+      </div>
     </div>
   </section>
 </Base>
