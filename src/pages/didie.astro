@@ -79,7 +79,7 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
     <div class="wrap grid grid--2 align-start">
       <div>
         <h2>Soloprogramm</h2>
-        <p>Didi Martin ist auf Anfrage auch mit einem abendfüllenden Soloprogramm buchbar. Elvis-Titel können auf Wunsch eingebaut werden.</p>
+        <p>Didi Martin ist auf Anfrage auch mit einem abendfüllenden Soloprogramm buchbar. Zum Soloprogramm gehören auch Lieder von Elvis Presley.</p>
         <p class="hint">Die Anfrage ist unverbindlich und separat von der Partyband.</p>
         <a class="btn" href={u('/kontakt/?besetzung=Solo%20%28auf%20Anfrage%29#anfrage')}>Soloprogramm anfragen</a>
       </div>
@@ -168,31 +168,4 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
     font-size: 0.95em;
   }
 
-
-  .cd {
-    display: grid;
-    grid-template-columns: minmax(160px, 240px) 1fr;
-    gap: 1.25rem 1.75rem;
-    align-items: start;
-  }
-
-  .cd figure {
-    margin: 0;
-  }
-
-  .cd-cover {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-  }
-
-  @media (max-width: 600px) {
-    .cd {
-      grid-template-columns: 1fr;
-    }
-
-    .cd-cover {
-      max-width: 240px;
-    }
-  }
 </style>

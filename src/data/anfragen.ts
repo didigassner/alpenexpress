@@ -144,7 +144,7 @@ export const anfragen = defineAnfragen({
       titel: 'Danke für deine Anfrage!',
       text: 'Deine Anfrage zum Soloprogramm ist angekommen. Didi Martin meldet sich so bald wie möglich bei dir.',
     },
-    mailEinleitung: 'Hallo Didi,\n\nich interessiere mich für dein abendfüllendes Soloprogramm. Elvis-Titel können auf Wunsch eingebaut werden. Das ist eine unverbindliche Anfrage, separat von der Partyband.',
+    mailEinleitung: 'Hallo Didi,\n\nich interessiere mich für dein abendfüllendes Soloprogramm. Zu deinem Programm gehören auch Lieder von Elvis Presley. Das ist eine unverbindliche Anfrage, separat von der Partyband.',
     felder: [
       { name: 'datum', typ: 'datum', label: 'Veranstaltungsdatum', pflicht: true, halb: true },
       { name: 'ort', typ: 'text', label: 'Veranstaltungsort', pflicht: true, max: 150, halb: true },
