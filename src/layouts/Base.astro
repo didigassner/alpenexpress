@@ -19,11 +19,12 @@ interface Props {
   type?: 'website' | 'article';
   noContactBand?: boolean;
   artistPage?: boolean;
+  artistPortrait?: ImageMetadata;
   noindex?: boolean;
   jsonLd?: Record<string, unknown>[];
 }
 
-const { title, description, image = ogDefault, type = 'website', noContactBand = false, artistPage = false, noindex = false, jsonLd = [] } = Astro.props;
+const { title, description, image = ogDefault, type = 'website', noContactBand = false, artistPage = false, artistPortrait, noindex = false, jsonLd = [] } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const fullTitle = artistPage || Astro.url.pathname === u('/') ? title : `${title} | ${site.name}`;
@@ -112,6 +113,7 @@ const website = {
           <span class="artist-header__schriftzug">
             <img src={albumCover.src} alt="Didi Martin" width="600" height="600" />
           </span>
+          {artistPortrait && <img src={artistPortrait.src} alt="Didi Martin heute, mit Käppi" width="72" height="72" style="width: 4.5rem; height: 4.5rem; object-fit: cover; object-position: center 35%; border-radius: 50%;" />}
           <a href={u('/')}>Zur Startseite</a>
         </div>
       </header>
