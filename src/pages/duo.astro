@@ -1,7 +1,6 @@
 ---
 import { u } from '../lib/url';
 import { Image } from 'astro:assets';
-import Anfrage from '../components/Anfrage.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
@@ -81,7 +80,7 @@ import duoBass from '../assets/img/alpenexpress-duo-bass.webp';
         <p>
           Didi Martin spielt auf Anfrage auch solo, mit Gesang und Keyboard. Bei Partys, Tanzabenden und kleineren Zeltfesten spielt er von Volksmusik bis Rock. Das Soloprogramm ist abendfüllend. Elvis-Titel können auf Wunsch eingebaut werden.
         </p>
-        <Anfrage typ="soloprogramm" aufklappen="Solo anfragen" />
+        <a class="btn" href={u('/kontakt/?besetzung=Solo%20%28auf%20Anfrage%29#anfrage')}>Solo anfragen <Icon name="arrow" /></a>
       </div>
       <Image
         src={didie}
