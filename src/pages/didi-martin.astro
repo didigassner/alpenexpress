@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
 import { u } from '../lib/url';
 ---
 
@@ -10,7 +11,7 @@ import { u } from '../lib/url';
         <h1 id="didi-martin">Schlager, die in Erinnerung bleiben</h1>
         <p>Ich bin Didi Martin. Ich singe Schlagerklassiker und Evergreens zum Mitsingen, Tanzen und Erinnern. Zu meinem Repertoire gehören «Wahnsinn», «Geträumt», «Asphaltblumen» und viele weitere Lieder.</p>
         <p>Den Ablauf stimmen wir gemeinsam auf deinen Anlass ab. <a href={u('/roy-black/')}>Zur Roy-Black-Hommage</a></p>
-        <a class="btn" href={u('/kontakt/#anfrage')}>Schlagerprogramm anfragen</a>
+        <a class="btn" href={u('/kontakt/?besetzung=Schlagerprogramm%20mit%20Didi%20Martin#anfrage')}>Schlagerprogramm anfragen</a>
       </div>
       <img class="photo kuenstlerfoto" src={u('/bilder/historie/foto-7.webp')} width="319" height="640" alt="Didi Martin im dunklen Anzug beim Fotoshooting für «Ich denk an dich»." />
     </div>
@@ -25,7 +26,7 @@ import { u } from '../lib/url';
       <article class="card">
         <h2>Autogramm</h2>
         <p>Schreib mir gerne, wenn du dir eine Autogrammkarte mit persönlicher Widmung wünschst.</p>
-        <a href={u('/kontakt/#anfrage')}>Autogramm anfragen</a>
+        <a href={`mailto:${site.email}`}>Autogramm per E-Mail anfragen</a>
       </article>
       <article class="card">
         <h2>Schlager verbindet</h2>
