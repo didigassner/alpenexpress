@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import albumCover from '../assets/img/didi-martin-ich-denk-an-dich.webp';
+import aktuellesPortraet from '../assets/img/didi-biografie-santina.webp';
 import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
@@ -25,7 +28,7 @@ const coverfotos: Galeriefoto[] = [
 ];
 ---
 
-<Base artistPage title="Didi Martin singt die Lieder von Roy Black" description="Didi Martin singt Roy Black live. Eine separat buchbare Hommage mit Fotos aus der Rudi-Carrell-Show und dem Album «Ich denk an dich».">
+<Base artistPage artistPortrait={aktuellesPortraet} title="Didi Martin singt die Lieder von Roy Black" description="Didi Martin singt Roy Black live. Eine separat buchbare Hommage mit Fotos aus der Rudi-Carrell-Show und dem Album «Ich denk an dich».">
   <PageHero showArtistBrand={false} eyebrow="Live-Hommage" title="Didi Martin singt die Lieder von Roy Black">
     <a class="btn" href={u('/kontakt/?besetzung=Roy-Black-Hommage#anfrage')}>Roy-Black-Hommage anfragen</a>
   </PageHero>
@@ -41,6 +44,18 @@ const coverfotos: Galeriefoto[] = [
         <img class="photo portraet" width="319" height="640" src={u('/bilder/historie/foto-7.webp')} alt="Didi Martin im dunklen Anzug mit gesenktem Blick beim Fotoshooting 2013 für das Album «Ich denk an dich»." decoding="async" />
         <figcaption>Cover-Fotoshooting, 2013</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="videoaufnahmen">
+    <div class="wrap prose">
+      <h2 id="videoaufnahmen">Aufnahmen auf YouTube</h2>
+      <ul>
+        <li><a href="https://www.youtube.com/watch?v=hS5n_9vMIsQ">«Adieu Cherie» auf YouTube ansehen</a></li>
+        <li><a href="https://www.youtube.com/watch?v=EHzsOrOk2BU">«Bleib bei mir» auf YouTube ansehen</a></li>
+        <li><a href="https://www.youtube.com/watch?v=0qEBEwJganY">«California Blue» auf YouTube ansehen</a></li>
+        <li><a href="https://www.youtube.com/watch?v=bvtZq_pp8Pw">«Ich denk an dich» auf YouTube ansehen</a></li>
+      </ul>
     </div>
   </section>
 
@@ -91,6 +106,15 @@ const coverfotos: Galeriefoto[] = [
   <section class="section" aria-labelledby="album">
     <div class="wrap prose">
       <h2 id="album">Das Album «Ich denk an dich»</h2>
+          <Image
+            src={albumCover}
+            alt="Cover des Albums «Ich denk an dich» von Didi Martin: Didi Martin in einem dunklen Anzug und schwarzem Hemd, den Blick nach unten gerichtet, vor hellem, leicht bläulichem Hintergrund. Links stehen der Name «Didi Martin» und der Titel «Ich denk an dich», unten der Hinweis «Die schönsten Lieder von Roy Black & bisher unveröffentlichte Titel»."
+            class="photo album-cover"
+            widths={[280, 400, 600]}
+            sizes="(max-width: 600px) 220px, 240px"
+            loading="lazy"
+          />
+      <p>Die Hommage an Roy Black initiierten Günter Behrle und Tyrolis-Chef Christian Rasinger, gemeinsam mit Didi Martin, der dabei selbst als Produzent mitwirkte. Auch auf einer Gemeinschaftsproduktion von „Meine Melodie“ war er als Interpret vertreten.</p>
       <p>Das Album erschien 2013 bei Tyrolis. Darauf singt Didi Martin bekannte Roy-Black-Lieder wie «Du bist nicht allein» und «Das Mädchen Carina». Dazu kommen bis dahin unveröffentlichte Titel.</p>
       <p>«Schön ist es auf der Welt zu sein» singt Didi Martin auf dem Album im Duett mit Alina.</p>
       <a class="btn" href={u('/cd-bestellen/')}>CD bestellen</a>
@@ -116,6 +140,7 @@ const coverfotos: Galeriefoto[] = [
 </Base>
 
 <style>
+  .album-cover { max-width: 15rem; }
   .hommage { align-items: center; }
   .historie { align-items: start; margin-top: 1.5rem; }
   figure { margin: 0; }
