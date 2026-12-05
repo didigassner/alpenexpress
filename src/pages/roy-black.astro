@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import albumCover from '../assets/img/didi-martin-ich-denk-an-dich.webp';
 import aktuellesPortraet from '../assets/img/didi-biografie-santina.webp';
 import { u } from '../lib/url';
+import Anfrage from '../components/Anfrage.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 
@@ -31,7 +32,7 @@ const coverfotos: Galeriefoto[] = [
 <Base artistPage artistPortrait={aktuellesPortraet} title="Roy-Black-Hommage buchen – Didi Martin live" description="Didi Martin singt Roy Black live in Vorarlberg, der Ostschweiz und Liechtenstein. Erfahre mehr über die Hommage und frage deinen Wunschtermin an.">
   <PageHero showArtistBrand={false} eyebrow="Live-Hommage" title="Didi Martin singt die Lieder von Roy Black">
     <p>Die Roy-Black-Hommage live buchen in Vorarlberg, der Ostschweiz und Liechtenstein.</p>
-    <a class="btn" href={u('/kontakt/?besetzung=Roy-Black-Hommage#anfrage')}>Roy-Black-Hommage anfragen</a>
+    <a class="btn" href="#anfrage-hommage">Roy-Black-Hommage anfragen</a>
   </PageHero>
 
   <section class="section" aria-labelledby="show">
@@ -45,6 +46,13 @@ const coverfotos: Galeriefoto[] = [
         <img class="photo portraet" width="319" height="640" src={u('/bilder/historie/foto-7.webp')} alt="Didi Martin im dunklen Anzug mit gesenktem Blick beim Fotoshooting 2013 für das Album «Ich denk an dich»." decoding="async" />
         <figcaption>Cover-Fotoshooting, 2013</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="section" id="anfrage-hommage" aria-labelledby="anfrage-hommage-titel">
+    <div class="wrap narrow">
+      <h2 id="anfrage-hommage-titel">Die Roy-Black-Hommage anfragen</h2>
+      <Anfrage typ="roy-black" />
     </div>
   </section>
 
