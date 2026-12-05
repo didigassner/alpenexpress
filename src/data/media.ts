@@ -36,7 +36,6 @@ export const audio: { genre: string; tracks: Track[] }[] = [
     genre: 'Schlager & Volkstümliches',
     tracks: [
       { title: 'Warum hast du nicht nein gesagt', artist: 'Roland Kaiser & Maite Kelly', file: 'warum-hast-du-nicht-nein-gesagt.mp3' },
-      { title: 'Fremde Erde', file: 'fremde-erde.mp3' },
       { title: 'Tanz mit mir, Corinna', artist: 'Die Paldauer', file: 'tanz-mit-mir-corinna.mp3' },
       { title: 'Der Jodelautomat', file: 'der-jodelautomat.mp3' },
       { title: 'Dem Land Tirol die Treue', file: 'dem-land-tirol-die-treue.mp3' },
