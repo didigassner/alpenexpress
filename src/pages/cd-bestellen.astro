@@ -11,12 +11,54 @@ import Anfrage from '../components/Anfrage.astro';
       <Anfrage typ="cd-bestellung" mailAlternative={false} />
       <section aria-labelledby="cd-haendler">
         <h2 id="cd-haendler">«Ich denk an dich» im Handel</h2>
-        <ul>
-          <li><a href="https://www.tyrolismusic.shop/Didi-Martin-Ich-denk-an-dich">CD bei Tyrolis bestellen</a></li>
-          <li><a href="https://www.thalia.de/shop/home/artikeldetails/A1028104972">CD bei Thalia Deutschland bestellen</a></li>
-          <li><a href="https://www.orellfuessli.ch/shop/home/artikeldetails/A1028104972">CD bei Orell Füssli bestellen</a></li>
+        <ul class="cd-haendler">
+          <li>
+            <a href="https://www.tyrolismusic.shop/Didi-Martin-Ich-denk-an-dich">
+              <img src="/marke/haendler/tyrolis.png" alt="" width="240" height="120" loading="lazy" />
+              <span>CD bei Tyrolis bestellen</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.thalia.de/shop/home/artikeldetails/A1028104972">
+              <img src="/marke/haendler/thalia.png" alt="" width="240" height="59" loading="lazy" />
+              <span>CD bei Thalia Deutschland bestellen</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.orellfuessli.ch/shop/home/artikeldetails/A1028104972">
+              <img src="/marke/haendler/orell.png" alt="" width="240" height="59" loading="lazy" />
+              <span>CD bei Orell Füssli bestellen</span>
+            </a>
+          </li>
         </ul>
       </section>
     </div>
   </section>
 </Base>
+
+<style>
+  .cd-haendler {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cd-haendler a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border: 1px solid currentColor;
+    border-radius: 0.5rem;
+  }
+
+  .cd-haendler img {
+    width: 7rem;
+    height: 2rem;
+    object-fit: contain;
+    padding: 0.15rem;
+    background: white;
+  }
+</style>
