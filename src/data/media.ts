@@ -7,7 +7,6 @@ export const audio: { genre: string; tracks: Track[] }[] = [
     genre: 'Party',
     tracks: [
       { title: 'Auf uns', artist: 'Andreas Bourani', file: 'auf-uns.mp3' },
-      { title: 'Auf das, was da noch kommt', artist: 'Lotte & Max Giesinger', file: 'auf-das-was-da-noch-kommt.mp3' },
     ],
   },
   {
