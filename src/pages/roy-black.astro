@@ -4,8 +4,8 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 
 const fotos = [
-  { datei: 'foto-1.webp', text: 'Didi Martin nach der Rudi-Carrell-Show, März 1992.' },
-  { datei: 'foto-2.webp', text: 'Didi Martin und Rudi Carrell beim Abendessen nach der Show, März 1992. Hinten ist Wolfgang Joop zu sehen.' },
+  { datei: 'foto-1.webp', text: 'Didi Martin nach der Rudi-Carrell-Show, März 1992.', kurz: 'Nach der Show' },
+  { datei: 'foto-2.webp', text: 'Didi Martin und Rudi Carrell beim Abendessen nach der Show, März 1992. Hinten ist Wolfgang Joop zu sehen.', kurz: 'Beim Abendessen nach der Show' },
 ];
 ---
 
@@ -22,8 +22,8 @@ const fotos = [
         <p>Zum Repertoire der Hommage gehören unter anderem «Ganz in Weiß» und «Vaya con Dios».</p>
       </div>
       <figure>
-        <img class="photo portraet" width="319" height="640" src={u('/bilder/historie/foto-7.webp')} alt="Didi Martin im dunklen Anzug mit gesenktem Blick beim Fotoshooting für das Album «Ich denk an dich»." decoding="async" />
-        <figcaption>Aus dem Fotoshooting für «Ich denk an dich»</figcaption>
+        <img class="photo portraet" width="319" height="640" src={u('/bilder/historie/foto-7.webp')} alt="Didi Martin im dunklen Anzug mit gesenktem Blick beim Fotoshooting 2013 für das Album «Ich denk an dich»." decoding="async" />
+        <figcaption>Cover-Fotoshooting, 2013</figcaption>
       </figure>
     </div>
   </section>
@@ -32,10 +32,10 @@ const fotos = [
     <div class="wrap">
       <h2 id="carrell">Bei Rudi Carrell im März 1992</h2>
       <div class="grid grid--2 hommage historie">
-        {fotos.map(({ datei, text }) => (
+        {fotos.map(({ datei, text, kurz }) => (
           <figure>
             <img class="photo" src={u('/bilder/historie/' + datei)} alt={text} loading="lazy" decoding="async" />
-            <figcaption>{text}</figcaption>
+            <figcaption>{kurz}</figcaption>
           </figure>
         ))}
       </div>
@@ -45,7 +45,7 @@ const fotos = [
   <section class="section" aria-labelledby="presse">
     <div class="wrap grid grid--2 presse">
       <figure>
-        <img class="photo titelblatt" src={u('/bilder/historie/foto-5.webp')} alt="Titelblatt von «Frau mit Herz» mit Didi Martin und Roy Black." width="336" height="433" loading="lazy" decoding="async" />
+        <img class="photo titelblatt" src={u('/bilder/historie/foto-5.webp')} alt="Titelblatt von «Frau mit Herz» aus dem Jahr 1995 mit Didi Martin und Roy Black." width="336" height="433" loading="lazy" decoding="async" />
         <figcaption>Titelblatt von «Frau mit Herz», 1995</figcaption>
       </figure>
       <div class="prose">
