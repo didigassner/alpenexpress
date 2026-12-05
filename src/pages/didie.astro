@@ -3,7 +3,6 @@ import { u } from '../lib/url';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import Anfrage from '../components/Anfrage.astro';
 import coverIchDenk from '../assets/img/didi-martin-ich-denk-an-dich.webp';
 import coverIrgendwann from '../assets/img/dietmar-gassner-irgendwann.webp';
 import didiPortraet from '../assets/img/didi-biografie-santina.webp';
@@ -187,7 +186,7 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
         </div>
       </article>
 
-      <Anfrage typ="cd-bestellung" aufklappen="CD direkt hier bestellen" />
+      <a id="anfrage-cd-bestellung-formular" class="btn" href={u('/cd-bestellen/')}>CD direkt bei Didi bestellen</a>
     </div>
   </section>
 

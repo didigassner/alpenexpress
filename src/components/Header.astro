@@ -13,9 +13,9 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
 <header class="header">
   <div class="wrap header__inner">
     <a href={u('/')} class="header__logo" aria-label={`${site.name} – zur Startseite`}>
-      {path === u('/') ? (
+      {path.replace(/\/$/, '') !== u('/roy-black') ? (
         <span class="header__original" aria-hidden="true">
-          <img class="header__zeichen" src={zeichen.src} alt="" width="42" height="43" />
+          <img class:list={[{ "header__zeichen": path === u("/") }]} src={zeichen.src} alt="" width="42" height="43" />
           <img src={schrift.src} alt="" width="108" height="19" />
         </span>
       ) : (
