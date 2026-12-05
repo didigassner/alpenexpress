@@ -68,6 +68,15 @@ const coverfotos: Galeriefoto[] = [
     </div>
   </section>
 
+  <section class="section" aria-labelledby="hoerprobe-hommage">
+    <div class="wrap prose">
+      <h2 id="hoerprobe-hommage">Hörprobe «Fremde Erde»</h2>
+      <audio aria-label="Hörprobe: Fremde Erde, gesungen von Didi Martin" controls controlslist="nodownload" preload="none" src={u('/audio/fremde-erde.mp3')}>
+        Dein Browser kann diese Hörprobe nicht abspielen.
+      </audio>
+    </div>
+  </section>
+
   <section class="section section--white" aria-labelledby="carrell">
     <div class="wrap">
       <h2 id="carrell">Funk &amp; Fernsehen</h2>
@@ -150,6 +159,7 @@ const coverfotos: Galeriefoto[] = [
 </Base>
 
 <style>
+  audio { max-width: 100%; }
   .album-cover { max-width: 15rem; }
   .hommage { align-items: center; }
   .historie { align-items: start; margin-top: 1.5rem; }
