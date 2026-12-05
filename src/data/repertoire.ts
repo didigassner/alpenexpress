@@ -770,11 +770,6 @@ const songs = [
     "singer": "Didi oder Silvio oder Alex"
   },
   {
-    "title": "Ganz in Weiß",
-    "artist": "Roy Black",
-    "singer": "Didi"
-  },
-  {
     "title": "Geboren um dich zu lieben",
     "artist": "Nik P.",
     "singer": "Didi"
@@ -2037,11 +2032,6 @@ const songs = [
   {
     "title": "Vater unser",
     "artist": "Hanne Haller",
-    "singer": "Didi"
-  },
-  {
-    "title": "Vaya con Dios",
-    "artist": "Roy Black (Midiland-Referenz)",
     "singer": "Didi"
   },
   {
