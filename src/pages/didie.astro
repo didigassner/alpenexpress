@@ -11,29 +11,9 @@ import alpiBild from '../assets/img/alpi.jpg';
 import { musiker } from '../data/musiker';
 
 const historieBilder = [
-  "Didi Martin mit Elfi Graf, Andrea Maria Tratter und einem Pressefotografen am Sonnenkopf, ca. 1994.",
-  "Didi Martin als Roy-Black-Interpret: Titelgeschichte in «Frau mit Herz», 1995.",
-  "Titelblatt von «Frau mit Herz», 1995.",
-  null,
-  "Coverfoto «Ich denk an dich», 2013: Didi Martin im dunklen Anzug mit gesenktem Blick.",
-  "«Ich denk an dich», Fotoshooting 2013: Didi Martin im dunklen Anzug am Sessel.",
-  "«Ich denk an dich», Fotoshooting 2013: Didi Martin in heller Jacke auf einem Holzstuhl.",
-  "«Ich denk an dich», Fotoshooting 2013: Didi Martin im weissen Hemd, Arme verschränkt.",
-  "Didi Martin bei StarPlus nahe Zürich, 10. Mai 2008.",
-  "Didi Martin gibt Autogramme nach StarPlus, Nacht zum 11. Mai 2008.",
-  "«Auf Roy Blacks Spuren»: Didi Martin bei Günter Behrle im Tonstudio, ca. 1995/96.",
-  "«In meiner Stimme soll Roy Black weiterleben!» Didi Martin in «7 Tage».",
-  "Dietmar Gassner mit Mikrofon vor violetten Blumen. Pressefoto aus «7 Tage».",
+  { nummer: 11, text: "Didi Martin bei StarPlus nahe Zürich, 10. Mai 2008.", kurz: "StarPlus bei Zürich, 10. Mai 2008" },
+  { nummer: 12, text: "Didi Martin gibt Autogramme nach StarPlus, Nacht zum 11. Mai 2008.", kurz: "Autogrammstunde, 11. Mai 2008" },
 ];
-
-const bildunterschriften: Partial<Record<number, string>> = {
-  3: 'Sonnenkopf, ca. 1994',
-  4: '«Frau mit Herz», 1995',
-  7: 'Cover-Fotoshooting, 2013',
-  11: 'StarPlus bei Zürich, 10. Mai 2008',
-  12: 'Autogrammstunde, 11. Mai 2008',
-  13: 'Im Tonstudio, ca. 1995/96',
-};
 
 const kurzprofile: Record<string, { text: string; wohnort: string; sternzeichen: string }> = {
   'Didi Martin': {
@@ -123,21 +103,16 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
       {musiker.find((person) => person.name === 'Didi Martin')?.absaetze.slice(1).map((absatz) => <p>{absatz}</p>)}
       <ul>
         <li><strong>März 1992:</strong> Auftritt als Roy-Black-Interpret in der Rudi-Carrell-Show. <a href={u('/roy-black/')}>Zur Roy-Black-Hommage und den Fotos aus der Rudi-Carrell-Show</a>.</li>
-        <li><strong>Mitte der 1990er-Jahre:</strong> Presseaufnahmen von einer Après-Ski-Party am Sonnenkopf mit Elfi Graf und Andrea Maria Tratter.</li>
         <li>«Nächte der Sehnsucht» ist einer der Titel, die Didi Martin auf seiner damaligen Künstlerwebseite vorstellte.</li>
         <li><strong>Mai 2008:</strong> StarPlus-Auftritt in der Nähe von Zürich mit anschliessender Autogrammstunde.</li>
-        <li><strong>2013:</strong> Beim Fotoshooting für <a href="#cds">«Ich denk an dich»</a> entstand das Coverporträt im dunklen Anzug mit gesenktem Blick.</li>
       </ul>
       <div class="grid grid--2 historie-bilder">
-        {historieBilder.map((text, index) => {
-          const bildnummer = index + 3;
-          if (!text || bildnummer === 5) return null;
-          const src = u('/bilder/historie/foto-' + bildnummer + '.webp');
-          const bildunterschrift = bildunterschriften[bildnummer];
+        {historieBilder.map(({ nummer, text, kurz }) => {
+          const src = u('/bilder/historie/foto-' + nummer + '.webp');
           return (
             <figure>
               <a href={src}><img src={src} alt={text} loading="lazy" decoding="async" class="photo" /></a>
-              {bildunterschrift && <figcaption>{bildunterschrift}</figcaption>}
+              <figcaption>{kurz}</figcaption>
             </figure>
           );
         })}
