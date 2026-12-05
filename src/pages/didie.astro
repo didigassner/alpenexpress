@@ -12,8 +12,6 @@ import alpiBild from '../assets/img/alpi.jpg';
 import { musiker } from '../data/musiker';
 
 const historieBilder = [
-  "Didi Martin nach der Rudi-Carrell-Show, März 1992.",
-  "Abendessen nach der Show mit Didi Martin und Rudi Carrell, März 1992. Hinten: Wolfgang Joop.",
   "Didi Martin mit Elfi Graf, Andrea Maria Tratter und einem Pressefotografen am Sonnenkopf, ca. 1994.",
   "Didi Martin als Roy-Black-Interpret: Titelgeschichte in «Frau mit Herz», 1995.",
   "Titelblatt von «Frau mit Herz», 1995.",
@@ -94,13 +92,10 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
   <section class="section section--dark">
     <div class="wrap grid grid--2 align-start">
       <div>
-        <h2>Soloprogramm und Roy-Black-Hommage</h2>
+        <h2>Soloprogramm</h2>
         <p>Didi Martin ist auf Anfrage auch mit einem abendfüllenden Soloprogramm buchbar. Elvis-Titel können auf Wunsch eingebaut werden.</p>
         <p class="hint">Die Anfrage ist unverbindlich und separat von der Partyband.</p>
         <a class="btn" href={u('/kontakt/?besetzung=Solo%20%28auf%20Anfrage%29#anfrage')}>Soloprogramm anfragen</a>
-        <p>Auch heute ist Didi Martin auf Anfrage mit seiner Roy-Black-Hommage live zu erleben. Dieses separat buchbare Programm umfasst nach Vereinbarung zwei musikalische Auftritte von jeweils rund 20 Minuten.</p>
-        <p class="hint">Die Anfrage ist unverbindlich und separat von der Partyband.</p>
-        <a class="btn" href={u('/kontakt/?besetzung=Roy-Black-Hommage#anfrage')}>Roy-Black-Hommage anfragen</a>
       </div>
       <div>
         <span class="eyebrow">Funk & Fernsehen</span>
@@ -118,7 +113,7 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
       <h2 id="historie">Historie</h2>
       {musiker.find((person) => person.name === 'Didi Martin')?.absaetze.slice(1).map((absatz) => <p>{absatz}</p>)}
       <ul>
-        <li><strong>März 1992:</strong> Auftritt als Roy-Black-Interpret in der Rudi-Carrell-Show. Bei einem gemeinsamen Abendessen nach der Sendung entstand ein weiteres Foto mit Rudi Carrell.</li>
+        <li><strong>März 1992:</strong> Auftritt als Roy-Black-Interpret in der Rudi-Carrell-Show. <a href={u('/roy-black/')}>Zur Roy-Black-Hommage und den Fotos aus der Rudi-Carrell-Show</a>.</li>
         <li><strong>Mitte der 1990er-Jahre:</strong> Presseaufnahmen von einer Après-Ski-Party am Sonnenkopf mit Elfi Graf und Andrea Maria Tratter. «Frau mit Herz» und «7 Tage» berichteten über Didi Martins Arbeit als Roy-Black-Interpret.</li>
         <li><strong>Um 1995/96:</strong> Der Beitrag «Auf Roy Blacks Spuren» zeigt Didi Martin im Tonstudio von Günter Behrle. Nach seiner Erinnerung erschien der Beitrag zur Veröffentlichung von «Bleib bei mir» auf einer CD der Zeitschrift «Meine Melodie».</li>
         <li><strong>Mai 2008:</strong> StarPlus-Auftritt in der Nähe von Zürich mit anschliessender Autogrammstunde.</li>
@@ -126,7 +121,7 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
       </ul>
       <div class="grid grid--2 historie-bilder">
         {historieBilder.map((text, index) => {
-          const src = u('/bilder/historie/foto-' + (index + 1) + '.webp');
+          const src = u('/bilder/historie/foto-' + (index + 3) + '.webp');
           return (
             <figure>
               <a href={src}><img src={src} alt={text} loading="lazy" decoding="async" class="photo" /></a>
