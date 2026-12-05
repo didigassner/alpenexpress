@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Anfrage from '../components/Anfrage.astro';
+---
+
+<Base title="CD bei Didi bestellen" description="Bestelle «Ich denk an dich» und «Irgendwann» direkt bei Didi Martin." noContactBand>
+  <section class="section" aria-labelledby="cd-bestellen">
+    <div class="wrap narrow">
+      <h1 id="cd-bestellen">CD bei Didi bestellen</h1>
+      <p>«Ich denk an dich» kostet 12 Euro und ist auf Wunsch persönlich signiert. Versand nach Österreich 4 Euro, ins europäische Ausland 8 Euro. Für die Schweiz und Liechtenstein sind gegebenenfalls Zollformalitäten nötig.</p>
+      <Anfrage typ="cd-bestellung" mailAlternative={false} />
+    </div>
+  </section>
+</Base>
