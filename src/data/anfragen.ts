@@ -34,7 +34,7 @@ const kontaktAnfrage = {
       typ: 'auswahl',
       label: 'Besetzung',
       pflicht: true,
-      optionen: ['Duo', 'Trio', 'Solo (auf Anfrage)', 'Schlagerprogramm mit Didi Martin', 'Roy-Black-Hommage', 'Noch offen – bitte beraten'],
+      optionen: ['Duo', 'Trio', 'Solo (auf Anfrage)', 'Schlagerprogramm mit Didi Martin', 'Noch offen – bitte beraten'],
       vorgabe: 'Noch offen – bitte beraten',
     },
     { name: 'nachricht', typ: 'langtext', label: 'Deine Nachricht', hinweis: 'Zeitrahmen, Musikwünsche, Fragen …' },
