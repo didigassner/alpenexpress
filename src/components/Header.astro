@@ -1,8 +1,6 @@
 ---
 import { u } from '../lib/url';
 import Icon from './Icon.astro';
-import zeichen from '../assets/img/alpenexpress-stahlblau-zeichen.webp';
-import schrift from '../assets/img/alpenexpress-stahlblau-schrift.webp';
 import { nav, site } from '../data/site';
 
 const path = Astro.url.pathname;
@@ -12,11 +10,10 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
 
 <header class="header">
   <div class="wrap header__inner">
-    <a href={u('/')} class="header__logo" aria-label={`${site.person} & ${site.name} – ${site.slogan} – zur Startseite`}>
-      <span class="header__stahlblau" aria-hidden="true">
-        <img class:list={['header__zeichen', { 'header__zeichen--animiert': path === u('/') }]} src={zeichen.src} alt="" width="42" height="43" />
-        <img class="header__schrift" src={schrift.src} alt="" width="108" height="19" />
-        <span class="header__slogan">{site.slogan}</span>
+    <a href={u('/')} class="header__logo" aria-label={`${site.name} – zur Startseite`}>
+      <span class="header__marke" aria-hidden="true">
+        <strong>Alpenexpress</strong>
+        <span>Partyband</span>
       </span>
     </a>
 
@@ -90,12 +87,15 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
     background: #fff;
   }
 
-  .header__logo img {
-    filter: drop-shadow(0 2px 2px #0008);
-    width: clamp(126px, 25vw, 168px);
-    max-height: 80px;
-    object-fit: contain;
+  .header__marke {
+    display: grid;
+    gap: 2px;
+    color: #34566e;
+    line-height: 1;
   }
+
+  .header__marke strong { font-size: 1.25rem; }
+  .header__marke span { font-size: 0.8rem; }
 
   .header__nav {
     display: flex;
@@ -221,19 +221,4 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
       padding-left: 14px;
     }
   }
-  .header__stahlblau { display: grid; justify-items: center; gap: 5px; }
-  .header__slogan { color: #34566e; font-size: .69rem; font-weight: 700; text-align: center; white-space: nowrap; }
-  .header__stahlblau img { filter: none; max-height: none; }
-  .header__stahlblau .header__zeichen { width: 42px; height: auto; }
-  .header__stahlblau .header__schrift { width: 108px; height: auto; }
-  .header__stahlblau .header__zeichen--animiert {
-    filter: brightness(1.12)
-      drop-shadow(0 -1px 0 rgb(255 255 255 / 75%))
-      drop-shadow(0 1px 0 rgb(17 42 60 / 75%))
-      drop-shadow(0 2px 2px rgb(17 42 60 / 35%));
-  }
-  @media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
-    .header__zeichen--animiert { animation: zeichen-drehen 2s ease-in-out 1; }
-  }
-  @keyframes zeichen-drehen { to { transform: rotate(360deg); } }
 </style>
