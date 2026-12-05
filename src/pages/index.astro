@@ -241,7 +241,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
             <article class="card">
               <time datetime={meldung.date}>{meldungDatum.format(new Date(`${meldung.date}T12:00:00`))}</time>
               <h3>{meldung.title}</h3>
-              <p>{meldung.text}</p>
+              <p>{meldung.kurztext ?? meldung.text}</p>
               {(
                 <p>
                   <a href={u(meldung.leseHref ?? meldung.href)}>
