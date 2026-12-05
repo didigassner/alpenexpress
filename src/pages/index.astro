@@ -314,8 +314,10 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
       banner!.hidden = !active;
       normal!.hidden = active;
       if (!active || !next) return;
-      const mins = Math.ceil((next.start-now)/60000);
-      clock.textContent = `Noch ${Math.floor(mins/60)} Stunden und ${mins%60} Minuten`;
+      const sekunden = Math.ceil((next.start - now) / 1000);
+      const stunden = Math.floor(sekunden / 3600);
+      const minuten = Math.floor((sekunden % 3600) / 60);
+      clock.textContent = `Noch ${stunden} Std. ${minuten} Min. ${sekunden % 60} Sek.`;
       link.hidden = !next.event.flyer;
       if(next.event.flyer) link.href = next.event.flyer;
       else link.removeAttribute("href");
