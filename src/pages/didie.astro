@@ -27,6 +27,15 @@ const historieBilder = [
   "Dietmar Gassner mit Mikrofon vor violetten Blumen. Pressefoto aus «7 Tage».",
 ];
 
+const bildunterschriften: Partial<Record<number, string>> = {
+  3: 'Sonnenkopf, ca. 1994',
+  4: '«Frau mit Herz», 1995',
+  7: 'Cover-Fotoshooting, 2013',
+  11: 'StarPlus bei Zürich, 10. Mai 2008',
+  12: 'Autogrammstunde, 11. Mai 2008',
+  13: 'Im Tonstudio, ca. 1995/96',
+};
+
 const kurzprofile: Record<string, { text: string; wohnort: string; sternzeichen: string }> = {
   'Didi Martin': {
     text: 'Schon als Kind sang er beim Turnverein Lieder von Heintje. Heute leitet er die Alpenexpress Partyband. In seiner Freizeit kocht und backt er leidenschaftlich gern.',
@@ -122,12 +131,14 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
       </ul>
       <div class="grid grid--2 historie-bilder">
         {historieBilder.map((text, index) => {
-          if (!text || index + 3 === 5) return null;
-          const src = u('/bilder/historie/foto-' + (index + 3) + '.webp');
+          const bildnummer = index + 3;
+          if (!text || bildnummer === 5) return null;
+          const src = u('/bilder/historie/foto-' + bildnummer + '.webp');
+          const bildunterschrift = bildunterschriften[bildnummer];
           return (
             <figure>
               <a href={src}><img src={src} alt={text} loading="lazy" decoding="async" class="photo" /></a>
-              <figcaption>{text}</figcaption>
+              {bildunterschrift && <figcaption>{bildunterschrift}</figcaption>}
             </figure>
           );
         })}
@@ -151,7 +162,6 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
             sizes="(max-width: 600px) 220px, 240px"
             loading="lazy"
           />
-          <figcaption>Cover des Albums «Ich denk an dich» von Didi Martin</figcaption>
         </figure>
         <div>
           <h3>«Ich denk an dich» – Didi Martin</h3>
@@ -170,7 +180,6 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
             sizes="(max-width: 600px) 220px, 240px"
             loading="lazy"
           />
-          <figcaption>Cover der Maxi-CD «Irgendwann» von Dietmar Gassner</figcaption>
         </figure>
         <div>
           <h3>«Irgendwann» – Dietmar Gassner</h3>
@@ -244,13 +253,6 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
 
   .cd figure {
     margin: 0;
-  }
-
-  .cd figcaption {
-    margin: 0.55em 0 0;
-    color: var(--muted);
-    font-size: 0.95em;
-    text-align: center;
   }
 
   .cd-cover {
