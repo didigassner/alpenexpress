@@ -115,11 +115,13 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
       <ul>
         <li><strong>März 1992:</strong> Auftritt als Roy-Black-Interpret in der Rudi-Carrell-Show. <a href={u('/roy-black/')}>Zur Roy-Black-Hommage und den Fotos aus der Rudi-Carrell-Show</a>.</li>
         <li><strong>Mitte der 1990er-Jahre:</strong> Presseaufnahmen von einer Après-Ski-Party am Sonnenkopf mit Elfi Graf und Andrea Maria Tratter.</li>
+        <li>«Nächte der Sehnsucht» ist einer der Titel, die Didi Martin auf seiner damaligen Künstlerwebseite vorstellte.</li>
         <li><strong>Mai 2008:</strong> StarPlus-Auftritt in der Nähe von Zürich mit anschliessender Autogrammstunde.</li>
         <li><strong>2013:</strong> Beim Fotoshooting für <a href="#cds">«Ich denk an dich»</a> entstand das Coverporträt im dunklen Anzug mit gesenktem Blick.</li>
       </ul>
       <div class="grid grid--2 historie-bilder">
         {historieBilder.map((text, index) => {
+          if (index + 3 === 5) return null;
           const src = u('/bilder/historie/foto-' + (index + 3) + '.webp');
           return (
             <figure>
