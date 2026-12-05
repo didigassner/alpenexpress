@@ -3,7 +3,6 @@ import { u } from '../lib/url';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import coverIchDenk from '../assets/img/didi-martin-ich-denk-an-dich.webp';
 import coverIrgendwann from '../assets/img/dietmar-gassner-irgendwann.webp';
 import didiPortraet from '../assets/img/didi-biografie-santina.webp';
 import silvioPortraet from '../assets/img/silvio-biografie.webp';
@@ -102,7 +101,6 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
       <h2 id="historie">Historie</h2>
       {musiker.find((person) => person.name === 'Didi Martin')?.absaetze.slice(1).map((absatz) => <p>{absatz}</p>)}
       <ul>
-        <li><strong>März 1992:</strong> Auftritt als Roy-Black-Interpret in der Rudi-Carrell-Show. <a href={u('/roy-black/')}>Zur Roy-Black-Hommage und den Fotos aus der Rudi-Carrell-Show</a>.</li>
         <li>«Nächte der Sehnsucht» ist einer der Titel, die Didi Martin auf seiner damaligen Künstlerwebseite vorstellte.</li>
         <li><strong>Mai 2008:</strong> StarPlus-Auftritt in der Nähe von Zürich mit anschliessender Autogrammstunde.</li>
       </ul>
@@ -124,25 +122,8 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
     <div class="wrap prose musiker">
       <span class="eyebrow">CD-Produktionen</span>
       <h2 id="cds">Die CDs</h2>
-      <p>Die Hommage an Roy Black initiierten Günter Behrle und Tyrolis-Chef Christian Rasinger, gemeinsam mit Didi Martin, der dabei selbst als Produzent mitwirkte. Auch auf einer Gemeinschaftsproduktion von „Meine Melodie“ war er als Interpret vertreten.</p>
 
-      <article class="cd">
-        <figure>
-          <Image
-            src={coverIchDenk}
-            alt="Cover des Albums «Ich denk an dich» von Didi Martin: Didi Martin in einem dunklen Anzug und schwarzem Hemd, den Blick nach unten gerichtet, vor hellem, leicht bläulichem Hintergrund. Links stehen der Name «Didi Martin» und der Titel «Ich denk an dich», unten der Hinweis «Die schönsten Lieder von Roy Black & bisher unveröffentlichte Titel»."
-            class="photo cd-cover"
-            widths={[280, 400, 600]}
-            sizes="(max-width: 600px) 220px, 240px"
-            loading="lazy"
-          />
-        </figure>
-        <div>
-          <h3>«Ich denk an dich» – Didi Martin</h3>
-          <p>Album, erschienen bei Tyrolis – eine musikalische Hommage an Roy Black.</p>
-          <p>Auch im Musikhandel in Österreich, Deutschland und der Schweiz erhältlich. Direkt hier bestellen – 12 Euro, auf Wunsch persönlich signiert, zuzüglich Versand. Versand Österreich 4 Euro, europäisches Ausland 8 Euro; Schweiz/Liechtenstein gegebenenfalls Zollformalitäten.</p>
-        </div>
-      </article>
+      <p><a href={u('/roy-black/#album')}>Zum Album «Ich denk an dich»</a></p>
 
       <article class="cd">
         <figure>
