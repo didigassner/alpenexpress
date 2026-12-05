@@ -1,6 +1,8 @@
 ---
 import { u } from '../lib/url';
 import Icon from './Icon.astro';
+import zeichen from '../assets/img/alpenexpress-stahlblau-zeichen.webp';
+import schrift from '../assets/img/alpenexpress-stahlblau-schrift.webp';
 import { nav, site } from '../data/site';
 
 const path = Astro.url.pathname;
@@ -11,10 +13,17 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
 <header class="header">
   <div class="wrap header__inner">
     <a href={u('/')} class="header__logo" aria-label={`${site.name} – zur Startseite`}>
-      <span class="header__marke" aria-hidden="true">
-        <strong>Alpenexpress</strong>
-        <span>Partyband</span>
-      </span>
+      {path === u('/') ? (
+        <span class="header__original" aria-hidden="true">
+          <img class="header__zeichen" src={zeichen.src} alt="" width="42" height="43" />
+          <img src={schrift.src} alt="" width="108" height="19" />
+        </span>
+      ) : (
+        <span class="header__marke" aria-hidden="true">
+          <strong>Alpenexpress</strong>
+          <span>Partyband</span>
+        </span>
+      )}
     </a>
 
     <button class="header__toggle" type="button" aria-expanded="false" aria-controls="hauptnavigation">
@@ -86,6 +95,15 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
     border-radius: 10px;
     background: #fff;
   }
+
+  .header__original { display: grid; justify-items: center; gap: 4px; }
+  .header__original img { height: auto; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .header__zeichen { animation: zeichen-drehen 2s ease-in-out 1; }
+  }
+
+  @keyframes zeichen-drehen { to { transform: rotate(360deg); } }
 
   .header__marke {
     display: grid;
