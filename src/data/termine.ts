@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import flyerSternen2026 from '../assets/img/flyer-sternen-kriessern-2026.webp';
+import flyerKennelbach2027 from '../assets/img/flyer-kennelbach-2027.jpg';
 
 export type Termin = {
   title: string;
@@ -33,6 +34,8 @@ export const termine: Termin[] = [
     location: 'Schindlersaal',
     place: 'Kennelbach',
     text: 'Alpenexpress Partyband live im Trio',
+    flyer: flyerKennelbach2027,
+    flyerAlt: 'Helden der Berge – Alpenexpress Partyband live im Trio, Samstag, 30. Jänner 2027, ab 20 Uhr, Schindlersaal, Kennelbach, Ski-Club Kennelbach',
   },
 ];
 
