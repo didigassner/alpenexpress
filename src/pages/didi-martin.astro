@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/url';
+---
+
+<Base artistPage title="Didi Martin – Schlager, die in Erinnerung bleiben" description="Schlager und Evergreens live mit Didi Martin, mit Liedern von Roy Black, CD, Autogrammen und Fanclub." noContactBand>
+  <section class="section kuenstler" aria-labelledby="didi-martin">
+    <div class="wrap grid grid--2">
+      <div>
+        <h1 id="didi-martin">Schlager, die in Erinnerung bleiben</h1>
+        <p>Ich bin Didi Martin. Ich singe Schlagerklassiker und Evergreens zum Mitsingen, Tanzen und Erinnern. Zu meinem Repertoire gehören «Wahnsinn», «Geträumt», «Asphaltblumen» und viele weitere Lieder.</p>
+        <p>Ein besonderer Teil meines Programms ist die <a href={u('/roy-black/')}>Roy-Black-Hommage</a>. Mit Liedern wie «Ganz in Weiss», «Du bist nicht allein» und «Das Mädchen Carina» erinnere ich an seine Musik. Den Ablauf stimmen wir gemeinsam auf deinen Anlass ab.</p>
+        <a class="btn" href={u('/kontakt/#anfrage')}>Schlagerprogramm anfragen</a>
+      </div>
+      <img class="photo kuenstlerfoto" src={u('/bilder/historie/foto-7.webp')} width="319" height="640" alt="Didi Martin im dunklen Anzug beim Fotoshooting für «Ich denk an dich»." />
+    </div>
+  </section>
+  <section class="section" aria-label="CD und Fankontakt">
+    <div class="wrap grid grid--3">
+      <article class="card">
+        <h2>«Ich denk an dich»</h2>
+        <p>Mein Album mit Liedern von Roy Black gibt es auf Wunsch persönlich signiert.</p>
+        <a href={u('/cd-bestellen/')}>CD bestellen</a>
+      </article>
+      <article class="card">
+        <h2>Autogramm</h2>
+        <p>Schreib mir gerne, wenn du dir eine Autogrammkarte mit persönlicher Widmung wünschst.</p>
+        <a href={u('/kontakt/#anfrage')}>Autogramm anfragen</a>
+      </article>
+      <article class="card">
+        <h2>Schlager verbindet</h2>
+        <p>Du möchtest Auftrittstipps, Einblicke hinter die Bühne und Einladungen zu Fantreffen bekommen? Melde dich gerne unverbindlich.</p>
+        <a href={u('/fanbereich/#fanclub')}>Interesse am Fanclub melden</a>
+      </article>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .kuenstler {
+    background: #faf4e9;
+    color: #271f1a;
+  }
+
+  .kuenstler .grid {
+    align-items: center;
+  }
+
+  .kuenstlerfoto {
+    width: min(100%, 16rem);
+    height: auto;
+    justify-self: center;
+  }
+</style>
