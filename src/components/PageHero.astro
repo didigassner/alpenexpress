@@ -3,8 +3,9 @@ interface Props {
   eyebrow?: string;
   title: string;
   lead?: string;
+  showArtistBrand?: boolean;
 }
-const { eyebrow, title, lead } = Astro.props;
+const { eyebrow, title, lead, showArtistBrand = true } = Astro.props;
 ---
 
 <section class="page-hero">
@@ -12,7 +13,7 @@ const { eyebrow, title, lead } = Astro.props;
     <div>
       {eyebrow && <span class="eyebrow">{eyebrow}</span>}
       <h1>{title}</h1>
-      <p class="artist-brand">Didi Martin &amp; Alpenexpress Partyband</p>
+      {showArtistBrand && <p class="artist-brand">Didi Martin &amp; Alpenexpress Partyband</p>}
       {lead && <p class="lead">{lead}</p>}
       <slot />
     </div>
