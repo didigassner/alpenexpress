@@ -6,6 +6,7 @@ import schrift from '../assets/img/alpenexpress-stahlblau-schrift.webp';
 import { nav, site } from '../data/site';
 
 const path = Astro.url.pathname;
+const hauptseiten = nav.filter(({ href }) => ![u('/'), u('/repertoire/'), u('/rueckblick/')].includes(href));
 const isActive = (href: string) => (href === u('/') ? path === href : path.startsWith(href));
 ---
 
@@ -28,7 +29,7 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
     <nav id="hauptnavigation" class="header__nav" aria-label="Hauptnavigation">
       <ul>
         {
-          nav.map((item) => (
+          hauptseiten.map((item) => (
             <li>
               <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
                 {item.label}
