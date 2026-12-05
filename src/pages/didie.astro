@@ -15,7 +15,7 @@ const historieBilder = [
   "Didi Martin mit Elfi Graf, Andrea Maria Tratter und einem Pressefotografen am Sonnenkopf, ca. 1994.",
   "Didi Martin als Roy-Black-Interpret: Titelgeschichte in «Frau mit Herz», 1995.",
   "Titelblatt von «Frau mit Herz», 1995.",
-  "Pressebericht aus Didi Martins eigenem Tonstudio, kurz nach Roy Blacks Tod.",
+  null,
   "Coverfoto «Ich denk an dich», 2013: Didi Martin im dunklen Anzug mit gesenktem Blick.",
   "«Ich denk an dich», Fotoshooting 2013: Didi Martin im dunklen Anzug am Sessel.",
   "«Ich denk an dich», Fotoshooting 2013: Didi Martin in heller Jacke auf einem Holzstuhl.",
@@ -122,7 +122,7 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
       </ul>
       <div class="grid grid--2 historie-bilder">
         {historieBilder.map((text, index) => {
-          if (index + 3 === 5) return null;
+          if (!text || index + 3 === 5) return null;
           const src = u('/bilder/historie/foto-' + (index + 3) + '.webp');
           return (
             <figure>
