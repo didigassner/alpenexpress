@@ -113,8 +113,12 @@ import { buchungSchritte } from '../data/buchung';
     const parameter = new URLSearchParams(location.search);
     const anlass = parameter.get('anlass');
     const anlassFeld = document.querySelector<HTMLSelectElement>('#anfrage select[name="anlass"]');
-    if (anlassFeld && !anlassFeld.value && anlass && Array.from(anlassFeld.options).some((option) => option.value === anlass)) {
-      anlassFeld.value = anlass;
+    if (anlassFeld) {
+      const vorauswahl = Array.from(anlassFeld.options).find((option) => option.value === anlass);
+      const platzhalter = new Option('Bitte wählen', '', !vorauswahl, !vorauswahl);
+      platzhalter.disabled = true;
+      anlassFeld.add(platzhalter, 0);
+      if (vorauswahl) anlassFeld.value = vorauswahl.value;
     }
 
     const feld = document.querySelector('input[name="datum"]');
