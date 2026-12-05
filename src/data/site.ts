@@ -23,7 +23,6 @@ export const nav = [
   { href: u('/'), label: 'Start' },
   { href: u('/didie/'), label: 'Didi & Band' },
   { href: u('/duo/'), label: 'Solo, Duo & Trio' },
-  { href: u('/roy-black/'), label: 'Roy Black' },
   { href: u('/hochzeit/'), label: 'Hochzeit' },
   { href: u('/anlaesse/'), label: 'Anlässe' },
   { href: u('/repertoire/'), label: 'Repertoire' },
