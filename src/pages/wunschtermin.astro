@@ -1,14 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import Anfrage from '../components/Anfrage.astro';
+import { u } from '../lib/url';
 ---
 
 <Base title="Wunschtermin bei Didi anfragen" description="Frag deinen Wunschtermin unverbindlich bei der Alpenexpress Partyband an." noContactBand>
   <PageHero title="Wunschtermin bei Didi anfragen" lead="Schick uns Datum und Ort deiner Feier. Didi prüft persönlich, ob dein Wunschtermin noch frei ist." />
   <section class="section">
     <div class="wrap narrow">
-      <Anfrage typ="wunschtermin" mailAlternative={false} />
+      <a id="wunschtermin-link" class="btn" href={u('/kontakt/#anfrage')}>Wunschtermin anfragen</a>
     </div>
   </section>
 </Base>
+
+<script>
+  const link = document.querySelector<HTMLAnchorElement>('#wunschtermin-link');
+  const datum = new URLSearchParams(location.search).get('datum');
+  if (link && datum && /^\d{4}-\d{2}-\d{2}$/.test(datum)) {
+    const ziel = new URL(link.href);
+    ziel.searchParams.set('datum', datum);
+    link.href = ziel.href;
+  }
+</script>
