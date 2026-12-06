@@ -6,6 +6,10 @@ import { repertoire } from '../data/repertoire';
 
 import { Image } from 'astro:assets';
 import alpiBild from '../assets/img/alpi.jpg';
+
+const saenger = ['Didi', 'Silvio', 'Alex'].filter((name) =>
+  repertoire.some((song) => song.singer.split(/ (?:oder|und) /).includes(name)),
+);
 ---
 
 <Base
@@ -29,6 +33,15 @@ import alpiBild from '../assets/img/alpi.jpg';
       <div class="search">
         <label for="song-suche">Lied, Interpret oder Gesang suchen</label>
         <input id="song-suche" type="search" placeholder="z. B. Gabalier oder Hulapalu" autocomplete="off" />
+        <label for="song-gesang">Songliste auswählen</label>
+        <select id="song-gesang">
+          <option value="">Gesamtliste ({repertoire.length} Titel)</option>
+          {saenger.map((name) => (
+            <option value={name}>
+              Songliste {name} ({repertoire.filter((song) => song.singer.split(/ (?:oder|und) /).includes(name)).length} Titel)
+            </option>
+          ))}
+        </select>
         <p class="search__empty" hidden>Nichts gefunden? Fehlt ein Titel, heisst das nicht, dass wir ihn nicht spielen. Sonderwünsche gibt es nach Absprache.</p>
       </div>
 
@@ -40,10 +53,10 @@ import alpiBild from '../assets/img/alpi.jpg';
           <h2 id="titelliste">Alphabetische Songliste</h2>
           <ul>
             {repertoire.map(({ title, artist, singer }) => (
-              <li>
+              <li data-singer={singer} data-song-search={`${title} ${artist ?? ''} `}>
                 {title}
                 {artist && <span> – {artist}</span>}
-                {singer && <span> · Gesang: {singer}</span>}
+                {singer && <span> · Gesang: <span data-singer-name>{singer}</span></span>}
               </li>
             ))}
           </ul>
@@ -61,24 +74,32 @@ import alpiBild from '../assets/img/alpi.jpg';
 
 <script>
   const input = document.querySelector<HTMLInputElement>('#song-suche');
+  const filter = document.querySelector<HTMLSelectElement>('#song-gesang');
   const empty = document.querySelector<HTMLElement>('.search__empty');
-  const genres = document.querySelectorAll<HTMLElement>('.genre');
+  const list = document.querySelector<HTMLElement>('.genre');
+  const songs = list?.querySelectorAll<HTMLLIElement>('[data-song-search]');
 
-  input?.addEventListener('input', () => {
-    const q = input.value.trim().toLowerCase();
-    let total = 0;
-    genres.forEach((g) => {
-      let hits = 0;
-      g.querySelectorAll<HTMLElement>('li:not(.more)').forEach((li) => {
-        const match = !q || li.textContent!.toLowerCase().includes(q);
-        li.hidden = !match;
-        if (match) hits++;
-      });
-      g.hidden = hits === 0;
-      total += hits;
+  const aktualisieren = () => {
+    const q = input?.value.trim().toLowerCase() ?? '';
+    const name = filter?.value ?? '';
+    let hits = 0;
+    songs?.forEach((song) => {
+      const gesang = song.dataset.singer ?? '';
+      const zeigeGesang = name || gesang;
+      const match = (!name || gesang.split(/ (?:oder|und) /).includes(name))
+        && (!q || `${song.dataset.songSearch ?? ''}${zeigeGesang}`.toLowerCase().includes(q));
+      song.hidden = !match;
+      const anzeigename = song.querySelector<HTMLElement>('[data-singer-name]');
+      if (anzeigename) anzeigename.textContent = zeigeGesang;
+      if (match) hits++;
     });
-    if (empty) empty.hidden = total > 0;
-  });
+    if (list) list.hidden = hits === 0;
+    if (empty) empty.hidden = hits > 0;
+  };
+
+  input?.addEventListener('input', aktualisieren);
+  filter?.addEventListener('change', aktualisieren);
+  aktualisieren();
 </script>
 
 <style>
@@ -119,7 +140,12 @@ import alpiBild from '../assets/img/alpi.jpg';
     margin-bottom: 6px;
   }
 
-  .search input {
+  .search label[for='song-gesang'] {
+    margin-top: 12px;
+  }
+
+  .search input,
+  .search select {
     width: 100%;
     min-height: 48px;
     padding: 10px 16px;

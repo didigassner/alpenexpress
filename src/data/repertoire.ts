@@ -71,7 +71,7 @@ const songs = [
   },
   {
     "title": "Alice",
-    "artist": "Howard Carpendale / Smokie",
+    "artist": "Howard Carpendale",
     "singer": "Didi oder Silvio"
   },
   {
@@ -223,11 +223,6 @@ const songs = [
     "title": "Biene Maja",
     "artist": "Karel Gott",
     "singer": "Didi oder Silvio"
-  },
-  {
-    "title": "Blue (Da Ba Dee)",
-    "artist": "Eiffel 65",
-    "singer": "Didi"
   },
   {
     "title": "Blue Bayou",
@@ -527,7 +522,7 @@ const songs = [
   {
     "title": "Die Fischerin vom Bodensee",
     "artist": "Friesenmusikanten (Referenzfassung)",
-    "singer": "Didi"
+    "singer": "Silvio"
   },
   {
     "title": "Die immer lacht",
@@ -556,7 +551,7 @@ const songs = [
   },
   {
     "title": "Do You Speak English?",
-    "artist": "Liane & Reiner Kirsten (Referenzfassung)",
+    "artist": "Chris Roberts",
     "singer": "Didi"
   },
   {
@@ -800,11 +795,6 @@ const songs = [
     "singer": "Didi oder Silvio oder Alex"
   },
   {
-    "title": "Goggaler",
-    "artist": "Horst Mehler",
-    "singer": "Didi"
-  },
-  {
     "title": "Good Luck Charm",
     "artist": "Elvis Presley",
     "singer": "Didi"
@@ -837,11 +827,6 @@ const songs = [
   {
     "title": "Hallelujah",
     "artist": "Klostertaler / Leonard Cohen",
-    "singer": "Didi"
-  },
-  {
-    "title": "Halt mich",
-    "artist": "Herbert Grönemeyer",
     "singer": "Didi"
   },
   {
@@ -931,7 +916,7 @@ const songs = [
   },
   {
     "title": "Howard-Carpendale-Medley",
-    "artist": "Howard Carpendale (Originaltitel des Medleys)",
+    "artist": "Howard Carpendale",
     "singer": "Didi oder Silvio"
   },
   {
@@ -1032,7 +1017,7 @@ const songs = [
   {
     "title": "Ich fühl wie du",
     "artist": "Peter Maffay",
-    "singer": "Didi"
+    "singer": "Silvio"
   },
   {
     "title": "Ich möcht’ der Knopf an deiner Bluse sein",
@@ -1131,7 +1116,7 @@ const songs = [
   },
   {
     "title": "Joana",
-    "artist": "Peter Wackel",
+    "artist": "Roland Kaiser",
     "singer": "Didi oder Silvio"
   },
   {
@@ -1211,7 +1196,7 @@ const songs = [
   },
   {
     "title": "La Bamba",
-    "artist": "Ritchie Valens",
+    "artist": "Los Lobos",
     "singer": "Didi"
   },
   {
@@ -1392,7 +1377,7 @@ const songs = [
   {
     "title": "Michaela",
     "artist": "Bata Illic",
-    "singer": "Silvio"
+    "singer": "Didi oder Silvio"
   },
   {
     "title": "Midlife Crisis",
@@ -1412,7 +1397,7 @@ const songs = [
   {
     "title": "Mit 66 Jahren",
     "artist": "Udo Jürgens",
-    "singer": "Silvio"
+    "singer": "Didi oder Silvio"
   },
   {
     "title": "Mon Amour",
@@ -1422,11 +1407,6 @@ const songs = [
   {
     "title": "More of You",
     "artist": "Bellamy Brothers",
-    "singer": "Didi"
-  },
-  {
-    "title": "Movie Star",
-    "artist": "Harpo",
     "singer": "Didi"
   },
   {
@@ -1515,11 +1495,6 @@ const songs = [
     "singer": "Didi"
   },
   {
-    "title": "One Way Ticket",
-    "artist": "Eruption",
-    "singer": "Didi"
-  },
-  {
     "title": "Ouzo",
     "artist": "Vincent Gross",
     "singer": "Didi"
@@ -1582,11 +1557,6 @@ const songs = [
   {
     "title": "Ramona",
     "artist": "Blue Diamonds",
-    "singer": "Didi"
-  },
-  {
-    "title": "Regenbogenfarben",
-    "artist": "Kerstin Ott",
     "singer": "Didi"
   },
   {
@@ -1775,11 +1745,6 @@ const songs = [
     "singer": "Didi"
   },
   {
-    "title": "Simply the Best",
-    "artist": "Tina Turner",
-    "singer": "Didi"
-  },
-  {
     "title": "Singing the Blues",
     "artist": "Guy Mitchell",
     "singer": "Didi"
@@ -1837,16 +1802,6 @@ const songs = [
   {
     "title": "Stand by Me",
     "artist": "Ben E. King",
-    "singer": "Didi"
-  },
-  {
-    "title": "Stand by Your Man",
-    "artist": "Tammy Wynette (Referenzfassung)",
-    "singer": "Didi"
-  },
-  {
-    "title": "Steig in das Traumboot der Liebe",
-    "artist": "Caterina Valente",
     "singer": "Didi"
   },
   {
@@ -1931,7 +1886,7 @@ const songs = [
   },
   {
     "title": "Take Me Home, Country Roads",
-    "artist": "John Denver (Original); Hermes House Band (Après-Ski-Fassung)",
+    "artist": "John Denver",
     "singer": "Didi oder Alex"
   },
   {
@@ -1986,7 +1941,7 @@ const songs = [
   },
   {
     "title": "Ti amo",
-    "artist": "Howard Carpendale (deutsche Version)",
+    "artist": "Howard Carpendale",
     "singer": "Didi"
   },
   {
@@ -2025,7 +1980,7 @@ const songs = [
     "singer": "Didi"
   },
   {
-    "title": "Und manchmal weinst du",
+    "title": "Und manchmal weinst du sicher ein paar Tränen",
     "artist": "Peter Alexander",
     "singer": "Didi"
   },
@@ -2252,6 +2207,56 @@ const songs = [
   {
     "title": "Zwei rehbraune Augen",
     "artist": "Traditionell",
+    "singer": "Didi"
+  },
+  {
+    "title": "Verliebt in die Heimat",
+    "artist": "Schürzenjäger",
+    "singer": "Didi"
+  },
+  {
+    "title": "Bubi, Bubi, noch einmal (Partyversion)",
+    "artist": "Die jungen Zillertaler",
+    "singer": "Didi"
+  },
+  {
+    "title": "Josie",
+    "artist": "Peter Maffay",
+    "singer": "Didi"
+  },
+  {
+    "title": "Caroline",
+    "artist": "Status Quo",
+    "singer": "Didi"
+  },
+  {
+    "title": "Merry Christmas allerseits",
+    "artist": "Udo Jürgens",
+    "singer": "Didi"
+  },
+  {
+    "title": "I Have a Dream",
+    "artist": "ABBA",
+    "singer": "Didi"
+  },
+  {
+    "title": "Imagine",
+    "artist": "Beatles (John Lennon)",
+    "singer": "Didi"
+  },
+  {
+    "title": "Let It Be",
+    "artist": "The Beatles",
+    "singer": "Didi"
+  },
+  {
+    "title": "Country Roads (Après-Ski-Fassung)",
+    "artist": "Hermes House Band",
+    "singer": "Didi oder Alex"
+  },
+  {
+    "title": "Que Sera, Sera (Partyversion)",
+    "artist": "Hermes House Band",
     "singer": "Didi"
   }
 ];
