@@ -1131,7 +1131,7 @@ const songs = [
   },
   {
     "title": "Joana",
-    "artist": "Peter Wackel",
+    "artist": "Roland Kaiser",
     "singer": "Didi oder Silvio"
   },
   {
