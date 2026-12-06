@@ -1211,7 +1211,7 @@ const songs = [
   },
   {
     "title": "La Bamba",
-    "artist": "Ritchie Valens",
+    "artist": "Los Lobos",
     "singer": "Didi"
   },
   {
