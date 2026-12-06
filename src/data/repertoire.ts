@@ -1926,7 +1926,7 @@ const songs = [
   },
   {
     "title": "Take Me Home, Country Roads",
-    "artist": "John Denver (Original); Hermes House Band (Après-Ski-Fassung)",
+    "artist": "John Denver",
     "singer": "Didi oder Alex"
   },
   {
@@ -2287,6 +2287,16 @@ const songs = [
   {
     "title": "Let It Be",
     "artist": "The Beatles",
+    "singer": "Didi"
+  },
+  {
+    "title": "Country Roads (Après-Ski-Fassung)",
+    "artist": "Hermes House Band",
+    "singer": "Didi oder Alex"
+  },
+  {
+    "title": "Que Sera, Sera (Partyversion)",
+    "artist": "Hermes House Band",
     "singer": "Didi"
   }
 ];
