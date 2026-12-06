@@ -16,6 +16,10 @@ Die Rückblicke zu Lorüns (12. September 2026), Urdorf (4. Juli 2026) und zur M
 
 Eingetragen sind der Auftritt am 5. Dezember 2026 im Gasthaus Sternen in Kriessern und der öffentliche Auftritt am 30. Jänner 2027, ab 20 Uhr, im Schindlersaal in Kennelbach. Der vollständige Terminplan folgt, sobald er vorliegt.
 
+### Klickstatistik freischalten
+
+Die anonyme Zählung zweier Klicks und die Übersicht unter /statistik/ sind vorbereitet. Der bcrypt-Hash für den Benutzer didi steht in `src/statistik/passwort.hash`. Das Passwort selbst steht nicht im Repo. Die Seite ist erst benutzbar, wenn dieser Entwurf veröffentlicht ist. Die Wochensummen, die Sperre gegen doppelte Wochenmails und die Login-Bremse liegen in `audio/.statistik-intern/` im Webroot, nicht in einer Datenbank. PHP muss diesen Ordner beschreiben dürfen. MySQL wäre eine spätere Alternative, braucht aber neue Zugangsdaten und eine Änderung am Veröffentlichungsablauf. Es ist kein neues GitHub-Secret nötig. Die Wochenmail geht erst nach der Veröffentlichung und nur an office@alpenexpress.at, beim ersten Aufruf einer neuen Woche.
+
 ### Alpi
 
 Erledigt am 30. November 2026: Alpi ist als klickbare Fragenhilfe mit festen Antworten auf der Website sichtbar. Es läuft keine KI, und es wird kein externer Dienst angefragt. Die Songliste in Alpi nutzt das Repertoire der Website (Titel und Interpret oder Fassung). Wer das Lied bei Alpenexpress singt, ist in den Repertoiredaten noch nicht hinterlegt.
