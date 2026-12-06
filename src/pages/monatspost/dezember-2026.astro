@@ -3,6 +3,8 @@ import { u } from '../../lib/url';
 import Base from '../../layouts/Base.astro';
 import { Image } from 'astro:assets';
 import auftritt from '../../assets/img/monatspost-auftritt.jpg';
+import kriessernDuo from '../../assets/rueckblick/kriessern-duo.webp';
+import kriessernTanz from '../../assets/rueckblick/kriessern-tanz.webp';
 ---
 
 <Base title="Alpenexpress-Monatspost – November 2026" description="November-Ausgabe der Alpenexpress-Monatspost zum Online-Lesen, veröffentlicht am 1. Dezember 2026.">
@@ -24,8 +26,19 @@ import auftritt from '../../assets/img/monatspost-auftritt.jpg';
       <p>Im November ging es bei uns etwas ruhiger zu. Das war die Ruhe vor dem Sturm: Ab Jänner geht’s bei uns wieder rund mit Party, Fasching und viel Live-Musik! Am 3. November durften wir die Geburtstagsfeier des Landespräsidenten des Pensionistenverbands Vorarlberg musikalisch begleiten. Über die herzliche Rückmeldung danach hab ich mich besonders gefreut.</p>
       <p>Am 10. November durften wir wieder bei der Martinifeier der Pensionisten Nüziders im Sonnenbergsaal spielen. Rund 100 Gäste waren dabei, und es wurde fleißig mitgesungen und getanzt. Die Feier kam so gut an, dass wir noch vor Ort fürs nächste Jahr gebucht wurden. Das hat uns besonders gefreut. Danke für euer Vertrauen! <a href="https://www.vol.at/martinifeier/11024237">Zum Bericht auf VOL.AT</a></p>
       <p>Am 18. November ging’s nach Schruns zum Tanznachmittag. Es war gemütlich, und es hat uns gefreut, dass der Nachmittag so gut angekommen ist.</p>
-      <h2>Vorschau</h2>
-      <p>Am Samstag, 5. Dezember, spielen wir ab 20 Uhr im Duo beim Tanz- und Stimmungsabend im Gasthaus Sternen in Kriessern (Schweiz). Wir freuen uns auf euch!</p>
+      <h2>Nachtrag vom 6. Dezember: Tanzabend in Kriessern</h2>
+      <p>Am 5. Dezember war das Gasthaus Sternen in Kriessern bis auf den letzten Platz gefüllt. Die Alpenexpress Partyband spielte im Duo mit Didi und Silvio. Die Gäste tanzten zu den verschiedensten Rhythmen: von Volksmusik und Schlagern über Bachata und Tango bis zu Rock ’n’ Roll. Danke an alle, die mit uns diesen schönen Abend verbracht haben!</p>
+      <div class="kriessern-fotos">
+        <figure>
+          <Image src={kriessernDuo} alt="Didi und Silvio mit Mikrofonen und Instrumenten im blau-violetten Bühnenlicht" width={540} />
+          <figcaption>Alpenexpress Partyband im Duo.</figcaption>
+        </figure>
+        <figure>
+          <Image src={kriessernTanz} alt="Tanzpaare auf der grün-blau beleuchteten Tanzfläche im Gasthaus Sternen" width={540} />
+          <figcaption>Tanzabend in Kriessern.</figcaption>
+        </figure>
+      </div>
+      <p><a href={u('/rueckblick/tanzabend-sternen-kriessern/')}>Zum Rückblick</a></p>
       <h2>Aktuelles</h2>
       <p>Auf unserer Homepage gibt’s Verstärkung: Alpi ist da! Wenn ihr wissen wollt, welche Besetzung zu eurem Fest passt, welche Musik wir spielen oder wie lange wir spielen können, klickt auf Alpi. Dort findet ihr Antworten auf diese und weitere Fragen.</p>
       <aside class="frage-des-monats" aria-labelledby="frage-des-monats">
@@ -86,6 +99,22 @@ import auftritt from '../../assets/img/monatspost-auftritt.jpg';
     width: 100%;
     height: auto;
     margin-bottom: 24px;
+  }
+
+  .kriessern-fotos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 16px;
+  }
+
+  .kriessern-fotos figure {
+    margin: 0;
+  }
+
+  .kriessern-fotos img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   .monatspost h2,
