@@ -10,6 +10,8 @@ import alpi from '../../assets/img/alpi.jpg';
 // Diese Berichte haben noch kein Foto vom jeweiligen Auftritt.
 const ersatzfoto = new Set(['130-jahre-feuerwehr-loruens', 'siedlungsfest-urdorf']);
 const posts = (await getCollection('rueckblick')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const aktuellePosts = posts.slice(0, 3);
+const archivPosts = posts.slice(3);
 const fmt = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
@@ -23,7 +25,7 @@ const fmt = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'long', ye
     <div class="wrap">
       <ul class="posts">
         {
-          posts.map((p) => (
+          aktuellePosts.map((p) => (
             <li>
               <a class="card post" href={u(`/rueckblick/${p.id}/`)}>
                 <div class="post__img">
@@ -43,11 +45,41 @@ const fmt = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'long', ye
           ))
         }
       </ul>
+      {archivPosts.length > 0 && (
+        <details class="archiv" id="archiv">
+          <summary class="btn">Ältere Rückblicke</summary>
+          <ul class="archiv__liste">
+            {archivPosts.map((p) => (
+              <li>
+                <a href={u(`/rueckblick/${p.id}/`)}>{p.data.title}</a>
+                <time datetime={p.data.date.toISOString()}>{fmt.format(p.data.date)}</time>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
     </div>
   </section>
 </Base>
 
 <style>
+  .archiv {
+    margin-top: 32px;
+  }
+
+  .archiv__liste {
+    margin-top: 20px;
+  }
+
+  .archiv__liste li {
+    margin-block: 8px;
+  }
+
+  .archiv__liste time {
+    display: block;
+    color: var(--muted);
+  }
+
   .posts {
     list-style: none;
     margin: 0;
