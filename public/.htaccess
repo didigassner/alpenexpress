@@ -34,6 +34,9 @@ ErrorDocument 404 /404.html
   # Zugang zur Statistik: Hash-Datei liegt nach dem Build hier, darf nicht abrufbar sein
   RewriteRule ^intern/ - [F,L]
 
+  # Zählordner neben den Hörproben. Die mp3- und m4a-Dateien unter /audio/ bleiben erreichbar.
+  RewriteRule ^audio/\.statistik-intern(/|$) - [F,L]
+
   # Üblicher Name /sitemap.xml -> die beim Build erzeugte Index-Datei
   RewriteRule ^sitemap\.xml$ https://www.alpenexpress.at/sitemap-index.xml [R=301,L]
 

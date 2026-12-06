@@ -1,6 +1,6 @@
 # alpenexpress.at – statische Website
 
-Gebaut mit [Astro](https://astro.build). Ergebnis ist reines HTML/CSS mit ein paar Zeilen JavaScript – keine Datenbank, keine Plugins. Serverseitig laufen `public/anfrage.php` für alle Anfrageformulare sowie `public/klick.php` und `public/statistik.php` für die anonyme Klickzählung. Alle anderen `.php`-Aufrufe sperrt die `.htaccess`. Die Zählung speichert nur Wochensummen ausserhalb des Webroots. Die Übersicht bleibt zu, solange in `src/statistik/passwort.hash` der Platzhalter steht.
+Gebaut mit [Astro](https://astro.build). Ergebnis ist reines HTML/CSS mit ein paar Zeilen JavaScript – keine Datenbank, keine Plugins. Serverseitig laufen `public/anfrage.php` für alle Anfrageformulare sowie `public/klick.php` und `public/statistik.php` für die anonyme Klickzählung. Alle anderen `.php`-Aufrufe sperrt die `.htaccess`. Die Zählung speichert nur Wochensummen in `audio/.statistik-intern/` (dieser Ordner wird beim Veröffentlichen nicht geleert). Die Übersicht bleibt zu, solange in `src/statistik/passwort.hash` der Platzhalter steht.
 
 ## Lokal ansehen
 

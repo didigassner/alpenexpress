@@ -69,7 +69,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         } elseif ($ergebnis === 'inaktiv') {
             $meldung = 'Die Statistik ist noch nicht freigeschaltet.';
         } elseif ($ergebnis === 'speicher') {
-            $meldung = 'Die Statistik ist gerade nicht erreichbar.';
+            $meldung = statistikSpeicherHinweis();
         } elseif ($ergebnis === 'gesperrt') {
             if (PHP_SAPI !== 'cli') {
                 usleep(300000);
@@ -139,7 +139,7 @@ ob_start();
       <p><button class="neben" type="submit" name="abmelden" value="1">Abmelden</button></p>
     </form>
     <?php if ($daten === null): ?>
-      <p class="fehler">Die Zahlen konnten gerade nicht gelesen werden.</p>
+      <p class="fehler"><?= statistikEsc(statistikSpeicherHinweis()) ?></p>
     <?php elseif ($wochen === []): ?>
       <p>Bisher ist noch kein Klick gezählt.</p>
     <?php else: ?>

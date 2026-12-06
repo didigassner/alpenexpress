@@ -3,8 +3,10 @@
 // Besucher erreichen diese Datei nicht: die .htaccess sperrt sie, und ein direkter Aufruf endet hier.
 //
 // Gespeichert werden nur Wochensummen (ISO-Woche, Europe/Vienna) in
-// /home/alpenexpress/statistik/klicks.json, ausserhalb des Webroots. Der Deploy löscht
-// dort nichts. Keine IP-Adresse, kein Besucher-Cookie, keine Kennung.
+// audio/.statistik-intern/klicks.json im Webroot. Dort liegen auch die Sperre gegen
+// doppelte Wochenmails und die Login-Bremse. Der Ordner steht unter /audio/, damit der
+// bestehende rsync-Filter die Datei beim Veröffentlichen nicht löscht. Keine IP-Adresse,
+// kein Besucher-Cookie, keine Kennung. Die Datendatei selbst liegt nicht im Repo.
 //
 // Der Zugang zur Übersicht ist der bcrypt-Hash in intern/passwort.hash (Quelle:
 // src/statistik/passwort.hash). Solange dort der Platzhalter steht, gilt kein Passwort.
@@ -118,6 +120,18 @@ function statistikStilKatalog(): array
     return $katalog;
 }
 
+function statistikWebwurzel(): string
+{
+    $dokument = $_SERVER['DOCUMENT_ROOT'] ?? '';
+    if (is_string($dokument)) {
+        $dokument = rtrim(str_replace('\\', '/', $dokument), '/');
+        if ($dokument !== '' && is_dir($dokument)) {
+            return $dokument;
+        }
+    }
+    return __DIR__;
+}
+
 function statistikDatenVerzeichnis(): string
 {
     if (in_array(PHP_SAPI, ['cli', 'cli-server'], true)) {
@@ -126,7 +140,12 @@ function statistikDatenVerzeichnis(): string
             return rtrim($ersatz, '/');
         }
     }
-    return '/home/alpenexpress/statistik';
+    return statistikWebwurzel() . '/audio/.statistik-intern';
+}
+
+function statistikSpeicherHinweis(): string
+{
+    return 'Die Zahlen können nicht gespeichert werden. Der Ordner audio/.statistik-intern auf dem Server ist nicht beschreibbar.';
 }
 
 function statistikHashDatei(): string
@@ -600,6 +619,16 @@ function statistikSelbsttest(): int
         $platzhalter = is_string($text) ? statistikPasswortStatusAusText($text) : ['aktiv' => true, 'grund' => ''];
         $pruefe($platzhalter['aktiv'] === false && $platzhalter['grund'] === 'platzhalter', 'Platzhalter im Repo lehnt Anmeldung ab');
     }
+
+    $basis = sys_get_temp_dir() . '/ae-webwurzel-' . bin2hex(random_bytes(2));
+    mkdir($basis, 0700);
+    $_SERVER['DOCUMENT_ROOT'] = $basis;
+    putenv('ALPENEXPRESS_STATISTIK_DIR');
+    $webPfad = statistikDatenVerzeichnis();
+    $pruefe($webPfad === $basis . '/audio/.statistik-intern', 'Zählordner liegt unter audio/.statistik-intern');
+    $pruefe(!str_contains($webPfad, '/home/alpenexpress/statistik'), 'kein fester Ordner ausserhalb des Webroots');
+    unset($_SERVER['DOCUMENT_ROOT']);
+    rmdir($basis);
 
     $dir = sys_get_temp_dir() . '/ae-klick-' . bin2hex(random_bytes(4));
     $hashDatei = $dir . '/passwort.hash';
