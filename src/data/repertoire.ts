@@ -1745,11 +1745,6 @@ const songs = [
     "singer": "Didi"
   },
   {
-    "title": "Simply the Best",
-    "artist": "Tina Turner",
-    "singer": "Didi"
-  },
-  {
     "title": "Singing the Blues",
     "artist": "Guy Mitchell",
     "singer": "Didi"
@@ -1807,11 +1802,6 @@ const songs = [
   {
     "title": "Stand by Me",
     "artist": "Ben E. King",
-    "singer": "Didi"
-  },
-  {
-    "title": "Stand by Your Man",
-    "artist": "Tammy Wynette (Referenzfassung)",
     "singer": "Didi"
   },
   {
