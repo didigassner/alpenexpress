@@ -18,7 +18,7 @@ Eingetragen sind der Auftritt am 5. Dezember 2026 im Gasthaus Sternen in Kriesse
 
 ### Klickstatistik freischalten
 
-Die anonyme Zählung zweier Klicks und die Übersicht unter /statistik/ sind vorbereitet, aber noch nicht benutzbar. In `src/statistik/passwort.hash` steht nur der Platzhalter `PLATZHALTER`. Solange er dort steht, lehnt die Seite jede Anmeldung ab. Einzutragen ist später genau eine bcrypt-Zeile (`password_hash` mit `PASSWORD_BCRYPT`), nicht das Passwort selbst. Die Wochensummen, die Sperre gegen doppelte Wochenmails und die Login-Bremse liegen in `audio/.statistik-intern/` im Webroot, nicht in einer Datenbank. PHP muss diesen Ordner beschreiben dürfen. MySQL wäre eine spätere Alternative, braucht aber neue Zugangsdaten und eine Änderung am Veröffentlichungsablauf. Es ist kein neues GitHub-Secret nötig. Die Wochenmail geht erst nach der Veröffentlichung und nur an office@alpenexpress.at, beim ersten Aufruf einer neuen Woche.
+Die anonyme Zählung zweier Klicks und die Übersicht unter /statistik/ sind vorbereitet. Der bcrypt-Hash für den Benutzer didi steht in `src/statistik/passwort.hash`. Das Passwort selbst steht nicht im Repo. Die Seite ist erst benutzbar, wenn dieser Entwurf veröffentlicht ist. Die Wochensummen, die Sperre gegen doppelte Wochenmails und die Login-Bremse liegen in `audio/.statistik-intern/` im Webroot, nicht in einer Datenbank. PHP muss diesen Ordner beschreiben dürfen. MySQL wäre eine spätere Alternative, braucht aber neue Zugangsdaten und eine Änderung am Veröffentlichungsablauf. Es ist kein neues GitHub-Secret nötig. Die Wochenmail geht erst nach der Veröffentlichung und nur an office@alpenexpress.at, beim ersten Aufruf einer neuen Woche.
 
 ### Alpi
 
