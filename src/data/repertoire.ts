@@ -1032,7 +1032,7 @@ const songs = [
   {
     "title": "Ich fühl wie du",
     "artist": "Peter Maffay",
-    "singer": "Didi"
+    "singer": "Silvio"
   },
   {
     "title": "Ich möcht’ der Knopf an deiner Bluse sein",
