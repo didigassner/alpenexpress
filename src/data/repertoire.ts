@@ -551,7 +551,7 @@ const songs = [
   },
   {
     "title": "Do You Speak English?",
-    "artist": "Liane & Reiner Kirsten (Referenzfassung)",
+    "artist": "Chris Roberts",
     "singer": "Didi"
   },
   {
