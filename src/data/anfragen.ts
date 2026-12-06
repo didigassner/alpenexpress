@@ -68,6 +68,20 @@ export const anfragen = defineAnfragen({
 
   kontakt: kontaktAnfrage,
 
+  'didi-hilft': {
+    ...kontaktAnfrage,
+    titel: 'Didi hilft',
+    betreff: 'Didi hilft – Anfrage über alpenexpress.at',
+    betreffFelder: [],
+    felder: kontaktAnfrage.felder.flatMap((feld) => feld.name === 'datum'
+      ? [
+          feld,
+          { name: 'uhrzeit', typ: 'text', label: 'Geplanter Musikbeginn', pflicht: true, halb: true, max: 40, hinweis: 'Zum Beispiel 19:00 Uhr' },
+          { name: 'spieldauer', typ: 'liste', label: 'Gewünschte Spieldauer', pflicht: true, optionen: [...Array.from({ length: 10 }, (_, index) => `${index + 3} Stunden`), 'Noch offen'] },
+        ]
+      : [feld]),
+  },
+
   wunschtermin: {
     ...kontaktAnfrage,
     titel: 'Wunschtermin bei Didi anfragen',

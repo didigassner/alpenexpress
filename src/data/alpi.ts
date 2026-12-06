@@ -14,6 +14,7 @@ export type AlpiAktion =
 export type AlpiFrage = {
   frage: string;
   antwort: string;
+  suchvarianten?: string[];
   aktionen?: AlpiAktion[];
 };
 
@@ -202,11 +203,18 @@ export const alpiThemen: AlpiThema[] = [
         antwort: "Mit unserer Anlage begleiten wir Veranstaltungen mit bis zu 500 Gästen, abhängig von den örtlichen Gegebenheiten. Grössere Veranstaltungen stimmen Sie bitte mit Didi ab.",
       },
       {
-        frage: "Wie viel Platz und Strom braucht ihr?",
-        antwort: "Für das Duo etwa 3 mal 2 Meter, für das Trio 4 mal 3 Meter. Dazu brauchen wir einen Anschluss mit 230 Volt und 16 Ampere.",
+        frage: "Welchen Strom braucht ihr?",
+        antwort: "Ein normaler Stromanschluss mit 230 Volt reicht.",
+        suchvarianten: ['Strom', 'Stromanschluss', 'Steckdose', 'Welchen Stromanschluss braucht ihr?'],
+      },
+      {
+        frage: "Wie viel Platz braucht ihr?",
+        antwort: "Das hängt von der Besetzung und vom Veranstaltungsort ab. Fragen Sie Didi nach dem Platzbedarf für Ihr Fest.",
+        suchvarianten: ['Platzbedarf', 'Platz fürs Duo', 'Platz fürs Trio', 'Bühnengrösse'],
       },
       {
         frage: "Wann baut ihr auf?",
+        suchvarianten: ["Aufbauzeit", "Wie lange dauert der Aufbau?"],
         antwort: "Wir sind je nach Besetzung zwei bis drei Stunden vor Spielbeginn vor Ort, um aufzubauen, uns einzurichten und den Soundcheck zu machen.",
       },
       {
