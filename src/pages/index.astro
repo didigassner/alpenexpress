@@ -258,6 +258,9 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
       {aktuelleMonatspost?.leseHref && !neuesteMeldungen.some((meldung) => meldung.leseHref === aktuelleMonatspost.leseHref) && (
         <p><a href={u(aktuelleMonatspost.leseHref)}>Alpenexpress-Monatspost öffnen</a></p>
       )}
+      <p>
+        <a href="https://www.rheintal24.ch/articles/424081-tanzabend-lockt-zahlreiche-gaeste-in-den-sternen">Tanzabend in Kriessern – Bericht auf Rheintal24</a>
+      </p>
       <p class="aktuelles-mehr">
         <a href={u('/aktuelles/')}>Alle Meldungen</a>
       </p>
