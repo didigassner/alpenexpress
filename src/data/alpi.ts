@@ -160,7 +160,7 @@ export const alpiThemen: AlpiThema[] = [
       },
       {
         frage: "Welche Musik spielt ihr?",
-        antwort: "Wir spielen, was zu Ihrem Fest und zu Ihren Gästen passt. Das reicht von Schlagern, Evergreens und Tanzmusik bis zu Rock, Pop und Partymusik. Wenn Sie Didi eine Wunschliste geschickt haben, berücksichtigen wir Ihre Wünsche bei der Musikauswahl.",
+        antwort: "Wir spielen querbeet: Schlager, Oldies, Austropop, Rock und Partyhits. In unserer Songliste können Sie stöbern und Ihre persönliche Wunschliste zusammenstellen. Fehlt ein Lied, ergänzen Sie es als Musikwunsch.",
       },
       {
         frage: "Wo können wir euch hören?",
