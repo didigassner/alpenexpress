@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import Anfrage from './Anfrage.astro';
 import { u } from '../lib/url';
 import { site } from '../data/site';
 import alpiBild from '../assets/img/alpi.jpg';
@@ -47,6 +48,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
           <summary class="btn alpi__bandausfall">Band ausgefallen?</summary>
           <p>Didi hilft. Schreiben Sie ihm per WhatsApp. Er klärt mit Ihnen, was kurzfristig möglich ist.</p>
           <a class="btn" href={site.whatsappHref.split('?')[0] + '?text=' + encodeURIComponent('Didi hilft – Anfrage über alpenexpress.at\nBand ausgefallen?\nName: \nAnlass: \nDatum und Uhrzeit: \nVeranstaltungsort: ')} rel="noreferrer">Didi per WhatsApp schreiben</a>
+          <Anfrage typ="didi-hilft" aufklappen="Anfrage per Formular" />
         </details>
         <ul class="alpi__themen">
           {
@@ -84,6 +86,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
                   <div class="alpi__frageblock">
                     <button
                       class="alpi__frage"
+                      data-suchvarianten={eintrag.suchvarianten?.join("|")}
                       type="button"
                       id={frageId}
                       aria-expanded="false"
@@ -435,6 +438,20 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
       void antwortTon();
       return;
     }
+    const genaueFrage = [...(wurzel?.querySelectorAll<HTMLButtonElement>('.alpi__frage') ?? [])]
+      .find((button) => [button.textContent ?? '', ...(button.dataset.suchvarianten?.split('|') ?? [])]
+        .some((variante) => norm(variante) === frage));
+    const genaueAntwort = document.getElementById(genaueFrage?.getAttribute('aria-controls') ?? '')
+      ?.querySelector('p')?.textContent?.trim();
+    if (genaueAntwort) {
+      treffer = [];
+      zeigen(false);
+      if (lieblingstitel) lieblingstitel.hidden = true;
+      kontakt.hidden = true;
+      status.textContent = genaueAntwort;
+      void antwortTon();
+      return;
+    }
     const songs = Array.from(wurzel?.querySelectorAll<HTMLElement>('[data-song]') ?? []);
     const passend = (text: string) => begriffe.length > 0 && begriffe.every((wort) => norm(text).includes(wort));
     const genannt = persoenlich || brauttanz
@@ -472,7 +489,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
       const antwort = document.getElementById(frageKnopf?.getAttribute('aria-controls') ?? '')?.querySelector('p')?.textContent?.trim();
       status.textContent = termin
         ? 'Didi prüft persönlich, ob Ihr Wunschtermin noch frei ist.'
-        : antwort ?? 'Den Titel finde ich gerade nicht in unserer Songliste. Das heisst aber nicht, dass wir ihn nicht im Programm haben. Unser Repertoire wird immer wieder erweitert. Fragen Sie gerne bei Didi nach.';
+        : antwort ?? 'Wenn Ihre Frage offenbleibt, wenden Sie sich bitte direkt an Didi. Er hilft Ihnen gerne persönlich weiter.';
     }
     void antwortTon();
   };
