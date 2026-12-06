@@ -22,7 +22,7 @@ export const aktuelles: Meldung[] = [
   },
   {
     date: '2026-12-01',
-    title: 'Alpenexpress-Monatspost – November-Ausgabe',
+    title: 'Alpenexpress-Monatspost – Ausgabe 1/2026 · November',
     text: 'In unserer ersten Ausgabe erzählen wir von den letzten Auftritten und verraten, was es bei der Alpenexpress Partyband Neues gibt.',
     href: '/monatspost/dezember-2026/',
     leseHref: '/monatspost/dezember-2026/',
