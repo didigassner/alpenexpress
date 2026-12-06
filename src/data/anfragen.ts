@@ -68,6 +68,25 @@ export const anfragen = defineAnfragen({
 
   kontakt: kontaktAnfrage,
 
+  'didi-hilft': {
+    titel: 'Didi hilft',
+    ton: 'sie',
+    betreff: 'Didi hilft – Anfrage über alpenexpress.at',
+    knopf: 'Anfrage senden',
+    danke: {
+      titel: 'Danke für Ihre Anfrage!',
+      text: 'Ihre Anfrage ist angekommen. Didi meldet sich bei Ihnen.',
+    },
+    felder: [
+      { name: 'name', typ: 'text', label: 'Ihr Name', pflicht: true, halb: true, autocomplete: 'name' },
+      { name: 'email', typ: 'email', label: 'Ihre E-Mail-Adresse', pflicht: true, halb: true, autocomplete: 'email' },
+      { name: 'anlass', typ: 'text', label: 'Anlass', pflicht: true },
+      { name: 'datum', typ: 'datum', label: 'Datum', pflicht: true, halb: true },
+      { name: 'uhrzeit', typ: 'text', label: 'Uhrzeit', pflicht: true, halb: true, hinweis: 'Zum Beispiel 19:00 Uhr' },
+      { name: 'ort', typ: 'text', label: 'Veranstaltungsort', pflicht: true },
+    ],
+  },
+
   wunschtermin: {
     ...kontaktAnfrage,
     titel: 'Wunschtermin bei Didi anfragen',
