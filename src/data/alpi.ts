@@ -271,7 +271,7 @@ export const alpiThemen: AlpiThema[] = [
     fragen: [
       {
         frage: "Was kostet ein Auftritt?",
-        antwort: "Die Kosten hängen vom Fahrweg, von der Spielzeit und der Besetzung ab. Ob Solo, Duo oder Trio, klären Sie direkt mit Didi. Danach bekommen Sie ein individuelles, unverbindliches Angebot.",
+        antwort: "Didi macht Ihnen ein persönliches Angebot. Nennen Sie ihm Termin, Ort, Anlass und Ihre gewünschte Besetzung: Solo, Duo oder Trio. Am schnellsten erreichen Sie Didi per WhatsApp.",
       },
       {
         frage: "Ist mein Termin noch frei?",
