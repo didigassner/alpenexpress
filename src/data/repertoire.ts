@@ -1845,11 +1845,6 @@ const songs = [
     "singer": "Didi"
   },
   {
-    "title": "Steig in das Traumboot der Liebe",
-    "artist": "Caterina Valente",
-    "singer": "Didi"
-  },
-  {
     "title": "Steiners Chilbi",
     "artist": "Diverse Interpreten (Schweizer Volksmusik)",
     "singer": "Didi"
