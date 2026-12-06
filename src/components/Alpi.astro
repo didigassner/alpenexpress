@@ -38,7 +38,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
           <button type="button" class="btn" data-alpi-suchen>Frage stellen</button>
           <p id="alpi-fragebeispiele">Zum Beispiel: Wie lange spielt ihr? Können wir uns ein Lied wünschen?</p>
           <p data-alpi-status role="status"></p>
-          <a class="btn" href={`${u('/repertoire/')}#titelliste`} data-alpi-repertoire hidden>Songliste öffnen</a>
+          <a class="btn" href={`${u('/repertoire/')}#titelliste`} data-alpi-repertoire data-klick="stil-songliste" data-klick-ziel={u('/klick.php')} hidden>Songliste öffnen</a>
           <ul data-alpi-treffer hidden></ul>
           <button type="button" data-alpi-alle hidden>Alle passenden Titel anzeigen</button>
           <p data-alpi-lieblingstitel hidden>Die angezeigten Titel spielen wir selbst. Wenn Sie für Ihren Braut- oder einstudierten Showtanz eine bestimmte Originalaufnahme möchten, können Sie uns den Titel als MP3 zukommen lassen. Dann spielen wir genau diese Aufnahme ab. Das vereinbaren Sie direkt mit Didi.</p>
@@ -365,6 +365,26 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
   const kontakt = wurzel?.querySelector<HTMLAnchorElement>('[data-alpi-kontakt]');
   const kontaktUrl = kontakt?.href;
   const repertoireLink = wurzel?.querySelector<HTMLAnchorElement>('[data-alpi-repertoire]');
+  const klickZiel = repertoireLink?.dataset.klickZiel ?? '';
+  const klickSenden = (ereignis: string, stile: string[]) => {
+    if (!klickZiel || !navigator.sendBeacon) return;
+    try {
+      navigator.sendBeacon(klickZiel, new Blob([JSON.stringify({ ereignis, stile: stile.slice(0, 8) })], { type: 'application/json' }));
+    } catch {
+      // Der Klick soll auch ohne Zählung weitergehen.
+    }
+  };
+  wurzel?.addEventListener('click', (event) => {
+    const ziel = (event.target as HTMLElement | null)?.closest('a');
+    if (!ziel || !wurzel.contains(ziel)) return;
+    const href = ziel.getAttribute('href') ?? '';
+    if (!href.includes('/repertoire')) return;
+    if (!ziel.hasAttribute('data-klick') && !ziel.closest('[data-stilwahl]')) return;
+    const stile = [...(ziel.closest('.alpi')?.querySelectorAll<HTMLInputElement>('[data-stilwahl] input:checked') ?? [])]
+      .map((feld) => (feld.closest('label')?.textContent ?? '').replace(/\s+/g, ' ').trim())
+      .filter(Boolean);
+    klickSenden('stil-songliste', stile);
+  });
   const lieblingstitel = wurzel?.querySelector<HTMLElement>('[data-alpi-lieblingstitel]');
   const norm = (text: string) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const ignorieren = new Set('habt ihr haben sie wir spielt spielen spielst du auch song songs lied lieder titel musik von im in fur zum zur bitte mir kannst kann zeig zeigen an alle ganze gesamte welche was gibt es ich suche nach ein eine den das'.split(' '));

@@ -20,12 +20,19 @@ ErrorDocument 404 /404.html
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^(.*[^/])$ https://www.alpenexpress.at/$1/ [R=301,L]
 
-  # Einzige PHP-Datei ist das Anfrageformular: übrig gebliebene WordPress-Dateien sind nicht mehr ausführbar
+  # Erlaubte PHP-Dateien. Alles andere bleibt gesperrt.
+  # klick.php zählt anonyme Klicks, statistik.php zeigt die Übersicht.
   RewriteRule ^anfrage\.php$ - [L]
+  RewriteRule ^klick\.php$ - [L]
+  RewriteRule ^statistik\.php$ - [L]
+  RewriteRule ^statistik/?$ statistik.php [L]
   RewriteRule \.php$ - [G,L]
 
   # Formular-Whitelist für anfrage.php, wird nur serverseitig gelesen
   RewriteRule ^anfragen\.json$ - [F,L]
+
+  # Zugang zur Statistik: Hash-Datei liegt nach dem Build hier, darf nicht abrufbar sein
+  RewriteRule ^intern/ - [F,L]
 
   # Üblicher Name /sitemap.xml -> die beim Build erzeugte Index-Datei
   RewriteRule ^sitemap\.xml$ https://www.alpenexpress.at/sitemap-index.xml [R=301,L]
@@ -99,6 +106,10 @@ ErrorDocument 404 /404.html
   ExpiresByType text/javascript "access plus 1 year"
   ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
+
+<Files "passwort.hash">
+  Require all denied
+</Files>
 
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml application/xml text/plain

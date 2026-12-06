@@ -1,0 +1,4 @@
+# Platzhalter. Diese Zeile durch genau eine bcrypt-Zeile ersetzen.
+# Erzeugen mit PHP: password_hash und PASSWORD_BCRYPT. Das Passwort selbst nicht in diese Datei schreiben.
+# Solange hier PLATZHALTER steht, lehnt die Statistikseite jede Anmeldung ab.
+PLATZHALTER
