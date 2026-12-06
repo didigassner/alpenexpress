@@ -1392,7 +1392,7 @@ const songs = [
   {
     "title": "Michaela",
     "artist": "Bata Illic",
-    "singer": "Silvio"
+    "singer": "Didi oder Silvio"
   },
   {
     "title": "Midlife Crisis",
