@@ -1560,11 +1560,6 @@ const songs = [
     "singer": "Didi"
   },
   {
-    "title": "Regenbogenfarben",
-    "artist": "Kerstin Ott",
-    "singer": "Didi"
-  },
-  {
     "title": "Resi, i hol di mit mei’m Traktor ab",
     "artist": "Troglauer Buam",
     "singer": "Didi oder Silvio"
