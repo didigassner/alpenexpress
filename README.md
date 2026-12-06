@@ -1,6 +1,6 @@
 # alpenexpress.at – statische Website
 
-Gebaut mit [Astro](https://astro.build). Ergebnis ist reines HTML/CSS mit ein paar Zeilen JavaScript – keine Datenbank, keine Plugins. Einzige serverseitige Datei ist `public/anfrage.php` für alle Anfrageformulare; sie braucht keine Zugangsdaten, alle anderen `.php`-Aufrufe sperrt die `.htaccess`.
+Gebaut mit [Astro](https://astro.build). Ergebnis ist reines HTML/CSS mit ein paar Zeilen JavaScript – keine Datenbank, keine Plugins. Serverseitig laufen `public/anfrage.php` für alle Anfrageformulare sowie `public/klick.php` und `public/statistik.php` für die anonyme Klickzählung. Alle anderen `.php`-Aufrufe sperrt die `.htaccess`. Die Zählung speichert nur Wochensummen in `audio/.statistik-intern/` (dieser Ordner wird beim Veröffentlichen nicht geleert). Die Übersicht bleibt zu, solange in `src/statistik/passwort.hash` der Platzhalter steht.
 
 ## Lokal ansehen
 
@@ -43,7 +43,7 @@ scripts/deploy.sh upload   # bauen und hochladen, fragt vorher nach
 
 Der Varnish-Cache des Hosters ist deaktiviert, Änderungen sind also sofort sichtbar. Wird er wieder eingeschaltet: Er ignoriert sämtliche `Cache-Control`-Header (getestet: `no-store`, `private`, `s-maxage=0`), nur `Set-Cookie` umgeht ihn. Änderungen erscheinen dann erst, wenn der Cache im Controlpanel geleert wird oder abläuft: Webhosting → Webserver Einstellungen → Varnish → Verwalten.
 
-Die `.htaccess` leitet alle alten WordPress-URLs per 301 auf die neuen Seiten um (wichtig für Google), sperrt `wp-admin`/`xmlrpc.php` und alle `.php`-Dateien ausser `anfrage.php` mit 410, erzwingt HTTPS + www und setzt Sicherheits- und Cache-Header. Redirect-Ziele stehen absolut drin, weil der Webserver hinter dem Proxy des Hosters Schema und Port nicht kennt. Sie setzt einen Apache-Server mit `mod_rewrite` voraus.
+Die `.htaccess` leitet alle alten WordPress-URLs per 301 auf die neuen Seiten um (wichtig für Google), sperrt `wp-admin`/`xmlrpc.php` und alle `.php`-Dateien ausser `anfrage.php`, `klick.php` und `statistik.php` mit 410, sperrt den Abruf von `intern/`, erzwingt HTTPS + www und setzt Sicherheits- und Cache-Header. Redirect-Ziele stehen absolut drin, weil der Webserver hinter dem Proxy des Hosters Schema und Port nicht kennt. Sie setzt einen Apache-Server mit `mod_rewrite` voraus.
 
 ## Anfrageformulare
 

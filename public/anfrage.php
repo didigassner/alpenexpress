@@ -10,6 +10,11 @@
 // - erlaubte Feldtypen und Höchstlängen, Anzahl Felder
 // - Rate-Limit, Honeypot, Mindest-Ausfülldauer, Origin-Prüfung
 // Der Betreff besteht nur aus dem festen Text und Werten aus Auswahllisten oder Datum.
+//
+// Nur das Formular «kontakt» (Auftritt anfragen) schickt danach eine Eingangsbestätigung
+// an die eingetragene Adresse. Alle anderen Formulare nicht. Der Text ist fest und
+// übernimmt nichts aus den Eingaben. Schlägt die Bestätigung fehl, bleibt die Anfrage
+// an das Büro trotzdem erhalten.
 
 declare(strict_types=1);
 
@@ -17,6 +22,9 @@ ini_set('display_errors', '0');
 
 const RECIPIENT = 'office@alpenexpress.at';
 const SENDER = 'website@alpenexpress.at';
+const CONFIRM_FORM = 'kontakt';
+const CONFIRM_SUBJECT = 'Ihre Anfrage bei der Alpenexpress Partyband';
+const CONFIRM_LOCK_SECONDS = 600;
 const LIMIT_PER_IP = 5;    // pro Stunde
 const LIMIT_TOTAL = 50;    // pro 24 Stunden, Schutz vor Mail-Flut aus vielen Quellen
 const MIN_FILL_MS = 3000;  // schneller füllt kein Mensch das Formular aus
@@ -237,8 +245,126 @@ function sendMail(string $subject, array $lines, string $replyTo): void
         error_log('anfrage.php: mail() fehlgeschlagen');
         respond(500, 'send');
     }
+}
 
-    respond(200);
+// Fester Text, unabhängig von den Formularfeldern. Zeilenumbrüche wie vorgegeben.
+function confirmationBody(): string
+{
+    return implode("\n", [
+        'Vielen Dank für Ihre Anfrage bei der Alpenexpress Partyband. Ihre Nachricht ist angekommen. Wir melden uns innerhalb von 24 Stunden persönlich bei Ihnen. Freundliche Grüsse, Didi und die Alpenexpress Partyband.',
+        '',
+        '--',
+        'ALPEN EXPRESS Didie',
+        'Stimmungsvolle Livemusik!',
+        'Tel. +43 664 197 55 15',
+        'Web: www.alpenexpress.at',
+    ]) . "\n";
+}
+
+function confirmationAddressOk(string $email): bool
+{
+    if ($email === '' || preg_match('/[\r\n\x00]/', $email) === 1) {
+        return false;
+    }
+    return filter_var($email, FILTER_VALIDATE_EMAIL) !== false;
+}
+
+// Höchstens eine Bestätigung pro Adresse im kurzen Zeitfenster.
+// Die Datei liegt ausserhalb des Webroots, enthält nur einen Hash und keine IP.
+// Gibt true zurück, wenn diese Sendung die Bestätigung verschicken darf.
+function claimConfirmationSlot(string $email): bool
+{
+    $now = time();
+    $key = hash('sha256', strtolower($email) . '|' . __DIR__);
+
+    umask(0077);
+    $path = sys_get_temp_dir() . '/alpenexpress-bestaetigung-' . md5(__DIR__) . '.json';
+    $handle = @fopen($path, 'c+');
+    if ($handle === false || !flock($handle, LOCK_EX)) {
+        error_log('anfrage.php: Bestätigungs-Sperre nicht verfügbar');
+        return false;
+    }
+
+    $raw = stream_get_contents($handle);
+    $decoded = json_decode(is_string($raw) ? $raw : '', true);
+    $entries = [];
+    foreach (is_array($decoded) ? $decoded : [] as $entry) {
+        if (!is_array($entry) || !is_string($entry['h'] ?? null) || !is_int($entry['t'] ?? null)) {
+            continue;
+        }
+        if ($entry['t'] > $now - CONFIRM_LOCK_SECONDS) {
+            $entries[] = $entry;
+        }
+    }
+
+    foreach ($entries as $entry) {
+        if ($entry['h'] === $key) {
+            flock($handle, LOCK_UN);
+            fclose($handle);
+            return false;
+        }
+    }
+
+    $entries[] = ['h' => $key, 't' => $now];
+    $payload = (string) json_encode($entries);
+    rewind($handle);
+    $written = fwrite($handle, $payload);
+    if ($written !== strlen($payload)) {
+        flock($handle, LOCK_UN);
+        fclose($handle);
+        error_log('anfrage.php: Bestätigungs-Sperre nicht schreibbar');
+        return false;
+    }
+    fflush($handle);
+    ftruncate($handle, strlen($payload));
+    flock($handle, LOCK_UN);
+    fclose($handle);
+
+    return true;
+}
+
+// Läuft nur nach erfolgreicher Büro-Mail. Fehler hier dürfen die Anfrage nicht kippen.
+function sendConfirmation(string $to): void
+{
+    if (!confirmationAddressOk($to)) {
+        error_log('anfrage.php: Eingangsbestaetigung übersprungen, Empfänger ungültig');
+        return;
+    }
+    if (!function_exists('mb_encode_mimeheader')) {
+        error_log('anfrage.php: Eingangsbestaetigung fehlgeschlagen, mbstring fehlt');
+        return;
+    }
+
+    $subject = mb_encode_mimeheader(CONFIRM_SUBJECT, 'UTF-8', 'B', "\r\n");
+    if (!is_string($subject) || $subject === '' || preg_match('/[\r\n\x00]/', $subject) === 1) {
+        error_log('anfrage.php: Eingangsbestaetigung fehlgeschlagen, Betreff ungültig');
+        return;
+    }
+    if (!claimConfirmationSlot($to)) {
+        return;
+    }
+
+    $headers = [
+        'From: "Website Alpenexpress Partyband" <' . SENDER . '>',
+        'Reply-To: ' . RECIPIENT,
+        'MIME-Version: 1.0',
+        'Content-Type: text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding: base64',
+    ];
+
+    // Gleicher Absender und Envelope wie die Büro-Mail. Der Text geht base64-kodiert,
+    // damit «Grüsse» als UTF-8 ankommt; der Inhalt bleibt Klartext.
+    $sent = @mail(
+        $to,
+        $subject,
+        chunk_split(base64_encode(confirmationBody())),
+        implode("\r\n", $headers),
+        '-f' . RECIPIENT
+    );
+
+    if (!$sent) {
+        error_log('anfrage.php: Eingangsbestaetigung mail() fehlgeschlagen');
+    }
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
@@ -339,3 +465,11 @@ foreach ($def['felder'] as $name => $f) {
 $lines = array_merge($lines, $long, ['', '--', 'Mit „Antworten“ geht die Mail direkt an ' . $replyTo]);
 
 sendMail($subject, $lines, $replyTo);
+if ($typ === CONFIRM_FORM) {
+    try {
+        sendConfirmation($replyTo);
+    } catch (Throwable $e) {
+        error_log('anfrage.php: Eingangsbestaetigung fehlgeschlagen');
+    }
+}
+respond(200);
