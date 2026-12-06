@@ -8,7 +8,7 @@ import { Image } from 'astro:assets';
 import alpiBild from '../assets/img/alpi.jpg';
 
 const saenger = ['Didi', 'Silvio', 'Alex'].filter((name) =>
-  repertoire.some((song) => song.singer.split(' oder ').includes(name)),
+  repertoire.some((song) => song.singer.split(/ (?:oder|und) /).includes(name)),
 );
 ---
 
@@ -35,8 +35,12 @@ const saenger = ['Didi', 'Silvio', 'Alex'].filter((name) =>
         <input id="song-suche" type="search" placeholder="z. B. Gabalier oder Hulapalu" autocomplete="off" />
         <label for="song-gesang">Songliste auswählen</label>
         <select id="song-gesang">
-          <option value="">Gesamtliste</option>
-          {saenger.map((name) => <option value={name}>Songliste {name}</option>)}
+          <option value="">Gesamtliste ({repertoire.length} Titel)</option>
+          {saenger.map((name) => (
+            <option value={name}>
+              Songliste {name} ({repertoire.filter((song) => song.singer.split(/ (?:oder|und) /).includes(name)).length} Titel)
+            </option>
+          ))}
         </select>
         <p class="search__empty" hidden>Nichts gefunden? Fehlt ein Titel, heisst das nicht, dass wir ihn nicht spielen. Sonderwünsche gibt es nach Absprache.</p>
       </div>
@@ -82,7 +86,7 @@ const saenger = ['Didi', 'Silvio', 'Alex'].filter((name) =>
     songs?.forEach((song) => {
       const gesang = song.dataset.singer ?? '';
       const zeigeGesang = name || gesang;
-      const match = (!name || gesang.split(' oder ').includes(name))
+      const match = (!name || gesang.split(/ (?:oder|und) /).includes(name))
         && (!q || `${song.dataset.songSearch ?? ''}${zeigeGesang}`.toLowerCase().includes(q));
       song.hidden = !match;
       const anzeigename = song.querySelector<HTMLElement>('[data-singer-name]');
