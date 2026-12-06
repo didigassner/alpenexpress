@@ -795,11 +795,6 @@ const songs = [
     "singer": "Didi oder Silvio oder Alex"
   },
   {
-    "title": "Goggaler",
-    "artist": "Horst Mehler",
-    "singer": "Didi"
-  },
-  {
     "title": "Good Luck Charm",
     "artist": "Elvis Presley",
     "singer": "Didi"
