@@ -71,7 +71,7 @@ const songs = [
   },
   {
     "title": "Alice",
-    "artist": "Howard Carpendale / Smokie",
+    "artist": "Howard Carpendale",
     "singer": "Didi oder Silvio"
   },
   {
@@ -835,11 +835,6 @@ const songs = [
     "singer": "Didi"
   },
   {
-    "title": "Halt mich",
-    "artist": "Herbert Grönemeyer",
-    "singer": "Didi"
-  },
-  {
     "title": "Ham kummst",
     "artist": "Seiler und Speer",
     "singer": "Didi oder Silvio"
@@ -926,7 +921,7 @@ const songs = [
   },
   {
     "title": "Howard-Carpendale-Medley",
-    "artist": "Howard Carpendale (Originaltitel des Medleys)",
+    "artist": "Howard Carpendale",
     "singer": "Didi oder Silvio"
   },
   {
@@ -1966,7 +1961,7 @@ const songs = [
   },
   {
     "title": "Ti amo",
-    "artist": "Howard Carpendale (deutsche Version)",
+    "artist": "Howard Carpendale",
     "singer": "Didi"
   },
   {
