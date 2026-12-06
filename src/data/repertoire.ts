@@ -527,7 +527,7 @@ const songs = [
   {
     "title": "Die Fischerin vom Bodensee",
     "artist": "Friesenmusikanten (Referenzfassung)",
-    "singer": "Didi"
+    "singer": "Silvio"
   },
   {
     "title": "Die immer lacht",
