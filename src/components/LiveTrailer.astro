@@ -1,0 +1,104 @@
+---
+import { u } from '../lib/url';
+import Icon from './Icon.astro';
+import poster from '../assets/videos/alpenexpress-live-trailer-poster.webp';
+
+interface Props {
+  titelId: string;
+}
+
+const { titelId } = Astro.props;
+---
+
+<div class="live-trailer__buehne">
+  <video controls playsinline preload="none" poster={poster.src} width="848" height="478" aria-labelledby={titelId}>
+    <source src={u('/videos/alpenexpress-live-trailer-mit-musik.mp4')} type="video/mp4" />
+  </video>
+  <button type="button" class="live-trailer__start" hidden aria-label="Live-Trailer abspielen">
+    <span class="live-trailer__play" aria-hidden="true">
+      <Icon name="play" />
+    </span>
+  </button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.live-trailer__buehne').forEach((buehne) => {
+    const video = buehne.querySelector('video');
+    const start = buehne.querySelector<HTMLButtonElement>('.live-trailer__start');
+    if (!video || !start || start.dataset.bereit === 'ja') return;
+    start.dataset.bereit = 'ja';
+    start.hidden = false;
+    video.controls = false;
+
+    start.addEventListener('click', () => {
+      const zeigen = () => {
+        video.controls = true;
+        start.hidden = true;
+      };
+      const lauf = video.play();
+      if (lauf && typeof lauf.then === 'function') {
+        lauf.then(zeigen).catch(zeigen);
+      } else {
+        zeigen();
+      }
+    });
+  });
+</script>
+
+<style>
+  .live-trailer__buehne {
+    position: relative;
+    max-width: 848px;
+    background: #16181d;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .live-trailer__buehne video {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #16181d;
+  }
+
+  .live-trailer__start {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background:
+      linear-gradient(to top, rgb(14 15 18 / 0.35), rgb(14 15 18 / 0.05) 42%, rgb(14 15 18 / 0.2));
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .live-trailer__start[hidden] {
+    display: none;
+  }
+
+  .live-trailer__play {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+  }
+
+  .live-trailer__play :global(svg) {
+    width: 32px;
+    height: 32px;
+    margin-left: 4px;
+  }
+
+  .live-trailer__start:hover .live-trailer__play,
+  .live-trailer__start:focus-visible .live-trailer__play {
+    background: var(--accent-dark);
+    color: #fff;
+  }
+</style>

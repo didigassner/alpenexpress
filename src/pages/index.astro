@@ -13,6 +13,7 @@ import hotelSpecial from '../assets/img/hotel-special-2027.webp';
 import { site } from '../data/site';
 import { buchungAntwort } from '../data/buchung';
 import Abreisskalender from '../components/Abreisskalender.astro';
+import LiveTrailer from '../components/LiveTrailer.astro';
 import { termine } from '../data/termine';
 import { aktuellesNeueste } from '../data/aktuelles';
 
@@ -219,9 +220,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
         <a class="btn" href={u('/mediathek/')}>Alle Hörproben & Videos</a>
         <div id="live-trailer" class="live-trailer">
           <h3 id="live-trailer-titel">Live-Trailer</h3>
-          <video controls playsinline preload="none" width="848" height="478" aria-labelledby="live-trailer-titel">
-            <source src={u('/videos/alpenexpress-live-trailer-mit-musik.mp4')} type="video/mp4" />
-          </video>
+          <LiveTrailer titelId="live-trailer-titel" />
         </div>
       </div>
       <AudioList
@@ -357,13 +356,6 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
 
   .live-trailer {
     margin-top: 24px;
-  }
-
-  .live-trailer video {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    background: #000;
   }
 
   .monatspost-download {

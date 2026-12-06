@@ -983,4 +983,46 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     outline: 3px solid #2f633a;
     outline-offset: 3px;
   }
+
+  /* Nur schmale Handys. Tablets und Computer behalten den Knopf mit Text. */
+  @media (max-width: 480px) {
+    .alpi {
+      right: max(12px, env(safe-area-inset-right, 0px));
+      bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    }
+
+    .alpi__oeffnen {
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      min-height: 52px;
+      padding: 0;
+      justify-content: center;
+      gap: 0;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+
+    .alpi__bild {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .alpi__name,
+    .alpi__klickhinweis {
+      position: absolute !important;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    :global(.footer) {
+      padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    }
+  }
 </style>
