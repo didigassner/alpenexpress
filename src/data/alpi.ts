@@ -42,11 +42,11 @@ export const alpiThemen: AlpiThema[] = [
     fragen: [
       {
         frage: "Spielt ihr auch bei der kirchlichen Trauung?",
-        antwort: "Ja, Trauung und Empfang können Sie mit Didi gesondert vereinbaren.",
+        antwort: "Kirchliche Trauung und Sektempfang begleiten wir jeweils nur auf Anfrage.",
       },
       {
         frage: "Könnt ihr schon beim Sektempfang spielen?",
-        antwort: "Ja, gerne. Auf Wunsch spielen wir auch bei eurer Trauung. Den Beginn und eure Wunschlieder besprechen wir am besten frühzeitig.",
+        antwort: "Kirchliche Trauung und Sektempfang begleiten wir jeweils nur auf Anfrage.",
       },
       {
         frage: "Können wir uns ein Lied für den Brauttanz wünschen?",
