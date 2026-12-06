@@ -195,7 +195,7 @@ export const alpiThemen: AlpiThema[] = [
       },
       {
         frage: "Wie lange spielt ihr?",
-        antwort: "Wir spielen bis zu sechs Stunden. Nach Absprache spielen wir gerne auch länger.",
+        antwort: "Wir spielen bis zu sechs Stunden. Die genaue Dauer stimmen Sie mit Didi ab.",
       },
       {
         frage: "Wie viele Gäste könnt ihr beschallen?",
