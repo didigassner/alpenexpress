@@ -160,7 +160,7 @@ export const alpiThemen: AlpiThema[] = [
       },
       {
         frage: "Welche Musik spielt ihr?",
-        antwort: "Wir spielen querbeet: Schlager, Oldies, Austropop, Rock und Partyhits. In unserer Songliste können Sie stöbern und Ihre persönliche Wunschliste zusammenstellen. Fehlt ein Lied, ergänzen Sie es als Musikwunsch.",
+        antwort: "Wir spielen querbeet: Schlager, Oldies, Austropop, Rock und Partyhits. In unserer Songliste können Sie stöbern und Ihre persönliche Wunschliste zusammenstellen. Fehlt Ihr Lieblingslied? Fragen Sie uns einfach danach.",
       },
       {
         frage: "Wo können wir euch hören?",
