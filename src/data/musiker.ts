@@ -12,9 +12,9 @@ export const musiker = [
   },
   {
     name: 'Silvio',
-    rolle: 'Gesang, Schlagzeug und Bass',
+    rolle: 'Schlagzeuger, Bassist, Keyboarder und Sänger',
     absaetze: [
-      'Silvio ist in Salzburg geboren und lebt in Hohenems. Schon mit acht Jahren stand er gemeinsam mit seinem Vater auf der Bühne. Er ist ausgebildeter Schlagzeuger, Bassist und Sänger. Seine Schwerpunkte sind Schlager, volkstümliche Musik sowie Tanz- und Unterhaltungsmusik.',
+      'Silvio ist in Salzburg geboren und lebt in Hohenems. Schon mit acht Jahren stand er gemeinsam mit seinem Vater auf der Bühne. Er ist ausgebildeter Schlagzeuger, Bassist und Sänger und spielt auch Keyboard. Seine Schwerpunkte sind Schlager, volkstümliche Musik sowie Tanz- und Unterhaltungsmusik.',
     ],
   },
 ];
