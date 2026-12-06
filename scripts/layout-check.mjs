@@ -13,6 +13,7 @@
 import { chromium } from 'playwright-core';
 
 const viewports = [
+  { name: '390x844', width: 390, height: 844 },
   { name: '412x915', width: 412, height: 915 },
   { name: '768x1024', width: 768, height: 1024 },
   { name: '1024x768', width: 1024, height: 768 },
