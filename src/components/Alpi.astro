@@ -32,8 +32,8 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
       <div class="alpi__ansicht" data-ansicht="themen">
         <p class="alpi__gruss" tabindex="-1">{ALPI_GRUSS}</p>
         <div class="alpi__suche">
-          <label for="alpi-suchfrage">Frag Alpi</label>
-          <input id="alpi-suchfrage" type="search" placeholder="Ihre Frage eingeben" aria-describedby="alpi-fragebeispiele" maxlength="160" />
+          <label for="alpi-suchfrage">Frage an Alpi?</label>
+          <input id="alpi-suchfrage" type="search" placeholder="Hier eingeben" aria-describedby="alpi-fragebeispiele" maxlength="160" />
           <button type="button" class="btn" data-alpi-suchen>Frage stellen</button>
           <p id="alpi-fragebeispiele">Zum Beispiel: Wie lange spielt ihr? Können wir uns ein Lied wünschen?</p>
           <p data-alpi-status role="status"></p>
@@ -43,6 +43,12 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
           <p data-alpi-lieblingstitel hidden>Die angezeigten Titel spielen wir selbst. Wenn Sie für Ihren Braut- oder einstudierten Showtanz eine bestimmte Originalaufnahme möchten, können Sie uns den Titel als MP3 zukommen lassen. Dann spielen wir genau diese Aufnahme ab. Das vereinbaren Sie direkt mit Didi.</p>
           <a data-alpi-kontakt href={u('/kontakt/')} data-termin={u('/wunschtermin/')} hidden>Didi kontaktieren</a>
         </div>
+        <details>
+          <summary class="btn alpi__bandausfall">Band ausgefallen?</summary>
+          <p>Didi hilft. Je nach Verfügbarkeit bietet er Ihnen Solo, Duo oder Trio an.</p>
+          <p>Didi direkt anrufen: <a href={site.phoneHref}>{site.phone}</a></p>
+          <a class="btn" href={site.whatsappHref.split('?')[0] + '?text=' + encodeURIComponent('Didi hilft – Band ausgefallen?\nName: \nAnlass: \nDatum und Uhrzeit: \nVeranstaltungsort: ')} rel="noreferrer">Didi per WhatsApp schreiben</a>
+        </details>
         <ul class="alpi__themen">
           {
             alpiThemen.map((thema) => (
@@ -991,5 +997,22 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
 
   .alpi__songs span {
     color: var(--muted);
+  }
+  .alpi__bandausfall.btn {
+    background: #2f633a;
+    border-color: #2f633a;
+    color: #fff;
+    width: fit-content;
+  }
+
+  .alpi__bandausfall.btn:hover {
+    background: #254f2e;
+    border-color: #254f2e;
+    color: #fff;
+  }
+
+  .alpi__bandausfall.btn:focus-visible {
+    outline: 3px solid #2f633a;
+    outline-offset: 3px;
   }
 </style>

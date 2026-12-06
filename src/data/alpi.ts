@@ -42,11 +42,11 @@ export const alpiThemen: AlpiThema[] = [
     fragen: [
       {
         frage: "Spielt ihr auch bei der kirchlichen Trauung?",
-        antwort: "Ja, Trauung und Empfang können Sie mit Didi gesondert vereinbaren.",
+        antwort: "Kirchliche Trauung und Sektempfang begleiten wir jeweils nur auf Anfrage.",
       },
       {
         frage: "Könnt ihr schon beim Sektempfang spielen?",
-        antwort: "Ja, gerne. Auf Wunsch spielen wir auch bei eurer Trauung. Den Beginn und eure Wunschlieder besprechen wir am besten frühzeitig.",
+        antwort: "Kirchliche Trauung und Sektempfang begleiten wir jeweils nur auf Anfrage.",
       },
       {
         frage: "Können wir uns ein Lied für den Brauttanz wünschen?",
@@ -160,7 +160,7 @@ export const alpiThemen: AlpiThema[] = [
       },
       {
         frage: "Welche Musik spielt ihr?",
-        antwort: "Wir spielen, was zu Ihrem Fest und zu Ihren Gästen passt. Das reicht von Schlagern, Evergreens und Tanzmusik bis zu Rock, Pop und Partymusik. Wenn Sie Didi eine Wunschliste geschickt haben, berücksichtigen wir Ihre Wünsche bei der Musikauswahl.",
+        antwort: "Wir spielen querbeet: Schlager, Oldies, Austropop, Rock und Partyhits. In unserer Songliste können Sie stöbern und Ihre persönliche Wunschliste zusammenstellen. Fehlt Ihr Lieblingslied? Fragen Sie uns einfach danach.",
       },
       {
         frage: "Wo können wir euch hören?",
@@ -195,7 +195,7 @@ export const alpiThemen: AlpiThema[] = [
       },
       {
         frage: "Wie lange spielt ihr?",
-        antwort: "Wir spielen bis zu sechs Stunden. Nach Absprache spielen wir gerne auch länger.",
+        antwort: "Wir spielen bis zu sechs Stunden. Die genaue Dauer stimmen Sie mit Didi ab.",
       },
       {
         frage: "Wie viele Gäste könnt ihr beschallen?",
@@ -271,7 +271,7 @@ export const alpiThemen: AlpiThema[] = [
     fragen: [
       {
         frage: "Was kostet ein Auftritt?",
-        antwort: "Die Kosten hängen vom Fahrweg, von der Spielzeit und der Besetzung ab. Ob Solo, Duo oder Trio, klären Sie direkt mit Didi. Danach bekommen Sie ein individuelles, unverbindliches Angebot.",
+        antwort: "Didi macht Ihnen ein persönliches Angebot. Nennen Sie ihm Termin, Ort, Anlass und Ihre gewünschte Besetzung: Solo, Duo oder Trio. Am schnellsten erreichen Sie Didi per WhatsApp.",
       },
       {
         frage: "Ist mein Termin noch frei?",
