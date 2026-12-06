@@ -142,39 +142,16 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
         <select id="alpi-song-sortierung">
           <option value="titel">Nach Titel A–Z</option>
           <option value="interpret">Nach Interpret A–Z</option>
-          <option value="stil">Stilrichtungen wählen</option>
+
         </select>
-        <section data-stilwahl hidden>
-          <p>Die Stilwahl gibt Ihnen eine erste Orientierung. Für einen genaueren Vorschlag wählen Sie Ihre Wunschtitel in der Songliste aus und lassen Sie Alpi Ihre Auswahl auswerten.</p>
-          <button type="button" class="btn" data-stil-zur-songliste>Wunschtitel auswählen</button>
-          <fieldset>
-            <legend>Welche Musikstile wünschen Sie sich?</legend>
-            {[
-              ['Après-Ski', 'rock'], ['Austropop', 'rock'], ['Balladen', 'tanz'],
-              ['Country', 'tanz'], ['Disco', 'rock'], ['Evergreens', 'tanz'],
-              ['Foxtrott / Discofox', 'tanz'], ['Hardrock', 'rock'],
-              ['Italo-Pop', 'rock'], ['Jive', 'tanz'], ['Line Dance', 'tanz'],
-              ['Neue Deutsche Welle', 'rock'], ['Oldies', 'tanz'], ['Partymusik', 'rock'],
-              ['Polka', 'tanz'], ['Pop', 'rock'], ['Reggae', 'rock'], ['Rock', 'rock'],
-              ['Rock ’n’ Roll', 'rock'], ['Rumba', 'tanz'], ['Schlager', 'tanz'],
-              ['Schweizer Mundart', 'tanz'], ['Tango', 'tanz'], ['Tanzmusik', 'tanz'],
-              ['Volksmusik', 'tanz'], ['Walzer', 'tanz'],
-            ].map(([name, duo]) => (
-              <div><label><input type="checkbox" value={duo} /> {name}</label></div>
-            ))}
-          </fieldset>
-          <button type="button" class="btn" data-stil-empfehlung>Passendes Duo anzeigen</button>
-          <p data-stil-ergebnis role="status"></p>
-        </section>
         <section data-wunschliste data-logo={u('/downloads/logos/Alpenexpress-Stahlblau.svg')} data-alpi={alpiBild.src}>
           <h3>Meine Songauswahl</h3>
           <div class="alpi__besetzung" data-besetzung>
-            <h4>Passende Besetzung finden</h4>
-            <label>Musikstile (optional) <input type="text" data-musikstile /></label>
-            <label><input type="checkbox" data-grosses-fest /> Grosse Veranstaltung</label>
+            <h4>Besetzungen ansehen</h4>
             <label>Gewünschte Besetzung
               <select data-formation>
-                <option value="">Alpi um Empfehlung bitten</option>
+                <option value="">Bitte auswählen</option>
+                <option value="solo">Solo mit Didi</option>
                 <option value="tanz">Duo mit Didi und Silvio</option>
                 <option value="rock">Duo für Rock und Party</option>
                 <option value="trio">Trio</option>
@@ -245,28 +222,13 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     });
     songListe.append(...songs);
   };
-  const stilwahl = document.querySelector<HTMLElement>('[data-stilwahl]');
-  const wunschliste = document.querySelector<HTMLElement>('[data-wunschliste]');
-  const ansichtAktualisieren = () => {
-    const nurStile = sortierung?.value === 'stil';
-    if (stilwahl) stilwahl.hidden = !nurStile;
-    if (wunschliste) wunschliste.hidden = nurStile;
-    if (songListe) songListe.hidden = nurStile;
-    if (!nurStile) sortiereSongs();
-  };
-  sortierung?.addEventListener('change', ansichtAktualisieren);
-  stilwahl?.querySelector('[data-stil-zur-songliste]')?.addEventListener('click', () => {
-    if (!sortierung) return;
-    sortierung.value = 'titel';
-    ansichtAktualisieren();
-    document.querySelector<HTMLInputElement>('[data-wunsch-song]')?.focus();
-  });
-  ansichtAktualisieren();
+  sortierung?.addEventListener('change', sortiereSongs);
+  sortiereSongs();
 
   const besetzung = document.querySelector<HTMLElement>('[data-besetzung]');
   const formation = besetzung?.querySelector<HTMLSelectElement>('[data-formation]');
-  const musikstile = besetzung?.querySelector<HTMLInputElement>('[data-musikstile]');
-  const grossesFest = besetzung?.querySelector<HTMLInputElement>('[data-grosses-fest]');
+
+
   const besetzungText = besetzung?.querySelector<HTMLElement>('[data-besetzung-text]');
   const portraets = besetzung?.querySelectorAll<HTMLImageElement>('[data-portraet]');
   const trioText = 'Das Trio deckt unser gesamtes Musikprogramm von Volksmusik bis Hardrock ab und kann für jede Veranstaltung angefragt werden.';
@@ -275,59 +237,30 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     rock: ['Duo für Rock und Party', 'Freuen Sie sich auf tanzbare Klassiker, kräftigen Rock und Hardrock.'],
   } as const;
 
-  const stilErgebnis = stilwahl?.querySelector<HTMLElement>('[data-stil-ergebnis]');
-  stilwahl?.addEventListener('change', () => {
-    if (stilErgebnis) stilErgebnis.textContent = '';
-  });
-  stilwahl?.querySelector('[data-stil-empfehlung]')?.addEventListener('click', () => {
-    if (!stilErgebnis || !stilwahl) return;
-    const auswahl = [...stilwahl.querySelectorAll<HTMLInputElement>('input:checked')];
-    if (!auswahl.length) {
-      stilErgebnis.textContent = 'Wählen Sie mindestens eine Stilrichtung aus.';
-      return;
-    }
-    const duo = auswahl.some((stil) => stil.value === 'rock') ? duoTexte.rock : duoTexte.tanz;
-    stilErgebnis.textContent = `Für Ihre Stilwahl empfiehlt Alpi das Duo mit ${duo[0]}. ${duo[1]}`;
-  });
-
-  grossesFest?.addEventListener('change', () => {
-    if (!formation) return;
-    for (const option of formation.options) {
-      option.disabled = grossesFest.checked && (option.value === 'tanz' || option.value === 'rock');
-    }
-    if (grossesFest.checked) formation.value = 'trio';
-  });
-
   const besetzungAnzeigen = () => {
     if (!formation || !besetzungText || !portraets) return;
-    const gewuenscht = formation.value;
-    const stile = musikstile?.value.trim() ?? '';
-    const gewaehlteSongs = Array.from(document.querySelectorAll<HTMLInputElement>('[data-wunsch-song]:checked'));
-    const kategorien = gewaehlteSongs
-      .filter((song) => !/^(?:the )?wanderer$/i.test(song.value.trim()))
-      .map((song) => song.closest('li')?.dataset.kategorie ?? '');
-    const programm = [stile, ...kategorien].join(' ');
-    const rock = /\b(?:hard\s*rock|rock)\b/i.test(programm);
-    const breit = rock && /\b(?:volksmusik|volkstümlich\w*|tango)\b/i.test(programm);
+    const auswahl = formation.value;
     for (const foto of portraets) foto.hidden = true;
-    if (!gewuenscht && !grossesFest?.checked && !stile && !gewaehlteSongs.length) {
-      besetzungText.textContent = 'Wählen Sie Songtitel aus oder geben Sie Ihre Musikstile ein.';
+    if (!auswahl) {
+      besetzungText.textContent = 'Wählen Sie eine Besetzung, um mehr darüber zu erfahren.';
       return;
     }
-    const passend = grossesFest?.checked || breit ? 'trio' : rock || /\b(?:pop|austropop|party)\b/i.test(programm) ? 'rock' : 'tanz';
-    const auswahl = grossesFest?.checked ? 'trio' : gewuenscht || passend;
+    if (auswahl === 'solo') {
+      besetzungText.textContent = 'Didi spielt als Alleinunterhalter. Fragen Sie Ihren Wunschtermin direkt bei ihm an.';
+      return 'Gewünschte Besetzung: Solo';
+    }
     if (auswahl === 'trio') {
-      besetzungText.textContent = (gewuenscht ? 'Schön, dass Sie sich für das Trio entschieden haben! ' : 'Für Ihre Musikauswahl empfehlen wir das Trio. ') + trioText;
-      return gewuenscht ? 'Gewünschte Besetzung: Trio' : 'Alpis Empfehlung: Trio';
+      besetzungText.textContent = trioText;
+      return 'Gewünschte Besetzung: Trio';
     }
     if (auswahl !== 'tanz' && auswahl !== 'rock') return;
     const [namen, programmText] = duoTexte[auswahl];
-    besetzungText.textContent = (gewuenscht ? `Schön, dass Sie sich für das Duo mit ${namen} entschieden haben! ` : `Für Ihre Musikauswahl empfehlen wir das Duo mit ${namen}. `) + programmText;
+    besetzungText.textContent = programmText;
     for (const foto of portraets) {
       foto.hidden = !(foto.dataset.portraet === 'didi' || (auswahl === 'tanz' && foto.dataset.portraet === 'silvio')
         || (auswahl === 'rock' && foto.dataset.portraet === 'platzhalter' && Date.now() < Date.parse('2027-01-01T00:00:00+01:00')));
     }
-    return gewuenscht ? `Gewünschte Besetzung: Duo mit ${namen}` : `Alpis Empfehlung: Duo mit ${namen}`;
+    return `Gewünschte Besetzung: Duo mit ${namen}`;
   };
   besetzung?.querySelector('[data-besetzung-anzeigen]')?.addEventListener('click', besetzungAnzeigen);
   wunschlisteEinrichten(besetzungAnzeigen);
