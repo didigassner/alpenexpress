@@ -2253,6 +2253,11 @@ const songs = [
     "title": "Zwei rehbraune Augen",
     "artist": "Traditionell",
     "singer": "Didi"
+  },
+  {
+    "title": "Verliebt in die Heimat",
+    "artist": "Schürzenjäger",
+    "singer": "Didi"
   }
 ];
 
