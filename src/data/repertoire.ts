@@ -2025,7 +2025,7 @@ const songs = [
     "singer": "Didi"
   },
   {
-    "title": "Und manchmal weinst du",
+    "title": "Und manchmal weinst du sicher ein paar Tränen",
     "artist": "Peter Alexander",
     "singer": "Didi"
   },
