@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import { u } from '../../lib/url';
+import Base from '../../layouts/Base.astro';
+import duo from '../../assets/rueckblick/kriessern-duo.webp';
+import tanz from '../../assets/rueckblick/kriessern-tanz.webp';
+---
+
+<Base title="Alpenexpress-Monatspost – Dezember 2026" description="Kriessern-Rückblick mit zwei Fotos, Alpis Song-Wunschliste und der nächste Auftritt in Kennelbach.">
+  <article class="section">
+    <div class="wrap narrow">
+      <h1>Alpenexpress-Monatspost</h1>
+      <p>Dezember-Ausgabe · vorgesehen für 1. Jänner 2027</p>
+      <p>Servus, liebe Musikfreunde! Wir wünschen euch ein gutes neues Jahr und freuen uns auf viele gemeinsame Musikabende.</p>
+
+      <h2>Rückblick: Tanzabend im Sternen in Kriessern</h2>
+      <p>Die Alpenexpress Partyband spielte am 5. Dezember im Duo mit Didi und Silvio vor vollem Haus im Gasthaus Sternen in Kriessern!</p>
+      <p>Getanzt wurde zu den verschiedensten Rhythmen – von Volksmusik und Schlagern über Bachata und Tango bis zu Rock ’n’ Roll. Danke an alle, die mit uns gefeiert haben!</p>
+      <div class="grid grid--2">
+        <figure>
+          <Image src={duo} alt="Didi und Silvio im blau-violetten Bühnenlicht" width={540} />
+          <figcaption>Alpenexpress Partyband im Duo.</figcaption>
+        </figure>
+        <figure>
+          <Image src={tanz} alt="Tanzpaare auf der grün-blau beleuchteten Tanzfläche im Sternen" width={540} />
+          <figcaption>Tanzabend in Kriessern.</figcaption>
+        </figure>
+      </div>
+      <p><a href={u('/rueckblick/tanzabend-sternen-kriessern/')}>Zum Rückblick</a></p>
+
+      <h2>Alpis Song-Wunschliste</h2>
+      <p>In unserer Songliste könnt ihr stöbern und eure persönliche Wunschliste zusammenstellen. Fehlt euer Lieblingslied? Fragt uns einfach danach.</p>
+      <p><a href={u('/repertoire/#titelliste')}>Songliste ansehen</a></p>
+
+      <h2>Vorschau: Helden der Berge in Kennelbach</h2>
+      <p>Am Samstag, 30. Jänner 2027, spielen wir ab 20 Uhr im Schindlersaal in Kennelbach. Wir freuen uns auf euch!</p>
+
+      <p>Musikalische Grüsse aus Ludesch<br />Didi und die Alpenexpress Partyband</p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; }
+</style>
