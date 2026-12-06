@@ -46,9 +46,8 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
         </div>
         <details>
           <summary class="btn alpi__bandausfall">Band ausgefallen?</summary>
-          <p>Didi hilft. Schreiben Sie ihm per WhatsApp. Er klärt mit Ihnen, was kurzfristig möglich ist.</p>
-          <a class="btn" href={site.whatsappHref.split('?')[0] + '?text=' + encodeURIComponent('Didi hilft – Anfrage über alpenexpress.at\nBand ausgefallen?\nName: \nAnlass: \nDatum und Uhrzeit: \nVeranstaltungsort: ')} rel="noreferrer">Didi per WhatsApp schreiben</a>
-          <Anfrage typ="didi-hilft" aufklappen="Anfrage per Formular" />
+          <p>Didi hilft. Senden Sie ihm Ihre Anfrage. Er klärt mit Ihnen, was kurzfristig möglich ist.</p>
+          <Anfrage typ="didi-hilft" />
         </details>
         <ul class="alpi__themen">
           {
