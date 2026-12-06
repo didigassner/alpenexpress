@@ -2273,6 +2273,11 @@ const songs = [
     "title": "Caroline",
     "artist": "Status Quo",
     "singer": "Didi"
+  },
+  {
+    "title": "Merry Christmas allerseits",
+    "artist": "Udo Jürgens",
+    "singer": "Didi"
   }
 ];
 
