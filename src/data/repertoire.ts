@@ -2286,7 +2286,7 @@ const songs = [
   },
   {
     "title": "Imagine",
-    "artist": "John Lennon",
+    "artist": "Beatles (John Lennon)",
     "singer": "Didi"
   },
   {
