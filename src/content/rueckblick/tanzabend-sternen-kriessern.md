@@ -12,8 +12,6 @@ Die Alpenexpress Partyband spielte am 5. Dezember im Duo mit Didi und Silvio vor
 
 Getanzt wurde zu den verschiedensten Rhythmen – von Volksmusik und Schlagern über Bachata und Tango bis zu Rock ’n’ Roll. Danke an alle, die mit uns gefeiert haben!
 
-Danke an [@rheintal24](https://www.facebook.com/rheintal24) für den Eintrag in der Agenda.
-
 ![Tanzpaare auf der grün-blau beleuchteten Tanzfläche im Gasthaus Sternen](../../assets/rueckblick/kriessern-tanz.webp)
 
 *Tanzabend in Kriessern.*
