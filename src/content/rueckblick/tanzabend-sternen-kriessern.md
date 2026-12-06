@@ -6,9 +6,9 @@ image: ../../assets/rueckblick/kriessern-duo.webp
 imageAlt: "Didi und Silvio mit Mikrofonen und Instrumenten im blau-violetten Bühnenlicht"
 ---
 
-*Didi und Silvio im Sternen.*
+*Alpenexpress Partyband im Duo.*
 
-Am 5. Dezember war das Gasthaus Sternen in Kriessern bis auf den letzten Platz gefüllt. Didi und Silvio spielten im Duo. Die Gäste tanzten zu den verschiedensten Rhythmen: von Volksmusik und Schlagern über Bachata und Tango bis zu Rock ’n’ Roll.
+Am 5. Dezember war das Gasthaus Sternen in Kriessern bis auf den letzten Platz gefüllt. Die Alpenexpress Partyband spielte im Duo mit Didi und Silvio. Die Gäste tanzten zu den verschiedensten Rhythmen: von Volksmusik und Schlagern über Bachata und Tango bis zu Rock ’n’ Roll.
 
 Danke an alle, die mit uns diesen schönen Abend verbracht haben!
 
