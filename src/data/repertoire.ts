@@ -2268,6 +2268,11 @@ const songs = [
     "title": "Josie",
     "artist": "Peter Maffay",
     "singer": "Didi"
+  },
+  {
+    "title": "Caroline",
+    "artist": "Status Quo",
+    "singer": "Didi"
   }
 ];
 
