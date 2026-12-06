@@ -8,9 +8,11 @@ imageAlt: "Didi und Silvio mit Mikrofonen und Instrumenten im blau-violetten Bü
 
 *Alpenexpress Partyband im Duo.*
 
-Am 5. Dezember war das Gasthaus Sternen in Kriessern bis auf den letzten Platz gefüllt. Die Alpenexpress Partyband spielte im Duo mit Didi und Silvio. Die Gäste tanzten zu den verschiedensten Rhythmen: von Volksmusik und Schlagern über Bachata und Tango bis zu Rock ’n’ Roll.
+Die Alpenexpress Partyband spielte am 5. Dezember im Duo mit Didi und Silvio vor vollem Haus im Gasthaus Sternen in Kriessern!
 
-Danke an alle, die mit uns diesen schönen Abend verbracht haben!
+Getanzt wurde zu den verschiedensten Rhythmen – von Volksmusik und Schlagern über Bachata und Tango bis zu Rock ’n’ Roll. Danke an alle, die mit uns gefeiert haben!
+
+Danke an [@rheintal24](https://www.facebook.com/rheintal24) für den Eintrag in der Agenda.
 
 ![Tanzpaare auf der grün-blau beleuchteten Tanzfläche im Gasthaus Sternen](../../assets/rueckblick/kriessern-tanz.webp)
 
