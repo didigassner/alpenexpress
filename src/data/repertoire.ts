@@ -2263,6 +2263,11 @@ const songs = [
     "title": "Bubi, Bubi, noch einmal (Partyversion)",
     "artist": "Die jungen Zillertaler",
     "singer": "Didi"
+  },
+  {
+    "title": "Josie",
+    "artist": "Peter Maffay",
+    "singer": "Didi"
   }
 ];
 
