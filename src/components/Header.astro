@@ -185,6 +185,12 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
   }
 
   @media (min-width: 1251px) {
+    /* Volle Fensterbreite, sonst bleibt das Menü im 1160-px-Rahmen und bricht um. */
+    .header__inner {
+      max-width: none;
+      padding-inline: clamp(12px, 1.6vw, 28px);
+    }
+
     .header__logo,
     .header__cta {
       flex-shrink: 0;
@@ -193,12 +199,24 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
     .header__nav {
       min-width: 0;
       justify-content: flex-end;
+      gap: clamp(6px, 0.7vw, 16px);
     }
 
     .header__nav ul {
       min-width: 0;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       justify-content: flex-end;
+      gap: 0;
+    }
+
+    .header__nav ul a {
+      padding: 8px clamp(3px, 0.35vw, 10px);
+      font-size: clamp(0.78rem, 0.64rem + 0.22vw, 0.95rem);
+    }
+
+    .header__cta {
+      padding-inline: clamp(0.7em, 0.9vw, 1.2em);
+      font-size: clamp(0.85rem, 0.75rem + 0.15vw, 1rem);
     }
   }
 

@@ -80,6 +80,8 @@ h3 {
   line-height: 1;
   margin: 0 0 0.5em;
   text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 h1 {
