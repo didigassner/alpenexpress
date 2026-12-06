@@ -44,7 +44,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
           <a data-alpi-kontakt href={u('/kontakt/')} data-termin={u('/wunschtermin/')} hidden>Didi kontaktieren</a>
         </div>
         <details>
-          <summary class="btn">Band ausgefallen?</summary>
+          <summary class="btn alpi__bandausfall">Band ausgefallen?</summary>
           <p>Didi hilft. Nennen Sie ihm Termin, Ort und Spielzeit. Je nach Verfügbarkeit bietet er Ihnen Solo, Duo oder Trio an.</p>
           <p><a href={site.phoneHref}>Didi direkt anrufen</a> oder <a href={site.whatsappHref}>Per WhatsApp schreiben</a>.</p>
         </details>
@@ -996,5 +996,22 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
 
   .alpi__songs span {
     color: var(--muted);
+  }
+  .alpi__bandausfall.btn {
+    background: #2f633a;
+    border-color: #2f633a;
+    color: #fff;
+    width: fit-content;
+  }
+
+  .alpi__bandausfall.btn:hover {
+    background: #254f2e;
+    border-color: #254f2e;
+    color: #fff;
+  }
+
+  .alpi__bandausfall.btn:focus-visible {
+    outline: 3px solid #2f633a;
+    outline-offset: 3px;
   }
 </style>
