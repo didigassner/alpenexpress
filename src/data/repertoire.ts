@@ -1412,7 +1412,7 @@ const songs = [
   {
     "title": "Mit 66 Jahren",
     "artist": "Udo Jürgens",
-    "singer": "Silvio"
+    "singer": "Didi oder Silvio"
   },
   {
     "title": "Mon Amour",
