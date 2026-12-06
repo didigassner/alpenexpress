@@ -1420,11 +1420,6 @@ const songs = [
     "singer": "Didi"
   },
   {
-    "title": "Movie Star",
-    "artist": "Harpo",
-    "singer": "Didi"
-  },
-  {
     "title": "My Hometown",
     "artist": "Bruce Springsteen",
     "singer": "Didi"
