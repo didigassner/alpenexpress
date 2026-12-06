@@ -20,7 +20,7 @@ naechsteAusgabe?.setMonth(naechsteAusgabe.getMonth() + 1, 1);
   <section class="section">
     <div class="wrap meldungen">
       <div>
-        {naechsteAusgabe && <p>Nächste Ausgabe erscheint am <time datetime={naechsteAusgabe.toISOString().slice(0, 10)}>{naechsteAusgabe.getDate()}.{naechsteAusgabe.getMonth() + 1}/{String(naechsteAusgabe.getFullYear()).slice(-2)}</time>.</p>}
+        {naechsteAusgabe && <p>Nächste Ausgabe erscheint am <time datetime={naechsteAusgabe.toISOString().slice(0, 10)}>{meldungDatum.format(naechsteAusgabe)}</time>.</p>}
         <p><a href={u('/monatspost/')}>Zum Monatspost-Archiv</a></p>
       </div>
       {
