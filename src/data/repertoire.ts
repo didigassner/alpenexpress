@@ -225,11 +225,6 @@ const songs = [
     "singer": "Didi oder Silvio"
   },
   {
-    "title": "Blue (Da Ba Dee)",
-    "artist": "Eiffel 65",
-    "singer": "Didi"
-  },
-  {
     "title": "Blue Bayou",
     "artist": "Paola (deutsche Fassung)",
     "singer": "Didi"
@@ -1512,11 +1507,6 @@ const songs = [
   {
     "title": "On the Road Again",
     "artist": "Willie Nelson",
-    "singer": "Didi"
-  },
-  {
-    "title": "One Way Ticket",
-    "artist": "Eruption",
     "singer": "Didi"
   },
   {
