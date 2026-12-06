@@ -43,6 +43,11 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
           <p data-alpi-lieblingstitel hidden>Die angezeigten Titel spielen wir selbst. Wenn Sie für Ihren Braut- oder einstudierten Showtanz eine bestimmte Originalaufnahme möchten, können Sie uns den Titel als MP3 zukommen lassen. Dann spielen wir genau diese Aufnahme ab. Das vereinbaren Sie direkt mit Didi.</p>
           <a data-alpi-kontakt href={u('/kontakt/')} data-termin={u('/wunschtermin/')} hidden>Didi kontaktieren</a>
         </div>
+        <details>
+          <summary class="btn">Band ausgefallen?</summary>
+          <p>Wir helfen. Nennen Sie uns Termin, Ort und Spielzeit. Didi prüft, ob wir kurzfristig einspringen können.</p>
+          <p><a href={site.whatsappHref}>Per WhatsApp schreiben</a> oder <a href={site.phoneHref}>Didi direkt anrufen</a>.</p>
+        </details>
         <ul class="alpi__themen">
           {
             alpiThemen.map((thema) => (
