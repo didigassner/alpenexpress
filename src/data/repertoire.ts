@@ -2283,6 +2283,16 @@ const songs = [
     "title": "I Have a Dream",
     "artist": "ABBA",
     "singer": "Didi"
+  },
+  {
+    "title": "Imagine",
+    "artist": "John Lennon",
+    "singer": "Didi"
+  },
+  {
+    "title": "Let It Be",
+    "artist": "The Beatles",
+    "singer": "Didi"
   }
 ];
 
