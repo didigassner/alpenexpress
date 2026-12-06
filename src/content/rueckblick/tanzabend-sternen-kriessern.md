@@ -8,7 +8,7 @@ imageAlt: "Didi und Silvio mit Mikrofonen und Instrumenten im blau-violetten Bü
 
 *Didi und Silvio im Sternen.*
 
-Am 5. Dezember war das Gasthaus Sternen in Kriessern bis auf den letzten Platz gefüllt. Didi und Silvio spielten im Duo, und das tanzfreudige Publikum nutzte die Tanzfläche ausgiebig. Musikalisch ging es querbeet: von Schlagern und Rock ’n’ Roll bis zu Bachata und Tango.
+Am 5. Dezember war das Gasthaus Sternen in Kriessern bis auf den letzten Platz gefüllt. Didi und Silvio spielten im Duo. Die Gäste tanzten zu den verschiedensten Rhythmen: von Volksmusik und Schlagern über Bachata und Tango bis zu Rock ’n’ Roll.
 
 Danke an alle, die mit uns diesen schönen Abend verbracht haben!
 
