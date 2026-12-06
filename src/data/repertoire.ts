@@ -2258,6 +2258,11 @@ const songs = [
     "title": "Verliebt in die Heimat",
     "artist": "Schürzenjäger",
     "singer": "Didi"
+  },
+  {
+    "title": "Bubi, Bubi, noch einmal (Partyversion)",
+    "artist": "Die jungen Zillertaler",
+    "singer": "Didi"
   }
 ];
 
