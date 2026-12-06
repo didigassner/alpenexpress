@@ -2278,6 +2278,11 @@ const songs = [
     "title": "Merry Christmas allerseits",
     "artist": "Udo Jürgens",
     "singer": "Didi"
+  },
+  {
+    "title": "I Have a Dream",
+    "artist": "ABBA",
+    "singer": "Didi"
   }
 ];
 
