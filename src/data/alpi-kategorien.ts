@@ -270,6 +270,7 @@ const kategorien: Record<string, string> = {
   "memphis tennessee": "Rock 'n' Roll",
   "mendocino": "Schlager; Foxtrott / Discofox",
   "michaela": "Schlager",
+  "merry christmas allerseits": "Weihnachtslieder",
   "midlife crisis": "Austropop; Samba",
   "millionen lichter": "Rock und Hardrock",
   "mir san a bayrische band": "Austropop",
