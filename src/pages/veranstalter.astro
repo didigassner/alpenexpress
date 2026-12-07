@@ -15,6 +15,33 @@ import PageHero from '../components/PageHero.astro';
         <input id="vertragsnummer" name="vertragsnummer" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off" />
         <button class="btn" type="submit">Paket öffnen</button>
       </form>
+      <h2 id="pruefung">Angaben zur Buchung einreichen</h2>
+      <p>Wenn dein Paket noch nicht freigegeben ist, reiche hier die Angaben aus deinem unterschriebenen Vertrag ein.</p>
+      <form method="post" action={u('/veranstalter-download.php')}>
+        <input type="hidden" name="aktion" value="pruefung" />
+        <p><label for="pruefnummer">Sechsstellige Nummer aus dem Vertrag</label><br />
+          <input id="pruefnummer" name="vertragsnummer" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required /></p>
+        <p><label for="pruefname">Name des Veranstalters oder Vereins</label><br />
+          <input id="pruefname" name="veranstalter" autocomplete="organization" maxlength="200" required /></p>
+        <p><label for="pruefmail">E-Mail-Adresse laut Vertrag</label><br />
+          <input id="pruefmail" name="email" type="email" autocomplete="email" maxlength="200" required /></p>
+        <p><label for="pruefort">Ort des Auftritts</label><br />
+          <input id="pruefort" name="ort" maxlength="200" required /></p>
+        <p><label for="pruefdatum">Datum des Auftritts</label><br />
+          <input id="pruefdatum" name="datum" type="date" required /></p>
+        <p><label for="pruefbeginn">Beginn des Auftritts</label><br />
+          <input id="pruefbeginn" name="beginn" type="time" required /></p>
+        <p><label for="pruefpaket">Gebuchte Besetzung</label><br />
+          <select id="pruefpaket" name="paket" required>
+            <option value="">Bitte auswählen</option>
+            <option value="solo">Solo</option>
+            <option value="duo">Duo – Didi und Silvio</option>
+            <option value="duo-alex">Duo – Didi und Alex</option>
+            <option value="trio">Trio</option>
+            <option value="roy-black">Didi Martin – Roy-Black-Hommage</option>
+          </select></p>
+        <button class="btn" type="submit">Zur Prüfung einreichen</button>
+      </form>
       <p>Einen Auftritt fragst du über das Formular für Auftrittsanfragen an.</p>
       <p><a href={u('/kontakt/')}>Auftritt anfragen</a></p>
     </div>

@@ -39,6 +39,29 @@ function veranstalterDownloadSeite(int $code, string $titel, string $text, strin
     exit;
 }
 
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($_POST['aktion'] ?? '') === 'pruefung') {
+    if (!statistikUrsprungErlaubt()) {
+        veranstalterDownloadSeite(403, 'Anfrage nicht möglich', 'Bitte öffne das Formular direkt auf unserer Website.');
+    }
+    $anfrage = veranstalterPruefungAnfordern($_POST, veranstalterJetzt());
+    if ($anfrage === null) {
+        veranstalterDownloadSeite(400, 'Anfrage konnte nicht erfasst werden',
+            'Bitte prüfe deine Angaben. Falls du die Anfrage schon abgeschickt hast, warte auf unsere Rückmeldung.',
+            '<p><a href="/veranstalter/#pruefung">Zurück zum Formular</a></p>');
+    }
+    $id = $anfrage['_id'];
+    $paket = veranstalterPakete()[$anfrage['paket']];
+    veranstalterMailWirklich(VERANSTALTER_MAIL_AN, 'Veranstalterpaket: Buchung prüfen',
+        'Veranstalter: ' . $anfrage['veranstalter'] . "\n"
+        . 'E-Mail: ' . $anfrage['email'] . "\n"
+        . 'Paket: ' . $paket . "\n"
+        . 'Auftritt: ' . $anfrage['ort'] . ', ' . veranstalterDatumText($anfrage['datum'])
+        . ', ab ' . $anfrage['beginn'] . " Uhr\n\n"
+        . 'Buchung prüfen: https://www.alpenexpress.at/veranstalter-paket/?pruefen=' . $id . '#buchung-' . $id);
+    veranstalterDownloadSeite(200, 'Anfrage erhalten',
+        'Wir prüfen deine Angaben anhand des Vertrags. Danach bekommst du den persönlichen Downloadlink per E-Mail.');
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && array_key_exists('vertragsnummer', $_POST)) {
     $nummer = $_POST['vertragsnummer'];
     $zugang = statistikUrsprungErlaubt() && is_string($nummer)
