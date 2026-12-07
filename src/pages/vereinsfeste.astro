@@ -2,8 +2,6 @@
 import { u } from '../lib/url';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Alpi from '../components/Alpi.astro';
-import { ALPI_ENABLED } from '../data/alpi';
 import PageHero from '../components/PageHero.astro';
 import AudioList from '../components/AudioList.astro';
 import { audio } from '../data/media';
@@ -11,7 +9,7 @@ import pokal from '../assets/img/festzelt-vereinsfest.webp';
 const tracks = audio.flatMap(({ tracks }) => tracks).filter(({ file }) => file === 'auf-uns.mp3');
 const inquiryUrl = u('/kontakt/') + '#anfrage';
 ---
-<Base inlineAlpi title="Partyband für Vereinsfeste und Zeltfeste" description="Festzeltmusik und Live-Musik für Vereinsfeste, Feuerwehrfeste und Sportvereine im Duo oder Trio in Vorarlberg, der Schweiz, Liechtenstein und Süddeutschland.">
+<Base title="Partyband für Vereinsfeste und Zeltfeste" description="Festzeltmusik und Live-Musik für Vereinsfeste, Feuerwehrfeste und Sportvereine im Duo oder Trio in Vorarlberg, der Schweiz, Liechtenstein und Süddeutschland.">
   <PageHero title="Live-Musik für Vereins- und Zeltfeste" lead="Von der Tanzfläche bis zur Festzeltparty: Mit volkstümlichen Klängen, Rockklassikern und beliebten Partyhits bringen wir Schwung in euer Fest.">
     <div class="btn-row">
       <a class="btn" href={inquiryUrl}>Vereins- oder Zeltfest unverbindlich anfragen</a></div>
@@ -47,7 +45,6 @@ const inquiryUrl = u('/kontakt/') + '#anfrage';
     <h2>Euer Veranstaltungstermin</h2>
     <p>Für eure Festplanung benötigen wir den Termin, den Veranstaltungsort und die erwartete Besucherzahl. Darauf abgestimmt erstellen wir euch ein unverbindliches Angebot.</p>
     <a class="btn" href={inquiryUrl}>Termin anfragen</a>
-      {ALPI_ENABLED && <Alpi inline />}
   </div></section>
 </Base>
 
