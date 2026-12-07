@@ -2,6 +2,8 @@
 import { u } from '../lib/url';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Alpi from '../components/Alpi.astro';
+import { ALPI_ENABLED } from '../data/alpi';
 import PageHero from '../components/PageHero.astro';
 import AudioList from '../components/AudioList.astro';
 import { audio } from '../data/media';
@@ -11,7 +13,7 @@ const tracks = audio.flatMap(({ tracks }) => tracks).filter(({ file }) => file =
 const inquiryUrl = u('/kontakt/') + '#anfrage';
 ---
 
-<Base
+<Base inlineAlpi
   title="Partyband für Firmenfeiern in Vorarlberg"
   description="Live-Musik für Firmenfeiern, Betriebsfeste und Weihnachtsfeiern im Duo oder Trio in Vorarlberg, der Schweiz, Liechtenstein und Süddeutschland."
 >
@@ -22,6 +24,7 @@ const inquiryUrl = u('/kontakt/') + '#anfrage';
   >
     <div class="btn-row">
       <a class="btn" href={inquiryUrl}>Firmenfeier unverbindlich anfragen</a>
+      {ALPI_ENABLED && <Alpi inline />}
     </div>
     <figure slot="media">
       <Image

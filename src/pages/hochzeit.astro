@@ -2,6 +2,8 @@
 import { u } from '../lib/url';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Alpi from '../components/Alpi.astro';
+import { ALPI_ENABLED } from '../data/alpi';
 import PageHero from '../components/PageHero.astro';
 import AudioList from '../components/AudioList.astro';
 import Icon from '../components/Icon.astro';
@@ -11,7 +13,7 @@ import brautpaar from '../assets/img/brautpaar-blumenstrauss.webp';
 const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
 ---
 
-<Base
+<Base inlineAlpi
   title="Hochzeitsband und Tanzmusik Vorarlberg"
   description="Professionelle Hochzeitsmusik – solo, im Duo oder im Trio. Alpenexpress Partyband für Vorarlberg, die Schweiz, Liechtenstein und Süddeutschland."
 >
@@ -21,6 +23,7 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
     <p>Mit uns seid ihr in erfahrenen Händen – vom ersten Ton bis zum letzten Tanz.</p>
     <div class="btn-row hero-links">
       <a class="btn" href={anfrage}>Jetzt unverbindlich anfragen <Icon name="arrow" /></a>
+      {ALPI_ENABLED && <Alpi inline />}
     </div>
     <p class="hero-hinweis">Hochzeitstermine sind begrenzt, fragt am besten früh an.</p>
     <figure slot="media">
