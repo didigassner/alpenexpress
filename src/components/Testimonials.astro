@@ -5,9 +5,10 @@ import { site } from '../data/site';
 
 interface Props {
   limit?: number;
+  googleOnly?: boolean;
 }
 
-const { limit } = Astro.props;
+const { limit, googleOnly = false } = Astro.props;
 const quotes = [
   {
     text: 'Dein Auftritt war – wie immer – super! Tausend Dank dafür! Alle hatten reichlich Spass. Das Fest wird bei allen noch lange in Erinnerung bleiben!',
@@ -50,7 +51,7 @@ const quotes = [
       }
     </div>
     <div class="btn-row stimmen-aktion">
-      <a class="btn" href={u('/auftritt-bewerten/')}>Auftritt bewerten <Icon name="arrow" /></a>
+      {!googleOnly && <a class="btn" href={u('/auftritt-bewerten/')}>Auftritt bewerten <Icon name="arrow" /></a>}
       <a class="btn btn--gross" href={site.googleBewertung} target="_blank" rel="noopener noreferrer">Bewerte uns auf Google<span class="visually-hidden"> (öffnet in einem neuen Tab)</span></a>
     </div>
   </div>
