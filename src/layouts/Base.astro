@@ -20,12 +20,13 @@ interface Props {
   type?: 'website' | 'article';
   noContactBand?: boolean;
   artistPage?: boolean;
+  inlineAlpi?: boolean;
   artistPortrait?: ImageMetadata;
   noindex?: boolean;
   jsonLd?: Record<string, unknown>[];
 }
 
-const { title, description, image = ogDefault, type = 'website', noContactBand = false, artistPage = false, artistPortrait, noindex = false, jsonLd = [] } = Astro.props;
+const { title, description, image = ogDefault, type = 'website', noContactBand = false, artistPage = false, inlineAlpi = false, artistPortrait, noindex = false, jsonLd = [] } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const fullTitle = artistPage || Astro.url.pathname === u('/') ? title : `${title} | ${site.name}`;
@@ -135,7 +136,7 @@ const website = {
         </div>
       </footer>
     ) : <Footer title={fullTitle} />}
-    {!artistPage && ALPI_ENABLED && Astro.url.pathname !== u('/') && <Alpi />}
+    {!artistPage && !inlineAlpi && ALPI_ENABLED && Astro.url.pathname !== u('/') && <Alpi />}
     <script>
       const wochenmail = document.body?.dataset.wochenmail;
       if (wochenmail && navigator.sendBeacon) {
