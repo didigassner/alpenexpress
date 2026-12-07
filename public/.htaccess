@@ -26,6 +26,9 @@ ErrorDocument 404 /404.html
   RewriteRule ^klick\.php$ - [L]
   RewriteRule ^statistik\.php$ - [L]
   RewriteRule ^statistik/?$ statistik.php [L]
+  RewriteRule ^veranstalter-paket\.php$ - [L]
+  RewriteRule ^veranstalter-paket/?$ veranstalter-paket.php [L]
+  RewriteRule ^veranstalter-download\.php$ - [L]
   RewriteRule \.php$ - [G,L]
 
   # Formular-Whitelist für anfrage.php, wird nur serverseitig gelesen
@@ -36,6 +39,7 @@ ErrorDocument 404 /404.html
 
   # Zählordner neben den Hörproben. Die mp3- und m4a-Dateien unter /audio/ bleiben erreichbar.
   RewriteRule ^audio/\.statistik-intern(/|$) - [F,L]
+  RewriteRule ^audio/\.veranstalter-intern(/|$) - [F,L]
 
   # Üblicher Name /sitemap.xml -> die beim Build erzeugte Index-Datei
   RewriteRule ^sitemap\.xml$ https://www.alpenexpress.at/sitemap-index.xml [R=301,L]

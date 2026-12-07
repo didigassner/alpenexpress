@@ -28,5 +28,4 @@ export const nav = [
   { href: u('/repertoire/'), label: 'Repertoire' },
   { href: u('/mediathek/'), label: 'Hörproben & Videos' },
   { href: u('/rueckblick/'), label: 'Rückblick' },
-  { href: u('/veranstalter/'), label: 'Für Veranstalter' },
 ];
