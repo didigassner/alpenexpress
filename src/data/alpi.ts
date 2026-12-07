@@ -59,7 +59,7 @@ export const alpiThemen: AlpiThema[] = [
       },
       {
         frage: "Wie erreiche ich Didi für eine Hochzeitsanfrage?",
-        antwort: "Per WhatsApp erreichen Sie Didi am schnellsten. Auf E-Mails antwortet er innerhalb von 24 Stunden.",
+        antwort: "Sie erreichen Didi persönlich per Telefon, über das Anfrageformular oder per E-Mail. E-Mails beantwortet er innerhalb von 24 Stunden.",
       },
       {
         frage: "Könnt ihr bei derselben Hochzeit an mehreren Orten spielen?",
@@ -279,11 +279,11 @@ export const alpiThemen: AlpiThema[] = [
     fragen: [
       {
         frage: "Was kostet ein Auftritt?",
-        antwort: "Didi macht Ihnen ein persönliches Angebot. Nennen Sie ihm Termin, Ort, Anlass und Ihre gewünschte Besetzung: Solo, Duo oder Trio. Am schnellsten erreichen Sie Didi per WhatsApp.",
+        antwort: "Didi macht Ihnen ein persönliches Angebot. Nennen Sie ihm Termin, Ort, Anlass und Ihre gewünschte Besetzung: Solo, Duo oder Trio. Sie erreichen Didi per Telefon, über das Anfrageformular oder per E-Mail.",
       },
       {
         frage: "Ist mein Termin noch frei?",
-        antwort: "Ihr Wunschtermin könnte schon während unseres Gesprächs vergeben werden. Per WhatsApp erreichen Sie Didi am schnellsten. Auf E-Mails antwortet er innerhalb von 24 Stunden.",
+        antwort: "Ihr Wunschtermin könnte schon während unseres Gesprächs vergeben werden. Sie erreichen Didi persönlich per Telefon, über das Anfrageformular oder per E-Mail. E-Mails beantwortet er innerhalb von 24 Stunden.",
         aktionen: [
           { typ: 'termin', label: 'Terminanfrage vorbereiten' },
         ],
