@@ -1,0 +1,32 @@
+---
+import { u } from '../lib/url';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import AudioList from '../components/AudioList.astro';
+import { audio } from '../data/media';
+const tracks = audio.flatMap(({ tracks }) => tracks).filter(({ file }) => file === 'auf-uns.mp3');
+const inquiryUrl = u('/kontakt/') + '#anfrage';
+---
+<Base title="Live-Musik und Alleinunterhalter für Geburtstage" description="Geburtstagsmusik mit der Alpenexpress Partyband: Tanzmusik, Solo, Duo oder Trio in Vorarlberg, der Schweiz, Liechtenstein und Süddeutschland.">
+  <PageHero title="Live-Musik für eure Geburtstagsfeier" lead="Ob zum 50., 60., 70. oder 80. Geburtstag, zur gemütlichen Familienfeier oder zur ausgelassenen Geburtstagsparty – wir stimmen unser Musikprogramm individuell auf eure Gäste ab.">
+    <div class="btn-row"><a class="btn" href={inquiryUrl}>Geburtstag unverbindlich anfragen</a></div>
+  </PageHero>
+  <section class="section"><div class="wrap narrow">
+    <h2>Geburtstagsmusik für jede Generation</h2>
+    <p>Von beliebten Schlagern und Oldies über Austropop bis zu Tanzmusik und modernen Partyhits reicht unser vielseitiges Repertoire.</p>
+    <h2>Solo, Duo oder Trio</h2>
+    <p>Ein erfahrener Alleinunterhalter ist auf Anfrage buchbar. Für grössere Gesellschaften beraten wir euch gerne zur passenden <a href={u('/duo/')}>Besetzung</a>.</p>
+    <h2>Spielzeit und Technik</h2>
+    <p>Unser reguläres Musikprogramm umfasst bis zu sechs Stunden. Längere Spielzeiten sind gerne auf Anfrage möglich. Beginn und Ende stimmen wir individuell mit euch ab. Wir bringen unsere eigene Ton- und Lichtanlage mit und achten auf eine angenehme Lautstärke.</p>
+    <h2>Unser Einzugsgebiet</h2>
+    <p>Aus Ludesch im Walgau kommen wir zu euch nach Bludenz, Feldkirch, Dornbirn oder Bregenz und in weitere Orte in Vorarlberg, die Schweiz – insbesondere die Ostschweiz –, Liechtenstein und Süddeutschland.</p>
+  </div></section>
+  <section class="section section--white"><div class="wrap narrow">
+    <h2>Reinhören</h2><AudioList tracks={tracks} />
+  </div></section>
+  <section class="section"><div class="wrap narrow">
+    <h2>Euer Geburtstagstermin</h2>
+    <p>Teilt uns euren Wunschtermin, den Veranstaltungsort und die ungefähre Gästezahl mit. Wir prüfen die Verfügbarkeit und erstellen euch ein unverbindliches Angebot.</p>
+    <a class="btn" href={inquiryUrl}>Unverbindliches Angebot einholen</a>
+  </div></section>
+</Base>
