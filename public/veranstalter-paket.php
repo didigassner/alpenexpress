@@ -24,6 +24,7 @@ if ($pfad !== '/veranstalter-paket/') {
 }
 
 $meldungen = [
+    'plakat-fehler' => 'Das Plakat konnte nicht erstellt werden. Der Link wurde nicht verschickt.',
     'foto-gespeichert' => 'Das Pressefoto ist ausgewählt.',
     'foto-fehler' => 'Die Fotoauswahl konnte nicht geändert werden.',
     'vorbereitet' => 'Der Link ist vorbereitet. Es ist keine E-Mail hinausgegangen. Er gilt erst, wenn du ihn freigibst oder ausdrücklich sendest.',
@@ -47,6 +48,23 @@ $eingeloggt = ($hash['aktiv'] ?? false) === true
     && is_string($cookie)
     && $cookie !== ''
     && veranstalterTokenGueltig($cookie, $hash['hash'], $jetztUnix);
+
+if ($eingeloggt && is_string($_GET['plakat'] ?? null)) {
+    $plakatPfad = veranstalterDatei($_GET['plakat']);
+    $plakatBuchung = $plakatPfad === null ? null : veranstalterLesen($plakatPfad);
+    $pdf = is_array($plakatBuchung) && veranstalterBuchungGueltig($plakatBuchung)
+        ? veranstalterPlakatPdf($plakatBuchung) : null;
+    if ($pdf === null) {
+        http_response_code(404);
+        exit('Für diese Buchung ist kein Plakat verfügbar.');
+    }
+    header('Content-Type: application/pdf');
+    header('Content-Disposition: inline; filename="Plakat-A2.pdf"');
+    header('Cache-Control: private, no-store');
+    header('X-Content-Type-Options: nosniff');
+    echo $pdf;
+    exit;
+}
 
 if ($eingeloggt && isset($_GET['foto'], $_GET['motiv']) && is_string($_GET['foto']) && is_string($_GET['motiv'])
     && in_array($_GET['motiv'], ['standard', 'lederhosen'], true)) {
@@ -123,6 +141,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                 'veranstalter' => $_POST['veranstalter'] ?? '',
                 'email' => $_POST['email'] ?? '',
                 'ort' => $_POST['ort'] ?? '',
+                'motto' => $_POST['motto'] ?? '',
+                'adresse' => $_POST['adresse'] ?? '',
+                'eintritt' => $_POST['eintritt'] ?? '',
                 'veranstaltung' => $_POST['veranstaltung'] ?? '',
                 'datum' => $_POST['datum'] ?? '',
                 'beginn' => $_POST['beginn'] ?? '',
@@ -256,6 +277,9 @@ header("Content-Security-Policy: default-src 'none'; img-src 'self'; style-src '
         <?php endif; ?>
         <?php if (($buchung['selbstErfasst'] ?? false) && ($buchung['freigegebenAm'] ?? '') === ''): ?>
           <p><strong>Zur Prüfung</strong></p>
+        <?php endif; ?>
+        <?php if ($buchung['paket'] !== 'roy-black'): ?>
+          <p><a href="/veranstalter-paket/?plakat=<?= veranstalterEsc($id) ?>">A2-Plakat ansehen</a></p>
         <?php endif; ?>
         <p><?= veranstalterEsc(veranstalterStatusSatz($buchung, $anzeigeJetzt)) ?></p>
         <?php if ($link !== null): ?>

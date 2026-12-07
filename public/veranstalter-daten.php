@@ -11,6 +11,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/veranstalter-plakat.php';
+
 const VERANSTALTER_GUELTIG_SEKUNDEN = 259200; // 72 Stunden
 const VERANSTALTER_COOKIE = 'ae_veranstalter';
 const VERANSTALTER_COOKIE_PFAD = '/veranstalter-paket/';
@@ -443,6 +445,9 @@ function veranstalterAnlegen(array $eingabe, DateTimeImmutable $jetzt): ?array
         'veranstalter' => $name,
         'email' => $email,
         'ort' => $ort,
+        'motto' => is_string($eingabe['motto'] ?? null) ? (veranstalterZeile($eingabe['motto'], 100) ?? '') : '',
+        'adresse' => is_string($eingabe['adresse'] ?? null) ? (veranstalterZeile($eingabe['adresse'], 120) ?? '') : '',
+        'eintritt' => is_string($eingabe['eintritt'] ?? null) ? (veranstalterZeile($eingabe['eintritt'], 120) ?? '') : '',
         'veranstaltung' => is_string($eingabe['veranstaltung'] ?? null) ? (veranstalterZeile($eingabe['veranstaltung'], 160) ?? '') : '',
         'datum' => $datum,
         'beginn' => $beginn,
@@ -601,6 +606,9 @@ function veranstalterVerschicken(string $id, bool $okay, DateTimeImmutable $jetz
     if ($daten === null || !veranstalterBuchungGueltig($daten)) {
         return 'unbekannt';
     }
+    if ($daten['paket'] !== 'roy-black' && veranstalterPlakatPdf($daten) === null) {
+        return 'plakat-fehler';
+    }
     $inhalt = veranstalterMailInhalt($daten, veranstalterOeffentlicheUrl($daten['token']));
     if ($senden($daten['email'], $inhalt['betreff'], $inhalt['text']) !== true) {
         return 'mail-fehler';
@@ -742,6 +750,7 @@ function veranstalterZipErstellen(array $buchung, DateTimeImmutable $jetzt): ?st
             continue;
         }
         if (in_array($relativ, ['Ankuendigung.txt', '00-Paketinhalt.txt'], true)
+            || str_starts_with($relativ, '.plakat/')
             || (str_starts_with($relativ, 'Pressefotos/') && $relativ !== 'Pressefotos/' . $foto)) {
             continue;
         }
@@ -768,6 +777,15 @@ function veranstalterZipErstellen(array $buchung, DateTimeImmutable $jetzt): ?st
             @unlink($tmp);
             return null;
         }
+    }
+    if ($buchung['paket'] !== 'roy-black') {
+        $plakat = veranstalterPlakatPdf($buchung);
+        if ($plakat === null || $zip->addFromString('Plakat-A2.pdf', $plakat) !== true) {
+            $zip->close();
+            @unlink($tmp);
+            return null;
+        }
+        $dateiliste[] = 'Plakat-A2.pdf – Veranstaltungsplakat, A2 (42 × 59,4 cm)';
     }
     $dateiliste[] = 'Ankuendigung.txt – Ort, Datum und Beginn des Auftritts';
     sort($dateiliste);
