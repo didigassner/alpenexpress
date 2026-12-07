@@ -753,6 +753,16 @@ function veranstalterZipErstellen(array $buchung, DateTimeImmutable $jetzt): ?st
             }
         }
         $dateiliste[] = $angabe;
+        if ($relativ === 'Texte/Pressetext.txt' && $foto !== null) {
+            $pressetext = file_get_contents($real);
+            if (!is_string($pressetext) || $zip->addFromString($relativ,
+                str_replace(['silvio-bass.webp', 'alpenexpress-duo-gitarre.webp'], $foto, $pressetext)) !== true) {
+                $zip->close();
+                @unlink($tmp);
+                return null;
+            }
+            continue;
+        }
         if ($zip->addFile($real, $relativ) !== true) {
             $zip->close();
             @unlink($tmp);
