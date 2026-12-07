@@ -17,6 +17,8 @@ export const site = {
   instagram: 'https://www.instagram.com/alpenexpress_didie/',
   facebook: 'https://www.facebook.com/Stimmungsmusik/',
   youtube: 'https://www.youtube.com/@alpenexpress-didie2015',
+  // Google-Unternehmensprofil «Alpen Express Partyband», Bieleweg 13, 6713 Ludesch, Kategorie Entertainer.
+  googleBewertung: 'https://search.google.com/local/writereview?placeid=ChIJscHVC1xPm0cRL9ngliCUjsw',
 };
 
 export const nav = [

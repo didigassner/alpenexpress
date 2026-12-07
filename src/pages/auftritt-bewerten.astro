@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Anfrage from '../components/Anfrage.astro';
+import { site } from '../data/site';
 ---
 
 <Base
@@ -16,7 +17,18 @@ import Anfrage from '../components/Anfrage.astro';
 
   <section class="section">
     <div class="wrap narrow">
+      <p>
+        <a class="btn btn--google" href={site.googleBewertung} target="_blank" rel="noopener noreferrer">Bewerte uns auf Google<span class="visually-hidden"> (öffnet in einem neuen Tab)</span></a>
+      </p>
       <Anfrage typ="auftritt-bewerten" />
     </div>
   </section>
 </Base>
+
+<style>
+  .btn--google {
+    min-height: 3.6rem;
+    padding: 0.85em 1.5em;
+    font-size: 1.25rem;
+  }
+</style>

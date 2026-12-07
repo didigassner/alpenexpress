@@ -1,6 +1,7 @@
 ---
 import { u } from '../lib/url';
 import Icon from './Icon.astro';
+import { site } from '../data/site';
 
 interface Props {
   limit?: number;
@@ -48,9 +49,10 @@ const quotes = [
         ))
       }
     </div>
-    <p class="stimmen-aktion">
+    <div class="btn-row stimmen-aktion">
       <a class="btn" href={u('/auftritt-bewerten/')}>Auftritt bewerten <Icon name="arrow" /></a>
-    </p>
+      <a class="btn btn--gross" href={site.googleBewertung} target="_blank" rel="noopener noreferrer">Bewerte uns auf Google<span class="visually-hidden"> (öffnet in einem neuen Tab)</span></a>
+    </div>
   </div>
 </section>
 
@@ -85,5 +87,11 @@ const quotes = [
 
   .stimmen-aktion {
     margin: 28px 0 0;
+  }
+
+  .btn--gross {
+    min-height: 3.6rem;
+    padding: 0.85em 1.5em;
+    font-size: 1.25rem;
   }
 </style>
