@@ -1,18 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import Anfrage from '../components/Anfrage.astro';
 import { site } from '../data/site';
 ---
 
 <Base
   title="Auftritt bewerten"
-  description="Rückmeldung zu einem Auftritt der Alpenexpress Partyband. Eine Veröffentlichung erfolgt nur nach Freigabe und nur ohne Namen und Kontaktdaten."
+  description="Bewerte deinen Auftritt der Alpenexpress Partyband auf Google."
 >
   <PageHero
     eyebrow="Rückmeldung"
     title="Auftritt bewerten"
-    lead="Erzähl uns, wie der Auftritt war. Wir veröffentlichen deine Rückmeldung nicht automatisch. Nur wenn du das Häkchen setzt und Didi Martin sie freigibt, kann sie ohne deinen Namen und ohne Kontaktdaten auf der Website erscheinen."
+    lead="Ihr habt uns live erlebt? Dann freuen wir uns über eure ehrliche Bewertung auf Google."
   />
 
   <section class="section">
@@ -20,7 +19,6 @@ import { site } from '../data/site';
       <p>
         <a class="btn btn--google" href={site.googleBewertung} target="_blank" rel="noopener noreferrer">Bewerte uns auf Google<span class="visually-hidden"> (öffnet in einem neuen Tab)</span></a>
       </p>
-      <Anfrage typ="auftritt-bewerten" />
     </div>
   </section>
 </Base>
