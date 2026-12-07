@@ -66,6 +66,10 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
     setOpen(toggle.getAttribute('aria-expanded') !== 'true');
   });
 
+  navigation?.querySelector('a[href="#frag-alpi"]')?.addEventListener('click', () => {
+    setOpen(false);
+  });
+
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || toggle?.getAttribute('aria-expanded') !== 'true') return;
     if (event.target !== toggle && !(event.target instanceof Node && navigation?.contains(event.target))) return;
