@@ -24,6 +24,8 @@ if ($pfad !== '/veranstalter-paket/') {
 }
 
 $meldungen = [
+    'foto-gespeichert' => 'Das Pressefoto ist ausgewählt.',
+    'foto-fehler' => 'Die Fotoauswahl konnte nicht geändert werden.',
     'vorbereitet' => 'Der Link ist vorbereitet. Es ist keine E-Mail hinausgegangen. Er gilt erst, wenn du ihn freigibst oder ausdrücklich sendest.',
     'freigegeben' => 'Die Buchung ist freigegeben. Vertragsnummer und Link gelten jetzt 72 Stunden.',
     'schon-frei' => 'Der Link war schon freigegeben. Die 72 Stunden laufen nicht neu.',
@@ -45,6 +47,27 @@ $eingeloggt = ($hash['aktiv'] ?? false) === true
     && is_string($cookie)
     && $cookie !== ''
     && veranstalterTokenGueltig($cookie, $hash['hash'], $jetztUnix);
+
+if ($eingeloggt && isset($_GET['foto'], $_GET['motiv']) && is_string($_GET['foto']) && is_string($_GET['motiv'])
+    && in_array($_GET['motiv'], ['standard', 'lederhosen'], true)) {
+    $fotoBuchungPfad = veranstalterDatei($_GET['foto']);
+    $fotoBuchung = $fotoBuchungPfad === null ? null : veranstalterLesen($fotoBuchungPfad);
+    if (is_array($fotoBuchung) && veranstalterBuchungGueltig($fotoBuchung)) {
+        $fotoBuchung['fotomotiv'] = $_GET['motiv'];
+        $name = veranstalterPressefoto($fotoBuchung);
+        $paketPfad = veranstalterPaketPfad($fotoBuchung['paket']);
+        $foto = $name !== null && $paketPfad !== null ? $paketPfad . '/Pressefotos/' . $name : '';
+        if (is_file($foto)) {
+            header('Content-Type: ' . (str_ends_with($name, '.webp') ? 'image/webp' : 'image/jpeg'));
+            header('Cache-Control: private, no-store');
+            header('X-Content-Type-Options: nosniff');
+            readfile($foto);
+            exit;
+        }
+    }
+    http_response_code(404);
+    exit;
+}
 
 $fehler = '';
 $hinweis = '';
@@ -100,10 +123,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                 'veranstalter' => $_POST['veranstalter'] ?? '',
                 'email' => $_POST['email'] ?? '',
                 'ort' => $_POST['ort'] ?? '',
+                'veranstaltung' => $_POST['veranstaltung'] ?? '',
                 'datum' => $_POST['datum'] ?? '',
                 'beginn' => $_POST['beginn'] ?? '',
             ], $jetzt);
             $zurueck($neu === null ? 'eingabe' : 'vorbereitet');
+        } elseif ($aktion === 'foto') {
+            $motiv = is_string($_POST['fotomotiv'] ?? null) ? $_POST['fotomotiv'] : '';
+            $zurueck(veranstalterFotoAuswaehlen($id, $motiv) ? 'foto-gespeichert' : 'foto-fehler');
         } elseif ($aktion === 'freigeben') {
             $stand = veranstalterFreigeben($id, $jetzt);
             $zurueck(match ($stand) {
@@ -141,7 +168,7 @@ header('Cache-Control: no-store, private');
 header('Referrer-Policy: no-referrer');
 header('X-Content-Type-Options: nosniff');
 header('X-Robots-Tag: noindex, nofollow');
-header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
+header("Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
 
 ?>
 <!DOCTYPE html>
@@ -239,6 +266,18 @@ header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; 
             <input type="hidden" name="aktion" value="freigeben">
             <input type="hidden" name="id" value="<?= veranstalterEsc($id) ?>">
             <p><button type="submit">Freigeben</button></p>
+          </form>
+        <?php endif; ?>
+        <?php if (($buchung['freigegebenAm'] ?? '') === '' && in_array($buchung['paket'], ['duo', 'duo-alex', 'trio'], true)): ?>
+          <form method="post" action="/veranstalter-paket/">
+            <input type="hidden" name="aktion" value="foto">
+            <input type="hidden" name="id" value="<?= veranstalterEsc($id) ?>">
+            <fieldset>
+              <legend>Pressefoto</legend>
+              <label><input type="radio" name="fotomotiv" value="standard" <?= veranstalterFotomotiv($buchung) === 'standard' ? 'checked' : '' ?>> Standardfoto <img src="/veranstalter-paket/?foto=<?= veranstalterEsc($id) ?>&amp;motiv=standard" width="160" alt="" loading="lazy"></label>
+              <label><input type="radio" name="fotomotiv" value="lederhosen" <?= veranstalterFotomotiv($buchung) === 'lederhosen' ? 'checked' : '' ?>> Lederhosen <img src="/veranstalter-paket/?foto=<?= veranstalterEsc($id) ?>&amp;motiv=lederhosen" width="160" alt="" loading="lazy"></label>
+              <p><button type="submit">Fotoauswahl speichern</button></p>
+            </fieldset>
           </form>
         <?php endif; ?>
         <form method="post" action="/veranstalter-paket/">
