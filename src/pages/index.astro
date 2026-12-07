@@ -3,6 +3,8 @@ import { hotelSpecialActive } from '../data/hotel-special';
 import { u } from '../lib/url';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Alpi from '../components/Alpi.astro';
+import { ALPI_ENABLED } from '../data/alpi';
 import Icon from '../components/Icon.astro';
 import ContactBand from '../components/ContactBand.astro';
 import Testimonials from '../components/Testimonials.astro';
@@ -280,6 +282,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
           ))
         }
       </div>
+      {ALPI_ENABLED && <Alpi inline />}
     </div>
   </section>
 <script>
