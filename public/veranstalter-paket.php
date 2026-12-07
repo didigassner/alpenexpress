@@ -191,7 +191,6 @@ header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; 
           <option value="<?= veranstalterEsc($kennung) ?>"><?= veranstalterEsc($name) ?></option>
         <?php endforeach; ?>
       </select>
-      <p>Duo mit Silvio ist das Duo mit Bass. Duo mit Alex ist das Duo mit Gitarre.</p>
       <label for="veranstalter">Name des Veranstalters</label>
       <input id="veranstalter" name="veranstalter" required maxlength="200" autocomplete="organization">
       <label for="email">E-Mail des Veranstalters</label>
