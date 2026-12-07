@@ -1,15 +1,29 @@
 ---
 import { u } from '../lib/url';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import AudioList from '../components/AudioList.astro';
 import { audio } from '../data/media';
+import pokal from '../assets/img/symbol-pokal.jpg';
 const tracks = audio.flatMap(({ tracks }) => tracks).filter(({ file }) => file === 'auf-uns.mp3');
 const inquiryUrl = u('/kontakt/') + '#anfrage';
 ---
 <Base title="Partyband für Vereinsfeste und Zeltfeste" description="Festzeltmusik und Live-Musik für Vereinsfeste, Feuerwehrfeste und Sportvereine im Duo oder Trio in Vorarlberg, der Schweiz, Liechtenstein und Süddeutschland.">
   <PageHero title="Live-Musik für Vereins- und Zeltfeste" lead="Von der Tanzfläche bis zur Festzeltparty: Mit volkstümlichen Klängen, Rockklassikern und beliebten Partyhits bringen wir Schwung in euer Fest.">
     <div class="btn-row"><a class="btn" href={inquiryUrl}>Vereins- oder Zeltfest unverbindlich anfragen</a></div>
+    <figure slot="media">
+      <Image
+        src={pokal}
+        alt="Silberner Pokal und eine Plakette auf einem Bord vor einer Holzwand"
+        class="hero-photo"
+        widths={[480, 760, 1100, 1209]}
+        sizes="(min-width: 860px) 46vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <figcaption style="font-size: 0.9rem; margin-top: 0.5rem;">Symbolbild</figcaption>
+    </figure>
   </PageHero>
   <section class="section"><div class="wrap narrow">
     <h2>Festzeltmusik für euren Verein</h2>
@@ -32,3 +46,12 @@ const inquiryUrl = u('/kontakt/') + '#anfrage';
     <a class="btn" href={inquiryUrl}>Termin anfragen</a>
   </div></section>
 </Base>
+
+<style>
+  .hero-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius, 12px);
+  }
+</style>
