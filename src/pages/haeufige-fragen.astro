@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { u } from '../lib/url';
+import { faqGruppen as gruppen } from '../data/faq';
+---
+<Base title="Häufige Fragen zur Alpenexpress Partyband" description="Antworten zu Buchung, Vertrag, Technik, Musik, Hochzeiten und Veranstaltungen der Alpenexpress Partyband.">
+  <PageHero title="Häufige Fragen" lead="Alles Wichtige rund um euren Auftritt an einem Ort." />
+  <section class="section">
+    <div class="wrap narrow">
+      <p><a href="#frag-alpi">Noch Fragen? Frag Alpi – klick mich an und frag!</a></p>
+      <nav aria-label="Fragenthemen">
+        <ul>{gruppen.map(g => <li><a href={'#' + g.id}>{g.titel}</a></li>)}</ul>
+      </nav>
+      {gruppen.map(g => (
+        <section id={g.id} class="fragen-gruppe">
+          <h2>{g.titel}</h2>
+          {g.fragen.map(([frage, antwort]) => (
+            <details><summary>{frage}</summary><p>{antwort}</p></details>
+          ))}
+        </section>
+      ))}
+      <p><a class="btn" href={u('/kontakt/#anfrage')}>Unverbindlich anfragen</a></p>
+    </div>
+  </section>
+</Base>
+<style>
+  .fragen-gruppe { margin-block: 2rem; scroll-margin-top: 9rem; }
+  details { border-bottom: 1px solid var(--line); padding: .85rem 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin-top: .65rem; }
+</style>

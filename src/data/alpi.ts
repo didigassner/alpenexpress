@@ -1,3 +1,5 @@
+import { faqGruppen } from './faq';
+
 // Schalter und Texte für Alpis Fragenhilfe. true: Alpi ist auf der Website sichtbar.
 // Die Antworten stehen fest auf der Seite. Es gibt keine KI und keinen externen Dienst.
 
@@ -25,7 +27,7 @@ export type AlpiThema = {
   fragen: AlpiFrage[];
 };
 
-export const alpiThemen: AlpiThema[] = [
+const bisherigeThemen: AlpiThema[] = [
   {
     id: 'fanclub',
     titel: 'Fanclub',
@@ -43,19 +45,19 @@ export const alpiThemen: AlpiThema[] = [
     fragen: [
       {
         frage: "Spielt ihr auch bei der kirchlichen Trauung?",
-        antwort: "Kirchliche Trauung und Sektempfang begleiten wir jeweils nur auf Anfrage.",
+        antwort: faqGruppen[3].fragen[0][1],
       },
       {
         frage: "Könnt ihr schon beim Sektempfang spielen?",
-        antwort: "Kirchliche Trauung und Sektempfang begleiten wir jeweils nur auf Anfrage.",
+        antwort: faqGruppen[3].fragen[0][1],
       },
       {
         frage: "Können wir uns ein Lied für den Brauttanz wünschen?",
-        antwort: "Sehr gerne! Gebt euer Wunschlied für den Brauttanz einfach bei der Buchung an. Ihr könnt es auch nachreichen, spätestens vier Wochen vor eurer Hochzeit. Habt ihr euren Brauttanz oder einen Showtanz zu einer bestimmten Aufnahme einstudiert? Dann spielen wir gerne genau die Version ab, mit der ihr geprobt habt, auch wenn es euer eigener Song ist. Schickt uns dafür eure MP3-Datei. Bei einer Live-Version können Tempo, Einsätze und Übergänge von der Aufnahme abweichen. Mit eurer Aufnahme könnt ihr euch auf genau den Ablauf verlassen, den ihr geprobt habt.",
+        antwort: faqGruppen[3].fragen[1][1],
       },
       {
         frage: "Spielt ihr beim Brautverzug?",
-        antwort: "Ja, gerne! Für euren Brautverzug bringen wir eine zweite Anlage mit und spielen Partymusik. Erfahrungsgemäss reicht für den Brautverzug etwa eine Stunde. So seid ihr bald wieder bei euren Gästen und könnt gemeinsam weiterfeiern. Wenn ihr mehr oder weniger Zeit wünscht, stimmen wir das vorher mit euch ab.",
+        antwort: faqGruppen[3].fragen[2][1],
       },
       {
         frage: "Wie erreiche ich Didi für eine Hochzeitsanfrage?",
@@ -63,7 +65,7 @@ export const alpiThemen: AlpiThema[] = [
       },
       {
         frage: "Könnt ihr bei derselben Hochzeit an mehreren Orten spielen?",
-        antwort: "Ja, nach Absprache spielen wir zum Beispiel beim Apéro draussen und später im Saal. Bitte stimmen Sie die Spielorte und Zeiten vorab mit Didi ab. Wir planen die passende Technik und halten die Vereinbarung im Vertrag fest.",
+        antwort: faqGruppen[3].fragen[3][1],
       },
     ],
   },
@@ -175,8 +177,7 @@ export const alpiThemen: AlpiThema[] = [
       },
       {
         frage: 'Können wir uns ein Lied wünschen?',
-        antwort:
-          'Ja, gerne. Geben Sie Ihren Wunschtitel in Alpis Fragebalken ein. Wenn der Titel in der Songliste steht, zeigt Alpi ihn Ihnen an. Falls er dort nicht aufscheint, können wir ihn möglicherweise trotzdem spielen. Fragen Sie dafür am besten direkt bei Didi nach. Weitere Fragen können Sie Alpi direkt im Fragebalken stellen.',
+        antwort: faqGruppen[2].fragen[0][1],
         aktionen: [{ typ: 'songliste', label: 'Songliste öffnen' }],
       },
       {
@@ -192,7 +193,7 @@ export const alpiThemen: AlpiThema[] = [
     fragen: [
       {
         frage: "Spielt ihr auch im Freien?",
-        antwort: "Ja, wenn der Spielbereich überdacht, trocken und seitlich wettergeschützt ist. Didi klärt die Details gerne persönlich mit Ihnen.",
+        antwort: faqGruppen[4].fragen[2][1],
       },
       {
         frage: "Wie lange spielt ihr?",
@@ -204,18 +205,18 @@ export const alpiThemen: AlpiThema[] = [
       },
       {
         frage: "Welchen Strom braucht ihr?",
-        antwort: "Ein normaler Stromanschluss mit 230 Volt reicht.",
+        antwort: faqGruppen[1].fragen[0][1],
         suchvarianten: ['Strom', 'Stromanschluss', 'Steckdose', 'Welchen Stromanschluss braucht ihr?'],
       },
       {
         frage: "Wie viel Platz braucht ihr?",
-        antwort: "Das hängt von der Besetzung und vom Veranstaltungsort ab. Fragen Sie Didi nach dem Platzbedarf für Ihr Fest.",
+        antwort: faqGruppen[1].fragen[1][1],
         suchvarianten: ['Platzbedarf', 'Platz fürs Duo', 'Platz fürs Trio', 'Bühnengrösse'],
       },
       {
         frage: "Wann baut ihr auf?",
         suchvarianten: ["Aufbauzeit", "Wie lange dauert der Aufbau?"],
-        antwort: "Wir sind je nach Besetzung zwei bis drei Stunden vor Spielbeginn vor Ort, um aufzubauen, uns einzurichten und den Soundcheck zu machen.",
+        antwort: faqGruppen[1].fragen[2][1],
       },
       {
         frage: "Was braucht ihr bei einem Auftritt im Freien?",
@@ -235,7 +236,7 @@ export const alpiThemen: AlpiThema[] = [
       },
       {
         frage: "Hilft Didi bei der Planung des Ablaufs?",
-        antwort: "Auf Wunsch bespricht Didi die wichtigsten Programmpunkte und Übergänge vorab mit Ihnen.",
+        antwort: faqGruppen[2].fragen[2][1],
       },
       {
         frage: "Wie stimmt ihr die Lautstärke mit Rücksicht auf Anwohner ab?",
@@ -279,7 +280,7 @@ export const alpiThemen: AlpiThema[] = [
     fragen: [
       {
         frage: "Was kostet ein Auftritt?",
-        antwort: "Didi macht Ihnen ein persönliches Angebot. Nennen Sie ihm Termin, Ort, Anlass und Ihre gewünschte Besetzung: Solo, Duo oder Trio. Sie erreichen Didi persönlich per Telefon oder über das unverbindliche Anfrageformular.",
+        antwort: faqGruppen[0].fragen[0][1],
       },
       {
         frage: "Ist mein Termin noch frei?",
@@ -294,7 +295,7 @@ export const alpiThemen: AlpiThema[] = [
       },
       {
         frage: "Ist meine Terminanfrage schon eine Buchung?",
-        antwort: "Terminanfragen sind immer unverbindlich. Mit Didis Zusage ist Ihr Termin bestätigt. Verbindlich gebucht ist er erst mit dem Vertrag.",
+        antwort: faqGruppen[0].fragen[2][1],
       },
       {
         frage: "Bekommen wir einen Vertrag und eine Rechnung?",
@@ -311,3 +312,10 @@ export const alpiThemen: AlpiThema[] = [
     ],
   },
 ];
+
+// Freigegebene Hauptfragen haben Vorrang; Sonderfälle bleiben verfügbar.
+export const alpiThemen: AlpiThema[] = bisherigeThemen.map(thema => {
+  const gruppen = faqGruppen.filter(g => ({"buchung":"kontakt","technik":"spielzeit","musik":"musik","hochzeit":"hochzeit","veranstaltungen":"vereinsfest"} as Record<string, string>)[g.id] === thema.id);
+  const fragen = gruppen.flatMap(g => g.fragen.map(([frage, antwort]) => ({ frage, antwort })));
+  return { ...thema, fragen: [...fragen, ...thema.fragen.filter(f => !fragen.some(q => q.frage === f.frage))] };
+});
