@@ -196,7 +196,7 @@ export const alpiThemen: AlpiThema[] = [
       },
       {
         frage: "Wie lange spielt ihr?",
-        antwort: "Wir spielen bis zu sechs Stunden. Die genaue Dauer stimmen Sie mit Didi ab.",
+        antwort: "Unser reguläres Musikprogramm umfasst bis zu sechs Stunden. Längere Spielzeiten sind gerne auf Anfrage möglich. Beginn und Ende stimmen Sie individuell mit Didi ab.",
       },
       {
         frage: "Wie viele Gäste könnt ihr beschallen?",
