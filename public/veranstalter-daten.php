@@ -443,6 +443,7 @@ function veranstalterAnlegen(array $eingabe, DateTimeImmutable $jetzt): ?array
         'veranstalter' => $name,
         'email' => $email,
         'ort' => $ort,
+        'veranstaltung' => is_string($eingabe['veranstaltung'] ?? null) ? (veranstalterZeile($eingabe['veranstaltung'], 160) ?? '') : '',
         'datum' => $datum,
         'beginn' => $beginn,
         'erstelltAm' => $jetzt->format('c'),
@@ -653,6 +654,41 @@ function veranstalterTempAufraeumen(): void
     }
 }
 
+function veranstalterPressefoto(array $buchung): ?string
+{
+    $fotos = match ($buchung['paket'] ?? '') {
+        'solo' => ['standard' => 'didi-martin-solo.jpg'],
+        'duo' => ['standard' => 'silvio-bass.webp', 'lederhosen' => 'duo-silvio-lederhosen.webp'],
+        'duo-alex' => ['standard' => 'alpenexpress-duo-gitarre.webp', 'lederhosen' => 'duo-alex-lederhosen.webp'],
+        'trio' => ['standard' => 'trio-hemd.webp', 'lederhosen' => 'trio-lederhosen.webp'],
+        'roy-black' => ['standard' => 'roy-black-frau-mit-herz.webp'],
+        default => [],
+    };
+    return $fotos[veranstalterFotomotiv($buchung)] ?? $fotos['standard'] ?? null;
+}
+
+function veranstalterFotomotiv(array $buchung): string
+{
+    return $buchung['fotomotiv'] ?? (stripos((string) ($buchung['veranstaltung'] ?? ''), 'oktoberfest') !== false
+        ? 'lederhosen' : 'standard');
+}
+
+function veranstalterFotoAuswaehlen(string $id, string $motiv): bool
+{
+    $pfad = veranstalterDatei($id);
+    if ($pfad === null || !in_array($motiv, ['standard', 'lederhosen'], true)) {
+        return false;
+    }
+    return veranstalterMitSperre($pfad, static function (array &$buchung) use ($motiv): bool {
+        if (($buchung['freigegebenAm'] ?? '') !== ''
+            || !in_array($buchung['paket'] ?? '', ['duo', 'duo-alex', 'trio'], true)) {
+            return false;
+        }
+        $buchung['fotomotiv'] = $motiv;
+        return true;
+    }) === true;
+}
+
 function veranstalterZipErstellen(array $buchung, DateTimeImmutable $jetzt): ?string
 {
     if (veranstalterStatus($buchung, $jetzt) !== 'ok') {
@@ -687,6 +723,8 @@ function veranstalterZipErstellen(array $buchung, DateTimeImmutable $jetzt): ?st
     $iterator = new RecursiveIteratorIterator(
         new RecursiveDirectoryIterator($quelle, FilesystemIterator::SKIP_DOTS)
     );
+    $foto = veranstalterPressefoto($buchung);
+    $dateiliste = [];
     foreach ($iterator as $datei) {
         if (!$datei instanceof SplFileInfo || !$datei->isFile()) {
             continue;
@@ -703,7 +741,26 @@ function veranstalterZipErstellen(array $buchung, DateTimeImmutable $jetzt): ?st
         if (!is_string($relativ) || $relativ === '' || str_contains($relativ, '..') || str_starts_with($relativ, '/')) {
             continue;
         }
-        if ($relativ === 'Ankuendigung.txt') {
+        if (in_array($relativ, ['Ankuendigung.txt', '00-Paketinhalt.txt'], true)
+            || (str_starts_with($relativ, 'Pressefotos/') && $relativ !== 'Pressefotos/' . $foto)) {
+            continue;
+        }
+        $angabe = $relativ;
+        if (str_starts_with($relativ, 'Pressefotos/')) {
+            $bild = @getimagesize($real);
+            if (is_array($bild)) {
+                $angabe .= ' (' . $bild[0] . ' × ' . $bild[1] . ' Pixel)';
+            }
+        }
+        $dateiliste[] = $angabe;
+        if ($relativ === 'Texte/Pressetext.txt' && $foto !== null) {
+            $pressetext = file_get_contents($real);
+            if (!is_string($pressetext) || $zip->addFromString($relativ,
+                str_replace(['silvio-bass.webp', 'alpenexpress-duo-gitarre.webp'], $foto, $pressetext)) !== true) {
+                $zip->close();
+                @unlink($tmp);
+                return null;
+            }
             continue;
         }
         if ($zip->addFile($real, $relativ) !== true) {
@@ -712,7 +769,13 @@ function veranstalterZipErstellen(array $buchung, DateTimeImmutable $jetzt): ?st
             return null;
         }
     }
-    if ($zip->addFromString('Ankuendigung.txt', veranstalterAnkuendigung($buchung)) !== true || $zip->close() !== true) {
+    $dateiliste[] = 'Ankuendigung.txt – Ort, Datum und Beginn des Auftritts';
+    sort($dateiliste);
+    $beilage = "Vielen Dank für den Download!\n\n"
+        . "In diesem Paket erhältst du:\n" . implode("\n", $dateiliste) . "\n";
+    if ($zip->addFromString('Ankuendigung.txt', veranstalterAnkuendigung($buchung)) !== true
+        || $zip->addFromString('00-Paketinhalt.txt', $beilage) !== true
+        || $zip->close() !== true) {
         @unlink($tmp);
         return null;
     }
@@ -1228,7 +1291,7 @@ function veranstalterSelbsttest(): int
 
         $erwartet = [
             'solo' => ['Pressefotos/didi-martin-solo.jpg', 'Logos/Alpenexpress-Didi-Solo-Logo.png'],
-            'trio' => ['Pressefotos/trio-hemd.webp', 'Pressefotos/trio-lederhosen.webp'],
+            'trio' => ['Pressefotos/trio-hemd.webp', '00-Paketinhalt.txt'],
         ];
         $fremd = [
             'solo' => 'Pressefotos/trio-hemd.webp',
