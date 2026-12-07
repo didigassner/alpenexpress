@@ -517,6 +517,13 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
   };
   alpiDirektOeffnen();
   window.addEventListener('hashchange', alpiDirektOeffnen);
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest<HTMLAnchorElement>('a[href="#frag-alpi"]');
+    if (!link || !oeffnen || !fenster) return;
+    event.preventDefault();
+    zu(true);
+  });
   schliessen?.addEventListener('click', () => zu(false));
   hintergrund?.addEventListener('click', () => zu(false));
 
