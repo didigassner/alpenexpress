@@ -1,7 +1,14 @@
 ---
 import { u } from '../lib/url';
 import Icon from './Icon.astro';
+import SeiteTeilen from './SeiteTeilen.astro';
 import { nav, site } from '../data/site';
+
+interface Props {
+  title?: string;
+}
+
+const { title } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
@@ -47,6 +54,10 @@ const year = new Date().getFullYear();
       <a href={site.phoneHref}>{site.phone}</a><br />
       <a href={`mailto:${site.email}`}>{site.email}</a>
     </address>
+  </div>
+
+  <div class="wrap footer__share">
+    <SeiteTeilen title={title} />
   </div>
 
   <div class="wrap footer__bottom">
@@ -122,6 +133,10 @@ const year = new Date().getFullYear();
   .footer__social svg {
     width: 20px;
     height: 20px;
+  }
+
+  .footer__share {
+    margin-top: 40px;
   }
 
   .footer__bottom {
