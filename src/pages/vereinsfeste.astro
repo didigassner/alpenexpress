@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import AudioList from '../components/AudioList.astro';
 import { audio } from '../data/media';
-import pokal from '../assets/img/symbol-pokal.jpg';
+import pokal from '../assets/img/festzelt-vereinsfest.webp';
 const tracks = audio.flatMap(({ tracks }) => tracks).filter(({ file }) => file === 'auf-uns.mp3');
 const inquiryUrl = u('/kontakt/') + '#anfrage';
 ---
@@ -15,7 +15,7 @@ const inquiryUrl = u('/kontakt/') + '#anfrage';
     <figure slot="media">
       <Image
         src={pokal}
-        alt="Silberner Pokal und eine Plakette auf einem Bord vor einer Holzwand"
+        alt="Festzelt mit Bühne und Vereinsfest-Dekoration"
         class="hero-photo"
         widths={[480, 760, 1100, 1209]}
         sizes="(min-width: 860px) 46vw, 100vw"

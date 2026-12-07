@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import AudioList from '../components/AudioList.astro';
 import { audio } from '../data/media';
-import festlicht from '../assets/img/symbol-festlicht.jpg';
+import festlicht from '../assets/img/geburtstagstafel.webp';
 const tracks = audio.flatMap(({ tracks }) => tracks).filter(({ file }) => file === 'auf-uns.mp3');
 const inquiryUrl = u('/kontakt/') + '#anfrage';
 ---
@@ -15,7 +15,7 @@ const inquiryUrl = u('/kontakt/') + '#anfrage';
     <figure slot="media">
       <Image
         src={festlicht}
-        alt="Violettes Licht und eine weisse Hängelampe in einem festlich beleuchteten Raum"
+        alt="Festlich gedeckte Geburtstagstafel mit Torte und Blumen"
         class="hero-photo"
         widths={[480, 760, 900]}
         sizes="(min-width: 860px) 46vw, 100vw"
