@@ -87,10 +87,13 @@ if (veranstalterIstDownload((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'), $pos
         },
         'veranstalterVerbindungWeg'
     );
-    if ($ergebnis['vollstaendig'] === true) {
-        veranstalterVerbrauchen($buchung['_pfad'], veranstalterJetzt());
-    }
     @unlink($zip);
+    if ($ergebnis['vollstaendig'] === true) {
+        $downloadZeit = veranstalterJetzt();
+        if (veranstalterVerbrauchen($buchung['_pfad'], $downloadZeit)) {
+            veranstalterDownloadBestaetigen($buchung, $downloadZeit);
+        }
+    }
     exit;
 }
 
