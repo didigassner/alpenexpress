@@ -1,5 +1,5 @@
 ---
-title: "130 Jahre Feuerwehr Lorüns"
+title: "130-jähriges Jubiläum der Feuerwehr Lorüns"
 date: 2026-09-12
 description: "Didi und Silvio spielten beim 130-jährigen Jubiläum der Feuerwehr Lorüns im voll besetzten Festzelt."
 image: ../../assets/img/alpenexpress-duo-bass.webp
