@@ -12,8 +12,8 @@
 // Der Betreff besteht nur aus dem festen Text und Werten aus Auswahllisten oder Datum.
 //
 // Nur das Formular «kontakt» (Auftritt anfragen) schickt danach eine Eingangsbestätigung
-// an die eingetragene Adresse. Alle anderen Formulare nicht. Der Text ist fest und
-// übernimmt nichts aus den Eingaben. Schlägt die Bestätigung fehl, bleibt die Anfrage
+// an die eingetragene Adresse. Nur die Anrede verwendet den geprüften Formularnamen.
+// Schlägt die Bestätigung fehl, bleibt die Anfrage
 // an das Büro trotzdem erhalten.
 
 declare(strict_types=1);
@@ -248,10 +248,20 @@ function sendMail(string $subject, array $lines, string $replyTo): void
 }
 
 // Fester Text, unabhängig von den Formularfeldern. Zeilenumbrüche wie vorgegeben.
-function confirmationBody(): string
+function confirmationBody(string $name): string
 {
+    // Nur ein Name in der Anrede, ohne Zeilenumbrüche, Links oder Steuerzeichen.
+    $salutation = preg_match('/\A[\p{L}\p{M}][\p{L}\p{M} ’\x{0027}-]{0,119}\z/u', $name) === 1
+        ? 'Guten Tag, ' . $name . '!'
+        : 'Guten Tag!';
+
     return implode("\n", [
-        'Vielen Dank für Ihre Anfrage bei der Alpenexpress Partyband. Ihre Nachricht ist angekommen. Wir melden uns innerhalb von 24 Stunden persönlich bei Ihnen. Freundliche Grüsse, Didi und die Alpenexpress Partyband.',
+        $salutation,
+        '',
+        'Vielen Dank für Ihre Anfrage und Ihr Interesse an der Alpenexpress Partyband. Ihre Nachricht ist bei uns eingegangen. Wir kümmern uns um Ihr Anliegen und melden uns so schnell wie möglich persönlich bei Ihnen.',
+        '',
+        'Freundliche Grüße',
+        'Didi und die Alpenexpress Partyband',
         '',
         '--',
         'ALPEN EXPRESS Didie',
@@ -324,7 +334,7 @@ function claimConfirmationSlot(string $email): bool
 }
 
 // Läuft nur nach erfolgreicher Büro-Mail. Fehler hier dürfen die Anfrage nicht kippen.
-function sendConfirmation(string $to): void
+function sendConfirmation(string $to, string $name): void
 {
     if (!confirmationAddressOk($to)) {
         error_log('anfrage.php: Eingangsbestaetigung übersprungen, Empfänger ungültig');
@@ -357,7 +367,7 @@ function sendConfirmation(string $to): void
     $sent = @mail(
         $to,
         $subject,
-        chunk_split(base64_encode(confirmationBody())),
+        chunk_split(base64_encode(confirmationBody($name))),
         implode("\r\n", $headers),
         '-f' . RECIPIENT
     );
@@ -467,7 +477,7 @@ $lines = array_merge($lines, $long, ['', '--', 'Mit „Antworten“ geht die Mai
 sendMail($subject, $lines, $replyTo);
 if ($typ === CONFIRM_FORM) {
     try {
-        sendConfirmation($replyTo);
+        sendConfirmation($replyTo, $values['name'] ?? '');
     } catch (Throwable $e) {
         error_log('anfrage.php: Eingangsbestaetigung fehlgeschlagen');
     }
