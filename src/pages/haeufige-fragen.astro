@@ -2,15 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { u } from '../lib/url';
-import { alpiThemen } from '../data/alpi';
-
-const gruppen = [
-  { id: 'buchung', titel: 'Buchung und Vertrag', themen: ['kontakt'] },
-  { id: 'technik', titel: 'Technik und Organisation', themen: ['spielzeit', 'besetzung'] },
-  { id: 'musik', titel: 'Musik und Ablauf', themen: ['musik'] },
-  { id: 'hochzeit', titel: 'Hochzeiten', themen: ['hochzeit'] },
-  { id: 'veranstaltungen', titel: 'Veranstaltungen', themen: ['firmenfeier', 'vereinsfest', 'hotel'] },
-];
+import { faqGruppen as gruppen } from '../data/faq';
 ---
 <Base title="Häufige Fragen zur Alpenexpress Partyband" description="Antworten zu Buchung, Vertrag, Technik, Musik, Hochzeiten und Veranstaltungen der Alpenexpress Partyband.">
   <PageHero title="Häufige Fragen" lead="Alles Wichtige rund um euren Auftritt an einem Ort." />
@@ -23,12 +15,9 @@ const gruppen = [
       {gruppen.map(g => (
         <section id={g.id} class="fragen-gruppe">
           <h2>{g.titel}</h2>
-          {alpiThemen.filter(t => g.themen.includes(t.id)).map(t => (
-            <div>
-              <h3>{t.titel}</h3>
-              {t.fragen.filter((f, i, alle) => alle.findIndex(a => a.antwort === f.antwort) === i).map(f => (
-                <details><summary>{f.frage}</summary><p>{f.antwort}</p></details>
-              ))}
+          {g.fragen.map(([frage, antwort]) => (
+            <details><summary>{frage}</summary><p>{antwort}</p></details>
+          ))}
             </div>
           ))}
         </section>
