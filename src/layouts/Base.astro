@@ -106,7 +106,7 @@ const website = {
 
     <script type="application/ld+json" set:html={JSON.stringify(artistPage ? jsonLd : [organization, website, ...jsonLd])} />
   </head>
-  <body>
+  <body data-wochenmail={u('/klick-woche.php')}>
     <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
     {artistPage ? (
       <header class="artist-header">
@@ -136,6 +136,16 @@ const website = {
       </footer>
     ) : <Footer title={fullTitle} />}
     {!artistPage && ALPI_ENABLED && <Alpi />}
+    <script>
+      const wochenmail = document.body?.dataset.wochenmail;
+      if (wochenmail && navigator.sendBeacon) {
+        try {
+          navigator.sendBeacon(wochenmail, new Blob(['{}'], { type: 'application/json' }));
+        } catch {
+          // Die Seite bleibt nutzbar, auch wenn die Wochenprüfung nicht rausgeht.
+        }
+      }
+    </script>
   </body>
 </html>
 

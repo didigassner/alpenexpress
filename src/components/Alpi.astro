@@ -366,10 +366,10 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
   const kontaktUrl = kontakt?.href;
   const repertoireLink = wurzel?.querySelector<HTMLAnchorElement>('[data-alpi-repertoire]');
   const klickZiel = repertoireLink?.dataset.klickZiel ?? '';
-  const klickSenden = (ereignis: string, stile: string[]) => {
+  const klickSenden = (ereignis: string) => {
     if (!klickZiel || !navigator.sendBeacon) return;
     try {
-      navigator.sendBeacon(klickZiel, new Blob([JSON.stringify({ ereignis, stile: stile.slice(0, 8) })], { type: 'application/json' }));
+      navigator.sendBeacon(klickZiel, new Blob([JSON.stringify({ ereignis })], { type: 'application/json' }));
     } catch {
       // Der Klick soll auch ohne Zählung weitergehen.
     }
@@ -377,13 +377,8 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
   wurzel?.addEventListener('click', (event) => {
     const ziel = (event.target as HTMLElement | null)?.closest('a');
     if (!ziel || !wurzel.contains(ziel)) return;
-    const href = ziel.getAttribute('href') ?? '';
-    if (!href.includes('/repertoire')) return;
-    if (!ziel.hasAttribute('data-klick') && !ziel.closest('[data-stilwahl]')) return;
-    const stile = [...(ziel.closest('.alpi')?.querySelectorAll<HTMLInputElement>('[data-stilwahl] input:checked') ?? [])]
-      .map((feld) => (feld.closest('label')?.textContent ?? '').replace(/\s+/g, ' ').trim())
-      .filter(Boolean);
-    klickSenden('stil-songliste', stile);
+    if (ziel.getAttribute('data-klick') !== 'stil-songliste') return;
+    klickSenden('stil-songliste');
   });
   const lieblingstitel = wurzel?.querySelector<HTMLElement>('[data-alpi-lieblingstitel]');
   const norm = (text: string) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -547,7 +542,10 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
   const alpiDirektOeffnen = () => {
     if (window.location.hash === '#frag-alpi' || window.location.hash === '#alpi-songliste') {
       zu(true);
-      if (window.location.hash === '#alpi-songliste') ansichtZeigen('songliste');
+      if (window.location.hash === '#alpi-songliste') {
+        ansichtZeigen('songliste');
+        klickSenden('stil-songliste');
+      }
     }
   };
   alpiDirektOeffnen();
@@ -560,6 +558,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     const knopf = ziel?.closest<HTMLButtonElement>('[data-ziel]');
     if (knopf && wurzel.contains(knopf) && knopf.dataset.ziel) {
       ansichtZeigen(knopf.dataset.ziel, knopf.classList.contains('alpi__zurueck') ? undefined : knopf);
+      if (knopf.dataset.ziel === 'songliste') klickSenden('stil-songliste');
       return;
     }
     const frage = ziel?.closest<HTMLButtonElement>('.alpi__frage');

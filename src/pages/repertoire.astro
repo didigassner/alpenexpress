@@ -66,7 +66,7 @@ const saenger = ['Didi', 'Silvio', 'Alex'].filter((name) =>
       <div class="card wish">
         <h2>Dein Lieblingslied fehlt?</h2>
         <p>Fehlt ein Titel in der Liste, heisst das nicht, dass wir ihn nicht spielen. Sonderwünsche gibt es nach Absprache. Zum Einstudieren brauchen wir ausreichend Vorlauf. Eine feste Frist oder eine Zusage im Voraus gibt es nicht.</p>
-        <a class="btn" href={u('/kontakt/')}>Wunschtitel anfragen</a>
+        <a class="btn" href={u('/kontakt/')} data-klick="anfrage-songliste">Wunschtitel anfragen</a>
       </div>
     </div>
   </section>
@@ -104,12 +104,12 @@ const saenger = ['Didi', 'Silvio', 'Alex'].filter((name) =>
   const klickZiel = document.querySelector<HTMLElement>('[data-klick-ziel]')?.dataset.klickZiel;
   document.addEventListener('click', (event) => {
     if (!klickZiel || !navigator.sendBeacon) return;
-    const link = (event.target as HTMLElement | null)?.closest('a');
+    const link = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-klick]');
     if (!link) return;
-    const text = (link.textContent ?? '').replace(/\s+/g, ' ').trim();
-    if (text !== 'Auftritt anfragen') return;
+    const ereignis = link.getAttribute('data-klick');
+    if (ereignis !== 'anfrage-songliste') return;
     try {
-      navigator.sendBeacon(klickZiel, new Blob([JSON.stringify({ ereignis: 'anfrage-songliste' })], { type: 'application/json' }));
+      navigator.sendBeacon(klickZiel, new Blob([JSON.stringify({ ereignis })], { type: 'application/json' }));
     } catch {
       // Der Klick soll auch ohne Zählung weitergehen.
     }

@@ -239,8 +239,12 @@ function statistikUrsprungErlaubt(): bool
     if ($host === '') {
         return false;
     }
-    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-    if (is_string($origin) && $origin !== '') {
+    $origin = trim((string) ($_SERVER['HTTP_ORIGIN'] ?? ''));
+    $referer = trim((string) ($_SERVER['HTTP_REFERER'] ?? ''));
+    if ($origin === '' && $referer === '') {
+        return false;
+    }
+    if ($origin !== '') {
         $originHost = strtolower((string) parse_url($origin, PHP_URL_HOST));
         if ($originHost === '' || $originHost !== $host) {
             return false;
@@ -250,10 +254,9 @@ function statistikUrsprungErlaubt(): bool
     if (is_string($seite) && $seite !== '' && $seite !== 'same-origin' && $seite !== 'none') {
         return false;
     }
-    $referer = $_SERVER['HTTP_REFERER'] ?? '';
-    if (is_string($referer) && $referer !== '') {
+    if ($referer !== '') {
         $refererHost = strtolower((string) parse_url($referer, PHP_URL_HOST));
-        if ($refererHost !== '' && $refererHost !== $host) {
+        if ($refererHost === '' || $refererHost !== $host) {
             return false;
         }
     }
@@ -299,7 +302,25 @@ function statistikDatenNorm(array $daten): array
     if (!isset($daten['start']) || !is_string($daten['start'])) {
         $daten['start'] = '';
     }
+    if (!isset($daten['bereinigt']) || !is_array($daten['bereinigt'])) {
+        $daten['bereinigt'] = [];
+    }
     return $daten;
+}
+
+function statistikTestklickBereinigen(array &$daten): void
+{
+    if (($daten['bereinigt']['w50-stil-2026'] ?? '') !== '') {
+        return;
+    }
+    $woche = '2026-W50';
+    if (isset($daten['wochen'][$woche]) && is_array($daten['wochen'][$woche])) {
+        $zahl = (int) ($daten['wochen'][$woche]['stilSongliste'] ?? 0);
+        if ($zahl > 0) {
+            $daten['wochen'][$woche]['stilSongliste'] = $zahl - 1;
+        }
+    }
+    $daten['bereinigt']['w50-stil-2026'] = (new DateTimeImmutable('now', statistikZeitzone()))->format('c');
 }
 
 function statistikAendern(callable $fn): mixed
@@ -327,6 +348,7 @@ function statistikAendern(callable $fn): mixed
         }
         $daten = statistikDatenNorm($decoded);
     }
+    statistikTestklickBereinigen($daten);
     $ergebnis = $fn($daten);
     $json = json_encode($daten, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
     if (!is_string($json) || rewind($handle) === false || ftruncate($handle, 0) === false || fwrite($handle, $json . "\n") === false) {
@@ -440,33 +462,13 @@ function statistikMailInhalt(string $woche, array $bucket): array
         'Wochenübersicht der anonymen Klickzählung',
         'Woche ' . $nr . '/' . $jahr . ' (' . $von . ' bis ' . $bis . ')',
         '',
-        'Von Alpis Stilwahl zur Songliste: ' . $stil,
+        'Songliste öffnen: ' . $stil,
+        'Wunschtitel anfragen: ' . $anfrage,
+        '',
+        'Gespeichert werden nur diese Wochensummen. Keine Namen, keine IP-Adressen und keine Cookies der Besucher.',
+        '',
+        'Die Übersicht steht unter https://www.alpenexpress.at/statistik/',
     ];
-    $katalog = statistikStilKatalog();
-    $stile = is_array($bucket['stile'] ?? null) ? $bucket['stile'] : [];
-    $stilZeilen = [];
-    foreach ($katalog as $slug => $name) {
-        $zahl = (int) ($stile[$slug] ?? 0);
-        if ($zahl > 0) {
-            $stilZeilen[] = '- ' . $name . ': ' . $zahl;
-        }
-    }
-    if ($stilZeilen !== []) {
-        $zeilen[] = 'Davon nach Stil (ein Klick kann bei mehreren Stilen in jeder genannten Zeile stehen):';
-        foreach ($stilZeilen as $zeile) {
-            $zeilen[] = $zeile;
-        }
-    }
-    $ohne = $stil - (int) ($bucket['mitStil'] ?? 0);
-    if ($ohne > 0) {
-        $zeilen[] = 'Ohne einzelne Stilangabe: ' . $ohne;
-    }
-    $zeilen[] = '';
-    $zeilen[] = 'Von der Songliste auf «Auftritt anfragen»: ' . $anfrage;
-    $zeilen[] = '';
-    $zeilen[] = 'Gespeichert werden nur diese Wochensummen. Keine Namen, keine IP-Adressen und keine Cookies der Besucher.';
-    $zeilen[] = '';
-    $zeilen[] = 'Die Übersicht steht unter https://www.alpenexpress.at/statistik/';
     return [
         'betreff' => 'Klickstatistik Alpenexpress, Woche ' . $nr . '/' . $jahr,
         'text' => implode("\n", $zeilen),
@@ -509,8 +511,7 @@ function statistikEreignisZaehlen(string $ereignis, array $stile, ?DateTimeImmut
     }
     $jetzt ??= statistikJetzt();
     $senden ??= 'statistikMailWirklich';
-    $stile = statistikStileNormalisieren($stile);
-    $status = statistikAendern(function (array &$daten) use ($ereignis, $stile, $jetzt, $senden): string {
+    $status = statistikAendern(function (array &$daten) use ($ereignis, $jetzt, $senden): string {
         if (!statistikTempo($daten, $jetzt)) {
             return 'tempo';
         }
@@ -523,15 +524,6 @@ function statistikEreignisZaehlen(string $ereignis, array $stile, ?DateTimeImmut
         }
         if ($ereignis === STATISTIK_EREIGNIS_STIL) {
             $daten['wochen'][$woche]['stilSongliste'] = (int) $daten['wochen'][$woche]['stilSongliste'] + 1;
-            if ($stile !== []) {
-                $daten['wochen'][$woche]['mitStil'] = (int) ($daten['wochen'][$woche]['mitStil'] ?? 0) + 1;
-                if (!isset($daten['wochen'][$woche]['stile']) || !is_array($daten['wochen'][$woche]['stile'])) {
-                    $daten['wochen'][$woche]['stile'] = [];
-                }
-                foreach ($stile as $slug) {
-                    $daten['wochen'][$woche]['stile'][$slug] = (int) ($daten['wochen'][$woche]['stile'][$slug] ?? 0) + 1;
-                }
-            }
         } else {
             $daten['wochen'][$woche]['anfrageSongliste'] = (int) $daten['wochen'][$woche]['anfrageSongliste'] + 1;
         }
@@ -542,6 +534,28 @@ function statistikEreignisZaehlen(string $ereignis, array $stile, ?DateTimeImmut
         return 'speicher';
     }
     return $status;
+}
+
+function statistikZeitText(string $iso): string
+{
+    try {
+        $zeit = (new DateTimeImmutable($iso))->setTimezone(statistikZeitzone());
+    } catch (Exception $e) {
+        return '';
+    }
+    return statistikDatum($zeit) . ' um ' . $zeit->format('H:i') . ' Uhr';
+}
+
+function statistikMailStand(?array $daten, ?DateTimeImmutable $jetzt = null): array
+{
+    $jetzt ??= statistikJetzt();
+    $vorher = statistikVorwoche($jetzt);
+    $text = statistikWocheText($vorher);
+    $wann = '';
+    if (is_array($daten) && is_string($daten['versendet'][$vorher] ?? null)) {
+        $wann = statistikZeitText($daten['versendet'][$vorher]);
+    }
+    return ['woche' => $text, 'versendet' => $wann];
 }
 
 function statistikWochenmailAnstossen(?DateTimeImmutable $jetzt = null, ?callable $senden = null): bool
@@ -616,8 +630,12 @@ function statistikSelbsttest(): int
     $quelle = dirname(__DIR__) . '/src/statistik/passwort.hash';
     if (is_file($quelle)) {
         $text = file_get_contents($quelle);
-        $platzhalter = is_string($text) ? statistikPasswortStatusAusText($text) : ['aktiv' => true, 'grund' => ''];
-        $pruefe($platzhalter['aktiv'] === false && $platzhalter['grund'] === 'platzhalter', 'Platzhalter im Repo lehnt Anmeldung ab');
+        $platzhalter = is_string($text) ? statistikPasswortStatusAusText($text) : ['aktiv' => false, 'grund' => ''];
+        if (is_string($text) && str_contains($text, 'PLATZHALTER')) {
+            $pruefe($platzhalter['aktiv'] === false && $platzhalter['grund'] === 'platzhalter', 'Platzhalter lehnt Anmeldung ab');
+        } else {
+            $pruefe($platzhalter['aktiv'] === true && $platzhalter['grund'] === 'ok', 'Hashdatei ist ein bcrypt-Hash');
+        }
     }
 
     $basis = sys_get_temp_dir() . '/ae-webwurzel-' . bin2hex(random_bytes(2));
@@ -677,16 +695,15 @@ function statistikSelbsttest(): int
         return file_put_contents($mailDatei, "BETREFF: {$betreff}\n\n{$text}\n") !== false;
     };
     $montag = (new DateTimeImmutable('2026-11-30 12:00:00', $tz));
-    $pruefe(statistikEreignisZaehlen(STATISTIK_EREIGNIS_STIL, ['Schlager', 'Rock', '<script>'], $montag, $senden) === 'ok', 'Klick Stilwahl zählen');
+    $pruefe(statistikEreignisZaehlen(STATISTIK_EREIGNIS_STIL, ['Schlager', 'Rock', '<script>'], $montag, $senden) === 'ok', 'Klick Songliste zählen');
     $pruefe(statistikEreignisZaehlen(STATISTIK_EREIGNIS_ANFRAGE, [], $montag, $senden) === 'ok', 'Klick Anfrage zählen');
     $pruefe(statistikEreignisZaehlen('alles', [], $montag, $senden) === 'ungueltig', 'fremdes Ereignis abgelehnt');
     $daten = statistikLesen();
     $woche = statistikIsoWoche($montag);
     $bucket = is_array($daten['wochen'][$woche] ?? null) ? $daten['wochen'][$woche] : [];
-    $pruefe((int) ($bucket['stilSongliste'] ?? 0) === 1, 'Summe Stilwahl ist 1');
+    $pruefe((int) ($bucket['stilSongliste'] ?? 0) === 1, 'Summe Songliste ist 1');
     $pruefe((int) ($bucket['anfrageSongliste'] ?? 0) === 1, 'Summe Anfrage ist 1');
-    $pruefe((int) ($bucket['stile']['schlager'] ?? 0) === 1 && (int) ($bucket['stile']['rock'] ?? 0) === 1, 'Stile einzeln gezählt');
-    $pruefe(!isset($bucket['stile']['script']), 'unbekannter Stil wird verworfen');
+    $pruefe(!isset($bucket['stile']['schlager']) && !isset($bucket['stile']['script']), 'Stile werden nicht mehr gespeichert');
     $rohDaten = (string) file_get_contents($dir . '/klicks.json');
     $pruefe(!preg_match('/"ip"|REMOTE_ADDR|passwort|localStorage/i', $rohDaten), 'keine IP und kein Passwort in der Datei');
     $pruefe($mails === 0, 'in der ersten Woche geht keine Mail raus');
@@ -697,9 +714,9 @@ function statistikSelbsttest(): int
     $pruefe($mails === 1 && is_file($mailDatei), 'Wochenmail nur als Datei, ohne mail()');
     $mail = (string) file_get_contents($mailDatei);
     $pruefe(str_starts_with($mail, 'BETREFF: Klickstatistik Alpenexpress, Woche '), 'Betreff der Wochenmail');
-    $pruefe(str_contains($mail, 'Von Alpis Stilwahl zur Songliste: 1'), 'Mail enthält die Stilwahl-Summe');
-    $pruefe(str_contains($mail, 'Von der Songliste auf «Auftritt anfragen»: 1'), 'Mail enthält die Anfrage-Summe');
-    $pruefe(str_contains($mail, 'Schlager: 1') && str_contains($mail, 'Rock: 1'), 'Mail enthält die Stile');
+    $pruefe(str_contains($mail, 'Songliste öffnen: 1'), 'Mail enthält die Songliste');
+    $pruefe(str_contains($mail, 'Wunschtitel anfragen: 1'), 'Mail enthält die Anfrage');
+    $pruefe(!str_contains($mail, 'Schlager') && !str_contains($mail, 'Stilwahl'), 'Mail nennt keine Stile');
     $pruefe(!str_contains($mail, $passwort), 'Mail enthält kein Passwort');
     copy($mailDatei, sys_get_temp_dir() . '/klick-wochenmail-beispiel.txt');
 
@@ -731,6 +748,32 @@ function statistikSelbsttest(): int
     $_SERVER['HTTP_ORIGIN'] = '';
     $_SERVER['HTTP_SEC_FETCH_SITE'] = 'cross-site';
     $pruefe(statistikUrsprungErlaubt() === false, 'Cross-Site ist gesperrt');
+    $_SERVER['HTTP_ORIGIN'] = '';
+    $_SERVER['HTTP_REFERER'] = '';
+    $_SERVER['HTTP_SEC_FETCH_SITE'] = '';
+    $pruefe(statistikUrsprungErlaubt() === false, 'ohne Origin und Referer abgelehnt');
+    $_SERVER['HTTP_REFERER'] = 'https://www.alpenexpress.at/repertoire/';
+    $pruefe(statistikUrsprungErlaubt() === true, 'Referer der eigenen Website reicht');
+
+    $bereinigung = statistikAendern(function (array &$daten): string {
+        $daten['wochen']['2026-W50'] = ['stilSongliste' => 2, 'anfrageSongliste' => 5, 'mitStil' => 0, 'stile' => []];
+        unset($daten['bereinigt']['w50-stil-2026']);
+        return 'ok';
+    });
+    $pruefe($bereinigung === 'ok', 'Testklick vorbereiten');
+    $pruefe(statistikAendern(function (array &$daten): string {
+        return 'ok';
+    }) === 'ok', 'Testklick einmal abziehen');
+    $nachBereinigung = statistikLesen();
+    $woche50 = is_array($nachBereinigung['wochen']['2026-W50'] ?? null) ? $nachBereinigung['wochen']['2026-W50'] : [];
+    $pruefe((int) ($woche50['stilSongliste'] ?? 0) === 1, 'Songliste in Woche 50 um eins kleiner');
+    $pruefe((int) ($woche50['anfrageSongliste'] ?? 0) === 5, 'andere Zähler bleiben');
+    statistikAendern(function (array &$daten): string {
+        return 'ok';
+    });
+    $nochmal = statistikLesen();
+    $woche50b = is_array($nochmal['wochen']['2026-W50'] ?? null) ? $nochmal['wochen']['2026-W50'] : [];
+    $pruefe((int) ($woche50b['stilSongliste'] ?? 0) === 1, 'Bereinigung läuft nur einmal');
 
     $gesperrt = false;
     for ($i = 0; $i < STATISTIK_BREMSE_MAX; $i++) {
@@ -791,6 +834,11 @@ if (PHP_SAPI === 'cli' && realpath((string) ($_SERVER['SCRIPT_FILENAME'] ?? ''))
         echo "Trockenlauf geschrieben, keine Mail versendet.\n";
         exit(0);
     }
-    fwrite(STDERR, "Aufruf: php klick-daten.php selbsttest\n");
+    if ($befehl === 'wochenmail-senden') {
+        $gesendet = statistikWochenmailAnstossen();
+        echo $gesendet ? "Wochenmail verschickt.\n" : "Keine neue Wochenmail. Entweder schon verschickt, oder es gibt noch keine Vorwoche.\n";
+        exit(0);
+    }
+    fwrite(STDERR, "Aufruf: php klick-daten.php selbsttest | wochenmail --dry-run=/tmp/datei.txt | wochenmail-senden\n");
     exit(2);
 }
