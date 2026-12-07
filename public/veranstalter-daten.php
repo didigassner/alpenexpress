@@ -30,8 +30,7 @@ function veranstalterPakete(): array
 {
     return [
         'solo' => 'Solo',
-        'duo-silvio' => 'Duo mit Silvio',
-        'duo-alex' => 'Duo mit Alex',
+        'duo' => 'Duo',
         'trio' => 'Trio',
         'roy-black' => 'Didi Martin – Roy-Black-Hommage',
     ];
@@ -997,7 +996,7 @@ function veranstalterSelbsttest(): int
 
         $start = new DateTimeImmutable('2026-12-07T09:00:00+01:00');
         $duo = veranstalterAnlegen([
-            'paket' => 'duo-silvio',
+            'paket' => 'duo',
             'veranstalter' => 'Fiktiver Verein Beispiel',
             'email' => VERANSTALTER_MAIL_AN,
             'ort' => 'Gasthaus Sternen, Kriessern',
@@ -1022,15 +1021,17 @@ function veranstalterSelbsttest(): int
         $pruefe(is_string($zipDuo), 'Duo-ZIP entsteht nach der Freigabe');
         $namenDuo = is_string($zipDuo) ? veranstalterZipNamen($zipDuo) : [];
         $textDuo = is_string($zipDuo) ? veranstalterZipText($zipDuo, 'Ankuendigung.txt') : '';
-        $pruefe(in_array('Pressefotos/duo-silvio-bass.webp', $namenDuo, true), 'Duo-ZIP enthält das Silvio-Foto');
+        $pruefe(in_array('Pressefotos/silvio-gitarre.webp', $namenDuo, true), 'Duo-ZIP enthält Silvio an der Gitarre');
         $pruefe(in_array('Logos/Alpenexpress-Stahlblau.svg', $namenDuo, true), 'Duo-ZIP enthält die Bandlogos');
         $pruefe(!in_array('Pressefotos/roy-black-frau-mit-herz.webp', $namenDuo, true), 'Duo-ZIP enthält kein Roy-Black-Foto');
         $pruefe(!in_array('Logos/Alpenexpress-Didi-Solo-Logo.png', $namenDuo, true), 'Duo-ZIP enthält kein Solo-Logo');
-        $pruefe(!in_array('Pressefotos/duo-alex-gitarre.webp', $namenDuo, true), 'Duo-ZIP enthält nicht das andere Duo');
-        $pruefe(str_contains($textDuo, 'Duo mit Silvio') && str_contains($textDuo, 'Gasthaus Sternen, Kriessern'), 'Ankündigung nennt Duo und Ort');
+        $pruefe(!in_array('Pressefotos/trio-hemd.webp', $namenDuo, true), 'Duo-ZIP enthält kein Trio-Foto');
+        $duoPresse = is_string($zipDuo) ? veranstalterZipText($zipDuo, 'Texte/Pressetext.txt') : '';
+        $pruefe(str_contains($duoPresse, 'Silvio an der Gitarre') && !str_contains($duoPresse, 'Alex'), 'Duo-Text nennt Silvio an der Gitarre und nicht Alex');
+        $pruefe(str_contains($textDuo, "Duo\n") && str_contains($textDuo, 'Gasthaus Sternen, Kriessern'), 'Ankündigung nennt Duo und Ort');
         $pruefe(str_contains($textDuo, 'Datum: 20.12.2026') && str_contains($textDuo, 'Beginn: ab 20:00 Uhr'), 'Ankündigung nennt Datum und Beginn aus dem Vertrag');
         $pruefe(!str_contains($textDuo, 'Fiktiver Verein Beispiel') && !str_contains($textDuo, VERANSTALTER_MAIL_AN), 'Ankündigung enthält weder Name noch E-Mail des Veranstalters');
-        $pruefe(!str_contains($textDuo, 'Didi Martin – Roy-Black-Hommage'), 'Duo-Ankündigung ist nicht die Hommage');
+        $pruefe(!str_contains($textDuo, 'Didi Martin – Roy-Black-Hommage') && !str_contains($textDuo, 'Alex'), 'Duo-Ankündigung ist nicht die Hommage und nennt Alex nicht');
         $pruefe(preg_match($verboten, $textDuo) !== 1, 'Duo-Ankündigung ohne Preise und ohne die gesperrten Namen');
         if (is_string($zipDuo)) {
             $abbruchPuffer = '';
@@ -1100,10 +1101,10 @@ function veranstalterSelbsttest(): int
         $namenRoy = is_string($zipRoy) ? veranstalterZipNamen($zipRoy) : [];
         $textRoy = is_string($zipRoy) ? veranstalterZipText($zipRoy, 'Ankuendigung.txt') : '';
         $pruefe(in_array('Pressefotos/roy-black-frau-mit-herz.webp', $namenRoy, true), 'Hommage-ZIP enthält das Pressefoto');
-        $pruefe(!in_array('Pressefotos/duo-silvio-bass.webp', $namenRoy, true) && !in_array('Pressefotos/didi-martin-solo.jpg', $namenRoy, true), 'Hommage-ZIP enthält keine anderen Besetzungen');
+        $pruefe(!in_array('Pressefotos/silvio-gitarre.webp', $namenRoy, true) && !in_array('Pressefotos/didi-martin-solo.jpg', $namenRoy, true), 'Hommage-ZIP enthält keine anderen Besetzungen');
         $pruefe(str_starts_with($textRoy, "Didi Martin – Roy-Black-Hommage\n"), 'Ankündigung beginnt mit dem Namen der Hommage');
         $pruefe(str_contains($textRoy, 'Datum: 16.01.2027') && str_contains($textRoy, 'Beginn: ab 19:30 Uhr') && str_contains($textRoy, 'Kulturhaus Beispiel, Ludesch'), 'Hommage-Ankündigung übernimmt Ort, Datum und Beginn');
-        $pruefe(!str_contains($textRoy, 'Silvio am Bass') && !str_contains(veranstalterZipText((string) $zipRoy, 'Texte/Pressetext.txt'), 'Silvio am Bass'), 'Hommage-Texte sind nicht das Duo');
+        $pruefe(!str_contains($textRoy, 'Silvio an der Gitarre') && !str_contains(veranstalterZipText((string) $zipRoy, 'Texte/Pressetext.txt'), 'Silvio an der Gitarre'), 'Hommage-Texte sind nicht das Duo');
         if (is_string($zipRoy)) {
             @unlink($zipRoy);
         }
@@ -1122,13 +1123,11 @@ function veranstalterSelbsttest(): int
 
         $erwartet = [
             'solo' => ['Pressefotos/didi-martin-solo.jpg', 'Logos/Alpenexpress-Didi-Solo-Logo.png'],
-            'duo-alex' => ['Pressefotos/duo-alex-gitarre.webp'],
             'trio' => ['Pressefotos/trio-hemd.webp', 'Pressefotos/trio-lederhosen.webp'],
         ];
         $fremd = [
             'solo' => 'Pressefotos/trio-hemd.webp',
-            'duo-alex' => 'Pressefotos/duo-silvio-bass.webp',
-            'trio' => 'Pressefotos/roy-black-portraet.webp',
+            'trio' => 'Pressefotos/silvio-gitarre.webp',
         ];
         foreach ($erwartet as $paket => $pflicht) {
             $buchung = veranstalterAnlegen([
@@ -1148,6 +1147,10 @@ function veranstalterSelbsttest(): int
                 $komplett = $komplett && in_array($name, $namen, true);
             }
             $komplett = $komplett && !in_array($fremd[$paket], $namen, true);
+            if ($paket === 'trio' && is_string($zip)) {
+                $trioText = veranstalterZipText($zip, 'Texte/Pressetext.txt');
+                $komplett = $komplett && str_contains($trioText, 'Alex am Bass') && str_contains($trioText, 'Silvio an der Gitarre') && !str_contains($trioText, 'Alex an der Gitarre');
+            }
             $pruefe($komplett, 'Paket ' . $paket . ' enthält nur seine eigenen Dateien');
             if (is_string($zip)) {
                 @unlink($zip);
