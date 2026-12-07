@@ -135,7 +135,7 @@ const website = {
         </div>
       </footer>
     ) : <Footer title={fullTitle} />}
-    {!artistPage && ALPI_ENABLED && <Alpi />}
+    {!artistPage && ALPI_ENABLED && Astro.url.pathname !== u('/') && <Alpi />}
     <script>
       const wochenmail = document.body?.dataset.wochenmail;
       if (wochenmail && navigator.sendBeacon) {
