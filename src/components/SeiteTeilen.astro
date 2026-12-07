@@ -1,0 +1,241 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  variante?: 'dunkel' | 'hell';
+}
+
+const { title = site.name, variante = 'dunkel' } = Astro.props;
+
+const shareText = 'Alpenexpress Partyband – Musik für jede Generation!';
+const shareUrl = new URL(Astro.url.pathname, site.url).href;
+const whatsappHref = `https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`;
+const mailHref = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(`${shareText}\n\n${shareUrl}`)}`;
+---
+
+<section
+  class:list={['seite-teilen', { 'seite-teilen--hell': variante === 'hell' }]}
+  data-seite-teilen
+  data-url={shareUrl}
+  data-text={shareText}
+  data-title={title}
+  aria-labelledby="seite-teilen-titel"
+>
+  <p class="seite-teilen__titel" id="seite-teilen-titel">Seite teilen</p>
+  <div class="seite-teilen__actions">
+    <button type="button" class="btn seite-teilen__haupt" data-share hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 16V4M8 8l4-4 4 4" />
+        <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7" />
+      </svg>
+      Seite teilen
+    </button>
+    <div class="seite-teilen__wege" data-wege>
+      <button type="button" class="btn seite-teilen__haupt" data-copy hidden>Link kopieren</button>
+      <a class="btn btn--ghost" href={whatsappHref} target="_blank" rel="noopener">
+        <Icon name="whatsapp" /> Per WhatsApp teilen
+      </a>
+      <a class="btn btn--ghost" href={mailHref}>
+        <Icon name="mail" /> Per E-Mail teilen
+      </a>
+    </div>
+  </div>
+  <p class="seite-teilen__status" data-status role="status" aria-live="polite" aria-atomic="true"></p>
+</section>
+
+<script>
+  const block = document.querySelector<HTMLElement>('[data-seite-teilen]');
+  const shareButton = block?.querySelector<HTMLButtonElement>('[data-share]');
+  const copyButton = block?.querySelector<HTMLButtonElement>('[data-copy]');
+  const ways = block?.querySelector<HTMLElement>('[data-wege]');
+  const status = block?.querySelector<HTMLElement>('[data-status]');
+
+  const shareUrl = block?.dataset.url ?? '';
+  const shareText = block?.dataset.text ?? '';
+  const shareTitle = block?.dataset.title || document.title;
+
+  const showStatus = (message: string) => {
+    if (status) status.textContent = message;
+  };
+
+  const showWays = () => {
+    if (ways) ways.hidden = false;
+    if (copyButton) copyButton.hidden = false;
+  };
+
+  const abgebrochen = (error: unknown) =>
+    typeof error === 'object' && error !== null && 'name' in error && error.name === 'AbortError';
+
+  if (block && shareButton && typeof navigator.share === 'function') {
+    shareButton.hidden = false;
+    if (ways) ways.hidden = true;
+
+    shareButton.addEventListener('click', async () => {
+      showStatus('');
+      shareButton.disabled = true;
+      try {
+        await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+      } catch (error) {
+        if (abgebrochen(error)) return;
+        showWays();
+      } finally {
+        shareButton.disabled = false;
+      }
+    });
+  } else {
+    showWays();
+  }
+
+  copyButton?.addEventListener('click', async () => {
+    copyButton.disabled = true;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      showStatus('Link kopiert');
+    } catch {
+      showStatus(
+        shareUrl
+          ? `Der Link konnte nicht kopiert werden. Markiere ihn und kopiere ihn von Hand: ${shareUrl}`
+          : 'Der Link konnte nicht kopiert werden.',
+      );
+    } finally {
+      copyButton.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .seite-teilen {
+    background: #1e2026;
+    color: #fff;
+    border-radius: var(--radius);
+    padding: clamp(18px, 3vw, 28px);
+  }
+
+  .seite-teilen--hell {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+
+  .seite-teilen :global([hidden]) {
+    display: none !important;
+  }
+
+  .seite-teilen__titel {
+    margin: 0 0 14px;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .seite-teilen--hell .seite-teilen__titel {
+    color: var(--ink);
+  }
+
+  .seite-teilen__actions,
+  .seite-teilen__wege {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .seite-teilen .btn {
+    min-height: 64px;
+    padding: 0.9rem 1.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .seite-teilen .btn--ghost {
+    color: #fff;
+    border-color: #fff;
+  }
+
+  .seite-teilen .btn--ghost:hover {
+    background: rgb(255 255 255 / 0.14);
+    color: #fff;
+  }
+
+  .seite-teilen--hell .btn--ghost {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .seite-teilen--hell .btn--ghost:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .seite-teilen .btn:disabled {
+    cursor: wait;
+  }
+
+  .seite-teilen :focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px var(--accent);
+  }
+
+  .seite-teilen--hell :focus-visible {
+    outline-color: var(--ink);
+  }
+
+  .seite-teilen__status {
+    margin: 0;
+  }
+
+  .seite-teilen__status:not(:empty) {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #fff;
+    color: #16181d;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .seite-teilen--hell .seite-teilen__status:not(:empty) {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .seite-teilen svg {
+    width: 1.25em;
+    height: 1.25em;
+    flex: none;
+  }
+
+  .seite-teilen__haupt svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (min-width: 760px) {
+    .seite-teilen__actions {
+      align-items: flex-start;
+    }
+
+    .seite-teilen__wege {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .seite-teilen .btn {
+      width: auto;
+      min-width: 15rem;
+    }
+  }
+</style>

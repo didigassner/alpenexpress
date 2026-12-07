@@ -4,6 +4,7 @@ import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import SeiteTeilen from '../components/SeiteTeilen.astro';
 import ContactBand from '../components/ContactBand.astro';
 import { site } from '../data/site';
 import { ALPI_ENABLED } from '../data/alpi';
@@ -126,11 +127,14 @@ const website = {
     {artistPage ? (
       <footer class="artist-footer">
         <div class="wrap">
-          <a href={u('/impressum/')}>Impressum</a>
-          <a href={u('/datenschutz/')}>Datenschutz</a>
+          <SeiteTeilen title={fullTitle} variante="hell" />
+          <p class="artist-footer__links">
+            <a href={u('/impressum/')}>Impressum</a>
+            <a href={u('/datenschutz/')}>Datenschutz</a>
+          </p>
         </div>
       </footer>
-    ) : <Footer />}
+    ) : <Footer title={fullTitle} />}
     {!artistPage && ALPI_ENABLED && <Alpi />}
   </body>
 </html>
@@ -162,6 +166,7 @@ const website = {
     max-width: none;
     height: auto;
   }
-  .artist-footer { border-top: 1px solid var(--line); padding-block: 16px; }
-  .artist-footer a + a { margin-inline-start: 1rem; }
+  .artist-footer { border-top: 1px solid var(--line); padding-block: 28px 16px; }
+  .artist-footer__links { margin: 20px 0 0; }
+  .artist-footer__links a + a { margin-inline-start: 1rem; }
 </style>
