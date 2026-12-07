@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Oktoberfest – Test" description="Testseite der Alpenexpress Partyband">
+  <meta slot="head" name="robots" content="noindex,nofollow" />
+  <main class="section">
+    <div class="wrap">
+      <p>Oktoberfest – Testseite</p>
+      <h1>Live-Musik fürs Oktoberfest</h1>
+      <p>Mit der Alpenexpress Partyband: zünftige Musik, Tanz und ausgelassene Stimmung im Festzelt.</p>
+      <figure>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-label="Oktoberfest-Symbolbild mit Festzelt, blau-weißen Wimpeln und Brezel" style="width:100%;height:auto;max-width:900px;border-radius:12px">
+          <rect width="900" height="500" fill="#f6e9cd"/>
+          <path d="M0 300L450 75L900 300V500H0Z" fill="#426788"/>
+          <path d="M0 300L450 75L300 300Z M300 300L450 75L600 300Z M600 300L450 75L900 300Z" fill="#fff4dc" opacity=".86"/>
+          <path d="M0 320H900V500H0Z" fill="#28445c"/>
+          <path d="M45 45Q450 155 855 45" fill="none" stroke="#34485d" stroke-width="4"/>
+          {Array.from({length:11},(_,i)=><path d={`M${65+i*75} ${55+Math.sin(i*Math.PI/10)*46}l55 0 -27 52Z`} fill={i%2?'#fff':'#386b9a'}/>)}
+          <g transform="translate(450 357)" fill="none" stroke="#cd8837" stroke-width="28" stroke-linecap="round">
+            <path d="M-86 49C-160 -32 -73 -108 0 -20C73 -108 160 -32 86 49C46 87 -46 87 -86 49Z"/>
+            <path d="M-78 -37L65 57M78 -37L-65 57"/>
+          </g>
+          <g fill="#fff1d2"><circle cx="372" cy="333" r="4"/><circle cx="529" cy="342" r="4"/><circle cx="418" cy="412" r="4"/><circle cx="485" cy="417" r="4"/></g>
+        </svg>
+        <figcaption>Symbolbild – technischer Test</figcaption>
+      </figure>
+    </div>
+  </main>
+</Base>
