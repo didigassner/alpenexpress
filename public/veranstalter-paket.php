@@ -53,8 +53,10 @@ if (isset($meldungen[$code])) {
     $hinweis = $meldungen[$code];
 }
 
-$zurueck = static function (string $ziel): void {
-    header('Location: /veranstalter-paket/?m=' . rawurlencode($ziel), true, 303);
+$pruefen = $_GET['pruefen'] ?? $_POST['pruefen'] ?? '';
+$pruefen = is_string($pruefen) && preg_match('/\A[a-f0-9]{64}\z/', $pruefen) === 1 ? $pruefen : '';
+$zurueck = static function (string $ziel) use ($pruefen): void {
+    header('Location: /veranstalter-paket/?m=' . rawurlencode($ziel) . ($pruefen === '' ? '' : '#buchung-' . $pruefen), true, 303);
     exit;
 };
 
@@ -217,16 +219,22 @@ header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; 
         $link = veranstalterLinkWennFrei($buchung);
         $email = (string) ($buchung['email'] ?? '');
       ?>
-      <article>
+      <article id="buchung-<?= veranstalterEsc($id) ?>">
         <h3><?= veranstalterEsc($paketName) ?></h3>
         <p><?= veranstalterEsc((string) ($buchung['veranstalter'] ?? '')) ?>, <?= veranstalterEsc($email) ?><br>
           <?= veranstalterEsc((string) ($buchung['ort'] ?? '')) ?><br>
           <?= veranstalterEsc(veranstalterDatumText((string) ($buchung['datum'] ?? ''))) ?>, ab <?= veranstalterEsc((string) ($buchung['beginn'] ?? '')) ?> Uhr</p>
+        <?php if (is_string($buchung['vertragsnummer'] ?? null)): ?>
+          <p>Vertragsnummer: <?= veranstalterEsc($buchung['vertragsnummer']) ?></p>
+        <?php endif; ?>
+        <?php if (($buchung['selbstErfasst'] ?? false) && ($buchung['freigegebenAm'] ?? '') === ''): ?>
+          <p><strong>Zur Prüfung</strong></p>
+        <?php endif; ?>
         <p><?= veranstalterEsc(veranstalterStatusSatz($buchung, $anzeigeJetzt)) ?></p>
         <?php if ($link !== null): ?>
           <p class="link">Link zum Kopieren: <?= veranstalterEsc($link) ?></p>
         <?php endif; ?>
-        <?php if ($link === null): ?>
+        <?php if ($link === null && !($buchung['selbstErfasst'] ?? false)): ?>
           <form method="post" action="/veranstalter-paket/">
             <input type="hidden" name="aktion" value="freigeben">
             <input type="hidden" name="id" value="<?= veranstalterEsc($id) ?>">
@@ -260,6 +268,7 @@ header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; 
   <?php else: ?>
     <form method="post" action="/veranstalter-paket/">
       <p>
+        <input type="hidden" name="pruefen" value="<?= veranstalterEsc($pruefen) ?>">
         <label for="benutzer">Benutzername</label>
         <input id="benutzer" name="benutzer" type="text" autocomplete="username" maxlength="40" required>
       </p>

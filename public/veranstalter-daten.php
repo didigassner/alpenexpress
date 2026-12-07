@@ -30,7 +30,8 @@ function veranstalterPakete(): array
 {
     return [
         'solo' => 'Solo',
-        'duo' => 'Duo',
+        'duo' => 'Duo – Didi und Silvio',
+        'duo-alex' => 'Duo – Didi und Alex',
         'trio' => 'Trio',
         'roy-black' => 'Didi Martin – Roy-Black-Hommage',
     ];
@@ -355,6 +356,22 @@ function veranstalterMitVertragsnummerAnlegen(array $eingabe, DateTimeImmutable 
     });
 }
 
+function veranstalterPruefungAnfordern(array $eingabe, DateTimeImmutable $jetzt): ?array
+{
+    return veranstalterZustandAendern('pruefanfragen', static function (array &$zustand) use ($eingabe, $jetzt): ?array {
+        $zeit = $jetzt->getTimestamp();
+        if ($zeit - (int) ($zustand['start'] ?? 0) >= 900) {
+            $zustand = ['start' => $zeit, 'fehler' => 0];
+        }
+        if ((int) ($zustand['fehler'] ?? 0) >= 12) {
+            return null;
+        }
+        $zustand['fehler'] = (int) ($zustand['fehler'] ?? 0) + 1;
+        $eingabe['selbstErfasst'] = true;
+        return veranstalterMitVertragsnummerAnlegen($eingabe, $jetzt);
+    });
+}
+
 function veranstalterVertragsnummerEinloesen(string $nummer, DateTimeImmutable $jetzt): ?string
 {
     if (!veranstalterVertragsnummerGueltig($nummer)) {
@@ -421,6 +438,7 @@ function veranstalterAnlegen(array $eingabe, DateTimeImmutable $jetzt): ?array
         'v' => 1,
         'token' => $token,
         'vertragsnummer' => $eingabe['vertragsnummer'] ?? null,
+        'selbstErfasst' => ($eingabe['selbstErfasst'] ?? false) === true,
         'paket' => $paket,
         'veranstalter' => $name,
         'email' => $email,
@@ -459,7 +477,7 @@ function veranstalterFreigeben(string $id, DateTimeImmutable $jetzt): string
     }
     $code = 'unbekannt';
     $geschrieben = veranstalterMitSperre($pfad, static function (array &$daten) use ($jetzt, &$code): bool {
-        if (!veranstalterBuchungGueltig($daten)) {
+        if (!veranstalterBuchungGueltig($daten) || ($daten['selbstErfasst'] ?? false) === true) {
             $code = 'unbekannt';
             return false;
         }
@@ -1115,7 +1133,7 @@ function veranstalterSelbsttest(): int
         $pruefe(!in_array('Pressefotos/trio-hemd.webp', $namenDuo, true), 'Duo-ZIP enthält kein Trio-Foto');
         $duoPresse = is_string($zipDuo) ? veranstalterZipText($zipDuo, 'Texte/Pressetext.txt') : '';
         $pruefe(str_contains($duoPresse, 'Silvio am Bass') && !str_contains($duoPresse, 'Gitarre') && !str_contains($duoPresse, 'Alex'), 'Duo-Text nennt Silvio am Bass und nicht an der Gitarre');
-        $pruefe(str_contains($textDuo, "Duo\n") && str_contains($textDuo, 'Gasthaus Sternen, Kriessern'), 'Ankündigung nennt Duo und Ort');
+        $pruefe(str_contains($textDuo, "Duo – Didi und Silvio\n") && str_contains($textDuo, 'Gasthaus Sternen, Kriessern'), 'Ankündigung nennt Duo und Ort');
         $pruefe(str_contains($textDuo, 'Datum: 20.12.2026') && str_contains($textDuo, 'Beginn: ab 20:00 Uhr'), 'Ankündigung nennt Datum und Beginn aus dem Vertrag');
         $pruefe(!str_contains($textDuo, 'Fiktiver Verein Beispiel') && !str_contains($textDuo, VERANSTALTER_MAIL_AN), 'Ankündigung enthält weder Name noch E-Mail des Veranstalters');
         $pruefe(!str_contains($textDuo, 'Didi Martin – Roy-Black-Hommage') && !str_contains($textDuo, 'Alex'), 'Duo-Ankündigung ist nicht die Hommage und nennt Alex nicht');
