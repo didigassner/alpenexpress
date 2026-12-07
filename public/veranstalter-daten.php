@@ -32,8 +32,8 @@ function veranstalterPakete(): array
 {
     return [
         'solo' => 'Solo',
-        'duo' => 'Duo – Didi und Silvio',
-        'duo-alex' => 'Duo – Didi und Alex',
+        'duo' => 'Didi und Silvio – Alpenexpress Duo',
+        'duo-alex' => 'Didi und Alex – Alpenexpress Duo',
         'trio' => 'Trio',
         'roy-black' => 'Didi Martin – Roy-Black-Hommage',
     ];
@@ -1214,7 +1214,7 @@ function veranstalterSelbsttest(): int
         $pruefe(!in_array('Pressefotos/trio-hemd.webp', $namenDuo, true), 'Duo-ZIP enthält kein Trio-Foto');
         $duoPresse = is_string($zipDuo) ? veranstalterZipText($zipDuo, 'Texte/Pressetext.txt') : '';
         $pruefe(str_contains($duoPresse, 'Silvio am Bass') && !str_contains($duoPresse, 'Gitarre') && !str_contains($duoPresse, 'Alex'), 'Duo-Text nennt Silvio am Bass und nicht an der Gitarre');
-        $pruefe(str_contains($textDuo, "Duo – Didi und Silvio\n") && str_contains($textDuo, 'Gasthaus Sternen, Kriessern'), 'Ankündigung nennt Duo und Ort');
+        $pruefe(str_contains($textDuo, "Didi und Silvio – Alpenexpress Duo\n") && str_contains($textDuo, 'Gasthaus Sternen, Kriessern'), 'Ankündigung nennt Duo und Ort');
         $pruefe(str_contains($textDuo, 'Datum: 20.12.2026') && str_contains($textDuo, 'Beginn: ab 20:00 Uhr'), 'Ankündigung nennt Datum und Beginn aus dem Vertrag');
         $pruefe(!str_contains($textDuo, 'Fiktiver Verein Beispiel') && !str_contains($textDuo, VERANSTALTER_MAIL_AN), 'Ankündigung enthält weder Name noch E-Mail des Veranstalters');
         $pruefe(!str_contains($textDuo, 'Didi Martin – Roy-Black-Hommage') && !str_contains($textDuo, 'Alex'), 'Duo-Ankündigung ist nicht die Hommage und nennt Alex nicht');
