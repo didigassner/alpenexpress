@@ -9,6 +9,8 @@ const path = Astro.url.pathname;
 const hauptseiten = [
   ...nav.filter(({ href }) => ![u('/'), u('/repertoire/')].includes(href)),
   { href: u('/aktuelles/'), label: 'Aktuelles' },
+  { href: u('/haeufige-fragen/'), label: 'Häufige Fragen' },
+  { href: '#frag-alpi', label: 'Alpi fragen' },
 ];
 const isActive = (href: string) => (href === u('/') ? path === href : path.startsWith(href));
 ---
