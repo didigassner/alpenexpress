@@ -9,14 +9,20 @@ import { songKategorien } from '../data/alpi-kategorien';
 import { repertoire } from '../data/repertoire';
 import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
 
+interface Props {
+  inline?: boolean;
+}
+
+const { inline = false } = Astro.props;
+
 ---
 
-<div class="alpi">
-  <button class="alpi__oeffnen" type="button" aria-expanded="false" aria-controls="alpi-fenster" aria-describedby="alpi-klickhinweis">
-    <Image class="alpi__bild" src={alpiBild} alt="" width={44} height={44} densities={[1, 2]} loading="eager" />
+<div class:list={["alpi", inline ? "alpi--inline" : "alpi--floating"]}>
+  <button class:list={["alpi__oeffnen", { btn: inline }]} type="button" aria-expanded="false" aria-controls="alpi-fenster" aria-describedby={inline ? undefined : "alpi-klickhinweis"}>
+    {!inline && <Image class="alpi__bild" src={alpiBild} alt="" width={44} height={44} densities={[1, 2]} loading="eager" />}
     <span class="alpi__name">Frag Alpi</span>
   </button>
-  <p id="alpi-klickhinweis" class="alpi__klickhinweis">Hier klicken für Fragen und Antworten zur Band.</p>
+  {!inline && <p id="alpi-klickhinweis" class="alpi__klickhinweis">Hier klicken für Fragen und Antworten zur Band.</p>}
   <div class="alpi__hintergrund" hidden></div>
   <div id="alpi-fenster" class="alpi__fenster" role="dialog" aria-modal="true" aria-labelledby="alpi-titel" hidden>
     <div class="alpi__kopf">
@@ -585,18 +591,24 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
   }
 
   /* Platz unter dem Footer, damit der Alpi-Knopf keinen Text verdeckt. */
-  :global(.footer) {
+  :global(body:has(.alpi--floating) .footer) {
     padding-bottom: 72px;
   }
 
-  .alpi {
+  .alpi--inline {
+    position: relative;
+    z-index: 60;
+    margin-top: 1.5rem;
+  }
+
+  .alpi--floating {
     position: fixed;
     right: 16px;
     bottom: 16px;
     z-index: 60;
   }
 
-  .alpi__oeffnen {
+  .alpi--floating .alpi__oeffnen {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -648,8 +660,8 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
     padding-top: 0.1em;
   }
 
-  .alpi__oeffnen:hover,
-  .alpi__oeffnen:focus-visible {
+  .alpi--floating .alpi__oeffnen:hover,
+  .alpi--floating .alpi__oeffnen:focus-visible {
     background: var(--accent);
   }
 
@@ -952,12 +964,12 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
 
   /* Nur schmale Handys. Tablets und Computer behalten den Knopf mit Text. */
   @media (max-width: 480px) {
-    .alpi {
+    .alpi--floating {
       right: max(12px, env(safe-area-inset-right, 0px));
       bottom: max(12px, env(safe-area-inset-bottom, 0px));
     }
 
-    .alpi__oeffnen {
+    .alpi--floating .alpi__oeffnen {
       width: 52px;
       height: 52px;
       min-width: 52px;
@@ -969,14 +981,14 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
       overflow: hidden;
     }
 
-    .alpi__bild {
+    .alpi--floating .alpi__bild {
       width: 100%;
       height: 100%;
       border: 0;
     }
 
-    .alpi__name,
-    .alpi__klickhinweis {
+    .alpi--floating .alpi__name,
+    .alpi--floating .alpi__klickhinweis {
       position: absolute !important;
       width: 1px;
       height: 1px;
@@ -987,7 +999,7 @@ import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
       white-space: nowrap;
     }
 
-    :global(.footer) {
+    :global(body:has(.alpi--floating) .footer) {
       padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
     }
   }
