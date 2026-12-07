@@ -124,7 +124,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 }
 
 if ($code === 'angemeldet') {
-    $hinweis = 'Du bist angemeldet. Es geht keine E-Mail hinaus, bevor du bei einer Buchung das Häkchen setzt und auf Senden drückst.';
+    $hinweis = 'Du bist angemeldet. Der Veranstalter erhält seinen Link erst, wenn du bei der Buchung das Häkchen setzt und auf Senden drückst.';
 } elseif ($code === 'abgemeldet') {
     $hinweis = 'Du bist abgemeldet.';
     $eingeloggt = false;
@@ -171,7 +171,7 @@ header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; 
 <body>
 <main>
   <h1>Veranstalterpaket</h1>
-  <p>Hier bereitest du den persönlichen Download vor. Es geht keine E-Mail von allein hinaus. Den Link verschickst du selbst, oder du setzt das Häkchen und drückst auf Senden.</p>
+  <p>Hier bereitest du den persönlichen Download vor. Den Link verschickst du selbst, oder du setzt das Häkchen und drückst auf Senden. Nach dem vollständigen Download geht eine Bestätigung an office@alpenexpress.at.</p>
   <?php if ($hinweis !== ''): ?>
     <p class="hinweis"><?= veranstalterEsc($hinweis) ?></p>
   <?php endif; ?>

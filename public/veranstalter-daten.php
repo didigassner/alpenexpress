@@ -700,6 +700,18 @@ function veranstalterVerbrauchen(string $pfad, DateTimeImmutable $jetzt): bool
     return $geschrieben === true;
 }
 
+function veranstalterDownloadBestaetigen(array $buchung, DateTimeImmutable $jetzt): void
+{
+    $paket = veranstalterPakete()[$buchung['paket']];
+    $text = "Ein Veranstalterpaket wurde vollständig heruntergeladen.\n\n"
+        . 'Veranstalter: ' . $buchung['veranstalter'] . "\n"
+        . 'Paket: ' . $paket . "\n"
+        . 'Auftritt: ' . $buchung['ort'] . ', ' . veranstalterDatumText($buchung['datum'])
+        . ', ab ' . $buchung['beginn'] . " Uhr\n"
+        . 'Download: ' . $jetzt->format('d.m.Y, H:i') . " Uhr\n";
+    veranstalterMailWirklich(VERANSTALTER_MAIL_AN, 'Veranstalterpaket heruntergeladen', $text);
+}
+
 function veranstalterLoginSchluessel(string $hash): string
 {
     return hash('sha256', 'alpenexpress-veranstalter-login-v1|' . $hash, true);
