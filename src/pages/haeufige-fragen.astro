@@ -18,8 +18,6 @@ import { faqGruppen as gruppen } from '../data/faq';
           {g.fragen.map(([frage, antwort]) => (
             <details><summary>{frage}</summary><p>{antwort}</p></details>
           ))}
-            </div>
-          ))}
         </section>
       ))}
       <p><a class="btn" href={u('/kontakt/#anfrage')}>Unverbindlich anfragen</a></p>
