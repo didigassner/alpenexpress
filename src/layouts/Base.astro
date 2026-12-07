@@ -7,8 +7,6 @@ import Footer from '../components/Footer.astro';
 import SeiteTeilen from '../components/SeiteTeilen.astro';
 import ContactBand from '../components/ContactBand.astro';
 import { site } from '../data/site';
-import { ALPI_ENABLED } from '../data/alpi';
-import Alpi from '../components/Alpi.astro';
 import MonatspostAktionen from '../components/MonatspostAktionen.astro';
 import ogDefault from '../assets/img/didie-martin.jpg';
 import albumCover from '../assets/img/didi-martin-ich-denk-an-dich.webp';
@@ -20,13 +18,12 @@ interface Props {
   type?: 'website' | 'article';
   noContactBand?: boolean;
   artistPage?: boolean;
-  inlineAlpi?: boolean;
   artistPortrait?: ImageMetadata;
   noindex?: boolean;
   jsonLd?: Record<string, unknown>[];
 }
 
-const { title, description, image = ogDefault, type = 'website', noContactBand = false, artistPage = false, inlineAlpi = false, artistPortrait, noindex = false, jsonLd = [] } = Astro.props;
+const { title, description, image = ogDefault, type = 'website', noContactBand = false, artistPage = false, artistPortrait, noindex = false, jsonLd = [] } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const fullTitle = artistPage || Astro.url.pathname === u('/') ? title : `${title} | ${site.name}`;
@@ -136,7 +133,6 @@ const website = {
         </div>
       </footer>
     ) : <Footer title={fullTitle} />}
-    {!artistPage && !inlineAlpi && ALPI_ENABLED && Astro.url.pathname !== u('/') && <Alpi />}
     <script>
       const wochenmail = document.body?.dataset.wochenmail;
       if (wochenmail && navigator.sendBeacon) {
