@@ -1,17 +1,15 @@
 ---
-title: "130 Jahre Feuerwehr Lorüns"
+title: "130-jähriges Jubiläum der Feuerwehr Lorüns"
 date: 2026-09-12
-description: "Da ging die Party richtig ab: volles Festzelt, TOP Stimmung, wir als Duo ab 17 Uhr."
+description: "Didi und Silvio spielten beim 130-jährigen Jubiläum der Feuerwehr Lorüns im voll besetzten Festzelt."
 image: ../../assets/img/alpenexpress-duo-bass.webp
-imageAlt: "Die Alpenexpress Partyband im Duo vor blauem Hintergrund: links Silvio am Bass, mit Schiebermütze, weissem Hemd und blauem E-Bass, rechts Didi Martin am Keyboard, mit schwarzer Schirmmütze und Umhänge-Keyboard an einem Standmikrofon. Beide tragen schwarze Hosen."
+imageAlt: "Duo-Pressefoto vor blauem Hintergrund. Links Silvio mit blauem Bass, rechts Didi Martin mit Umhänge-Keyboard."
 ---
 
-Da ging die Party richtig ab!
+Am 12. September 2026 feierte die Feuerwehr Lorüns ihr 130-jähriges Jubiläum und weihte ihr neues Tanklöschfahrzeug ein. Nach dem Festzug und der Fahrzeugsegnung übernahm die Harmoniemusik Stallehr-Bings-Radin die musikalische Unterhaltung. Von 17 bis 19 Uhr spielten wir als Duo im voll besetzten Festzelt. Silvio am Bass und Didi am Keyboard begleiteten den frühen Abend mit Tanzmusik, Oldies und Partyhits.
 
-Am 12. September 2026 feierte die Feuerwehr Lorüns «130 Jahre und TLF-Weihe». Nach Festzug und Fahrzeugsegnung spielten wir als Duo ab 17 Uhr im Festzelt, bis 19 Uhr.
+Die Feuerwehr erinnert sich in ihrem Nachbericht «Ein Fest, das uns in Erinnerung bleibt» an den großen Andrang: «bei den Auftritten der Harmoniemusik Stallehr-Bings-Radin, beim Duo Alpenexpress und bei Barfuaß ida Söck war bei uns einiges los.»
 
-Volles Festzelt. TOP Stimmung. Richtige Party-Atmosphäre.
+Danke an die Feuerwehr Lorüns für die Einladung und an alle, die mit uns gefeiert haben!
 
-Musik für jede Generation! Tanzmusik, Oldies und Partyhits. Immer wieder gerne gebucht.
-
-[Zum Bericht der Feuerwehr Lorüns](https://www.feuerwehr-loruens.at/130-jahre-tlf/ein-fest-das-uns-in-erinnerung-bleibt/3892/)
+[Zum Nachbericht der Feuerwehr Lorüns](https://www.feuerwehr-loruens.at/130-jahre-tlf/ein-fest-das-uns-in-erinnerung-bleibt/3892/)
