@@ -108,10 +108,10 @@ ob_start();
   <style>
     :root { color-scheme: light; }
     * { box-sizing: border-box; }
-    body { margin: 0; background: #fff; color: #111; font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; line-height: 1.45; }
+    body { margin: 0; background: #fff; color: #111; font-family: Georgia, "Times New Roman", serif; font-size: 1.6rem; line-height: 1.45; }
     main { max-width: 52rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
-    h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 0.6rem; }
-    p, li { font-size: 1.45rem; }
+    h1 { font-size: 2.6rem; line-height: 1.15; margin: 0 0 0.6rem; }
+    p, li, caption { font-size: 1.6rem; }
     .hinweis, .fehler { padding: 0.8rem 1rem; border: 3px solid #111; }
     .fehler { border-color: #8a1f11; }
     form p { margin: 0 0 1rem; }
@@ -120,11 +120,16 @@ ob_start();
     button { min-height: 3.6rem; font: inherit; font-weight: 700; padding: 0.4rem 1.2rem; border: 3px solid #111; border-radius: 0.4rem; background: #111; color: #fff; }
     button.neben { background: #fff; color: #111; }
     table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
-    th, td { text-align: left; vertical-align: top; padding: 0.8rem 0.5rem; border-bottom: 2px solid #111; }
-    th { font-size: 1.2rem; }
-    .zahl { display: block; font-size: 2.2rem; font-weight: 700; line-height: 1.1; }
-    ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.8rem 0.5rem; border-bottom: 2px solid #111; font-size: 1.75rem; }
+    .zahl { display: block; font-size: 2.6rem; font-weight: 700; line-height: 1.1; }
     a:focus-visible, button:focus-visible, input:focus-visible { outline: 4px solid #0b3a82; outline-offset: 3px; }
+    @media (max-width: 40rem) {
+      thead { display: none; }
+      table, tbody, tr, th, td { display: block; width: 100%; }
+      tr { margin: 0 0 1.4rem; padding: 0.2rem 0.4rem 0.6rem; border: 3px solid #111; }
+      th, td { border: 0; padding: 0.55rem 0.2rem; }
+      td::before { content: attr(data-label); display: block; font-size: 1.6rem; font-weight: 700; }
+    }
   </style>
 </head>
 <body>
@@ -140,7 +145,18 @@ ob_start();
     </form>
     <?php if ($daten === null): ?>
       <p class="fehler"><?= statistikEsc(statistikSpeicherHinweis()) ?></p>
-    <?php elseif ($wochen === []): ?>
+    <?php else: ?>
+      <?php $mailStand = statistikMailStand($daten); ?>
+      <?php if (is_array($mailStand['woche'] ?? null)): ?>
+        <p class="hinweis">
+          <?php if (($mailStand['versendet'] ?? '') !== ''): ?>
+            Die Wochenmail für Woche <?= (int) $mailStand['woche']['nr'] ?>/<?= (int) $mailStand['woche']['jahr'] ?> wurde am <?= statistikEsc($mailStand['versendet']) ?> verschickt.
+          <?php else: ?>
+            Die Wochenmail für Woche <?= (int) $mailStand['woche']['nr'] ?>/<?= (int) $mailStand['woche']['jahr'] ?> ist noch nicht verschickt. Ab Montag geht sie automatisch raus, sobald jemand die Website besucht, und nur einmal.
+          <?php endif; ?>
+        </p>
+      <?php endif; ?>
+    <?php if ($wochen === []): ?>
       <p>Bisher ist noch kein Klick gezählt.</p>
     <?php else: ?>
       <table>
@@ -148,8 +164,8 @@ ob_start();
         <thead>
           <tr>
             <th scope="col">Woche</th>
-            <th scope="col">Von der Stilwahl zur Songliste</th>
-            <th scope="col">Von der Songliste auf Auftritt anfragen</th>
+            <th scope="col">Songliste öffnen</th>
+            <th scope="col">Wunschtitel anfragen</th>
           </tr>
         </thead>
         <tbody>
@@ -162,42 +178,18 @@ ob_start();
               if ($text === null) {
                   continue;
               }
-              $katalog = statistikStilKatalog();
-              $stile = is_array($bucket['stile'] ?? null) ? $bucket['stile'] : [];
             ?>
             <tr>
               <th scope="row">Woche <?= (int) $text['nr'] ?>/<?= (int) $text['jahr'] ?><br><?= statistikEsc($text['von']) ?> bis <?= statistikEsc($text['bis']) ?></th>
-              <td>
+              <td data-label="Songliste öffnen">
                 <strong class="zahl"><?= (int) ($bucket['stilSongliste'] ?? 0) ?></strong>
-                <?php
-                  $hatStil = false;
-                  foreach ($katalog as $slug => $name) {
-                      if ((int) ($stile[$slug] ?? 0) > 0) {
-                          $hatStil = true;
-                          break;
-                      }
-                  }
-                ?>
-                <?php if ($hatStil): ?>
-                  <ul>
-                    <?php foreach ($katalog as $slug => $name): ?>
-                      <?php $zahl = (int) ($stile[$slug] ?? 0); ?>
-                      <?php if ($zahl > 0): ?>
-                        <li><?= statistikEsc($name) ?>: <?= $zahl ?></li>
-                      <?php endif; ?>
-                    <?php endforeach; ?>
-                    <?php $ohne = (int) ($bucket['stilSongliste'] ?? 0) - (int) ($bucket['mitStil'] ?? 0); ?>
-                    <?php if ($ohne > 0): ?>
-                      <li>Ohne einzelne Stilangabe: <?= $ohne ?></li>
-                    <?php endif; ?>
-                  </ul>
-                <?php endif; ?>
               </td>
-              <td><strong class="zahl"><?= (int) ($bucket['anfrageSongliste'] ?? 0) ?></strong></td>
+              <td data-label="Wunschtitel anfragen"><strong class="zahl"><?= (int) ($bucket['anfrageSongliste'] ?? 0) ?></strong></td>
             </tr>
           <?php endforeach; ?>
         </tbody>
       </table>
+    <?php endif; ?>
     <?php endif; ?>
   <?php else: ?>
     <?php if ($meldung !== ''): ?>
