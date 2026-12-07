@@ -39,6 +39,21 @@ function veranstalterDownloadSeite(int $code, string $titel, string $text, strin
     exit;
 }
 
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && array_key_exists('vertragsnummer', $_POST)) {
+    $nummer = $_POST['vertragsnummer'];
+    $zugang = statistikUrsprungErlaubt() && is_string($nummer)
+        ? veranstalterVertragsnummerEinloesen(trim($nummer), veranstalterJetzt())
+        : null;
+    if ($zugang === null) {
+        veranstalterDownloadSeite(403, 'Paket momentan nicht verfügbar',
+            'Prüfe die sechsstellige Nummer und die Freigabe. Warte bei mehreren Fehlversuchen 15 Minuten.',
+            '<p><a href="/veranstalter/#vertragsnummer">Zur Eingabe der Vertragsnummer</a></p>');
+    }
+    veranstalterDownloadKopf('text/html; charset=UTF-8');
+    header('Location: /veranstalter-download.php?zugang=' . $zugang, true, 303);
+    exit;
+}
+
 $token = $_GET['zugang'] ?? '';
 $buchung = is_string($token) ? veranstalterFuerToken($token) : null;
 $jetzt = veranstalterJetzt();

@@ -322,6 +322,61 @@ function veranstalterListe(): array
     return $liste;
 }
 
+function veranstalterVertragsnummerGueltig(string $nummer): bool
+{
+    return preg_match('/\A[0-9]{6}\z/', $nummer) === 1;
+}
+
+function veranstalterFuerVertragsnummer(string $nummer): ?array
+{
+    if (!veranstalterVertragsnummerGueltig($nummer)) {
+        return null;
+    }
+    foreach (veranstalterListe() as $buchung) {
+        $gespeichert = $buchung['vertragsnummer'] ?? null;
+        if (is_string($gespeichert) && hash_equals($gespeichert, $nummer)) {
+            return $buchung;
+        }
+    }
+    return null;
+}
+
+function veranstalterMitVertragsnummerAnlegen(array $eingabe, DateTimeImmutable $jetzt): ?array
+{
+    $nummer = $eingabe['vertragsnummer'] ?? null;
+    if (!is_string($nummer) || !veranstalterVertragsnummerGueltig($nummer)) {
+        return null;
+    }
+    return veranstalterZustandAendern('vertragsnummer-anlegen', static function (array &$zustand) use ($eingabe, $nummer, $jetzt): ?array {
+        if (veranstalterFuerVertragsnummer($nummer) !== null) {
+            return null;
+        }
+        return veranstalterAnlegen($eingabe, $jetzt);
+    });
+}
+
+function veranstalterVertragsnummerEinloesen(string $nummer, DateTimeImmutable $jetzt): ?string
+{
+    if (!veranstalterVertragsnummerGueltig($nummer)) {
+        return null;
+    }
+    return veranstalterZustandAendern('vertragsnummer-versuche', static function (array &$zustand) use ($nummer, $jetzt): ?string {
+        $zeit = $jetzt->getTimestamp();
+        if ($zeit - (int) ($zustand['start'] ?? 0) >= 900) {
+            $zustand = ['start' => $zeit, 'fehler' => 0];
+        }
+        if ((int) ($zustand['fehler'] ?? 0) >= 8) {
+            return null;
+        }
+        $buchung = veranstalterFuerVertragsnummer($nummer);
+        if ($buchung !== null && veranstalterStatus($buchung, $jetzt) === 'ok') {
+            return $buchung['token'];
+        }
+        $zustand['fehler'] = (int) ($zustand['fehler'] ?? 0) + 1;
+        return null;
+    });
+}
+
 function veranstalterPaketPfad(string $paket): ?string
 {
     if (!isset(veranstalterPakete()[$paket])) {
@@ -365,6 +420,7 @@ function veranstalterAnlegen(array $eingabe, DateTimeImmutable $jetzt): ?array
     $record = [
         'v' => 1,
         'token' => $token,
+        'vertragsnummer' => $eingabe['vertragsnummer'] ?? null,
         'paket' => $paket,
         'veranstalter' => $name,
         'email' => $email,
@@ -752,13 +808,13 @@ function veranstalterCookieLoeschen(): string
         . '; Secure; HttpOnly; SameSite=Strict';
 }
 
-function veranstalterAnmeldungAendern(callable $fn): mixed
+function veranstalterZustandAendern(string $name, callable $fn): mixed
 {
     $basis = veranstalterSicherstellen(veranstalterBasis());
     if ($basis === '') {
         return null;
     }
-    $pfad = $basis . '/anmeldung.json';
+    $pfad = $basis . '/' . $name . '.json';
     $alt = umask(0077);
     $fh = fopen($pfad, 'c+');
     umask($alt);
@@ -804,7 +860,7 @@ function veranstalterAnmeldung(string $benutzer, string $passwort, int $jetzt): 
         return 'falsch';
     }
     $hash = $status['hash'];
-    $ergebnis = veranstalterAnmeldungAendern(static function (array &$daten) use ($benutzer, $passwort, $jetzt, $hash): string {
+    $ergebnis = veranstalterZustandAendern('anmeldung', static function (array &$daten) use ($benutzer, $passwort, $jetzt, $hash): string {
         $bis = (int) ($daten['bis'] ?? 0);
         if ($bis > $jetzt) {
             return 'gesperrt';
@@ -1007,6 +1063,25 @@ function veranstalterSelbsttest(): int
         $pruefe(str_contains(veranstalterHinweis('verbraucht'), 'vollständig'), 'verbrauchter Token, freundlicher Satz');
 
         $start = new DateTimeImmutable('2026-12-07T09:00:00+01:00');
+        $nummerBuchung = [
+            'paket' => 'duo',
+            'vertragsnummer' => '012345',
+            'veranstalter' => 'Fiktiver Verein Beispiel',
+            'email' => VERANSTALTER_MAIL_AN,
+            'ort' => 'Ort Beispiel',
+            'datum' => '2026-12-20',
+            'beginn' => '20:00',
+        ];
+        $nummerPaket = veranstalterMitVertragsnummerAnlegen($nummerBuchung, $start);
+        $pruefe(is_array($nummerPaket), 'Vertragsnummer mit führender Null anlegen');
+        $pruefe(veranstalterMitVertragsnummerAnlegen($nummerBuchung, $start) === null, 'doppelte Vertragsnummer ablehnen');
+        $pruefe(veranstalterVertragsnummerEinloesen('012345', $start) === null, 'Vertragsnummer vor Freigabe ablehnen');
+        if (is_array($nummerPaket)) {
+            $pruefe(veranstalterFreigeben($nummerPaket['_id'], $start) === 'neu', 'Vertragsnummer freigeben');
+            $pruefe(veranstalterVertragsnummerEinloesen('012345', $start) === $nummerPaket['token'], 'Nummer öffnet gebuchtes Paket');
+            $pruefe(veranstalterVertragsnummerEinloesen('012345', $start->modify('+72 hours')) === null, 'Vertragsnummer läuft ab');
+        }
+
         $duo = veranstalterAnlegen([
             'paket' => 'duo',
             'veranstalter' => 'Fiktiver Verein Beispiel',

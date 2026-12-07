@@ -25,13 +25,13 @@ if ($pfad !== '/veranstalter-paket/') {
 
 $meldungen = [
     'vorbereitet' => 'Der Link ist vorbereitet. Es ist keine E-Mail hinausgegangen. Er gilt erst, wenn du ihn freigibst oder ausdrücklich sendest.',
-    'freigegeben' => 'Der Link ist freigegeben und gilt 72 Stunden. Es ist keine E-Mail hinausgegangen. Du kannst die Adresse kopieren und selbst verschicken.',
+    'freigegeben' => 'Die Buchung ist freigegeben. Vertragsnummer und Link gelten jetzt 72 Stunden.',
     'schon-frei' => 'Der Link war schon freigegeben. Die 72 Stunden laufen nicht neu.',
     'gesendet' => 'Die E-Mail ist raus. Der Link gilt 72 Stunden ab jetzt.',
     'nochmal' => 'Die E-Mail ist noch einmal raus. Die 72 Stunden laufen nicht neu.',
     'mail-fehler' => 'Die E-Mail ist nicht rausgegangen. Wenn der Link schon galt, läuft die Zeit weiter. Sonst ist er noch nicht gültig.',
     'geloescht' => 'Die Buchung ist gelöscht. Der Link gilt nicht mehr.',
-    'eingabe' => 'Bitte prüfe die Angaben. Paket, Name, E-Mail, Ort, Datum und Beginn müssen ausgefüllt und gültig sein.',
+    'eingabe' => 'Bitte prüfe die Angaben. Die Vertragsnummer muss aus sechs Ziffern bestehen und darf noch keiner Buchung zugeordnet sein.',
     'speicher' => 'Das konnte nicht gespeichert werden. Der Ordner audio/.veranstalter-intern auf dem Server ist nicht beschreibbar.',
     'unbekannt' => 'Diese Buchung wurde nicht gefunden.',
     'kein-okay' => 'Ohne das Häkchen geht keine E-Mail hinaus und es wird nichts gelöscht.',
@@ -92,7 +92,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         $okay = ($_POST['okay'] ?? '') === 'ja';
         $jetzt = veranstalterJetzt();
         if ($aktion === 'anlegen') {
-            $neu = veranstalterAnlegen([
+            $neu = veranstalterMitVertragsnummerAnlegen([
+                'vertragsnummer' => $_POST['vertragsnummer'] ?? '',
                 'paket' => $_POST['paket'] ?? '',
                 'veranstalter' => $_POST['veranstalter'] ?? '',
                 'email' => $_POST['email'] ?? '',
@@ -191,6 +192,8 @@ header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; 
           <option value="<?= veranstalterEsc($kennung) ?>"><?= veranstalterEsc($name) ?></option>
         <?php endforeach; ?>
       </select>
+      <label for="vertragsnummer">Sechsstellige Nummer aus dem Vertrag</label>
+      <input id="vertragsnummer" name="vertragsnummer" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off">
       <label for="veranstalter">Name des Veranstalters</label>
       <input id="veranstalter" name="veranstalter" required maxlength="200" autocomplete="organization">
       <label for="email">E-Mail des Veranstalters</label>
@@ -227,7 +230,7 @@ header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; 
           <form method="post" action="/veranstalter-paket/">
             <input type="hidden" name="aktion" value="freigeben">
             <input type="hidden" name="id" value="<?= veranstalterEsc($id) ?>">
-            <p><button type="submit">Link freigeben. Ich verschicke ihn selbst. Ab jetzt laufen 72 Stunden. Keine E-Mail.</button></p>
+            <p><button type="submit">Freigeben</button></p>
           </form>
         <?php endif; ?>
         <form method="post" action="/veranstalter-paket/">

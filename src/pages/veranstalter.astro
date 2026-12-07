@@ -5,11 +5,16 @@ import PageHero from '../components/PageHero.astro';
 ---
 
 <Base noContactBand title="Für Veranstalter" description="Nach der bestätigten Buchung schicken wir den persönlichen Link zu Logos und Texten der gebuchten Besetzung.">
-  <PageHero title="Für Veranstalter" lead="Logos, Pressefotos und Texte gibt es nach der bestätigten Buchung als persönlichen Link." />
+  <PageHero title="Für Veranstalter" lead="Logos, Pressefotos und Texte zu deinem gebuchten Auftritt." />
   <section class="section">
     <div class="wrap prose">
       <h2>Unterlagen zum gebuchten Auftritt</h2>
-      <p>Öffentliche Logo-Downloads gibt es hier nicht. Sobald der Vertrag zu deinem Auftritt klar ist, bekommst du von uns einen Link nur für die gebuchte Besetzung: Solo, das passende Duo, Trio oder die Roy-Black-Hommage.</p>
+      <p>Gib nach der Freigabe die sechsstellige Nummer aus deinem Vertrag ein.</p>
+      <form method="post" action={u('/veranstalter-download.php')}>
+        <label for="vertragsnummer">Sechsstellige Nummer aus dem Vertrag</label>
+        <input id="vertragsnummer" name="vertragsnummer" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off" />
+        <button class="btn" type="submit">Paket öffnen</button>
+      </form>
       <p>Einen Auftritt fragst du über das Formular für Auftrittsanfragen an.</p>
       <p><a href={u('/kontakt/')}>Auftritt anfragen</a></p>
     </div>
