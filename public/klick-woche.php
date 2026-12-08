@@ -25,6 +25,9 @@ if ($methode !== 'POST' && $methode !== 'GET') {
     exit;
 }
 
+if ($methode === 'POST' && ($_GET['seitenaufruf'] ?? '') === '1') {
+    statistikWochenzahlErhoehen('seitenaufrufe');
+}
 statistikWochenmailAnstossen();
 http_response_code(204);
 exit;

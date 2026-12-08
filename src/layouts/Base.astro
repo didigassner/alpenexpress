@@ -104,7 +104,7 @@ const website = {
 
     <script type="application/ld+json" set:html={JSON.stringify(artistPage ? jsonLd : [organization, website, ...jsonLd])} />
   </head>
-  <body data-wochenmail={u('/klick-woche.php')}>
+  <body data-wochenmail={u(isPreview || noindex ? '/klick-woche.php' : '/klick-woche.php?seitenaufruf=1')}>
     <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
     {artistPage ? (
       <header class="artist-header">
