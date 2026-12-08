@@ -388,19 +388,19 @@ function statistikLeereWoche(): array
     return ['stilSongliste' => 0, 'anfrageSongliste' => 0, 'mitStil' => 0, 'stile' => []];
 }
 
-function statistikTempo(array &$daten, DateTimeImmutable $jetzt): bool
+function statistikTempo(array &$daten, DateTimeImmutable $jetzt, string $zaehler = 'tempo'): bool
 {
     $minute = intdiv($jetzt->getTimestamp(), 60);
-    $tempo = is_array($daten['tempo'] ?? null) ? $daten['tempo'] : ['minute' => 0, 'zahl' => 0];
+    $tempo = is_array($daten[$zaehler] ?? null) ? $daten[$zaehler] : ['minute' => 0, 'zahl' => 0];
     if ((int) ($tempo['minute'] ?? 0) !== $minute) {
         $tempo = ['minute' => $minute, 'zahl' => 0];
     }
     if ((int) ($tempo['zahl'] ?? 0) >= STATISTIK_TEMPO_MAX) {
-        $daten['tempo'] = $tempo;
+        $daten[$zaehler] = $tempo;
         return false;
     }
     $tempo['zahl'] = (int) $tempo['zahl'] + 1;
-    $daten['tempo'] = $tempo;
+    $daten[$zaehler] = $tempo;
     return true;
 }
 
@@ -458,10 +458,14 @@ function statistikMailInhalt(string $woche, array $bucket): array
     $bis = $text['bis'] ?? $woche;
     $stil = (int) ($bucket['stilSongliste'] ?? 0);
     $anfrage = (int) ($bucket['anfrageSongliste'] ?? 0);
+    $aufrufe = $bucket['seitenaufrufe'] ?? 'keine Messdaten';
+    $versendet = $bucket['auftrittsanfragen'] ?? 'keine Messdaten';
     $zeilen = [
         'Wochenübersicht der anonymen Klickzählung',
         'Woche ' . $nr . '/' . $jahr . ' (' . $von . ' bis ' . $bis . ')',
         '',
+        'Seitenaufrufe: ' . $aufrufe,
+        'Versendete Auftrittsanfragen: ' . $versendet,
         'Songliste öffnen: ' . $stil,
         'Wunschtitel anfragen: ' . $anfrage,
         '',
@@ -534,6 +538,21 @@ function statistikEreignisZaehlen(string $ereignis, array $stile, ?DateTimeImmut
         return 'speicher';
     }
     return $status;
+}
+
+function statistikWochenzahlErhoehen(string $feld, ?DateTimeImmutable $jetzt = null): void
+{
+    $jetzt ??= statistikJetzt();
+    statistikAendern(function (array &$daten) use ($feld, $jetzt): void {
+        if ($feld === 'seitenaufrufe' && !statistikTempo($daten, $jetzt, 'tempoSeitenaufrufe')) {
+            return;
+        }
+        $woche = statistikIsoWoche($jetzt);
+        $bucket = $daten['wochen'][$woche] ?? statistikLeereWoche();
+        $bucket += ['seitenaufrufe' => 0, 'auftrittsanfragen' => 0];
+        $bucket[$feld]++;
+        $daten['wochen'][$woche] = $bucket;
+    });
 }
 
 function statistikZeitText(string $iso): string

@@ -477,6 +477,12 @@ $lines = array_merge($lines, $long, ['', '--', 'Mit „Antworten“ geht die Mai
 sendMail($subject, $lines, $replyTo);
 if ($typ === CONFIRM_FORM) {
     try {
+        require_once __DIR__ . '/klick-daten.php';
+        statistikWochenzahlErhoehen('auftrittsanfragen');
+    } catch (Throwable $e) {
+        error_log('anfrage.php: Statistik konnte nicht aktualisiert werden');
+    }
+    try {
         sendConfirmation($replyTo, $values['name'] ?? '');
     } catch (Throwable $e) {
         error_log('anfrage.php: Eingangsbestaetigung fehlgeschlagen');
