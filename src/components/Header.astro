@@ -29,6 +29,8 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
       )}
     </a>
 
+    <a class="btn header__cta" href={u('/kontakt/#anfrage')}>Auftritt anfragen</a>
+
     <button class="header__toggle" type="button" aria-expanded="false" aria-controls="hauptnavigation">
       <Icon name="menu" class="icon-open" />
       <Icon name="close" class="icon-close" />
@@ -47,7 +49,6 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
           ))
         }
       </ul>
-      <a class="btn header__cta" href={u('/kontakt/')}>Auftritt anfragen</a>
     </nav>
   </div>
 </header>
@@ -154,8 +155,11 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
   }
 
   .header__cta {
-    min-height: 42px;
-    padding-block: 0.5em;
+    margin-inline-start: auto;
+    min-height: 48px;
+    padding: 0.5em 0.85em;
+    text-align: center;
+    line-height: 1.2;
   }
 
   .header__toggle {
@@ -190,8 +194,14 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
       flex-shrink: 0;
     }
 
+    .header__cta {
+      order: 1;
+      margin-inline-start: 0;
+    }
+
     .header__nav {
       min-width: 0;
+      margin-inline-start: auto;
       justify-content: flex-end;
     }
 
@@ -203,8 +213,22 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
   }
 
   @media (max-width: 1250px) {
+    .header__inner {
+      gap: 8px;
+    }
+
+    .header__logo {
+      min-width: 0;
+      padding-inline: 8px;
+    }
+
+    .header__original img {
+      max-width: 100%;
+    }
+
     .header__toggle {
       display: block;
+      flex: 0 0 48px;
     }
 
     .header__nav {
