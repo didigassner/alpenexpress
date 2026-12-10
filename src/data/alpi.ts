@@ -65,6 +65,10 @@ export const alpiThemen: AlpiThema[] = [
         frage: "Könnt ihr bei derselben Hochzeit an mehreren Orten spielen?",
         antwort: "Ja, nach Absprache spielen wir zum Beispiel beim Apéro draussen und später im Saal. Bitte stimmen Sie die Spielorte und Zeiten vorab mit Didi ab. Wir planen die passende Technik und halten die Vereinbarung im Vertrag fest.",
       },
+      {
+        frage: "Könnt ihr bei derselben Hochzeit an mehreren Orten spielen?",
+        antwort: "Ja, nach Absprache spielen wir zum Beispiel beim Apéro draussen und später im Saal. Bitte stimmen Sie die Spielorte und Zeiten vorab mit Didi ab. Wir planen die passende Technik und halten die Vereinbarung im Vertrag fest.",
+      },
     ],
   },
   {
