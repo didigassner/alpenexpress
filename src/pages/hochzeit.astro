@@ -194,15 +194,19 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
 
   if (liste) {
     const tipps = Array.from(liste.querySelectorAll<HTMLElement>(':scope > div'));
-    const heuteInVorarlberg = new Intl.DateTimeFormat('sv-SE', {
-      timeZone: 'Europe/Vienna',
-      dateStyle: 'short',
-    }).format(new Date());
-    const start = Date.UTC(2026, 11, 14);
-    const tage = Math.floor((Date.parse(heuteInVorarlberg) - start) / 86_400_000);
-    const wochentag = Math.max(0, tage) % 7;
-    const letzterTipp = wochentag >= 4 ? 2 : wochentag >= 2 ? 1 : 0;
-    const anzahl = tage >= 7 ? tipps.length : letzterTipp + 1;
+    const schluessel = 'alpi-hochzeitstipps-aufrufe';
+    let aufrufe = 0;
+
+    try {
+      const gespeichert = Number(localStorage.getItem(schluessel));
+      if (Number.isSafeInteger(gespeichert) && gespeichert >= 0) aufrufe = gespeichert;
+      localStorage.setItem(schluessel, String(aufrufe + 1));
+    } catch {
+      aufrufe = Math.floor(Math.random() * tipps.length);
+    }
+
+    const letzterTipp = aufrufe % tipps.length;
+    const anzahl = Math.min(aufrufe + 1, tipps.length);
 
     for (let position = 0; position < anzahl; position++) {
       const tipp = tipps[(letzterTipp - position + tipps.length) % tipps.length];
