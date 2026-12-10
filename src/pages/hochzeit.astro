@@ -7,6 +7,7 @@ import AudioList from '../components/AudioList.astro';
 import Icon from '../components/Icon.astro';
 import didie from '../assets/img/didie-martin.jpg';
 import brautpaar from '../assets/img/brautpaar-blumenstrauss.webp';
+import alpi from '../assets/img/alpi.jpg';
 
 const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
 ---
@@ -133,8 +134,26 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
     <div class="wrap schmal">
       <h2 id="mitdenken-titel">Wir denken mit</h2>
       <p>Wir stimmen Spiele, Einlagen und Überraschungen gern vorab mit euren Trauzeugen ab. Auch für Dankesworte oder ein persönliches Lied für eure Gäste finden wir einen passenden Moment.</p>
-      <h3>Alpis Hochzeitstipp</h3>
-      <p>Servus, ich bin Alpi! Mein Hochzeitstipp: Plant Reden und Spiele vor dem Brauttanz, dann kann die Band gleich weiterspielen und eure Gäste können direkt mittanzen.</p>
+      <aside class="card alpi-tipp" aria-labelledby="alpi-tipp-titel">
+        <Image src={alpi} alt="Alpi mit Trachtenhut" width={112} height={112} loading="lazy" />
+        <div>
+          <h3 id="alpi-tipp-titel">Alpis Hochzeitstipp</h3>
+          <div id="alpi-hochzeitstipps">
+            <div>
+              <p>Setzt Gäste, die es gerne ruhiger haben, etwas weiter weg von den Lautsprechern. So können sie beim Essen gut miteinander plaudern.</p>
+              <p><strong>Und das Wichtigste: Vergesst die Ringe nicht!</strong></p>
+            </div>
+            <div hidden>
+              <p>Sprecht mit der Band auch über das Lied nach eurem Brauttanz. Ein bekannter Tanzhit macht es euren Gästen leichter, gleich mitzumachen.</p>
+              <p><strong>Und das Wichtigste: Vergesst die Ringe nicht!</strong></p>
+            </div>
+            <div hidden>
+              <p>Schaut beim Sitzplan auch auf die Tanzfläche. Wenn der Weg zur Bar quer darüber führt, kommen sich später Tänzer und Gäste mit vollen Gläsern in die Quere.</p>
+              <p><strong>Und das Wichtigste: Vergesst die Ringe nicht!</strong></p>
+            </div>
+          </div>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -170,7 +189,53 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
   </section>
 </Base>
 
+<script>
+  const liste = document.querySelector('#alpi-hochzeitstipps');
+
+  if (liste) {
+    const tipps = Array.from(liste.querySelectorAll<HTMLElement>(':scope > div'));
+    const schluessel = 'alpi-hochzeitstipps-aufrufe';
+    let aufrufe = 0;
+
+    try {
+      const gespeichert = Number(localStorage.getItem(schluessel));
+      if (Number.isSafeInteger(gespeichert) && gespeichert >= 0) aufrufe = gespeichert;
+      localStorage.setItem(schluessel, String(aufrufe + 1));
+    } catch {
+      aufrufe = Math.floor(Math.random() * tipps.length);
+    }
+
+    const letzterTipp = aufrufe % tipps.length;
+    const anzahl = Math.min(aufrufe + 1, tipps.length);
+
+    for (let position = 0; position < anzahl; position++) {
+      const tipp = tipps[(letzterTipp - position + tipps.length) % tipps.length];
+      tipp.hidden = false;
+      liste.append(tipp);
+    }
+  }
+</script>
+
 <style>
+  .alpi-tipp {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .alpi-tipp img {
+    border-radius: var(--radius, 12px);
+  }
+
+  .alpi-tipp > div {
+    flex: 1 1 15rem;
+  }
+
+  .alpi-tipp h3 {
+    margin-top: 0;
+  }
+
   .wedding-portrait {
     display: block;
     width: 100%;
