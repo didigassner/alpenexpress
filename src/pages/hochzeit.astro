@@ -194,24 +194,27 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
 
   if (liste) {
     const tipps = Array.from(liste.querySelectorAll<HTMLElement>(':scope > div'));
-    const schluessel = 'alpi-hochzeitstipps-aufrufe';
-    let aufrufe = 0;
+    const schluessel = 'alpi-hochzeitstipps-letzter';
+    let vorheriger = -1;
 
     try {
-      const gespeichert = Number(localStorage.getItem(schluessel));
-      if (Number.isSafeInteger(gespeichert) && gespeichert >= 0) aufrufe = gespeichert;
-      localStorage.setItem(schluessel, String(aufrufe + 1));
+      const gespeichert = localStorage.getItem(schluessel);
+      if (gespeichert !== null) vorheriger = Number(gespeichert);
     } catch {
-      aufrufe = Math.floor(Math.random() * tipps.length);
+      // Die Auswahl funktioniert auch ohne Browserspeicher.
     }
 
-    const letzterTipp = aufrufe % tipps.length;
-    const anzahl = Math.min(aufrufe + 1, tipps.length);
+    const zurAuswahl = tipps.map((_, index) => index).filter(index => index !== vorheriger);
+    const naechster = zurAuswahl[Math.floor(Math.random() * zurAuswahl.length)] ?? 0;
+    const tipp = tipps[naechster];
 
-    for (let position = 0; position < anzahl; position++) {
-      const tipp = tipps[(letzterTipp - position + tipps.length) % tipps.length];
-      tipp.hidden = false;
-      liste.append(tipp);
+    for (const eintrag of tipps) eintrag.hidden = false;
+    liste.prepend(tipp);
+
+    try {
+      localStorage.setItem(schluessel, String(naechster));
+    } catch {
+      // Ohne Browserspeicher kann sich der Tipp wiederholen.
     }
   }
 </script>
