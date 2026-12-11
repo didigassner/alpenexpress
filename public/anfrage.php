@@ -186,7 +186,7 @@ function rateLimited(): bool
     $handle = @fopen(sys_get_temp_dir() . '/alpenexpress-anfrage-' . md5(__DIR__) . '.json', 'c+');
     if ($handle === false || !flock($handle, LOCK_EX)) {
         error_log('anfrage.php: Rate-Limit-Datei nicht verfügbar');
-        return false;
+        respond(503, 'send');
     }
 
     $entries = json_decode((string) stream_get_contents($handle), true);
@@ -312,7 +312,7 @@ function verificationPage(string $heading, string $token = ''): void
 function deliverRequest(string $typ, string $subject, array $lines, string $replyTo): void
 {
     sendMail($subject, $lines, $replyTo);
-    if ($typ === CONFIRM_FORM) {
+    if ($typ === CONFIRM_FORM && strpos($subject, '[Interner Test] ') !== 0) {
         try {
             require_once __DIR__ . '/klick-daten.php';
             statistikWochenzahlErhoehen('auftrittsanfragen');
@@ -368,6 +368,9 @@ Der Link ist eine Stunde gültig. Falls du keine Anfrage gestellt hast, kannst d
 }
 
 $method = $_SERVER['REQUEST_METHOD'] ?? '';
+if ($method === 'POST' && ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site') {
+    respond(403, 'origin');
+}
 $token = $method === 'POST' ? ($_POST['verify'] ?? null) : ($_GET['verify'] ?? null);
 if ($token !== null && ($method === 'GET' || $method === 'POST')) {
     if (!is_string($token) || preg_match('/\A[a-f0-9]{64}\z/D', $token) !== 1) {
@@ -487,12 +490,8 @@ foreach (['name', 'ort', 'hotel', 'uhrzeit'] as $key) {
     $isTest = $isTest || in_array(strtolower($values[$key] ?? ''), $placeholders, true);
 }
 
-if ($isTest) {
-    $testSecret = getenv('ALPENEXPRESS_FORM_TEST_SECRET');
-    $providedSecret = $_SERVER['HTTP_X_ALPENEXPRESS_FORM_TEST'] ?? '';
-    if ($testSecret === false || $testSecret === '' || !hash_equals($testSecret, $providedSecret)) {
-        respond(422, 'placeholder');
-    }
+if ($isTest && strcasecmp($replyTo, RECIPIENT) !== 0) {
+    respond(422, 'placeholder');
 }
 
 $subjectParts = array_values(array_filter(array_map(function ($n) use ($values) {
@@ -517,9 +516,5 @@ $lines = array_merge($lines, $long, ['', '--', 'Mit „Antworten“ geht die Mai
 if (rateLimited()) {
     respond(429, 'limit');
 }
-if ($isTest) {
-    deliverRequest($typ, '[Interner Test] ' . $subject, $lines, $replyTo);
-} else {
-    queueRequest($typ, $subject, $lines, $replyTo);
-}
+queueRequest($typ, $isTest ? '[Interner Test] ' . $subject : $subject, $lines, $replyTo);
 respond(200);
