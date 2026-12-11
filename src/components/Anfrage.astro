@@ -32,6 +32,9 @@ const texte = {
   fehler: sie ? 'Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal.' : 'Das hat leider nicht geklappt. Bitte versuche es noch einmal.',
   direkt: sie ? 'Sie erreichen uns auch direkt per E-Mail:' : 'Du erreichst uns auch direkt per E-Mail:',
   invalid: sie ? 'Bitte prüfen Sie Ihre Angaben, vor allem die E-Mail-Adresse.' : 'Bitte prüfe deine Angaben, vor allem die E-Mail-Adresse.',
+  placeholder: sie
+    ? 'Die Anfrage wurde nicht gesendet. Bitte ersetzen Sie die Testangaben durch Ihre tatsächlichen Veranstaltungsdaten.'
+    : 'Deine Anfrage wurde nicht gesendet. Bitte ersetze die Testangaben durch deine tatsächlichen Veranstaltungsdaten.',
   limit: 'Es wurden gerade zu viele Anfragen gesendet.',
   datenschutz: sie
     ? 'Mit dem Absenden werden Ihre Angaben zur Bearbeitung Ihrer Anfrage per E-Mail an uns übermittelt.'
@@ -63,6 +66,7 @@ const Huelle = aufklappen ? 'details' : 'div';
     accept-charset="UTF-8"
     data-anfrage={a.id}
     data-msg-invalid={texte.invalid}
+    data-msg-placeholder={texte.placeholder}
     data-msg-limit={texte.limit}
   >
     <input type="hidden" name="typ" value={a.id} />
