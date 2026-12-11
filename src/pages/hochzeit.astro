@@ -217,28 +217,10 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
 
   if (liste) {
     const tipps = Array.from(liste.querySelectorAll<HTMLElement>(':scope > div'));
-    const schluessel = 'alpi-hochzeitstipps-letzter';
-    let vorheriger = -1;
-
-    try {
-      const gespeichert = localStorage.getItem(schluessel);
-      if (gespeichert !== null) vorheriger = Number(gespeichert);
-    } catch {
-      // Die Auswahl funktioniert auch ohne Browserspeicher.
-    }
-
-    const zurAuswahl = tipps.map((_, index) => index).filter(index => index !== vorheriger);
-    const naechster = zurAuswahl[Math.floor(Math.random() * zurAuswahl.length)] ?? 0;
-    const tipp = tipps[naechster];
+    const tipp = tipps[Math.floor(Math.random() * tipps.length)];
 
     for (const eintrag of tipps) eintrag.hidden = false;
-    liste.prepend(tipp);
-
-    try {
-      localStorage.setItem(schluessel, String(naechster));
-    } catch {
-      // Ohne Browserspeicher kann sich der Tipp wiederholen.
-    }
+    if (tipp) liste.prepend(tipp);
   }
 </script>
 
