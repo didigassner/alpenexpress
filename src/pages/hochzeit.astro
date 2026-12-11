@@ -138,8 +138,8 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
         <Image src={alpi} alt="Alpi mit Trachtenhut" width={112} height={112} loading="lazy" />
         <div>
           <h3 id="alpi-tipp-titel">Alpis Hochzeitstipp</h3>
-          <div id="alpi-hochzeitstipps">
-            <div hidden>
+          <div id="alpi-hochzeitstipps" aria-live="polite" aria-atomic="true">
+            <div>
               <p><strong>Alpis kurzer Hochzeits-Check</strong></p>
               <ul>
                 <li><strong>Ablauf:</strong> Plant Puffer ein und bestimmt, wer am Hochzeitstag Fragen von Band, Küche und Gästen beantwortet.</li>
@@ -153,27 +153,28 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
               <p>Setzt Gäste, die es gerne ruhiger haben, etwas weiter weg von den Lautsprechern. So können sie beim Essen gut miteinander plaudern.</p>
               <p><strong>Und das Wichtigste: Vergesst die Ringe nicht!</strong></p>
             </div>
-            <div hidden>
+            <div>
               <p>Sprecht mit der Band auch über das Lied nach eurem Brauttanz. Ein bekannter Tanzhit macht es euren Gästen leichter, gleich mitzumachen.</p>
               <p><strong>Und das Wichtigste: Vergesst die Ringe nicht!</strong></p>
             </div>
-            <div hidden>
+            <div>
               <p>Schaut beim Sitzplan auch auf die Tanzfläche. Wenn der Weg zur Bar quer darüber führt, kommen sich später Tänzer und Gäste mit vollen Gläsern in die Quere.</p>
               <p><strong>Und das Wichtigste: Vergesst die Ringe nicht!</strong></p>
             </div>
-            <div hidden>
+            <div>
               <p>Schickt der Band für euren Brauttanz einen Link zu genau der Aufnahme, mit der ihr übt. Wenn ihr eine Choreografie geplant habt, sagt dazu, an welcher Stelle ihr einsetzt und welche Übergänge für euch wichtig sind.</p>
               <p><strong>Und das Wichtigste: Vergesst die Ringe nicht!</strong></p>
             </div>
-            <div hidden>
+            <div>
               <p>Legt mit der Person, die euch traut, fest, an welchen Stellen Live-Musik erklingt. Plant beim Eheversprechen und beim Ja-Wort bewusst Ruhe ein, damit eure Gäste jedes Wort hören.</p>
               <p><strong>Und das Wichtigste: Vergesst die Ringe nicht!</strong></p>
             </div>
-            <div hidden>
+            <div>
               <p>Fragt beim Veranstaltungsort nach, bis wann Livemusik erlaubt ist. Gebt die Uhrzeit an die Band weiter und legt das letzte gemeinsame Lied so in den Ablauf, dass es vorher zu Ende ist.</p>
               <p><strong>Und das Wichtigste: Vergesst die Ringe nicht!</strong></p>
             </div>
           </div>
+          <button type="button" class="btn" id="alpi-naechster-tipp" aria-controls="alpi-hochzeitstipps" hidden>Nächster Tipp</button>
         </div>
       </aside>
     </div>
@@ -213,13 +214,21 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
 
 <script>
   const liste = document.querySelector('#alpi-hochzeitstipps');
+  const weiter = document.querySelector<HTMLButtonElement>('#alpi-naechster-tipp');
+  const tipps = Array.from(liste?.querySelectorAll<HTMLElement>(':scope > div') ?? []);
 
-  if (liste) {
-    const tipps = Array.from(liste.querySelectorAll<HTMLElement>(':scope > div'));
-    const tipp = tipps[Math.floor(Math.random() * tipps.length)];
+  if (weiter && tipps.length > 1) {
+    let aktuell = Math.floor(Math.random() * tipps.length);
+    tipps.forEach((tipp, index) => {
+      tipp.hidden = index !== aktuell;
+    });
+    weiter.hidden = false;
 
-    for (const eintrag of tipps) eintrag.hidden = false;
-    if (tipp) liste.prepend(tipp);
+    weiter.addEventListener('click', () => {
+      tipps[aktuell].hidden = true;
+      aktuell = (aktuell + 1) % tipps.length;
+      tipps[aktuell].hidden = false;
+    });
   }
 </script>
 
@@ -237,6 +246,10 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
 
   .alpi-tipp > div {
     flex: 1 1 15rem;
+  }
+
+  #alpi-naechster-tipp[hidden] {
+    display: none;
   }
 
   .alpi-tipp h3 {
