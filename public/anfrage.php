@@ -455,6 +455,22 @@ if ($replyTo === '') {
     respond(422, 'invalid');
 }
 
+$placeholders = ['test', 'testmail', 'testanfrage'];
+$message = $values['nachricht'] ?? '';
+$isTest = in_array(strtolower($message), $placeholders, true)
+    || preg_match('/\bhast\s+du\s+meinen\s+test\s+erhalten\s*\?/iu', $message) === 1;
+foreach (['name', 'ort', 'hotel', 'uhrzeit'] as $key) {
+    $isTest = $isTest || in_array(strtolower($values[$key] ?? ''), $placeholders, true);
+}
+
+if ($isTest) {
+    $testSecret = getenv('ALPENEXPRESS_FORM_TEST_SECRET');
+    $providedSecret = $_SERVER['HTTP_X_ALPENEXPRESS_FORM_TEST'] ?? '';
+    if ($testSecret === false || $testSecret === '' || !hash_equals($testSecret, $providedSecret)) {
+        respond(422, 'placeholder');
+    }
+}
+
 $subjectParts = array_values(array_filter(array_map(function ($n) use ($values) {
     return $values[$n];
 }, $def['betreffFelder']), 'strlen'));
