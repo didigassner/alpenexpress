@@ -9,7 +9,6 @@ import { anfragen } from '../data/anfragen';
 import { mailtoFor, maxLaenge, type Feld } from '../lib/anfragen';
 import { site } from '../data/site';
 import Icon from './Icon.astro';
-import AlpiDanke from './AlpiDanke.astro';
 
 interface Props {
   typ: string;
@@ -51,11 +50,8 @@ const Huelle = aufklappen ? 'details' : 'div';
 <Huelle class:list={['anfrage', { 'anfrage--hervorgehoben': hervorgehoben, 'anfrage--aufklappbar': aufklappen }]}>
   {aufklappen && <summary class="btn anfrage__oeffnen">{aufklappen}</summary>}
   <div class="anfrage__erfolg" id={id('erfolg')} tabindex="-1" role="status" hidden>
-    {typ === 'auftritt-bewerten' ? (
-      <AlpiDanke titel={a.danke.titel} text={a.danke.text.replace('Sie ist bei uns angekommen. ', '')} />
-    ) : (
-      <><h3>{a.danke.titel}</h3><p>{a.danke.text}</p></>
-    )}
+    <h3>E-Mail-Adresse bestätigen</h3>
+    <p>{sie ? 'Bitte öffnen Sie die Bestätigungsmail und bestätigen Sie Ihre Anfrage.' : 'Bitte öffne die Bestätigungsmail und bestätige deine Anfrage.'}</p>
   </div>
 
   <form
