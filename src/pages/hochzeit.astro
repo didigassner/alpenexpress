@@ -220,9 +220,7 @@ const anfrage = u('/kontakt/?anlass=Hochzeit#anfrage');
     const tipp = tipps[Math.floor(Math.random() * tipps.length)];
 
     for (const eintrag of tipps) eintrag.hidden = false;
-    liste.prepend(tipp); catch {
-      // Ohne Browserspeicher kann sich der Tipp wiederholen.
-    }
+    if (tipp) liste.prepend(tipp);
   }
 </script>
 
