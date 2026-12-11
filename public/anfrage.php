@@ -11,11 +11,6 @@
 // - Rate-Limit, Honeypot, Mindest-Ausfülldauer, Origin-Prüfung
 // Der Betreff besteht nur aus dem festen Text und Werten aus Auswahllisten oder Datum.
 //
-// Nur das Formular «kontakt» (Auftritt anfragen) schickt danach eine Eingangsbestätigung
-// an die eingetragene Adresse. Nur die Anrede verwendet den geprüften Formularnamen.
-// Schlägt die Bestätigung fehl, bleibt die Anfrage
-// an das Büro trotzdem erhalten.
-
 declare(strict_types=1);
 
 ini_set('display_errors', '0');
@@ -23,7 +18,7 @@ ini_set('display_errors', '0');
 const RECIPIENT = 'office@alpenexpress.at';
 const SENDER = 'website@alpenexpress.at';
 const CONFIRM_FORM = 'kontakt';
-const CONFIRM_SUBJECT = 'Ihre Anfrage bei der Alpenexpress Partyband';
+const VERIFY_TTL = 3600;
 const CONFIRM_LOCK_SECONDS = 600;
 const LIMIT_PER_IP = 5;    // pro Stunde
 const LIMIT_TOTAL = 50;    // pro 24 Stunden, Schutz vor Mail-Flut aus vielen Quellen
@@ -219,10 +214,6 @@ function rateLimited(): bool
 
 function sendMail(string $subject, array $lines, string $replyTo): void
 {
-    if (rateLimited()) {
-        respond(429, 'limit');
-    }
-
     // Nur geprüfte Werte in den Headern: Betreff base64-kodiert und ohne Steuerzeichen, E-Mail per filter_var
     $headers = [
         'From: "Website Alpenexpress Partyband" <' . SENDER . '>',
@@ -247,41 +238,6 @@ function sendMail(string $subject, array $lines, string $replyTo): void
     }
 }
 
-// Fester Text, unabhängig von den Formularfeldern. Zeilenumbrüche wie vorgegeben.
-function confirmationBody(string $name): string
-{
-    // Nur ein Name in der Anrede, ohne Zeilenumbrüche, Links oder Steuerzeichen.
-    $salutation = preg_match('/\A[\p{L}\p{M}][\p{L}\p{M} ’\x{0027}-]{0,119}\z/u', $name) === 1
-        ? 'Guten Tag, ' . $name . '!'
-        : 'Guten Tag!';
-
-    return implode("\n", [
-        $salutation,
-        '',
-        'Vielen Dank für Ihre Anfrage und Ihr Interesse an der Alpenexpress Partyband. Ihre Nachricht ist bei uns eingegangen. Wir kümmern uns um Ihr Anliegen und melden uns so schnell wie möglich persönlich bei Ihnen.',
-        '',
-        'Freundliche Grüße',
-        'Didi und die Alpenexpress Partyband',
-        '',
-        '--',
-        'ALPEN EXPRESS Didie',
-        'Stimmungsvolle Livemusik!',
-        'Tel. +43 664 197 55 15',
-        'Web: www.alpenexpress.at',
-    ]) . "\n";
-}
-
-function confirmationAddressOk(string $email): bool
-{
-    if ($email === '' || preg_match('/[\r\n\x00]/', $email) === 1) {
-        return false;
-    }
-    return filter_var($email, FILTER_VALIDATE_EMAIL) !== false;
-}
-
-// Höchstens eine Bestätigung pro Adresse im kurzen Zeitfenster.
-// Die Datei liegt ausserhalb des Webroots, enthält nur einen Hash und keine IP.
-// Gibt true zurück, wenn diese Sendung die Bestätigung verschicken darf.
 function claimConfirmationSlot(string $email): bool
 {
     $now = time();
@@ -333,48 +289,116 @@ function claimConfirmationSlot(string $email): bool
     return true;
 }
 
-// Läuft nur nach erfolgreicher Büro-Mail. Fehler hier dürfen die Anfrage nicht kippen.
-function sendConfirmation(string $to, string $name): void
+function pendingRequestPath(): string
 {
-    if (!confirmationAddressOk($to)) {
-        error_log('anfrage.php: Eingangsbestaetigung übersprungen, Empfänger ungültig');
-        return;
+    return sys_get_temp_dir() . '/alpenexpress-pending-' . hash('sha256', __DIR__);
+}
+
+function verificationPage(string $heading, string $token = ''): void
+{
+    header('Content-Type: text/html; charset=UTF-8');
+    header('Cache-Control: no-store');
+    header('Referrer-Policy: no-referrer');
+    echo '<!doctype html><html lang="de"><meta charset="utf-8"><title>Anfrage bestätigen</title><main>';
+    echo '<h1>' . htmlspecialchars($heading, ENT_QUOTES, 'UTF-8') . '</h1>';
+    if ($token !== '') {
+        echo '<form method="post"><input type="hidden" name="verify" value="' . $token
+            . '"><button type="submit">Anfrage bestätigen und senden</button></form>';
     }
-    if (!function_exists('mb_encode_mimeheader')) {
-        error_log('anfrage.php: Eingangsbestaetigung fehlgeschlagen, mbstring fehlt');
-        return;
+    echo '</main></html>';
+    exit;
+}
+
+function deliverRequest(string $typ, string $subject, array $lines, string $replyTo): void
+{
+    sendMail($subject, $lines, $replyTo);
+    if ($typ === CONFIRM_FORM) {
+        try {
+            require_once __DIR__ . '/klick-daten.php';
+            statistikWochenzahlErhoehen('auftrittsanfragen');
+        } catch (Throwable $e) {
+            error_log('anfrage.php: Statistik konnte nicht aktualisiert werden');
+        }
+    }
+}
+
+function queueRequest(string $typ, string $subject, array $lines, string $replyTo): void
+{
+    if (!claimConfirmationSlot($replyTo)) {
+        respond(429, 'limit');
     }
 
-    $subject = mb_encode_mimeheader(CONFIRM_SUBJECT, 'UTF-8', 'B', "\r\n");
-    if (!is_string($subject) || $subject === '' || preg_match('/[\r\n\x00]/', $subject) === 1) {
-        error_log('anfrage.php: Eingangsbestaetigung fehlgeschlagen, Betreff ungültig');
-        return;
+    $path = pendingRequestPath();
+    if (!is_dir($path) && !@mkdir($path, 0700) && !is_dir($path)) {
+        respond(500, 'send');
     }
-    if (!claimConfirmationSlot($to)) {
-        return;
+    foreach (glob($path . '/*.json') ?: [] as $old) {
+        $modified = @filemtime($old);
+        if ($modified !== false && $modified < time() - VERIFY_TTL) {
+            @unlink($old);
+        }
     }
 
+    $token = bin2hex(random_bytes(32));
+    $file = $path . '/' . hash('sha256', $token) . '.json';
+    $payload = json_encode([$typ, $subject, $lines, $replyTo, time() + VERIFY_TTL], JSON_THROW_ON_ERROR);
+    if (file_put_contents($file, $payload, LOCK_EX) !== strlen($payload)) {
+        @unlink($file);
+        respond(500, 'send');
+    }
+
+    $link = 'https://www.alpenexpress.at/anfrage.php?verify=' . $token;
+    $body = "Bitte bestätige deine E-Mail-Adresse, damit deine Anfrage an die Alpenexpress Partyband weitergeleitet wird.
+
+"
+        . $link . "
+
+Der Link ist eine Stunde gültig. Falls du keine Anfrage gestellt hast, kannst du diese Mail ignorieren.";
     $headers = [
         'From: "Website Alpenexpress Partyband" <' . SENDER . '>',
-        'Reply-To: ' . RECIPIENT,
         'MIME-Version: 1.0',
         'Content-Type: text/plain; charset=UTF-8',
         'Content-Transfer-Encoding: base64',
     ];
-
-    // Gleicher Absender und Envelope wie die Büro-Mail. Der Text geht base64-kodiert,
-    // damit «Grüsse» als UTF-8 ankommt; der Inhalt bleibt Klartext.
-    $sent = @mail(
-        $to,
-        $subject,
-        chunk_split(base64_encode(confirmationBody($name))),
-        implode("\r\n", $headers),
-        '-f' . RECIPIENT
-    );
-
-    if (!$sent) {
-        error_log('anfrage.php: Eingangsbestaetigung mail() fehlgeschlagen');
+    if (!mail($replyTo, '=?UTF-8?B?' . base64_encode('Bitte bestätige deine Alpenexpress-Anfrage') . '?=',
+        chunk_split(base64_encode($body)), implode("\r\n", $headers), '-f' . RECIPIENT)) {
+        @unlink($file);
+        respond(500, 'send');
     }
+}
+
+$method = $_SERVER['REQUEST_METHOD'] ?? '';
+$token = $method === 'POST' ? ($_POST['verify'] ?? null) : ($_GET['verify'] ?? null);
+if ($token !== null && ($method === 'GET' || $method === 'POST')) {
+    if (!is_string($token) || preg_match('/\A[a-f0-9]{64}\z/D', $token) !== 1) {
+        http_response_code(400);
+        verificationPage('Ungültiger Bestätigungslink');
+    }
+    if ($method === 'GET') {
+        verificationPage('E-Mail-Adresse bestätigen', $token);
+    }
+
+    $file = pendingRequestPath() . '/' . hash('sha256', $token) . '.json';
+    $handle = @fopen($file, 'r+');
+    if ($handle === false || !flock($handle, LOCK_EX)) {
+        http_response_code(410);
+        verificationPage('Der Link wurde bereits verwendet oder ist abgelaufen');
+    }
+    $request = json_decode((string) stream_get_contents($handle), true);
+    if (!is_array($request) || count($request) !== 5 || $request[4] <= time()) {
+        @unlink($file);
+        fclose($handle);
+        http_response_code(410);
+        verificationPage('Der Link wurde bereits verwendet oder ist abgelaufen');
+    }
+
+    [$typ, $subject, $lines, $replyTo] = $request;
+    // Beim Versandfehler beendet sendMail die Anfrage. Der Link bleibt in diesem Fall verwendbar.
+    deliverRequest($typ, $subject, $lines, $replyTo);
+    ftruncate($handle, 0);
+    @unlink($file);
+    fclose($handle);
+    verificationPage('Danke, deine Anfrage wurde weitergeleitet');
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
@@ -490,18 +514,12 @@ foreach ($def['felder'] as $name => $f) {
 }
 $lines = array_merge($lines, $long, ['', '--', 'Mit „Antworten“ geht die Mail direkt an ' . $replyTo]);
 
-sendMail($subject, $lines, $replyTo);
-if ($typ === CONFIRM_FORM) {
-    try {
-        require_once __DIR__ . '/klick-daten.php';
-        statistikWochenzahlErhoehen('auftrittsanfragen');
-    } catch (Throwable $e) {
-        error_log('anfrage.php: Statistik konnte nicht aktualisiert werden');
-    }
-    try {
-        sendConfirmation($replyTo, $values['name'] ?? '');
-    } catch (Throwable $e) {
-        error_log('anfrage.php: Eingangsbestaetigung fehlgeschlagen');
-    }
+if (rateLimited()) {
+    respond(429, 'limit');
+}
+if ($isTest) {
+    deliverRequest($typ, '[Interner Test] ' . $subject, $lines, $replyTo);
+} else {
+    queueRequest($typ, $subject, $lines, $replyTo);
 }
 respond(200);
