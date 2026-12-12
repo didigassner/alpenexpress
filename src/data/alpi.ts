@@ -42,6 +42,12 @@ export const alpiThemen: AlpiThema[] = [
     titel: 'Hochzeit',
     fragen: [
       {
+        frage: 'Spielt ihr auf Hochzeiten?',
+        antwort: 'Ja, wir spielen live auf Hochzeiten. Die Musik stimmen wir mit Ihnen und passend zu Ihren Gästen ab.',
+        suchvarianten: ['Spielt ihr bei Hochzeiten?', 'Spielt ihr auf unserer Hochzeit?', 'Spielen Sie auf Hochzeiten?', 'Kann man euch für eine Hochzeit buchen?'],
+        aktionen: [{ typ: 'link', label: 'Zur Hochzeitsseite', href: '/hochzeit/' }],
+      },
+      {
         frage: "Spielt ihr auch bei der kirchlichen Trauung?",
         antwort: "Kirchliche Trauung und Sektempfang begleiten wir jeweils nur auf Anfrage.",
       },

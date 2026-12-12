@@ -43,6 +43,7 @@ const { inline = false } = Astro.props;
           <button type="button" class="btn" data-alpi-suchen>Frage stellen</button>
           <p id="alpi-fragebeispiele">Zum Beispiel: Wie lange spielt ihr? Können wir uns ein Lied wünschen?</p>
           <p data-alpi-status role="status"></p>
+          <div data-alpi-antwortlinks></div>
           <a class="btn" href={`${u('/repertoire/')}#titelliste`} data-alpi-repertoire data-klick="stil-songliste" data-klick-ziel={u('/klick.php')} hidden>Songliste öffnen</a>
           <ul data-alpi-treffer hidden></ul>
           <button type="button" data-alpi-alle hidden>Alle passenden Titel anzeigen</button>
@@ -331,6 +332,7 @@ const { inline = false } = Astro.props;
 
   const suche = wurzel?.querySelector<HTMLInputElement>('#alpi-suchfrage');
   const status = wurzel?.querySelector<HTMLElement>('[data-alpi-status]');
+  const antwortLinks = wurzel?.querySelector<HTMLElement>('[data-alpi-antwortlinks]');
   const liste = wurzel?.querySelector<HTMLUListElement>('[data-alpi-treffer]');
   const alle = wurzel?.querySelector<HTMLButtonElement>('[data-alpi-alle]');
   const kontakt = wurzel?.querySelector<HTMLAnchorElement>('[data-alpi-kontakt]');
@@ -376,6 +378,7 @@ const { inline = false } = Astro.props;
     if (!suche || !status || !kontakt) return;
     const frage = norm(suche.value);
     if (!frage) return;
+    antwortLinks?.replaceChildren();
     if (repertoireLink) repertoireLink.hidden = true;
     const begriffe = frage.split(' ').filter((wort) => !ignorieren.has(wort)).map((wort) => gleichbedeutend[wort] ?? wort);
     const privat = /\b(privat(?:leben|adresse|nummer)?|familienstand|partnerin|ehefrau|ehemann|verheiratet|beziehung|hausadresse|wohnadresse|wohnst|wohnt|geburtsdatum)\b/.test(frage);
@@ -429,14 +432,15 @@ const { inline = false } = Astro.props;
     const genaueFrage = [...(wurzel?.querySelectorAll<HTMLButtonElement>('.alpi__frage') ?? [])]
       .find((button) => [button.textContent ?? '', ...(button.dataset.suchvarianten?.split('|') ?? [])]
         .some((variante) => norm(variante) === frage));
-    const genaueAntwort = document.getElementById(genaueFrage?.getAttribute('aria-controls') ?? '')
-      ?.querySelector('p')?.textContent?.trim();
+    const antwortBlock = document.getElementById(genaueFrage?.getAttribute('aria-controls') ?? '');
+    const genaueAntwort = antwortBlock?.querySelector('p')?.textContent?.trim();
     if (genaueAntwort) {
       treffer = [];
       zeigen(false);
       if (lieblingstitel) lieblingstitel.hidden = true;
       kontakt.hidden = true;
       status.textContent = genaueAntwort;
+      antwortLinks?.append(...Array.from(antwortBlock?.querySelectorAll<HTMLAnchorElement>('.alpi__aktionen a') ?? [], (link) => link.cloneNode(true)));
       void antwortTon();
       return;
     }
