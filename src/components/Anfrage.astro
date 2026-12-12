@@ -50,7 +50,7 @@ const Huelle = aufklappen ? 'details' : 'div';
 <Huelle class:list={['anfrage', { 'anfrage--hervorgehoben': hervorgehoben, 'anfrage--aufklappbar': aufklappen }]}>
   {aufklappen && <summary class="btn anfrage__oeffnen">{aufklappen}</summary>}
   <div class="anfrage__erfolg" id={id('erfolg')} tabindex="-1" role="status" hidden>
-    <h3>E-Mail-Adresse bestätigen</h3>
+    <h3>{sie ? 'Prüfen Sie Ihr E-Mail-Postfach' : 'Schau jetzt in dein E-Mail-Postfach'}</h3>
     <p>{sie ? 'Bitte öffnen Sie die Bestätigungsmail und bestätigen Sie Ihre Anfrage.' : 'Bitte öffne die Bestätigungsmail und bestätige deine Anfrage.'}</p>
   </div>
 

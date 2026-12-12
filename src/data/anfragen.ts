@@ -91,12 +91,6 @@ export const anfragen = defineAnfragen({
         label: 'Ihre Nachricht',
         vorgabe: 'Guten Tag,\n\nhiermit fordere ich ausdrücklich das Informationsblatt zum Alpenexpress Hotel-Special 2027 per E-Mail an.\n\nFreundliche Grüsse',
       },
-      {
-        name: 'einwilligung',
-        typ: 'einwilligung',
-        pflicht: true,
-        label: 'Ich willige ein, dass meine Angaben zur Bearbeitung dieser Anfrage per E-Mail an die Alpenexpress Partyband übermittelt werden. Die Anfrage gilt nur für dieses Angebot – keine weitere Werbung.',
-      },
     ],
   },
 
