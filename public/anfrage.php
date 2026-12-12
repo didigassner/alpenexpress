@@ -318,6 +318,34 @@ function deliverRequest(string $typ, string $subject, array $lines, string $repl
     }
 }
 
+function sendReceipt(string $typ, string $address): void
+{
+    $formal = $typ === 'hotel-special';
+    $feedback = $typ === 'auftritt-bewerten';
+    $subject = $formal ? 'Ihre Anfrage ist bei uns eingegangen'
+        : ($feedback ? 'Deine Rückmeldung ist bei uns eingegangen' : 'Deine Anfrage ist bei uns eingegangen');
+    $message = $formal
+        ? 'Vielen Dank für Ihre Anfrage. Wir haben sie erhalten und melden uns bei Ihnen.'
+        : ($feedback ? 'Vielen Dank für deine Rückmeldung. Wir haben sie erhalten.'
+            : 'Vielen Dank für deine Anfrage. Wir haben sie erhalten und melden uns bei dir.');
+    $headers = [
+        'From: "Website Alpenexpress Partyband" <' . SENDER . '>',
+        'MIME-Version: 1.0',
+        'Content-Type: text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding: base64',
+    ];
+    $sent = mail(
+        $address,
+        '=?UTF-8?B?' . base64_encode($subject) . '?=',
+        chunk_split(base64_encode($message . "\n\nAlpenexpress Partyband")),
+        implode("\r\n", $headers),
+        '-f' . RECIPIENT
+    );
+    if (!$sent) {
+        error_log('anfrage.php: Empfangsmail fehlgeschlagen');
+    }
+}
+
 function queueRequest(string $typ, string $subject, array $lines, string $replyTo): void
 {
     if (!claimConfirmationSlot($replyTo)) {
@@ -397,6 +425,7 @@ if ($token !== null && ($method === 'GET' || $method === 'POST')) {
     ftruncate($handle, 0);
     @unlink($file);
     fclose($handle);
+    sendReceipt($typ, $replyTo);
     verificationPage('Danke, deine Anfrage wurde weitergeleitet');
 }
 
