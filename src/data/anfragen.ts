@@ -48,13 +48,19 @@ export const anfragen = defineAnfragen({
     titel: 'Didi hilft',
     betreff: 'Didi hilft – Anfrage über alpenexpress.at',
     betreffFelder: [],
-    felder: kontaktAnfrage.felder.flatMap((feld) => feld.name === 'datum'
-      ? [
-          feld,
+    felder: kontaktAnfrage.felder.flatMap((feld) => {
+      if (feld.name === 'ort') {
+        return [{ ...feld, pflicht: true, hinweis: 'Gemeinde oder Region genügt fürs Erste.' }];
+      }
+      if (feld.name === 'datum') {
+        return [
+          { ...feld, pflicht: true, hinweis: undefined },
           { name: 'uhrzeit', typ: 'text', label: 'Geplanter Musikbeginn', halb: true, max: 40, hinweis: 'Zum Beispiel 19:00 Uhr' },
           { name: 'spieldauer', typ: 'liste', label: 'Gewünschte Spieldauer', optionen: [...Array.from({ length: 10 }, (_, index) => `${index + 3} Stunden`), 'Noch offen'] },
-        ]
-      : [feld]),
+        ];
+      }
+      return [feld];
+    }),
   },
 
   wunschtermin: {
