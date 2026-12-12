@@ -9,8 +9,8 @@ import pokal from '../assets/img/festzelt-vereinsfest.webp';
 const tracks = audio.flatMap(({ tracks }) => tracks).filter(({ file }) => file === 'auf-uns.mp3');
 const inquiryUrl = u('/kontakt/') + '#anfrage';
 ---
-<Base title="Partyband für Vereins- und Zeltfeste in Vorarlberg" description="Festzeltmusik und Live-Musik für Vereinsfeste, Feuerwehrfeste und Sportvereine im Duo oder Trio in Vorarlberg, der Schweiz, Liechtenstein und Süddeutschland.">
-  <PageHero title="Live-Musik für Vereins- und Zeltfeste in Vorarlberg" lead="Von der Tanzfläche bis zur Festzeltparty: Mit volkstümlichen Klängen, Rockklassikern und beliebten Partyhits bringen wir Schwung in euer Fest.">
+<Base title="Liveband für Vereins-, Dorf- und Zeltfeste" description="Liveband im Duo oder Trio für Vereins-, Dorf- und Zeltfeste sowie Turniere in Vorarlberg, der Ostschweiz, Liechtenstein, im Bodenseeraum und im Allgäu.">
+  <PageHero title="Liveband für Vereins-, Dorf- und Zeltfeste" lead="Live-Musik im Duo oder Trio für euer Fest in Vorarlberg, der Ostschweiz, Liechtenstein, im süddeutschen Bodenseeraum und im Allgäu.">
     <div class="btn-row">
       <a class="btn" href={inquiryUrl}>Vereins- oder Zeltfest unverbindlich anfragen</a></div>
     <figure slot="media">
@@ -29,14 +29,16 @@ const inquiryUrl = u('/kontakt/') + '#anfrage';
   <section class="section"><div class="wrap narrow">
     <h2>Festzeltmusik für euren Verein</h2>
     <p>Ob Feuerwehrfest, Sportvereinsfest, Vereinsjubiläum oder Sommerfest – wir richten unser Repertoire nach dem Publikum aus und verbinden Generationen auf der Tanzfläche.</p>
+    <h2>Live-Musik für Turniere und öffentliche Feste</h2>
+    <p>Wir spielen beim Festprogramm rund um euer Turnier, vom Fussball- oder Grümpelturnier bis zum Reitturnier oder Pfingstturnier. Für Dorf- und Zeltfeste sowie 1.-August-Feiern stimmen wir Tanzmusik und Partyhits auf euer Publikum ab.</p>
     <h2>Duo oder Trio</h2>
     <p>Je nach Grösse und musikalischer Ausrichtung eures Anlasses beraten wir euch zur passenden <a href={u('/duo/')}>Besetzung</a>.</p>
     <h2>Spielzeit und Bühnentechnik</h2>
     <p>Unser reguläres Musikprogramm umfasst bis zu sechs Stunden. Längere Spielzeiten sind gerne auf Anfrage möglich. Beginn und Ende stimmen wir individuell mit euch ab. Wir bringen unsere eigene Ton- und Lichtanlage mit und stimmen die Lautstärke auf den Veranstaltungsort ab. Für Veranstaltungen mit mehr als 500 Gästen klären wir die technische Ausstattung individuell.</p>
     <h2>Unser Einzugsgebiet</h2>
-    <p>Aus Ludesch im Walgau kommen wir zu euch nach Bludenz, Feldkirch, Dornbirn, Bregenz und in weitere Orte in Vorarlberg, die Schweiz – insbesondere die Ostschweiz –, Liechtenstein und Süddeutschland.</p>
+    <p>Aus Ludesch im Walgau kommen wir zu euch nach Bludenz, Feldkirch, Dornbirn, Bregenz und in weitere Orte in Vorarlberg, in die <a href={u('/ostschweiz/')}>Ostschweiz</a> mit dem Schweizer Rheintal, St. Gallen, Sargans und Chur sowie nach Liechtenstein, in den süddeutschen Bodenseeraum und ins Allgäu.</p>
     <h2>Einblicke in vergangene Auftritte</h2>
-    <p>Erlebt die Atmosphäre unserer Veranstaltungen im <a href={u('/rueckblick/')}>Rückblick</a>.</p>
+    <p>Erlebt die Atmosphäre unserer Veranstaltungen im <a href={u('/rueckblick/')}>Rückblick</a>, zum Beispiel bei der <a href={u('/rueckblick/1-august-2018-aesch/')}>1.-August-Feier in Aesch</a>.</p>
   </div></section>
   <section class="section section--white"><div class="wrap narrow">
     <h2>Reinhören</h2><AudioList tracks={tracks} />
