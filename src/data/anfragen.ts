@@ -26,14 +26,13 @@ const kontaktAnfrage = {
     { name: 'email', typ: 'email', label: 'Deine E-Mail', pflicht: true, halb: true, autocomplete: 'email' },
     { name: 'telefon', typ: 'telefon', label: 'Telefon (optional)', halb: true, autocomplete: 'tel' },
     { name: 'anlass', typ: 'liste', label: 'Anlass', pflicht: true, optionen: ANLAESSE, halb: true },
-    { name: 'datum', typ: 'datum', label: 'Datum', pflicht: true, halb: true },
+    { name: 'datum', typ: 'datum', label: 'Datum', halb: true, hinweis: 'Wenn der Termin noch offen ist, lass das Feld leer.' },
     { name: 'gaeste', typ: 'zahl', label: 'Anzahl Gäste (ca.)', halb: true },
-    { name: 'ort', typ: 'text', label: 'Ort / Location', pflicht: true, max: 150 },
+    { name: 'ort', typ: 'text', label: 'Ort / Location', max: 150, hinweis: 'Gemeinde oder Region genügt fürs Erste.' },
     {
       name: 'besetzung',
       typ: 'auswahl',
       label: 'Besetzung',
-      pflicht: true,
       optionen: ['Duo', 'Trio', 'Solo (auf Anfrage)', 'Schlagerprogramm mit Didi Martin', 'Noch offen – bitte beraten'],
       vorgabe: 'Noch offen – bitte beraten',
     },
@@ -52,8 +51,8 @@ export const anfragen = defineAnfragen({
     felder: kontaktAnfrage.felder.flatMap((feld) => feld.name === 'datum'
       ? [
           feld,
-          { name: 'uhrzeit', typ: 'text', label: 'Geplanter Musikbeginn', pflicht: true, halb: true, max: 40, hinweis: 'Zum Beispiel 19:00 Uhr' },
-          { name: 'spieldauer', typ: 'liste', label: 'Gewünschte Spieldauer', pflicht: true, optionen: [...Array.from({ length: 10 }, (_, index) => `${index + 3} Stunden`), 'Noch offen'] },
+          { name: 'uhrzeit', typ: 'text', label: 'Geplanter Musikbeginn', halb: true, max: 40, hinweis: 'Zum Beispiel 19:00 Uhr' },
+          { name: 'spieldauer', typ: 'liste', label: 'Gewünschte Spieldauer', optionen: [...Array.from({ length: 10 }, (_, index) => `${index + 3} Stunden`), 'Noch offen'] },
         ]
       : [feld]),
   },
@@ -77,14 +76,13 @@ export const anfragen = defineAnfragen({
     mailEinleitung: 'Guten Tag,\n\nhiermit fordere ich ausdrücklich das Informationsblatt zum Alpenexpress Hotel-Special 2027 per E-Mail an.',
     felder: [
       { name: 'name', typ: 'text', label: 'Ihr Name', pflicht: true, max: 100, halb: true, autocomplete: 'name' },
-      { name: 'hotel', typ: 'text', label: 'Hotel / Betrieb', pflicht: true, halb: true, autocomplete: 'organization' },
+      { name: 'hotel', typ: 'text', label: 'Hotel / Betrieb', halb: true, autocomplete: 'organization' },
       { name: 'email', typ: 'email', label: 'Ihre E-Mail', pflicht: true, halb: true, autocomplete: 'email' },
       { name: 'telefon', typ: 'telefon', label: 'Telefon (optional)', halb: true, autocomplete: 'tel' },
       {
         name: 'nachricht',
         typ: 'langtext',
         label: 'Ihre Nachricht',
-        pflicht: true,
         vorgabe: 'Guten Tag,\n\nhiermit fordere ich ausdrücklich das Informationsblatt zum Alpenexpress Hotel-Special 2027 per E-Mail an.\n\nFreundliche Grüsse',
       },
       {
@@ -116,8 +114,8 @@ export const anfragen = defineAnfragen({
         pflicht: true,
         optionen: ['«Ich denk an dich» – Didi Martin', '«Irgendwann» – Dietmar Gassner', 'Beide CDs'],
       },
-      { name: 'stueckzahl', typ: 'zahl', label: 'Stückzahl', pflicht: true, vorgabe: '1', halb: true },
-      { name: 'lieferland', typ: 'text', label: 'Lieferland', pflicht: true, max: 60, halb: true, autocomplete: 'country-name' },
+      { name: 'stueckzahl', typ: 'zahl', label: 'Stückzahl', vorgabe: '1', halb: true },
+      { name: 'lieferland', typ: 'text', label: 'Lieferland', max: 60, halb: true, autocomplete: 'country-name' },
       { name: 'name', typ: 'text', label: 'Dein Name', pflicht: true, max: 100, halb: true, autocomplete: 'name' },
       { name: 'email', typ: 'email', label: 'Deine E-Mail', pflicht: true, halb: true, autocomplete: 'email' },
       { name: 'nachricht', typ: 'langtext', label: 'Nachricht (optional)', hinweis: 'Zum Beispiel, ob die CD signiert sein soll und für wen.' },
@@ -136,8 +134,8 @@ export const anfragen = defineAnfragen({
     },
     mailEinleitung: 'Hallo Didi,\n\nich interessiere mich für dein abendfüllendes Soloprogramm. Zu deinem Programm gehören auch Lieder von Elvis Presley. Das ist eine unverbindliche Anfrage, separat von der Partyband.',
     felder: [
-      { name: 'datum', typ: 'datum', label: 'Veranstaltungsdatum', pflicht: true, halb: true },
-      { name: 'ort', typ: 'text', label: 'Veranstaltungsort', pflicht: true, max: 150, halb: true },
+      { name: 'datum', typ: 'datum', label: 'Veranstaltungsdatum', halb: true },
+      { name: 'ort', typ: 'text', label: 'Veranstaltungsort', max: 150, halb: true },
       { name: 'art', typ: 'text', label: 'Veranstaltungsart', max: 150, hinweis: 'Zum Beispiel Geburtstag, Firmenfeier, Konzertabend' },
       { name: 'name', typ: 'text', label: 'Dein Name', pflicht: true, max: 100, halb: true, autocomplete: 'name' },
       { name: 'email', typ: 'email', label: 'Deine E-Mail', pflicht: true, halb: true, autocomplete: 'email' },
@@ -159,8 +157,8 @@ export const anfragen = defineAnfragen({
     // Text so von Didi vorgegeben
     mailEinleitung: 'Hallo Didi,\n\nich interessiere mich für deine Roy-Black-Hommage. Das ist eine unverbindliche Anfrage für die Roy-Black-Hommage, separat von der Partyband.',
     felder: [
-      { name: 'datum', typ: 'datum', label: 'Veranstaltungsdatum', pflicht: true, halb: true },
-      { name: 'ort', typ: 'text', label: 'Veranstaltungsort', pflicht: true, max: 150, halb: true },
+      { name: 'datum', typ: 'datum', label: 'Veranstaltungsdatum', halb: true },
+      { name: 'ort', typ: 'text', label: 'Veranstaltungsort', max: 150, halb: true },
       { name: 'art', typ: 'text', label: 'Veranstaltungsart', max: 150, hinweis: 'Zum Beispiel Geburtstag, Firmenfeier, Konzertabend' },
       { name: 'name', typ: 'text', label: 'Dein Name', pflicht: true, max: 100, halb: true, autocomplete: 'name' },
       { name: 'email', typ: 'email', label: 'Deine E-Mail', pflicht: true, halb: true, autocomplete: 'email' },
@@ -196,8 +194,8 @@ export const anfragen = defineAnfragen({
       text: 'Sie ist bei uns angekommen. Veröffentlicht wird sie nicht automatisch, sondern nur wenn du zugestimmt hast und Didi Martin sie freigibt.',
     },
     felder: [
-      { name: 'anlass', typ: 'text', label: 'Anlass', pflicht: true, max: 150 },
-      { name: 'datum', typ: 'datum', label: 'Ungefähres Auftrittsdatum', pflicht: true },
+      { name: 'anlass', typ: 'text', label: 'Anlass', max: 150 },
+      { name: 'datum', typ: 'datum', label: 'Ungefähres Auftrittsdatum' },
       { name: 'email', typ: 'email', label: 'Deine E-Mail', pflicht: true, autocomplete: 'email' },
       { name: 'rueckmeldung', typ: 'langtext', label: 'Rückmeldung', pflicht: true },
       {
