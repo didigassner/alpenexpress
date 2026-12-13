@@ -55,7 +55,7 @@ export const audio: { genre: string; tracks: Track[] }[] = [
     genre: 'Weihnachten',
     tracks: [
       { title: 'Winter Wonderland', file: 'winter-wonderland.mp3' },
-      { title: 'White Christmas', file: 'white-christmas.m4a' },
+      { title: 'White Christmas', file: 'white-christmas.mp3' },
     ],
   },
 ];
