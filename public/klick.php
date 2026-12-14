@@ -24,6 +24,11 @@ if (!statistikUrsprungErlaubt()) {
     exit;
 }
 
+if (statistikTestmodusAktiv()) {
+    http_response_code(204);
+    exit;
+}
+
 $roh = file_get_contents('php://input', false, null, 0, 2048);
 if (!is_string($roh) || strlen($roh) > 2000) {
     http_response_code(413);

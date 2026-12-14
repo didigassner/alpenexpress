@@ -449,6 +449,23 @@ function statistikMailWirklich(string $betreff, string $text): bool
     return $gesendet;
 }
 
+function statistikTestmodusAktiv(): bool
+{
+    return ($_COOKIE['ae_statistik_testmodus'] ?? '') === '1';
+}
+
+function statistikSeitenliste(array $bucket, bool $monatspost): array
+{
+    $seiten = $bucket['seiten'] ?? [];
+    $seiten = array_filter($seiten, static function ($anzahl, string $seite) use ($monatspost): bool {
+        $istAusgabe = str_starts_with($seite, '/monatspost/') && $seite !== '/monatspost/';
+        return !$monatspost || $istAusgabe;
+    }, ARRAY_FILTER_USE_BOTH);
+    ksort($seiten, SORT_STRING);
+    arsort($seiten, SORT_NUMERIC);
+    return $monatspost ? $seiten : array_slice($seiten, 0, 10, true);
+}
+
 function statistikMailInhalt(string $woche, array $bucket): array
 {
     $text = statistikWocheText($woche);
@@ -469,10 +486,25 @@ function statistikMailInhalt(string $woche, array $bucket): array
         'Songliste öffnen: ' . $stil,
         'Wunschtitel anfragen: ' . $anfrage,
         '',
-        'Gespeichert werden nur diese Wochensummen. Keine Namen, keine IP-Adressen und keine Cookies der Besucher.',
+        'Gespeichert werden nur diese Wochensummen. Keine Namen, keine IP-Adressen und keine Statistik-Cookies für Besucher.',
         '',
         'Die Übersicht steht unter https://www.alpenexpress.at/statistik/',
     ];
+    if (isset($bucket['seiten'])) {
+        foreach ([false => 'Meistbesuchte Seiten', true => 'Monatspost-Ausgaben'] as $monatspost => $titel) {
+            $zeilen[] = '';
+            $zeilen[] = $titel;
+            $liste = statistikSeitenliste($bucket, (bool) $monatspost);
+            if ($liste === []) {
+                $zeilen[] = 'Keine Aufrufe erfasst.';
+            }
+            foreach ($liste as $seite => $anzahl) {
+                $zeilen[] = ($seite === '/' ? 'Startseite' : $seite) . ': ' . $anzahl;
+            }
+        }
+        $zeilen[] = '';
+        $zeilen[] = 'Aufrufe je Seite werden ab Einführung der Erweiterung erfasst.';
+    }
     return [
         'betreff' => 'Klickstatistik Alpenexpress, Woche ' . $nr . '/' . $jahr,
         'text' => implode("\n", $zeilen),
@@ -540,10 +572,13 @@ function statistikEreignisZaehlen(string $ereignis, array $stile, ?DateTimeImmut
     return $status;
 }
 
-function statistikWochenzahlErhoehen(string $feld, ?DateTimeImmutable $jetzt = null): void
+function statistikWochenzahlErhoehen(string $feld, ?DateTimeImmutable $jetzt = null, ?string $seite = null): void
 {
+    if (statistikTestmodusAktiv()) {
+        return;
+    }
     $jetzt ??= statistikJetzt();
-    statistikAendern(function (array &$daten) use ($feld, $jetzt): void {
+    statistikAendern(function (array &$daten) use ($feld, $jetzt, $seite): void {
         if ($feld === 'seitenaufrufe' && !statistikTempo($daten, $jetzt, 'tempoSeitenaufrufe')) {
             return;
         }
@@ -551,6 +586,12 @@ function statistikWochenzahlErhoehen(string $feld, ?DateTimeImmutable $jetzt = n
         $bucket = $daten['wochen'][$woche] ?? statistikLeereWoche();
         $bucket += ['seitenaufrufe' => 0, 'auftrittsanfragen' => 0];
         $bucket[$feld]++;
+        if ($feld === 'seitenaufrufe' && $seite !== null) {
+            $bucket['seiten'] ??= [];
+            if (isset($bucket['seiten'][$seite]) || count($bucket['seiten']) < 500) {
+                $bucket['seiten'][$seite] = (int) ($bucket['seiten'][$seite] ?? 0) + 1;
+            }
+        }
         $daten['wochen'][$woche] = $bucket;
     });
 }
