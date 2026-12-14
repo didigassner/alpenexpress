@@ -13,3 +13,5 @@ Die Feuerwehr erinnert sich in ihrem Nachbericht «Ein Fest, das uns in Erinneru
 Danke an die Feuerwehr Lorüns für die Einladung und an alle, die mit uns gefeiert haben!
 
 [Zum Nachbericht der Feuerwehr Lorüns](https://www.feuerwehr-loruens.at/130-jahre-tlf/ein-fest-das-uns-in-erinnerung-bleibt/3892/)
+
+[Zum Online-Inserat «Duo Alpenexpress»](https://www.feuerwehr-loruens.at/130-jahre-tlf/alpenexpress-duo/3841/)
