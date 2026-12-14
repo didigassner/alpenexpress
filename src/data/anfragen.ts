@@ -170,8 +170,8 @@ export const anfragen = defineAnfragen({
   'fanclub-interesse': {
     titel: 'Interesse am Alpenexpress-Fanclub',
     ton: 'du',
-    betreff: 'Alpenexpress-Fanclub – Interesse',
-    knopf: 'Interesse senden',
+    betreff: 'Fanclub-Anfrage',
+    knopf: 'Anfrage senden',
     danke: {
       titel: 'Danke für dein Interesse!',
       text: 'Deine Nachricht ist bei uns angekommen. Didi meldet sich bei dir.',
@@ -180,6 +180,12 @@ export const anfragen = defineAnfragen({
     felder: [
       { name: 'name', typ: 'text', label: 'Dein Name', pflicht: true, max: 100, autocomplete: 'name' },
       { name: 'email', typ: 'email', label: 'Deine E-Mail-Adresse', pflicht: true, autocomplete: 'email' },
+      {
+        name: 'fanclub-neuigkeiten',
+        typ: 'einwilligung',
+        pflicht: false,
+        label: 'Ja, ich möchte per E-Mail Neuigkeiten und Einladungen vom Alpenexpress-Fanclub erhalten. Ich kann mich jederzeit abmelden.',
+      },
     ],
   },
 
