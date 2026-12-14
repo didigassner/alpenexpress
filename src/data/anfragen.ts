@@ -181,7 +181,7 @@ export const anfragen = defineAnfragen({
       { name: 'name', typ: 'text', label: 'Dein Name', pflicht: true, max: 100, autocomplete: 'name' },
       { name: 'email', typ: 'email', label: 'Deine E-Mail-Adresse', pflicht: true, autocomplete: 'email' },
       {
-        name: 'fanclub-neuigkeiten',
+        name: 'fanclub_neuigkeiten',
         typ: 'einwilligung',
         pflicht: false,
         label: 'Ja, ich möchte per E-Mail Neuigkeiten und Einladungen vom Alpenexpress-Fanclub erhalten. Ich kann mich jederzeit abmelden.',
