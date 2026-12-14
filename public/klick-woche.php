@@ -26,7 +26,11 @@ if ($methode !== 'POST' && $methode !== 'GET') {
 }
 
 if ($methode === 'POST' && ($_GET['seitenaufruf'] ?? '') === '1') {
-    statistikWochenzahlErhoehen('seitenaufrufe');
+    $seite = $_GET['seite'] ?? null;
+    if (!is_string($seite) || strlen($seite) > 160 || !preg_match('~^/(?:[a-z0-9][a-z0-9-]*/)*$~D', $seite)) {
+        $seite = null;
+    }
+    statistikWochenzahlErhoehen('seitenaufrufe', null, $seite);
 }
 statistikWochenmailAnstossen();
 http_response_code(204);

@@ -45,6 +45,7 @@ $eingeloggt = $hash['aktiv'] === true
 
 $hinweis = '';
 $meldung = '';
+$testmodus = statistikTestmodusAktiv();
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     if (!statistikUrsprungErlaubt()) {
@@ -56,6 +57,16 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         }
         $eingeloggt = false;
         $hinweis = 'Du bist abgemeldet.';
+    } elseif ($eingeloggt && isset($_POST['testmodus'])) {
+        $testmodus = $_POST['testmodus'] === '1';
+        setcookie('ae_statistik_testmodus', $testmodus ? '1' : '', [
+            'expires' => $testmodus ? time() + 31536000 : time() - 3600,
+            'path' => '/',
+            'secure' => true,
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
+        $hinweis = $testmodus ? 'Testmodus ist in diesem Browser eingeschaltet.' : 'Testmodus ist in diesem Browser ausgeschaltet.';
     } elseif (!$eingeloggt) {
         $benutzer = $_POST['benutzer'] ?? '';
         $passwort = $_POST['passwort'] ?? '';
@@ -142,6 +153,11 @@ ob_start();
   <?php if ($eingeloggt): ?>
     <form method="post" action="/statistik/">
       <p><button class="neben" type="submit" name="abmelden" value="1">Abmelden</button></p>
+    </form>
+    <form method="post" action="/statistik/">
+      <p>Testmodus für diesen Browser: <strong><?= $testmodus ? 'Ein' : 'Aus' ?></strong></p>
+      <p>Im Testmodus werden Seitenaufrufe, Klicks auf die Songliste und Formularanfragen aus diesem Browser in der Statistik ausgelassen. Formularanfragen werden weiterhin verschickt.</p>
+      <p><button class="neben" type="submit" name="testmodus" value="<?= $testmodus ? '0' : '1' ?>"><?= $testmodus ? 'Testmodus ausschalten' : 'Testmodus einschalten' ?></button></p>
     </form>
     <?php if ($daten === null): ?>
       <p class="fehler"><?= statistikEsc(statistikSpeicherHinweis()) ?></p>
