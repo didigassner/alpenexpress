@@ -2,7 +2,10 @@ import type { ImageMetadata } from 'astro';
 
 export type Track = { title: string; artist?: string; file: string };
 
+export const frauenWieIhr: Track = { title: 'Frauen wie ihr – KI-Demo (Refrain)', file: 'frauen-wie-ihr-refrain.mp3' };
+
 export const audio: { genre: string; tracks: Track[] }[] = [
+  { genre: 'Neue eigene Songs – KI-Demos', tracks: [frauenWieIhr] },
   {
     genre: 'Party',
     tracks: [
