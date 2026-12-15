@@ -146,7 +146,7 @@ ob_start();
 <body>
 <main>
   <h1>Klickstatistik</h1>
-  <p>Nur Wochensummen. Keine Namen und keine einzelnen Besucher. Woche heisst Montag bis Sonntag, Zeitzone Wien.</p>
+  <p>Wochen- und Monatssummen. Keine Namen und keine einzelnen Besucher. Woche heisst Montag bis Sonntag, Zeitzone Wien.</p>
   <?php if ($hinweis !== ''): ?>
     <p class="hinweis"><?= statistikEsc($hinweis) ?></p>
   <?php endif; ?>
@@ -156,7 +156,7 @@ ob_start();
     </form>
     <form method="post" action="/statistik/">
       <p>Testmodus für diesen Browser: <strong><?= $testmodus ? 'Ein' : 'Aus' ?></strong></p>
-      <p>Im Testmodus werden Seitenaufrufe, Klicks auf die Songliste und Formularanfragen aus diesem Browser in der Statistik ausgelassen. Formularanfragen werden weiterhin verschickt.</p>
+      <p>Im Testmodus werden Seitenaufrufe, Klicks auf die Songliste, externe Links und Formularanfragen aus diesem Browser in der Statistik ausgelassen. Formularanfragen werden weiterhin verschickt.</p>
       <p><button class="neben" type="submit" name="testmodus" value="<?= $testmodus ? '0' : '1' ?>"><?= $testmodus ? 'Testmodus ausschalten' : 'Testmodus einschalten' ?></button></p>
     </form>
     <?php if ($daten === null): ?>
@@ -172,6 +172,26 @@ ob_start();
           <?php endif; ?>
         </p>
       <?php endif; ?>
+      <h2>Externe Links – Monatssummen</h2>
+      <p>Nur erfasste Klicks auf externe Webseiten seit Einführung dieser Zählung, nicht die Anzahl unterschiedlicher Besucher.</p>
+      <?php
+        $monate = is_array($daten['externeMonate'] ?? null) ? $daten['externeMonate'] : [];
+        krsort($monate, SORT_STRING);
+      ?>
+      <?php if ($monate === []): ?>
+        <p>Noch keine externen Klicks erfasst.</p>
+      <?php else: ?>
+        <?php foreach ($monate as $monat => $summen): ?>
+          <?php if (!is_string($monat) || !preg_match('/^\d{4}-\d{2}$/', $monat) || !is_array($summen)) continue; ?>
+          <h3><?= statistikEsc(substr($monat, 5, 2) . '/' . substr($monat, 0, 4)) ?></h3>
+          <ul>
+          <?php foreach (statistikExterneListe($summen) as $name => $anzahl): ?>
+            <li><?= statistikEsc($name) ?>: <strong><?= $anzahl ?></strong></li>
+          <?php endforeach; ?>
+          </ul>
+        <?php endforeach; ?>
+      <?php endif; ?>
+    <h2>Wochenübersicht</h2>
     <?php if ($wochen === []): ?>
       <p>Bisher ist noch kein Klick gezählt.</p>
     <?php else: ?>
@@ -182,6 +202,7 @@ ob_start();
             <th scope="col">Woche</th>
             <th scope="col">Songliste öffnen</th>
             <th scope="col">Wunschtitel anfragen</th>
+            <th scope="col">Externe Links</th>
           </tr>
         </thead>
         <tbody>
@@ -201,6 +222,7 @@ ob_start();
                 <strong class="zahl"><?= (int) ($bucket['stilSongliste'] ?? 0) ?></strong>
               </td>
               <td data-label="Wunschtitel anfragen"><strong class="zahl"><?= (int) ($bucket['anfrageSongliste'] ?? 0) ?></strong></td>
+              <td data-label="Externe Links"><strong class="zahl"><?= array_sum(statistikExterneListe($bucket['externeLinks'] ?? [])) ?></strong></td>
             </tr>
           <?php endforeach; ?>
         </tbody>

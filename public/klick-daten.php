@@ -2,7 +2,7 @@
 // Gemeinsame Logik für die anonyme Klickzählung und die geschützte Übersicht.
 // Besucher erreichen diese Datei nicht: die .htaccess sperrt sie, und ein direkter Aufruf endet hier.
 //
-// Gespeichert werden nur Wochensummen (ISO-Woche, Europe/Vienna) in
+// Gespeichert werden Wochen- und externe Monatssummen (ISO-Woche, Europe/Vienna) in
 // audio/.statistik-intern/klicks.json im Webroot. Dort liegen auch die Sperre gegen
 // doppelte Wochenmails und die Login-Bremse. Der Ordner steht unter /audio/, damit der
 // bestehende rsync-Filter die Datei beim Veröffentlichen nicht löscht. Keine IP-Adresse,
@@ -486,10 +486,19 @@ function statistikMailInhalt(string $woche, array $bucket): array
         'Songliste öffnen: ' . $stil,
         'Wunschtitel anfragen: ' . $anfrage,
         '',
-        'Gespeichert werden nur diese Wochensummen. Keine Namen, keine IP-Adressen und keine Statistik-Cookies für Besucher.',
+        'Gespeichert werden nur Summen. Keine Namen, keine IP-Adressen und keine Statistik-Cookies für Besucher.',
         '',
         'Die Übersicht steht unter https://www.alpenexpress.at/statistik/',
     ];
+    $zeilen[] = '';
+    $zeilen[] = 'Klicks auf externe Links (ab Einführung der Erweiterung)';
+    $extern = statistikExterneListe($bucket['externeLinks'] ?? []);
+    if (!$extern) {
+        $zeilen[] = 'Keine externen Klicks erfasst.';
+    }
+    foreach ($extern as $name => $anzahl) {
+        $zeilen[] = $name . ': ' . $anzahl;
+    }
     if (isset($bucket['seiten'])) {
         foreach ([false => 'Meistbesuchte Seiten', true => 'Monatspost-Ausgaben'] as $monatspost => $titel) {
             $zeilen[] = '';
@@ -538,6 +547,78 @@ function statistikWochenmail(array &$daten, DateTimeImmutable $jetzt, callable $
     $daten['versendet'][$vorher] = $jetzt->format('c');
     unset($daten['mailVersuch'][$vorher]);
     return true;
+}
+
+
+function statistikExterneZiele(): array
+{
+    return [
+        'ziel-1' => 'Artisten für dich',
+        'ziel-2' => 'Rheintal24 – Tanzabend im Sternen',
+        'ziel-3' => 'Facebook',
+        'ziel-4' => 'Instagram',
+        'ziel-5' => 'YouTube – Alpenexpress-Kanal',
+        'ziel-6' => 'YouTube – Adieu Cherie',
+        'ziel-7' => 'YouTube – Bleib bei mir',
+        'ziel-8' => 'YouTube – California Blue',
+        'ziel-9' => 'YouTube – Ich denk an dich',
+        'ziel-10' => 'WhatsApp – Kontakt',
+        'ziel-11' => 'WhatsApp – Seite teilen',
+        'ziel-12' => 'Google – Bewertung',
+        'ziel-13' => 'Google – Datenschutz',
+        'ziel-14' => 'WhatsApp – Datenschutz',
+        'ziel-15' => 'Österreichische Datenschutzbehörde',
+        'ziel-16' => 'PVÖ – Martinifeier Nüziders',
+        'ziel-17' => 'Rheintaler – Grümpelturnier',
+        'ziel-18' => 'SPÖ Bludenz – Kaffeekränzle',
+        'ziel-19' => 'Feuerwehr Lorüns – Alpenexpress Duo',
+        'ziel-20' => 'Feuerwehr Lorüns – Fest',
+        'ziel-21' => 'MeinBezirk – Martinifeier',
+        'ziel-22' => 'MeinBezirk – Rosenmontagsparty',
+        'ziel-23' => 'Orell Füssli – CD',
+        'ziel-24' => 'Thalia – CD',
+        'ziel-25' => 'Tyrolis – CD',
+        'ziel-26' => 'VOL.at – Martinifeier',
+        'ziel-27' => 'RZG – Feuerwehr Lorüns',
+        'weitere' => 'Weitere externe Links',
+    ];
+}
+
+function statistikExterneListe(array $summen): array
+{
+    $liste = [];
+    foreach (statistikExterneZiele() as $id => $name) {
+        if (isset($summen[$id]) && (int) $summen[$id] > 0) {
+            $liste[$name] = (int) $summen[$id];
+        }
+    }
+    arsort($liste, SORT_NUMERIC);
+    return $liste;
+}
+
+function statistikExternZaehlen(string $ziel, ?DateTimeImmutable $jetzt = null): string
+{
+    if (!isset(statistikExterneZiele()[$ziel])) {
+        return 'ungueltig';
+    }
+    if (statistikTestmodusAktiv()) {
+        return 'ok';
+    }
+    $jetzt ??= statistikJetzt();
+    $jetzt = $jetzt->setTimezone(statistikZeitzone());
+    $status = statistikAendern(function (array &$daten) use ($ziel, $jetzt): string {
+        if (!statistikTempo($daten, $jetzt, 'tempoExtern')) {
+            return 'tempo';
+        }
+        $woche = statistikIsoWoche($jetzt);
+        $monat = $jetzt->format('Y-m');
+        $bucket = $daten['wochen'][$woche] ?? statistikLeereWoche();
+        $bucket['externeLinks'][$ziel] = (int) ($bucket['externeLinks'][$ziel] ?? 0) + 1;
+        $daten['wochen'][$woche] = $bucket;
+        $daten['externeMonate'][$monat][$ziel] = (int) ($daten['externeMonate'][$monat][$ziel] ?? 0) + 1;
+        return 'ok';
+    });
+    return $status ?? 'speicher';
 }
 
 function statistikEreignisZaehlen(string $ereignis, array $stile, ?DateTimeImmutable $jetzt = null, ?callable $senden = null): string
@@ -768,12 +849,25 @@ function statistikSelbsttest(): int
     $pruefe(!preg_match('/"ip"|REMOTE_ADDR|passwort|localStorage/i', $rohDaten), 'keine IP und kein Passwort in der Datei');
     $pruefe($mails === 0, 'in der ersten Woche geht keine Mail raus');
 
+    $pruefe(statistikExternZaehlen('ziel-1', $montag) === 'ok', 'Externer Partnerlink zählt');
+    $pruefe(statistikExternZaehlen('ziel-2', $montag) === 'ok', 'Externer Presselink zählt');
+    $dezember = $montag->modify('+1 day');
+    $pruefe(statistikExternZaehlen('ziel-1', $dezember) === 'ok', 'Externer Klick am Monatswechsel');
+    $pruefe(statistikExternZaehlen('https://fremd.example/?person=123', $montag) === 'ungueltig', 'Keine freien Ziel-URLs');
+    $_COOKIE['ae_statistik_testmodus'] = '1';
+    $pruefe(statistikExternZaehlen('ziel-1', $montag) === 'ok', 'Testmodus zählt nicht');
+    unset($_COOKIE['ae_statistik_testmodus']);
+    $externDaten = statistikLesen();
+    $pruefe(($externDaten['wochen'][$woche]['externeLinks']['ziel-1'] ?? 0) === 2, 'Wochensumme über Monatswechsel');
+    $pruefe(($externDaten['externeMonate']['2026-11']['ziel-1'] ?? 0) === 1 && ($externDaten['externeMonate']['2026-12']['ziel-1'] ?? 0) === 1, 'Getrennte Kalendermonate');
+    $pruefe(($externDaten['wochen'][$woche]['externeLinks']['ziel-2'] ?? 0) === 1, 'Ziele separat zählen');
     $naechste = $montag->modify('+7 days');
     $pruefe(statistikWochenmailAnstossen($naechste, $senden) === true, 'Vorwoche wird einmal verschickt');
     $pruefe(statistikWochenmailAnstossen($naechste, $senden) === false, 'dieselbe Woche geht nicht ein zweites Mal raus');
     $pruefe($mails === 1 && is_file($mailDatei), 'Wochenmail nur als Datei, ohne mail()');
     $mail = (string) file_get_contents($mailDatei);
     $pruefe(str_starts_with($mail, 'BETREFF: Klickstatistik Alpenexpress, Woche '), 'Betreff der Wochenmail');
+    $pruefe(str_contains($mail, 'Artisten für dich: 2'), 'Wochenmail enthält externe Ziele');
     $pruefe(str_contains($mail, 'Songliste öffnen: 1'), 'Mail enthält die Songliste');
     $pruefe(str_contains($mail, 'Wunschtitel anfragen: 1'), 'Mail enthält die Anfrage');
     $pruefe(!str_contains($mail, 'Schlager') && !str_contains($mail, 'Stilwahl'), 'Mail nennt keine Stile');
