@@ -15,7 +15,10 @@ const { tracks } = Astro.props;
           <strong>{t.title}</strong>
           {t.artist && <span>{t.artist}</span>}
         </div>
-        <audio aria-label={t.artist ? `Hörprobe: ${t.title} – ${t.artist}` : `Hörprobe: ${t.title}`} controls controlslist="nodownload" preload="none" src={u(`/audio/${t.file}`)}>
+        {t.playOnly && (
+          <button type="button" class="btn audio__play" data-play-only aria-label={`Refrain abspielen: ${t.title}`}>Refrain abspielen</button>
+        )}
+        <audio hidden={t.playOnly} aria-label={t.artist ? `Hörprobe: ${t.title} – ${t.artist}` : `Hörprobe: ${t.title}`} controls={!t.playOnly} controlslist="nodownload" preload="none" src={u(`/audio/${t.file}`)}>
           Dein Browser kann diese Hörprobe nicht abspielen.
         </audio>
       </li>
@@ -24,6 +27,22 @@ const { tracks } = Astro.props;
 </ul>
 
 <script>
+  document.querySelectorAll<HTMLButtonElement>('[data-play-only]').forEach((button) => {
+    const audio = button.closest('.audio')?.querySelector('audio');
+    if (!audio) return;
+    const sync = () => {
+      button.textContent = audio.paused ? 'Refrain abspielen' : 'Pause';
+      button.setAttribute('aria-label', (audio.paused ? 'Refrain abspielen: ' : 'Pause: ') + (audio.getAttribute('aria-label') ?? ''));
+    };
+    button.addEventListener('click', () => {
+      if (audio.paused) audio.play().catch(() => { button.textContent = 'Erneut versuchen'; });
+      else audio.pause();
+    });
+    audio.addEventListener('play', sync);
+    audio.addEventListener('pause', sync);
+    audio.addEventListener('ended', sync);
+  });
+
   // Nur eine Hörprobe gleichzeitig abspielen
   document.addEventListener(
     'play',
@@ -63,6 +82,8 @@ const { tracks } = Astro.props;
     color: var(--muted);
     font-size: 0.9rem;
   }
+
+  .audio__play { justify-self: start; }
 
   .audio audio {
     width: 100%;
