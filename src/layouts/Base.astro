@@ -104,7 +104,7 @@ const website = {
 
     <script type="application/ld+json" set:html={JSON.stringify(artistPage ? jsonLd : [organization, website, ...jsonLd])} />
   </head>
-  <body data-wochenmail={u(isPreview || noindex ? '/klick-woche.php' : '/klick-woche.php?seitenaufruf=1&seite=' + encodeURIComponent(Astro.url.pathname))}>
+  <body data-klick-endpunkt={isPreview || noindex ? undefined : u('/klick.php')} data-wochenmail={u(isPreview || noindex ? '/klick-woche.php' : '/klick-woche.php?seitenaufruf=1&seite=' + encodeURIComponent(Astro.url.pathname))}>
     <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
     {artistPage ? (
       <header class="artist-header">
@@ -142,6 +142,60 @@ const website = {
           // Die Seite bleibt nutzbar, auch wenn die Wochenprüfung nicht rausgeht.
         }
       }
+
+      // Nur feste Kennungen öffentlich verlinkter Ziele übermitteln, niemals URL-Parameter.
+      const externeZiele = new Map<string, string>([
+        ["artistenfuerdich.at", "ziel-1"],
+        ["rheintal24.ch/articles/424081-tanzabend-lockt-zahlreiche-gaeste-in-den-sternen", "ziel-2"],
+        ["facebook.com/Stimmungsmusik", "ziel-3"],
+        ["instagram.com/alpenexpress_didie", "ziel-4"],
+        ["youtube.com/@alpenexpress-didie2015", "ziel-5"],
+        ["youtube.com/watch?v=hS5n_9vMIsQ", "ziel-6"],
+        ["youtube.com/watch?v=EHzsOrOk2BU", "ziel-7"],
+        ["youtube.com/watch?v=0qEBEwJganY", "ziel-8"],
+        ["youtube.com/watch?v=bvtZq_pp8Pw", "ziel-9"],
+        ["wa.me/436641975515", "ziel-10"],
+        ["wa.me", "ziel-11"],
+        ["search.google.com/local/writereview", "ziel-12"],
+        ["policies.google.com/privacy", "ziel-13"],
+        ["whatsapp.com/legal/privacy-policy-eea", "ziel-14"],
+        ["dsb.gv.at", "ziel-15"],
+        ["pvoe.at/vorarlberg/nueziders/uebersicht-news/detail-news/pvoe-martinifeier-nueziders", "ziel-16"],
+        ["rheintaler.ch/artikel/stuermisches-gruempelturnier", "ziel-17"],
+        ["spoe-bludenz.at/tolles-kaffeekranzle-der-spo-frauen", "ziel-18"],
+        ["feuerwehr-loruens.at/130-jahre-tlf/alpenexpress-duo/3841", "ziel-19"],
+        ["feuerwehr-loruens.at/130-jahre-tlf/ein-fest-das-uns-in-erinnerung-bleibt/3892", "ziel-20"],
+        ["meinbezirk.at/bludenz/c-regionauten-community/pvoe-nueziders-beschwingte-martinifeier_a5725525", "ziel-21"],
+        ["meinbezirk.at/bludenz/c-regionauten-community/rosenmontagsparty-des-bludenzer-pvoe_a7187294", "ziel-22"],
+        ["orellfuessli.ch/shop/home/artikeldetails/A1028104972", "ziel-23"],
+        ["thalia.de/shop/home/artikeldetails/A1028104972", "ziel-24"],
+        ["tyrolismusic.shop/Didi-Martin-Ich-denk-an-dich", "ziel-25"],
+        ["vol.at/martinifeier/11024237", "ziel-26"],
+        ["rzg.at/neues-tankloschfahrzeug-in-loruns-erstmals-prasentiert", "ziel-27"],
+      ]);
+      const zielMelden = (event: MouseEvent) => {
+        if (!event.isTrusted || event.defaultPrevented || (event.type === 'auxclick' ? event.button !== 1 : event.button !== 0)) return;
+        const link = event.composedPath().find((element): element is HTMLAnchorElement => element instanceof HTMLAnchorElement);
+        if (!link || link.hasAttribute('download')) return;
+        const endpunkt = document.body?.dataset.klickEndpunkt;
+        if (!endpunkt || !navigator.sendBeacon) return;
+        try {
+          const url = new URL(link.href);
+          if (!['http:', 'https:'].includes(url.protocol)) return;
+          const host = url.hostname.replace(/^www\./, '');
+          if (host === 'alpenexpress.at' || host === location.hostname.replace(/^www\./, '')) return;
+          const pfad = url.pathname.replace(/\/$/, '');
+          const basis = host + pfad;
+          // Vier fest verlinkte YouTube-Videos unterscheiden, sonst keine Abfrageparameter auswerten.
+          const video = host === 'youtube.com' && pfad === '/watch' ? url.searchParams.get('v') : null;
+          const ziel = (video ? externeZiele.get(basis + '?v=' + video) : undefined) ?? externeZiele.get(basis) ?? 'weitere';
+          navigator.sendBeacon(endpunkt, new Blob([JSON.stringify({ ereignis: 'externer-link', ziel })], { type: 'application/json' }));
+        } catch {
+          // Ein Statistikfehler darf nie die Navigation beeinflussen.
+        }
+      };
+      document.addEventListener('click', zielMelden);
+      document.addEventListener('auxclick', zielMelden);
     </script>
   </body>
 </html>

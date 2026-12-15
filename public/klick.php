@@ -1,5 +1,5 @@
 <?php
-// Nimmt anonyme Klickzähler an. Nur POST, nur zwei Ereignisnamen, nur dieselbe Website.
+// Nimmt anonyme Klickzähler an. Nur POST, nur zugelassene Ereignisnamen, nur dieselbe Website.
 // Setzt kein Cookie und speichert keine IP-Adresse.
 
 declare(strict_types=1);
@@ -54,7 +54,9 @@ if (isset($daten['stile']) && is_array($daten['stile'])) {
     $liste = [$daten['stil']];
 }
 
-$status = statistikEreignisZaehlen($ereignis, $liste);
+$status = $ereignis === 'externer-link'
+    ? statistikExternZaehlen(is_string($daten['ziel'] ?? null) ? $daten['ziel'] : '')
+    : statistikEreignisZaehlen($ereignis, $liste);
 if ($status === 'ok') {
     http_response_code(204);
     exit;
