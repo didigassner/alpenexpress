@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import partnerLogo from '../assets/img/artistenfuerdich-logo.webp';
 import { u } from '../lib/url';
 import Icon from './Icon.astro';
 import SeiteTeilen from './SeiteTeilen.astro';
@@ -55,6 +57,13 @@ const year = new Date().getFullYear();
       <a href={`mailto:${site.email}`}>{site.email}</a>
     </address>
   </div>
+
+  <nav class="wrap footer__partners" aria-label="Partner">
+    <p class="footer__title">Partner</p>
+    <a class="footer__partner-link" href="https://artistenfuerdich.at/" target="_blank" rel="noopener noreferrer">
+      <Image src={partnerLogo} alt="artistenfuerdich.at – Künstlervermittlung" width={283} height={26} />
+    </a>
+  </nav>
 
   <div class="wrap footer__share">
     <SeiteTeilen title={title} />
@@ -133,6 +142,25 @@ const year = new Date().getFullYear();
   .footer__social svg {
     width: 20px;
     height: 20px;
+  }
+
+  .footer__partners {
+    margin-top: 32px;
+  }
+
+  .footer__partner-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 12px;
+    max-width: 100%;
+    border-radius: 6px;
+    background: #fff;
+  }
+
+  .footer__partner-link img {
+    display: block;
+    max-width: 100%;
+    height: auto;
   }
 
   .footer__share {
