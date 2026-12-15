@@ -9,6 +9,7 @@ import Icon from '../components/Icon.astro';
 import ContactBand from '../components/ContactBand.astro';
 import Testimonials from '../components/Testimonials.astro';
 import AudioList from '../components/AudioList.astro';
+import { frauenWieIhr } from '../data/media';
 import didie from '../assets/img/didie-martin.jpg';
 import duoFoto from '../assets/img/alpenexpress-duo-bass.webp';
 import hotelSpecial from '../assets/img/hotel-special-2027.webp';
@@ -92,6 +93,42 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
         <a class="btn btn--ghost" href="#live-trailer">Live-Trailer ansehen</a>
         <a class="btn btn--didi-martin" href={u('/didi-martin/')}>Didi Martin</a>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="aktuelles-titelbereich" aria-labelledby="aktuelles-titel">
+    <div class="wrap">
+      <span class="eyebrow">Neuigkeiten</span>
+      <h2 id="aktuelles-titel">Aktuelles</h2>
+      <h3>Neu: Frauen wie ihr</h3>
+      <AudioList tracks={[frauenWieIhr]} />
+      <div class="grid grid--2">
+        {
+          neuesteMeldungen.map((meldung) => (
+            <article class="card">
+              <time datetime={meldung.date}>{meldungDatum.format(new Date(`${meldung.date}T12:00:00`))}</time>
+              <h3>{meldung.title}</h3>
+              <p>{meldung.kurztext ?? meldung.text}</p>
+              {(
+                <p>
+                  <a href={u(meldung.leseHref ?? meldung.href)}>
+                    {meldung.leseHref ? 'Monatspost öffnen' : meldung.link} <Icon name="arrow" class="inline-icon" />
+                  </a>
+                </p>
+              )}
+            </article>
+          ))
+        }
+      </div>
+      {aktuelleMonatspost?.leseHref && !neuesteMeldungen.some((meldung) => meldung.leseHref === aktuelleMonatspost.leseHref) && (
+        <p><a href={u(aktuelleMonatspost.leseHref)}>Alpenexpress-Monatspost öffnen</a></p>
+      )}
+      <p>
+        <a href="https://www.rheintal24.ch/articles/424081-tanzabend-lockt-zahlreiche-gaeste-in-den-sternen">Tanzabend in Kriessern – Bericht auf Rheintal24</a>
+      </p>
+      <p class="aktuelles-mehr">
+        <a href={u('/aktuelles/')}>Alle Meldungen</a>
+      </p>
     </div>
   </section>
 
@@ -233,40 +270,6 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
           { title: 'Dem Land Tirol die Treue', file: 'dem-land-tirol-die-treue.mp3' },
         ]}
       />
-    </div>
-  </section>
-
-  <section class="section" id="aktuelles-titelbereich" aria-labelledby="aktuelles-titel">
-    <div class="wrap">
-      <span class="eyebrow">Neuigkeiten</span>
-      <h2 id="aktuelles-titel">Aktuelles</h2>
-      <div class="grid grid--2">
-        {
-          neuesteMeldungen.map((meldung) => (
-            <article class="card">
-              <time datetime={meldung.date}>{meldungDatum.format(new Date(`${meldung.date}T12:00:00`))}</time>
-              <h3>{meldung.title}</h3>
-              <p>{meldung.kurztext ?? meldung.text}</p>
-              {(
-                <p>
-                  <a href={u(meldung.leseHref ?? meldung.href)}>
-                    {meldung.leseHref ? 'Monatspost öffnen' : meldung.link} <Icon name="arrow" class="inline-icon" />
-                  </a>
-                </p>
-              )}
-            </article>
-          ))
-        }
-      </div>
-      {aktuelleMonatspost?.leseHref && !neuesteMeldungen.some((meldung) => meldung.leseHref === aktuelleMonatspost.leseHref) && (
-        <p><a href={u(aktuelleMonatspost.leseHref)}>Alpenexpress-Monatspost öffnen</a></p>
-      )}
-      <p>
-        <a href="https://www.rheintal24.ch/articles/424081-tanzabend-lockt-zahlreiche-gaeste-in-den-sternen">Tanzabend in Kriessern – Bericht auf Rheintal24</a>
-      </p>
-      <p class="aktuelles-mehr">
-        <a href={u('/aktuelles/')}>Alle Meldungen</a>
-      </p>
     </div>
   </section>
 
