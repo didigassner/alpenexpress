@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import partnerLogo from '../assets/img/artistenfuerdich-logo.webp';
+import musicProjectsLogo from '../assets/img/hitcomet-gassner-records.webp';
 import { u } from '../lib/url';
 import Icon from './Icon.astro';
 import SeiteTeilen from './SeiteTeilen.astro';
@@ -59,11 +60,23 @@ const year = new Date().getFullYear();
   </div>
 
   <nav class="wrap footer__partners" aria-label="Partner">
-    <p class="footer__title">Partner</p>
+    <p class="footer__title">Kooperationspartner</p>
     <a class="footer__partner-link" href="https://artistenfuerdich.at/" target="_blank" rel="noopener noreferrer">
       <Image src={partnerLogo} alt="artistenfuerdich.at – Künstlervermittlung" width={283} height={26} />
     </a>
   </nav>
+
+  <section class="wrap footer__music-projects" aria-label="Unsere Musikprojekte">
+    <p class="footer__title">Unsere Musikprojekte</p>
+    <div class="footer__project-grid">
+      <div class="footer__project-logo footer__project-logo--hitcomet">
+        <Image src={musicProjectsLogo} alt="HitComet – Music &amp; Lyrics" width={1200} height={600} loading="lazy" />
+      </div>
+      <div class="footer__project-logo footer__project-logo--gassner">
+        <Image src={musicProjectsLogo} alt="Gassner Records – Unser Musiklabel" width={1200} height={600} loading="lazy" />
+      </div>
+    </div>
+  </section>
 
   <div class="wrap footer__share">
     <SeiteTeilen title={title} />
@@ -161,6 +174,45 @@ const year = new Date().getFullYear();
     display: block;
     max-width: 100%;
     height: auto;
+  }
+
+  .footer__music-projects {
+    margin-top: 24px;
+  }
+
+  .footer__project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 12px;
+    max-width: 720px;
+  }
+
+  .footer__project-logo {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #041522;
+  }
+
+  .footer__project-logo--hitcomet { aspect-ratio: 940 / 540; }
+  .footer__project-logo--gassner { aspect-ratio: 834 / 540; }
+
+  .footer__project-logo img {
+    position: absolute;
+    top: -27.8%;
+    height: auto;
+    max-width: none;
+    display: block;
+  }
+
+  .footer__project-logo--hitcomet img {
+    width: 188.72%;
+    left: 0;
+  }
+
+  .footer__project-logo--gassner img {
+    width: 212.71%;
+    left: -112.71%;
   }
 
   .footer__share {
