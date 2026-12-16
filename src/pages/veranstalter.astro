@@ -2,6 +2,8 @@
 import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+
+const alexSichtbar = Date.now() >= Date.parse('2027-01-01T06:00:00+01:00');
 ---
 
 <Base noContactBand title="Für Veranstalter" description="Nach der bestätigten Buchung schicken wir den persönlichen Link zu Logos und Texten der gebuchten Besetzung.">
@@ -44,7 +46,7 @@ import PageHero from '../components/PageHero.astro';
             <option value="">Bitte auswählen</option>
             <option value="solo">Solo</option>
             <option value="duo">Didi und Silvio – Alpenexpress Duo</option>
-            <option value="duo-alex">Didi und Alex – Alpenexpress Duo</option>
+            <option value="duo-alex">{alexSichtbar ? 'Didi und Alex – Alpenexpress Duo' : 'Duo mit Didi (weitere Besetzung)'}</option>
             <option value="trio">Trio</option>
             <option value="roy-black">Didi Martin – Roy-Black-Hommage</option>
           </select></p>
