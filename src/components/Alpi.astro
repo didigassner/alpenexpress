@@ -528,6 +528,16 @@ const { inline = false } = Astro.props;
   };
   alpiDirektOeffnen();
   window.addEventListener('hashchange', alpiDirektOeffnen);
+  // Ein erneuter Klick auf denselben Anker löst kein hashchange aus.
+  document.querySelectorAll<HTMLAnchorElement>('a[href$="#alpi-songliste"], a[href$="#frag-alpi"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (link.target && link.target !== '_self') return;
+      if (link.href !== window.location.href) return;
+      event.preventDefault();
+      alpiDirektOeffnen();
+    });
+  });
   schliessen?.addEventListener('click', () => zu(false));
   hintergrund?.addEventListener('click', () => zu(false));
 
