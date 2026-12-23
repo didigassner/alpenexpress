@@ -81,14 +81,21 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
 >
   <section class="hero">
     <Image src={didie} alt="Didi Martin von der Alpenexpress Partyband" class="hero__img" widths={[640, 1024, 1600, 2200]} sizes="100vw" loading="eager" fetchpriority="high" />
-    <div class="wrap hero__content">
+    <div class="wrap hero__content hero__content--weihnachten">
+      <div class="weihnachtsgruss__text">
       <span class="eyebrow">Didi Martin – Frontmann &amp; Entertainer · Solo, Duo und Trio</span>
       <h1>Didi Martin &amp; Alpenexpress Partyband</h1>
       <p class="lead">
         <strong>Musik für Generationen</strong><br />
         Live-Musik aus Vorarlberg für Hochzeiten, Firmenfeiern und Feste. Im Duo oder Trio, solo auf Anfrage.
       </p>
-      <div class="btn-row">
+      </div>
+      <div class="weihnachtsgruss__rahmen">
+        <video controls playsinline preload="metadata" poster={u('/videos/weihnachtsgruss-2026.jpg')} aria-label="Alpenexpress Partyband wünscht frohe Festtage und ein gesundes neues Jahr">
+          <source src={u('/videos/weihnachtsgruss-2026.mp4')} type="video/mp4" />
+        </video>
+      </div>
+      <div class="btn-row weihnachtsgruss__aktionen">
         <a class="btn" href={u('/kontakt/#anfrage')}>Auftritt anfragen <Icon name="arrow" /></a>
         <a class="btn btn--ghost" href="#live-trailer">Live-Trailer ansehen</a>
         <a class="btn btn--didi-martin" href={u('/didi-martin/')}>Didi Martin</a>
@@ -348,6 +355,43 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
 </Base>
 
 <style>
+  .hero__content--weihnachten {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-areas: "text video" "aktionen video";
+    column-gap: clamp(24px, 4vw, 64px);
+    align-items: center;
+  }
+  .weihnachtsgruss__text { grid-area: text; align-self: end; }
+  .weihnachtsgruss__aktionen { grid-area: aktionen; align-self: start; }
+  .weihnachtsgruss__rahmen {
+    grid-area: video;
+    width: 100%;
+    max-width: 640px;
+    justify-self: center;
+    padding: 6px;
+    border: 2px solid #d5b46d;
+    border-radius: 12px;
+    background: #10233b;
+    box-shadow: 0 2px 24px rgb(0 0 0 / 0.3);
+  }
+  .weihnachtsgruss__rahmen video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #10233b;
+    border-radius: 5px;
+  }
+  @media (max-width: 760px) {
+    .hero__content--weihnachten {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "text" "video" "aktionen";
+      gap: 16px;
+      padding-block: 96px 28px;
+    }
+    .hero__content--weihnachten .lead { margin-bottom: 0; }
+  }
+
   .btn--didi-martin {
     background: #e6c180;
     border-color: #e6c180;
