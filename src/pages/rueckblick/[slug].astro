@@ -17,7 +17,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const video = videos.filter((v) => v.id === post.data.video);
-const date = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'long', year: 'numeric' }).format(post.data.date);
+const date = new Intl.DateTimeFormat('de-AT', { month: 'long', year: 'numeric' }).format(post.data.date);
 
 const article = {
   '@context': 'https://schema.org',
@@ -32,14 +32,14 @@ const article = {
 ---
 
 <Base title={post.data.title} description={post.data.description} image={post.data.image} type="article" jsonLd={[article]}>
-  <PageHero eyebrow={`Rückblick · ${date}`} title={post.data.title} />
+  <PageHero eyebrow={`Auftrittsarchiv · ${date}`} title={post.data.title} />
 
   <section class="section">
     <article class="wrap prose">
       {post.data.image && <Image src={post.data.image} alt={post.data.imageAlt ?? ''} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 700px" />}
       <Content />
       {video.length > 0 && <VideoGrid videos={video} />}
-      <p class="back"><a href={u('/rueckblick/')}>← Alle Rückblicke</a></p>
+      <p class="back"><a href={u('/rueckblick/')}>← Zum Auftrittsarchiv</a></p>
       <a class="btn" href={u('/kontakt/')}>Dein Fest anfragen <Icon name="arrow" /></a>
     </article>
   </section>
