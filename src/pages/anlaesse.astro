@@ -4,31 +4,41 @@ import Alpi from '../components/Alpi.astro';
 import { ALPI_ENABLED } from '../data/alpi';
 import PageHero from '../components/PageHero.astro';
 import { u } from '../lib/url';
+const anlaesse = [
+  {path:'/vereinsfeste/', title:'Vereins- und Zeltfeste', text:'Tanzmusik und Partyhits für Vereinsfeiern, Turniere und Feste im Zelt.'},
+  {path:'/firmenfeiern/', title:'Firmenfeiern und Jubiläen', text:'Live-Musik vom Empfang bis zur Party für Firmen- und Vereinsjubiläen.', example:{path:'/rueckblick/weihnachtsfeier-zuers/',title:'Weihnachtsfeier in Zürs'}},
+  {path:'/hochzeit/', title:'Hochzeiten', text:'Live-Musik für euren Hochzeitstag – vom Empfang bis zur Party.'},
+  {path:'/geburtstag/', title:'Geburtstagsfeiern', text:'Musik für runde Geburtstage und Familienfeiern.'},
+  {path:'/oktoberfest-schweiz/', title:'Oktoberfeste', text:'Volkstümliche Musik und Partyhits für Festzelte, Vereine und Firmen.',example:{path:'/rueckblick/oktoberfest-sarmenstorf-2018/',title:'Oktoberfest in Sarmenstorf'}},
+  {path:'/tanzmusik-rheintal/', title:'Tanzabende', text:'Schlager und Oldies für Tanzabende, auch im St. Galler Rheintal.'},
+  {path:'/hotel-special/', title:'Hotel & Silvester', text:'Live-Musik für Hotelgäste, vom Dinner bis zum Tanz.'},
+  {path:'/kontakt/#anfrage', title:'Après-Ski', text:'Stimmungslieder und Partyhits für Après-Ski-Veranstaltungen.', booking:true},
+];
 ---
-<Base title="Live-Musik für Anlässe" description="Alpenexpress Partyband für Firmenfeiern, Oktoberfeste, Tanzabende Hotels und Après-Ski.">
-  <PageHero title="Anlässe" lead="Live-Musik im Duo oder Trio für deinen Anlass.">
+<Base title="Live-Musik für Feste und Feiern" description="Alpenexpress Partyband für Vereinsfeste, Zeltfeste, Firmenfeiern, Hochzeiten, Geburtstage, Oktoberfeste, Tanzabende, Hotels und Après-Ski.">
+  <PageHero title="Live-Musik für Feste und Feiern" lead="Musik für Generationen – im Duo oder Trio, solo auf Anfrage.">
     {ALPI_ENABLED && <Alpi inline />}
   </PageHero>
-  <section class="section"><div class="wrap grid grid--2">
-    <article><h2><a href={u('/hochzeit/')}>Hochzeiten</a></h2><p>Live-Musik für euren Hochzeitstag.</p></article>
-    {([["firmenfeiern","Firmenfeiern und Jubiläen","Live-Musik vom Empfang bis zur Party für Firmenfeiern sowie Firmen- und Vereinsjubiläen.", { path: "/rueckblick/weihnachtsfeier-zuers/", title: "Weihnachtsfeier in Zürs" }],["oktoberfest-schweiz","Oktoberfest in der Schweiz","Volkstümliche Musik und Partyhits für Festzelte, Vereine und Firmen.", { path: "/rueckblick/oktoberfest-sarmenstorf-2018/", title: "Oktoberfest in Sarmenstorf" }],["tanzmusik-rheintal","Tanzmusik im St. Galler Rheintal","Schlager und Oldies für Tanzabende."],["hotel-special","Hotel & Silvester","Live-Musik für Hotelgäste, vom Dinner bis zum Tanz."]] as const).map(([path, title, lead, example]) => (
-      <article>
-        <h2><a href={u('/' + path + '/')}>{title}</a></h2>
-        <p>{lead}</p>
-        {example && <p><a href={u(example.path)}>{example.title} im Rückblick</a></p>}
-      </article>
-    ))}
-    <article>
-      <h2><a href={u('/geburtstag/')}>Geburtstagsfeiern</a></h2>
-      <p>Musik für runde Geburtstage und Familienfeiern.</p>
-    </article>
-    <article>
-      <h2><a href={u('/vereinsfeste/')}>Vereins- und Zeltfeste</a></h2>
-      <p>Tanzmusik und Partyhits für Vereinsfeiern, Turniere und Feste im Zelt.</p>
-    </article>
-    <article>
-      <h2>Après-Ski</h2>
-      <p>Stimmungslieder und Partyhits für Après-Ski-Veranstaltungen.</p>
-    </article>
-  </div></section>
+  <section class="section" aria-labelledby="anlaesse-titel">
+    <div class="wrap">
+      <h2 id="anlaesse-titel">Für jeden Anlass die passende Musik</h2>
+      <div class="anlaesse-grid">
+        {anlaesse.map((a) => (
+          <article class="card anlass">
+            <h3>{a.title}</h3><p>{a.text}</p>
+            {a.example && <p><a href={u(a.example.path)}>{a.example.title} – Auftrittsbericht</a></p>}
+            <a class="btn" href={u(a.path)} aria-label={a.booking ? 'Après-Ski unverbindlich anfragen' : 'Mehr erfahren: ' + a.title}>{a.booking ? 'Unverbindlich anfragen' : 'Mehr erfahren'}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section section--white" aria-labelledby="anfrage-titel">
+    <div class="wrap"><h2 id="anfrage-titel">Euer Fest – unsere Musik</h2><p>Wir stimmen die passende Besetzung und das Musikprogramm mit euch ab.</p><div class="btn-row"><a class="btn" href={u('/kontakt/#anfrage')}>Unverbindlich anfragen</a><a href={u('/rueckblick/')}>Auftrittsimpressionen</a></div></div>
+  </section>
 </Base>
+<style>
+.anlaesse-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:24px; }
+.anlass { display:flex; flex-direction:column; align-items:flex-start; }
+.anlass .btn { margin-top:auto; min-height:44px; white-space:normal; }
+</style>
