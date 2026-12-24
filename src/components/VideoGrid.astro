@@ -30,15 +30,31 @@ const { videos } = Astro.props;
 </ul>
 
 <script>
+  // Ein aktives Video. Das ursprüngliche Vorschaubild bleibt wiederverwendbar.
+  let aktiv: { iframe: HTMLIFrameElement; vorschau: HTMLButtonElement } | undefined;
+  function videoStoppen() {
+    if (!aktiv) return;
+    aktiv.iframe.replaceWith(aktiv.vorschau);
+    aktiv = undefined;
+  }
+  document.addEventListener('play', event => {
+    if (event.target instanceof HTMLMediaElement && !event.target.paused) videoStoppen();
+  }, true);
   document.querySelectorAll<HTMLButtonElement>('.video').forEach((btn) => {
     btn.addEventListener('click', () => {
+      videoStoppen();
+      document.querySelectorAll<HTMLMediaElement>('audio, video').forEach(medium => {
+        if (!medium.paused) medium.pause();
+      });
       const iframe = document.createElement('iframe');
       iframe.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.id}?autoplay=1&rel=0`;
       iframe.title = btn.dataset.title ?? 'YouTube-Video';
       iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       iframe.allowFullscreen = true;
       iframe.className = 'video';
+      aktiv = { iframe, vorschau: btn };
       btn.replaceWith(iframe);
+      iframe.focus({ preventScroll: true });
     });
   });
 </script>

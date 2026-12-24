@@ -1,13 +1,17 @@
 ---
+import { Image } from 'astro:assets';
+import festzelt from '../assets/img/festzelt-vereinsfest.webp';
+import partylicht from '../assets/img/symbol-partylicht.jpg';
+import hochzeit from '../assets/img/brautpaar-blumenstrauss.webp';
 import Base from '../layouts/Base.astro';
 import Alpi from '../components/Alpi.astro';
 import { ALPI_ENABLED } from '../data/alpi';
 import PageHero from '../components/PageHero.astro';
 import { u } from '../lib/url';
 const anlaesse = [
-  {path:'/vereinsfeste/', title:'Vereins- und Zeltfeste', text:'Tanzmusik und Partyhits für Vereinsfeiern, Turniere und Feste im Zelt.'},
-  {path:'/firmenfeiern/', title:'Firmenfeiern und Jubiläen', text:'Live-Musik vom Empfang bis zur Party für Firmen- und Vereinsjubiläen.', example:{path:'/rueckblick/weihnachtsfeier-zuers/',title:'Weihnachtsfeier in Zürs'}},
-  {path:'/hochzeit/', title:'Hochzeiten', text:'Live-Musik für euren Hochzeitstag – vom Empfang bis zur Party.'},
+  {bild:festzelt, path:'/vereinsfeste/', title:'Vereins- und Zeltfeste', text:'Tanzmusik und Partyhits für Vereinsfeiern, Turniere und Feste im Zelt.'},
+  {bild:partylicht, path:'/firmenfeiern/', title:'Firmenfeiern und Jubiläen', text:'Live-Musik vom Empfang bis zur Party für Firmen- und Vereinsjubiläen.', example:{path:'/rueckblick/weihnachtsfeier-zuers/',title:'Weihnachtsfeier in Zürs'}},
+  {bild:hochzeit, path:'/hochzeit/', title:'Hochzeiten', text:'Live-Musik für euren Hochzeitstag – vom Empfang bis zur Party.'},
   {path:'/geburtstag/', title:'Geburtstagsfeiern', text:'Musik für runde Geburtstage und Familienfeiern.'},
   {path:'/oktoberfest-schweiz/', title:'Oktoberfeste', text:'Volkstümliche Musik und Partyhits für Festzelte, Vereine und Firmen.',example:{path:'/rueckblick/oktoberfest-sarmenstorf-2018/',title:'Oktoberfest in Sarmenstorf'}},
   {path:'/tanzmusik-rheintal/', title:'Tanzabende', text:'Schlager und Oldies für Tanzabende, auch im St. Galler Rheintal.'},
@@ -25,6 +29,7 @@ const anlaesse = [
       <div class="anlaesse-grid">
         {anlaesse.map((a) => (
           <article class="card anlass">
+            {a.bild && <Image src={a.bild} alt="" widths={[360, 540, 800]} sizes="(max-width: 640px) 100vw, 360px" />}
             <h3>{a.title}</h3><p>{a.text}</p>
             {a.example && <p><a href={u(a.example.path)}>{a.example.title} – Auftrittsbericht</a></p>}
             <a class="btn" href={u(a.path)} aria-label={a.booking ? 'Après-Ski unverbindlich anfragen' : 'Mehr erfahren: ' + a.title}>{a.booking ? 'Unverbindlich anfragen' : 'Mehr erfahren'}</a>
@@ -38,7 +43,17 @@ const anlaesse = [
   </section>
 </Base>
 <style>
-.anlaesse-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:24px; }
+.anlaesse-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
 .anlass { display:flex; flex-direction:column; align-items:flex-start; }
 .anlass .btn { margin-top:auto; min-height:44px; white-space:normal; }
+.anlass { --abstand: clamp(20px,3vw,28px); padding:var(--abstand); overflow:hidden; }
+.anlass img {
+  width:calc(100% + 2 * var(--abstand)); max-width:none;
+  aspect-ratio: 2 / 1; object-fit:cover; object-position: center 32%;
+  margin:calc(-1 * var(--abstand)) calc(-1 * var(--abstand)) 22px;
+}
+@media (max-width: 860px) {
+  .anlaesse-grid { grid-template-columns:1fr; }
+  .anlass img { max-height: 225px; }
+}
 </style>

@@ -1,0 +1,309 @@
+@font-face {
+  font-family: Yellowtail;
+  src: url('../assets/fonts/yellowtail.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* Eigene Farben für die Bandseiten. Die Soloseiten und die Startseite bleiben unabhängig. */
+main.bandseiten, .bandseiten + .contact-band {
+  --ink: #061527;
+  --ink-2: #112d47;
+  --paper: #0c253e;
+  --card: #0e2943f5;
+  --text: #f5f9ff;
+  --muted: #ccdaeb;
+  --line: #395572;
+  --accent: #ffce75;
+  --accent-dark: #ffe6af;
+  --stahlblau: #76a3c6;
+  --shadow: 0 8px 26px #00132638;
+  color: var(--text);
+}
+main.bandseiten {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: #051425;
+}
+.bandseiten::before {
+  content: '';
+  display: block;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  z-index: -1;
+  background: linear-gradient(90deg, #041627c9, #04162796 75%, #0416278c),
+    url('../assets/img/alpental.webp') center 53% / cover no-repeat;
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll(root)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bandseiten::before {
+      background-size: cover, max(100%, 100svh) auto;
+      animation-name: talblick;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes talblick {
+      from { background-position: center, center 20%; }
+      to { background-position: center, center 95%; }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bandseiten::before { position: absolute; width: 100%; margin: 0; mask-image: linear-gradient(black,transparent); }
+}
+.bandseiten > .section, .bandseiten > article {
+  color: var(--text);
+  background: linear-gradient(transparent, #05172bba 56px, #05172bba calc(100% - 56px), transparent);
+}
+.bandseiten > .section:first-child { padding-top: 60px; }
+.bandseiten > .section:last-child { padding-bottom: clamp(68px, 9vw, 128px); }
+.bandseiten .page-hero {
+  color: #fff;
+  background: linear-gradient(90deg, #041426ed 0%, #041426aa 43%, #04142612 85%),
+    linear-gradient(0deg,#061527 0%, transparent 36%), url('../assets/img/buehne.webp') center 59% / cover;
+  padding-block: clamp(48px, 6vw, 96px);
+}
+#inhalt.bandseiten .page-hero h1 {
+  line-height: .98;
+  letter-spacing: .01em;
+  font-size: clamp(3.2rem, 6.4vw, 6.25rem);
+  margin: 0 0 .25em;
+  max-width: 17ch;
+  text-shadow: 0 2px 14px #0005;
+  hyphens: auto;
+}
+.bandseiten .page-hero h1::after, .bandseiten .musikbuehne h1::after { display: none; }
+.bandseiten .page-hero .artist-brand { color: #ffda92; margin-bottom: .65rem; }
+.bandseiten .page-hero .lead { max-width: 48ch; font-weight: 500; text-shadow: 0 1px 5px #071628; }
+.bandseiten .page-hero .hero-with-media img { border-radius: 20px; }
+.bandseiten .page-hero .hero-with-media .duo-buehne {
+  border-radius: 0;
+  width: 100%;
+  max-width: 500px;
+  margin: auto;
+  mask-image: linear-gradient(black 80%,transparent);
+}
+.bandseiten .page-hero:has(.duo-buehne) { padding-block: 22px 0; }
+.bandseiten .page-hero:has(.duo-buehne) .hero-with-media > div { padding-block: 28px 56px; }
+.bandseiten .page-hero:has(.duo-buehne) .hero-with-media { gap: 0; }
+.bandseiten .page-hero:has(.duo-buehne) { background-position: center,center,center 32%; }
+.bandseiten:has(#song-suche) .page-hero {
+  background-image: linear-gradient(90deg,#041426f0 7%,#04142677 48%,transparent 80%), linear-gradient(0deg,#061527,transparent 30%), url('../assets/img/mikrofon.webp');
+  background-position: center, center, center 43%;
+}
+#inhalt.bandseiten:has(#song-suche) .page-hero h1 { max-width: 13ch; }
+.bandseiten .eyebrow, .bandseiten + .contact-band .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--accent);
+}
+.bandseiten .eyebrow::before, .bandseiten + .contact-band .eyebrow::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  margin-left: 4px;
+  border-radius: 50%;
+  flex: none;
+  background: #ffcb62;
+  box-shadow: 0 0 0 4px #ffcd6438, 0 0 22px #ffb643;
+}
+.bandseiten .section :is(h2,h3), .bandseiten + .contact-band h2 { text-wrap: balance; }
+.bandseiten :is(.card, .post) { border-color: var(--line); }
+.bandseiten .card h3 { color: #ffda92; }
+.bandseiten .section--dark .lead, .bandseiten + .contact-band .lead { color: #d3e2ef; }
+.bandseiten .tags li { border-color: #426380; background: #102b46; }
+.bandseiten .checklist li::before { background-color: #28618b; }
+.bandseiten .btn, .bandseiten + .contact-band .btn {
+  background: var(--accent);
+  color: #061527;
+  border-color: transparent;
+}
+.bandseiten .btn:hover, .bandseiten + .contact-band .btn:hover { background: #ffe4a8; color: #061527; }
+.bandseiten .btn.btn--ghost, .bandseiten + .contact-band .btn--ghost {
+  color: white; background: #07192da6; border-color: #adc5dd;
+}
+.bandseiten .btn.btn--ghost:hover, .bandseiten + .contact-band .btn--ghost:hover {
+  background: #eff7ff; color: #07192d;
+}
+.bandseiten + .contact-band {
+  background: linear-gradient(90deg,#04172bf2,#04172ba6), linear-gradient(0deg,#051425, transparent 70%),
+    url('../assets/img/alpental.webp') center 82% / cover;
+  border-top: 1px solid #ffffff24;
+}
+.bandseiten :focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px #153d64; }
+.bandseiten .contact__link { color: var(--text); }
+.bandseiten .contact__link:hover, .bandseiten .post:hover { border-color: var(--accent); }
+#inhalt.bandseiten .search :is(input,select), #inhalt.bandseiten .anfrage__feld :is(input:not([type="radio"],[type="checkbox"]),textarea,select) {
+  color: #061527;
+  background: #f7fbff;
+  border-color: #95aec6;
+  color-scheme: light;
+}
+#inhalt.bandseiten .search :is(input,select)::placeholder, .bandseiten .anfrage__feld :is(input,textarea)::placeholder { color: #546478; }
+#inhalt.bandseiten .anfrage__form .anfrage__feld :is(input,textarea,select):focus-visible {
+  outline: 3px solid #ffce75;
+  box-shadow: none;
+  outline-offset: 2px;
+}
+.bandseiten .anfrage .anfrage__senden { color: #061527; background: #ffce75; }
+.bandseiten .anfrage .anfrage__senden:hover { background: #ffe4a8; }
+.bandseiten .wish-intro img { border-radius: 50%; }
+.bandseiten .genre li { border-color: #34516e; }
+.bandseiten .abreiss { --blatt-rot: #164363; --blatt-papier: #fff8e6; --blatt-tinte: #061527; }
+.bandseiten .abreiss .blatt__kopf { color: #061527; background: #ffce75; }
+.bandseiten .abreiss .abreiss__ringe { background: #102c48; }
+.bandseiten .alpi {
+  --paper: #eef4fa; --card: white; --text: #10263a; --muted: #48566c; --line: #b7c8da; --stahlblau: #345873;
+  --accent: #20547b; --accent-dark: #133853;
+}
+.bandseiten .alpi .btn { color: white; }
+.bandseiten .alpi .btn:hover { background: #163851; }
+#inhalt.bandseiten .audio-list .audio {
+  background: linear-gradient(125deg,#183852f5,#0b2037f7);
+  color: white;
+  border: 1px solid #45617c;
+  box-shadow: 0 12px 28px #0002;
+}
+#inhalt.bandseiten .player .player__play, #inhalt.bandseiten .video-grid .video__play, #inhalt.bandseiten .live-trailer__buehne .live-trailer__play {
+  background: #ffce75; color: #061527;
+}
+#inhalt.bandseiten .player .player__play:hover, #inhalt.bandseiten .video:hover .video__play, #inhalt.bandseiten .live-trailer__buehne .live-trailer__start:hover .live-trailer__play {
+  background: #ffe7b0; color: #061527;
+}
+#inhalt.bandseiten .player .player__sound { background: #254966; color: white; }
+#inhalt.bandseiten .player .player__sound:hover { background: #406787; color: white; }
+#inhalt.bandseiten .player input { color: #ffce75; }
+#inhalt.bandseiten .alpi .audio__meta span { color: #ccdaeb; }
+#inhalt.bandseiten .alpi .audio__status { color: #ffda92; }
+
+@media (max-width: 860px) {
+  .bandseiten .page-hero {
+    background-image: linear-gradient(90deg,#041426e0,#04142699), linear-gradient(0deg,#061527,transparent 42%), url('../assets/img/buehne.webp');
+    background-position: center,center,right center;
+  }
+  .bandseiten .page-hero .hero-with-media .duo-buehne { max-width: 340px; }
+  .bandseiten .page-hero:has(.duo-buehne) .hero-with-media > div { padding-top: 0; }
+  .bandseiten:has(#song-suche) .page-hero { background-image: linear-gradient(90deg,#041426f0,#04142688),linear-gradient(0deg,#061527,transparent 55%),url('../assets/img/mikrofon.webp'); }
+}
+@media (max-width: 550px) {
+  #inhalt.bandseiten .page-hero h1 { font-size: clamp(2.6rem, 11vw, 3.75rem); }
+  .bandseiten + .contact-band .btn { font-size: 1rem; padding-inline: .7em; }
+}
+
+/* Mediathek */
+.bandseiten .musikbuehne {
+  background: linear-gradient(0deg,#061527,transparent 34%), url('../assets/img/mikrofon.webp') center 43% / cover;
+  padding-block: clamp(42px, 5vw, 76px) 36px;
+}
+.musikbuehne .wrap { display: grid; justify-items: start; gap: 30px; }
+.musikbuehne .eyebrow { margin-bottom: 0; }
+.musikbuehne h1 {
+  font-size: clamp(5.2rem, 9.5vw, 8.7rem);
+  margin: 0;
+  line-height: .87;
+  max-width: 100%;
+  color: #fff;
+}
+.musikbuehne h1 em {
+  color: #ffce75;
+  font: normal .66em/1.1 Yellowtail, cursive;
+  display: block;
+  letter-spacing: 0;
+  margin: -.14em 0 0 .45em;
+  transform: rotate(-5deg);
+  text-shadow: 0 2px 10px #061527;
+}
+.musikbuehne .premiere { width: min(100%, 32rem); margin-top: 6px; }
+#inhalt.bandseiten .musikbuehne .premiere .audio {
+  background: #0e263dd9;
+  padding: 18px 22px;
+  border-color: #7492ad;
+  border-radius: 20px;
+}
+.premiere .audio__meta strong { font-size: 1.4rem; }
+.premiere .player__track { isolation: isolate; }
+.premiere .player__track::before {
+  content: '';
+  position: absolute;
+  height: 40px;
+  inset: 2px 0 auto;
+  background: url('../assets/img/frauen-welle.svg') center / 100% 100% no-repeat;
+  z-index: -1;
+}
+#inhalt.bandseiten .premiere .player input { background-size: 100% 3px; }
+.premiere p { font-size: .94rem; font-weight: 500; color: #f0f6ff; margin: 10px 0 0; }
+.musikziele, .stilwahl { display: flex; flex-wrap: wrap; gap: 10px; }
+.stilwahl { margin: 0 0 30px; }
+.stilwahl[hidden], [data-genre][hidden] { display: none; }
+.musikziele a, .stilwahl button {
+  display: inline-flex; gap: 7px; align-items: center; justify-content: center;
+  font: inherit; font-weight: 650; color: white; text-decoration: none; line-height: 1.3;
+  min-height: 46px; border: 1px solid #8eabc5; border-radius: 30px;
+  padding: 10px 18px; background: #0a233ce6; cursor: pointer;
+}
+.musikziele svg { width: 20px; height: 20px; }
+.musikziele a:hover, .stilwahl button:hover { color: #fff; background: #285578; }
+.musikziele a:first-child, .stilwahl button[aria-pressed=true] {
+  background: #ffce75; border-color: transparent; color: #071629;
+}
+.musikziele a:first-child:hover { background: #ffe4a8; }
+.stilwahl button[aria-pressed=true]::before { content: '✓'; }
+.audio-genres { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,26rem),1fr)); gap: 30px; }
+.audio-genres h3 { font-size: 1.8rem; color: #ffda92; }
+.audio-genres:has([hidden]) { max-width: 38rem; }
+.audio-genres [data-genre] { min-width: 0; }
+.besetzung { margin: 24px 0 0; color: var(--muted); }
+.konzert { display: grid; align-items: center; gap: 28px; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.konzert .live-trailer__buehne, .bandseiten .video-grid .video { outline: 1px solid #aecfe84d; box-shadow: var(--shadow); }
+.bandseiten .video-grid .video:focus-visible { outline: 3px solid white; }
+.bandseiten .video__title { text-wrap: pretty; }
+@media (max-width: 860px) {
+  .konzert { grid-template-columns: 1fr; }
+  .musikbuehne .premiere { width: min(100%, 26rem); }
+  .bandseiten .musikbuehne { background-position: center, 56% center; }
+}
+@media (max-width: 660px) {
+  .bandseiten .musikbuehne {
+    background: linear-gradient(0deg,#061527 6%, transparent 52%) center top / 100% 76vw no-repeat,
+      url('../assets/img/mikrofon.webp') 79% top / auto 76vw no-repeat, #061527;
+    padding-block: 36px 12px;
+  }
+  .musikbuehne .wrap { gap: 18px; grid-template-columns: minmax(0, 1fr); }
+  .musikbuehne .eyebrow { letter-spacing: .12em; font-size: .75rem; text-shadow: 0 2px 4px #041426; }
+  .musikbuehne h1 { font-size: 16vw; margin-block: 4vw 1vw; }
+  .musikbuehne h1 em { margin-left: .1em; }
+  .musikbuehne .premiere { width: 100%; }
+  #inhalt.bandseiten .musikbuehne .premiere .audio { padding: 12px 14px; }
+  .musikziele { width: 100%; display: grid; grid-template-columns: repeat(2,1fr); }
+  .musikziele a, .stilwahl button { padding: 8px 12px; }
+  .stilwahl { gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bandseiten .video:hover img { transform: none; transition: none; }
+}
+@media (forced-colors: active) {
+  .premiere .player__track::before { display: none; }
+}
+#inhalt.bandseiten .page-hero .hero-with-media h1 {
+  font-size: clamp(2.6rem, 5vw, 4.65rem);
+  max-width: 20ch;
+}
+#inhalt.bandseiten .page-hero .hero-with-media .hero-photo { max-height: 380px; object-fit: cover; }
+#inhalt.bandseiten .anfrage__feld input:is([type="checkbox"],[type="radio"]) { accent-color: #1a587c; }
+#inhalt.bandseiten .anfrage__senden { background: #ffce75; color: #061527; }
+#inhalt.bandseiten .anfrage__senden:hover { background: #ffe4a8; }
+#inhalt.bandseiten .anfrage__senden:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: none; }
+#inhalt.bandseiten .alpi .anfrage { --accent: #20547b; }
+#inhalt.bandseiten .alpi .anfrage__senden { background: #20547b; color: white; }
+#inhalt.bandseiten .alpi .anfrage__senden:focus-visible { outline-color: #061527; }
+#inhalt.bandseiten .player__play:focus-visible { outline-color: white; }
+#inhalt.bandseiten .anfrage .anfrage__fehler { background: #651d20; color: #fff; }
+@media (max-width: 860px) {
+  #inhalt.bandseiten .page-hero .hero-with-media:not(:has(.duo-buehne)) { flex-direction: column; }
+  #inhalt.bandseiten .page-hero .hero-with-media img { width: 100%; }
+}
