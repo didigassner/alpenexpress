@@ -25,6 +25,18 @@ import { audio, videos } from '../data/media';
     <div class="wrap">
       <h2 id="hoerproben-h">Hörproben</h2>
       <p class="lead">Wir ergänzen nach und nach Live-Hörproben mit unserer aktuellen Besetzung. Einige ältere Aufnahmen stammen noch aus einer früheren Besetzung und werden schrittweise ersetzt. So könnt ihr euch ein Bild davon machen, wie wir heute live klingen.</p>
+      <div class="medley-list" aria-labelledby="medleys-h">
+        <h3 id="medleys-h">Unsere Medleys</h3>
+        <AudioList tracks={[
+          { title: 'Schlager-Medley', file: 'Alpenexpress_Schlagermedley.mp3' },
+          { title: 'Volksmusik-Medley', file: 'Alpenexpress_Volksmusikmedley.mp3' },
+          { title: 'Austropop-Medley', file: 'Alpenexpress_Austropop_Medley.mp3' },
+          { title: 'Pop- & Party-Medley', file: 'Alpenexpress_Pop_Party_Medley.mp3' },
+          { title: 'Balladen-Medley', file: 'Alpenexpress_Balladenmedley.mp3' },
+          { title: 'Duett-Medley', file: 'Alpenexpress_Duettmedley.mp3' },
+          { title: 'Weihnachtsmedley', file: 'Alpenexpress_Weihnachtsmedley.mp3' },
+        ]} />
+      </div>
       <div class="audio-genres">
         {
           audio.map((g) => (
@@ -58,6 +70,10 @@ import { audio, videos } from '../data/media';
 </Base>
 
 <style>
+  .medley-list { margin: 28px 0 40px; }
+  .medley-list h3 { color: var(--accent); }
+  .medley-list :global(.audio-list) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+
   .hero-links .btn { min-height:44px; white-space:normal; }
 
   .hero-links {
