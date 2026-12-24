@@ -151,8 +151,15 @@
   .stage { padding-block: clamp(8px, 3vw, 16px) 20px; }
   .stage .stage__sky { height: min(98vw, 480px); }
   .stage::before { height: min(98vw, 480px); background: linear-gradient(0deg, var(--night) 5%, transparent 48%); }
-  .stage__band { width: min(99%, 470px); max-height: none; inset: 0 0 auto; margin: auto; }
-  .stage__copy { padding: min(69vw, 340px) 0 22px; text-align: center; }
+  /* Das Foto selbst reserviert den Platz, auch beim Laden aus dem Safari-Cache. */
+  .stage__band {
+    position: static;
+    width: min(99%, 470px);
+    max-height: none;
+    margin: 0 auto max(-10%, -60px);
+    filter: none;
+  }
+  .stage__copy { position: relative; padding: 0 0 22px; text-align: center; }
   .origin { justify-content: center; margin-bottom: 1em; text-shadow: 0 1px 5px #000; }
   .stage h1 { font-size: min(18.35vw, 6.1rem); margin: 0 auto .32em; }
   .stage__lead { max-width: 39ch; margin: 0 auto 1em; font-size: 1rem; }
