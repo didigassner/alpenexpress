@@ -12,6 +12,10 @@ import MonatspostAktionen from '../components/MonatspostAktionen.astro';
 import ogDefault from '../assets/img/didie-martin.jpg';
 import albumCover from '../assets/img/didi-martin-ich-denk-an-dich.webp';
 
+import alpental from '../assets/img/alpental.webp';
+import buehne from '../assets/img/buehne.webp';
+import mikrofon from '../assets/img/mikrofon.webp';
+
 interface Props {
   title: string;
   description: string;
@@ -25,6 +29,18 @@ interface Props {
 }
 
 const { title, description, image = ogDefault, type = 'website', noContactBand = false, artistPage = false, artistPortrait, noindex = false, jsonLd = [] } = Astro.props;
+
+const bandseite = !artistPage && Astro.url.pathname !== u('/');
+// Astro schreibt optimierte Varianten ins Ausgabeverzeichnis, nicht die Quelldateien.
+const hintergrund = async (src: ImageMetadata) => {
+  const bild = await getImage({ src, width: src.width, format: 'webp', quality: 85 });
+  return `url(${bild.src})`;
+};
+const kulisse = bandseite ? {
+  '--bild-alpental': await hintergrund(alpental),
+  '--bild-buehne': await hintergrund(buehne),
+  '--bild-mikrofon': await hintergrund(mikrofon),
+} : undefined;
 
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const fullTitle = artistPage || Astro.url.pathname === u('/') ? title : `${title} | ${site.name}`;
@@ -105,7 +121,7 @@ const website = {
 
     <script type="application/ld+json" set:html={JSON.stringify(artistPage ? jsonLd : [organization, website, ...jsonLd])} />
   </head>
-  <body data-klick-endpunkt={isPreview || noindex ? undefined : u('/klick.php')} data-wochenmail={u(isPreview || noindex ? '/klick-woche.php' : '/klick-woche.php?seitenaufruf=1&seite=' + encodeURIComponent(Astro.url.pathname))}>
+  <body style={kulisse} data-klick-endpunkt={isPreview || noindex ? undefined : u('/klick.php')} data-wochenmail={u(isPreview || noindex ? '/klick-woche.php' : '/klick-woche.php?seitenaufruf=1&seite=' + encodeURIComponent(Astro.url.pathname))}>
     <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
     {artistPage ? (
       <header class="artist-header">
@@ -118,7 +134,7 @@ const website = {
         </div>
       </header>
     ) : <Header />}
-    <main id="inhalt" tabindex="-1" class:list={{ bandseiten: !artistPage && Astro.url.pathname !== u('/') }}>
+    <main id="inhalt" tabindex="-1" class:list={{ bandseiten: bandseite }}>
       <slot />
       {Astro.url.pathname.replace(/\/$/, '').startsWith(u('/monatspost/')) && <MonatspostAktionen />}
     </main>
