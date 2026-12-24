@@ -26,6 +26,5 @@ export const nav = [
   { href: u('/didie/'), label: 'Didi & Band' },
   { href: u('/anlaesse/'), label: 'Anlässe' },
   { href: u('/mediathek/'), label: 'Musik & Videos' },
-  { href: u('/rueckblick/'), label: 'Rückblick' },
   { href: u('/kontakt/'), label: 'Kontakt & Buchung' },
 ];
