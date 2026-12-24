@@ -159,7 +159,6 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
     treffer.replaceChildren();
     el('.proben').hidden = true;
     titel.focus({preventScroll:true});
-    antwort.scrollIntoView({block:'nearest'});
   }
   function probe(muster: string) {
     const row = proben.find(p => norm(p.dataset.audioTitle!).includes(muster));
@@ -220,6 +219,11 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
       antworten('Unser Trio', 'Wer der dritte Musiker ist, verraten wir am 1. Jänner 2027.');
       return;
     }
+    if (thema === 'kontakt' || /\b(rueckruf|ruckruf|zuruckrufen|zurueckrufen|ansprechpartner|personlich sprechen|jemanden sprechen|an wen|echter mensch|mensch sprechen|mit (?:didi(?: martin)?|euch|der band|jemandem) (?:reden|sprechen)|didi (?:fragen|schreiben|erreichen)|keine antwort|hilft mir nicht|verstehst mich nicht)\b/.test(q)) {
+      antworten('Didi Martin erreichen', 'Wähle das Kontaktformular, ruf Didi an oder schreib ihm direkt. Deine Frage hier wird nicht automatisch verschickt.');
+      link('kontakt'); link('telefon'); link('whatsapp'); link('mail');
+      return;
+    }
     if (/frauen wie (ihr|wir|du|sie)|frauen wie (m|d)ir/.test(q)) {
       antworten('Unser eigener Titel', 'Hier kannst du dir den Refrain anhören.');
       probe('frauen wie ihr');
@@ -245,11 +249,6 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
       antworten('Öffentliche Auftritte', dialog.dataset.termine!);
       link('termine');
       terminKnopf();
-      return;
-    }
-    if (thema === 'kontakt') {
-      antworten('Didi Martin erreichen', 'Du erreichst Didi Martin per Telefon, WhatsApp oder E-Mail.');
-      link('telefon'); link('whatsapp'); link('mail'); terminKnopf();
       return;
     }
     if (thema === 'technik') {
@@ -283,7 +282,7 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
     const worte = songBegriffe(q);
     const genau = songs.filter(song => song.key === q || (worte.length && song.key === worte.join(' ')));
     if (!exakt && genau.length && tag === undefined) return musikZeigen(genau, worte);
-    if (!exakt && (!thema || ['liste','wunsch','hoeren','besetzung'].includes(thema))) {
+    if (q.length >= 3 && !exakt && (!thema || ['liste','wunsch','hoeren','besetzung'].includes(thema))) {
       const begriffe = worte.filter(w => !/^(songliste|repertoire|spiel|horproben?|anhoren|medley|schon|wunschlied)$/.test(w));
       if (begriffe.length) {
         const passt = songs.filter(song => begriffe.every(w => song.text.includes(w)));
@@ -300,7 +299,8 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
     if (faq) {
       const datumText = tag && datum.value === tag && ['frei','kosten','angebot'].includes(thema!)
         ? 'Ich habe den ' + tag.split('-').reverse().join('.') + (art ? ' (' + art + ')' : '') + ' ins Formular eingetragen. ' : '';
-      antworten(faq.querySelector('summary')!.textContent!, datumText + faq.querySelector('p')!.textContent!);
+      const fragetext = faq.querySelector('summary')!.textContent!;
+      antworten(exakt || datumText ? fragetext : 'Ähnliche Frage · ' + fragetext, datumText + faq.querySelector('p')!.textContent!);
       for (const a of faq.querySelectorAll('.aktionen > *')) aktionen.append(a.cloneNode(true));
       if (thema === 'hoeren') {
         probe('frauen wie ihr');
@@ -319,9 +319,11 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
       aktion('Hörproben', 'proben'); terminKnopf();
       return;
     }
-    antworten('Dazu habe ich keine sichere Antwort', 'Ist es ein Musikwunsch? Du kannst auch Titel ergänzen, die nicht in der Songliste stehen. Andere Fragen beantwortet Didi Martin persönlich.');
-    aktion('Lied wünschen', 'auswahl');
+    antworten('Frag Didi persönlich', 'Dazu finde ich keine passende Antwort. Schreib Didi über das Kontaktformular oder ruf ihn an. Deine Frage hier wird nicht automatisch verschickt.');
     link('kontakt');
+    link('telefon');
+    link('whatsapp');
+    if (/\b(lied|song|titel|musikwunsch|interpret|wunschlied)\b/.test(q)) aktion('Lied wünschen', 'auswahl');
   }
 
   const frageStellen = () => {
@@ -329,7 +331,7 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
     suchen();
     if (ansicht === 'start' && !antwort.hidden && suche.value.trim()) {
       // Erst nach dem Einfügen von Links und Hörproben die fertige Antwort sichtbar machen.
-      antwort.scrollIntoView({block: 'nearest'});
+      antwort.scrollIntoView({block: 'start'});
     }
   };
   el('[data-suchen]').onclick = frageStellen;

@@ -1,0 +1,159 @@
+/* Eine durchgehende Kulisse. Die Bildhöhe gibt den maximalen Weg vor. */
+.reise {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: #061527;
+  color: #f3f8ff;
+  --gold: #ffce75;
+  --glas: rgb(7 27 48 / .93);
+  --rand: rgb(182 212 241 / .28);
+}
+.reise__blick {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  margin-bottom: -100vh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  z-index: -2;
+  pointer-events: none;
+}
+.reise__blick img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+}
+.reise__blick::after, .reise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.reise__blick::after {
+  background: linear-gradient(90deg, #04132554, #04132515, #04132554);
+}
+.reise::before {
+  background: linear-gradient(#061527, transparent 370px, transparent calc(100% - 340px), #051425);
+  z-index: -1;
+}
+@supports (animation-timeline: scroll(root)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reise__blick img {
+      height: max(134vw, 155svh);
+      animation: alpenfahrt linear both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes alpenfahrt {
+      from { transform: translateY(0); }
+      to { transform: translateY(calc(100svh - 100%)); }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reise__blick { position: absolute; width: 100%; margin: 0; }
+  .reise__blick::after { background: linear-gradient(#061527, #06152744 55%, #061527); }
+}
+
+/* Dunkle Verläufe unter dem Text, freie Sicht auf das Tal dazwischen. */
+.reise > section:not(.hotel-hinweis) {
+  background: linear-gradient(transparent, #041529cc var(--luft), #041529cc calc(100% - var(--luft)), transparent);
+  --luft: clamp(54px, 7vw, 104px);
+  padding-block: calc(var(--luft) + 10px);
+  color: #f5f8fc;
+}
+.reise > section.festtage:not(.hotel-hinweis) { border: none; padding-top: 0; }
+.reise .festtage .festtage__inner { padding-block: 12px; }
+.reise > #live-trailer, .reise > .intro, .reise > [aria-labelledby="impressionen-titel"], .reise > #haeufige-fragen {
+  margin-top: clamp(44px, 9vw, 140px);
+}
+.reise > .staerken, .reise > .leistungen { margin-top: -36px; }
+.reise > section > .wrap { --accent: #ffce75; --accent-dark: #ffe6af; --muted: #d3e2ef; }
+.reise > section > .wrap :is(h2,h3) { color: white; text-shadow: 0 2px 8px #03142666; }
+.reise > section > .wrap .eyebrow { color: var(--gold); }
+.reise .etappe {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.reise .etappe::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #ffdc97;
+  background: #ffc354;
+  box-shadow: 0 0 0 5px #ffcd6438, 0 0 24px #ffb643;
+  margin-left: 5px;
+}
+.reise .wrap .btn:not(.btn--ghost) { background: var(--gold); color: #061527; }
+.reise .wrap .btn:not(.btn--ghost):hover { background: #ffe2a8; }
+.reise .wrap .btn--ghost { color: #fff; }
+.reise .wrap .btn--ghost:hover { background: #294d6b; }
+.reise > section .wrap .card, .reise #live-trailer .audio {
+  background: var(--glas);
+  color: #fff;
+  border: 1px solid var(--rand);
+  box-shadow: 0 12px 30px #00132626;
+}
+.reise .wrap .card :is(blockquote,figcaption,strong,time), .reise .wrap .card p { color: #e3eef9; }
+.reise .wrap .card figcaption strong, .reise .wrap .meldungen time { color: var(--gold); }
+.reise .wrap .lead { color: #dfebf7; }
+#live-trailer .live-trailer__buehne { outline: 1px solid var(--rand); box-shadow: 0 16px 40px #0003; }
+#live-trailer .player .player__play { background: var(--gold); color: #051425; }
+#live-trailer .player .player__play:hover { background: #ffe4a8; }
+#live-trailer .player .player__sound:hover { color: #0c253a; background: var(--gold); }
+#live-trailer .player input { color: var(--gold); }
+#live-trailer .audio__meta span { color: #cce0f4; }
+.reise .bandinfo { margin-top: clamp(38px, 6vw, 80px); }
+.reise .bandinfo .duo { border-radius: 140px 140px 20px 20px; border: 1px solid #7396b7; }
+.reise .staerken__liste { gap: 24px; }
+.reise .staerken__liste li { border-top: 1px solid #ffce7577; padding-top: 20px; }
+.reise .staerken__liste strong { font: 400 clamp(1.7rem, 2.4vw, 2.15rem)/1.2 var(--display); }
+.reise .leistungen .checklist { color: #f2f7fb; }
+.reise .leistungen .checklist li::before { color: var(--gold); }
+.reise .buchungsbereich__inner { align-items: center; gap: clamp(24px, 4vw, 58px); }
+.reise .buchungsbereich .photo { border-radius: 20px; }
+.reise #impressionen-titel + .grid .photo { aspect-ratio: 16 / 9; object-position: center 44%; }
+.reise .loruens-video { gap: 22px; }
+.reise .faq details { background: var(--glas); border-color: var(--rand); }
+.reise .faq summary { color: white; }
+.reise .faq summary:hover, .reise .faq details[open] summary { color: var(--gold); }
+.reise .faq details p { color: #e6eff9; }
+.reise #fanclub { text-align: center; }
+.reise #fanclub .wrap h2 { color: var(--gold); }
+.reise .alpi { --accent: #20547b; --accent-dark: #133853; --muted: #48566c; }
+.reise .alpi .alpi__oeffnen { width: 100%; background: #14324e; border-color: #6a90ad; }
+.reise .alpi .alpi__oeffnen:hover { background: #1d486c; }
+.reise .alpi .alpi__oeffnen > svg { margin-left: auto; }
+.reise #alpi-fenster .inhalt :is(h2,h3) { color: var(--ink); text-shadow: none; }
+.reise #alpi-fenster .inhalt .btn { color: white; background: #20547b; }
+.reise #alpi-fenster .inhalt .btn:hover { background: #133853; }
+@media (max-width: 720px) {
+  .reise > section:not(.hotel-hinweis) { --luft: 54px; }
+  .reise > .staerken, .reise > .leistungen { margin-top: -20px; }
+  .reise .staerken__liste { grid-template-columns: 1fr; gap: 16px; }
+  .reise .staerken__liste li { padding-top: 14px; }
+  .reise .bandinfo .duo { max-width: 190px; }
+}
+/* Die goldene Linie unter dem Menü zeigt den Lesefortschritt. */
+@supports (animation-timeline: scroll(root)) {
+  @media (prefers-reduced-motion: no-preference) {
+    body:has(.reise) .header::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 3px;
+      transform-origin: left center;
+      background: linear-gradient(90deg, #ed9e44, #ffdb86);
+      animation: wegstrecke linear both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes wegstrecke {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  }
+}

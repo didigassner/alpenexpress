@@ -1,7 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import partnerLogo from '../assets/img/artistenfuerdich-logo.webp';
-import musicProjectsLogo from '../assets/img/hitcomet-gassner-records.webp';
+import komet from '../assets/img/hitcomet-symbol.webp';
+import platte from '../assets/img/gassner-symbol.webp';
 import { u } from '../lib/url';
 import Icon from './Icon.astro';
 import SeiteTeilen from './SeiteTeilen.astro';
@@ -59,24 +60,29 @@ const year = new Date().getFullYear();
     </address>
   </div>
 
-  <nav class="wrap footer__partners" aria-label="Partner">
+  <div class="wrap footer__marken">
+  <nav class="footer__partners" aria-label="Partner">
     <p class="footer__title">Kooperationspartner</p>
     <a class="footer__partner-link" href="https://artistenfuerdich.at/" target="_blank" rel="noopener noreferrer">
       <Image src={partnerLogo} alt="artistenfuerdich.at – Künstlervermittlung" width={283} height={26} />
     </a>
   </nav>
 
-  <section class="wrap footer__music-projects" aria-label="Unsere Musikprojekte">
+  <section class="footer__music-projects" aria-label="Unsere Musikprojekte">
     <p class="footer__title">Unsere Musikprojekte</p>
     <div class="footer__project-grid">
-      <div class="footer__project-logo footer__project-logo--hitcomet">
-        <Image src={musicProjectsLogo} alt={'HitComet – Music & Lyrics'} width={1200} height={600} loading="lazy" />
+      <div class="marke komet">
+        <img src={komet.src} alt="" width={komet.width} height={komet.height} loading="lazy" />
+        <div><strong>Hit<span>Comet</span></strong><small>Music &amp; Lyrics</small></div>
       </div>
-      <div class="footer__project-logo footer__project-logo--gassner">
-        <Image src={musicProjectsLogo} alt="Gassner Records – Unser Musiklabel" width={1200} height={600} loading="lazy" />
+      <div class="marke platte">
+        <img src={platte.src} alt="" width={platte.width} height={platte.height} loading="lazy" />
+        <div><strong>Gassner</strong><small>Records</small></div>
+        <span class="visually-hidden">Unser Musiklabel</span>
       </div>
     </div>
   </section>
+  </div>
 
   <div class="wrap footer__share">
     <SeiteTeilen title={title} />
@@ -90,14 +96,14 @@ const year = new Date().getFullYear();
 
 <style>
   .footer {
-    background: #0e0f12;
-    color: #a9a59c;
+    background: #051425;
+    color: #c1d0df;
     font-size: 0.95rem;
     padding-top: 56px;
   }
 
   .footer a {
-    color: #e9e6df;
+    color: #ebf4ff;
     text-decoration: none;
   }
 
@@ -120,7 +126,7 @@ const year = new Date().getFullYear();
   }
 
   .footer__title {
-    color: #fff;
+    color: #ffda92;
     font-weight: 700;
     margin-bottom: 0.6em;
   }
@@ -158,7 +164,7 @@ const year = new Date().getFullYear();
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: #1e2026;
+    background: #183550;
   }
 
   .footer__social svg {
@@ -166,10 +172,12 @@ const year = new Date().getFullYear();
     height: 20px;
   }
 
-  .footer__partners {
-    margin-top: 32px;
+  .footer__marken {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 32px;
+    margin-top: 40px;
   }
-
   .footer__partner-link {
     display: inline-flex;
     align-items: center;
@@ -185,43 +193,23 @@ const year = new Date().getFullYear();
     height: auto;
   }
 
-  .footer__music-projects {
-    margin-top: 24px;
+  .footer__project-grid { display: flex; flex-wrap: wrap; gap: 24px clamp(36px, 6vw, 100px); }
+  .marke { display: flex; gap: 12px; align-items: center; line-height: 1; color: white; }
+  .marke img { width: auto; height: 66px; }
+  .marke strong { display: block; font-size: 2rem; }
+  .marke small { display: block; margin-top: 7px; text-transform: uppercase; font-weight: 650; }
+  .komet strong { font-style: italic; letter-spacing: -.055em; font-weight: 850; }
+  .komet strong span { color: #67e4eb; }
+  .komet small { font-size: .76rem; letter-spacing: .17em; }
+  .platte strong { font: bold 2.3rem/.9 Georgia, serif; letter-spacing: -.04em; }
+  .platte small { font-size: .85rem; letter-spacing: .45em; color: #ffcf7e; }
+  @media (max-width: 860px) {
+    .footer__marken { grid-template-columns: 1fr; }
+    .footer__project-grid { gap: 28px 48px; }
   }
-
-  .footer__project-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-    gap: 12px;
-    max-width: 720px;
-  }
-
-  .footer__project-logo {
-    position: relative;
-    overflow: hidden;
-    border-radius: 6px;
-    background: #041522;
-  }
-
-  .footer__project-logo--hitcomet { aspect-ratio: 940 / 540; }
-  .footer__project-logo--gassner { aspect-ratio: 834 / 540; }
-
-  .footer__project-logo img {
-    position: absolute;
-    top: -27.8%;
-    height: auto;
-    max-width: none;
-    display: block;
-  }
-
-  .footer__project-logo--hitcomet img {
-    width: 188.72%;
-    left: 0;
-  }
-
-  .footer__project-logo--gassner img {
-    width: 212.71%;
-    left: -112.71%;
+  @media (max-width: 380px) {
+    .marke img { height: 52px; }
+    .komet strong { font-size: 1.8rem; }
   }
 
   .footer__share {
@@ -233,9 +221,7 @@ const year = new Date().getFullYear();
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 8px;
-    margin-top: 40px;
     padding-block: 20px;
-    border-top: 1px solid #23252b;
     font-size: 0.875rem;
   }
 </style>
