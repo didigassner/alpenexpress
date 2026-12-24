@@ -24,10 +24,8 @@ export const site = {
 export const nav = [
   { href: u('/'), label: 'Start' },
   { href: u('/didie/'), label: 'Didi & Band' },
-  { href: u('/duo/'), label: 'Solo, Duo & Trio' },
-  { href: u('/hochzeit/'), label: 'Hochzeit' },
   { href: u('/anlaesse/'), label: 'Anlässe' },
-  { href: u('/repertoire/'), label: 'Repertoire' },
-  { href: u('/mediathek/'), label: 'Hörproben & Videos' },
+  { href: u('/mediathek/'), label: 'Musik & Videos' },
   { href: u('/rueckblick/'), label: 'Rückblick' },
+  { href: u('/kontakt/'), label: 'Kontakt & Buchung' },
 ];
