@@ -2,6 +2,7 @@
 import { hotelSpecialActive } from '../data/hotel-special';
 import { u } from '../lib/url';
 import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Alpi from '../components/Alpi.astro';
 import { ALPI_ENABLED } from '../data/alpi';
@@ -18,6 +19,8 @@ import { buchungAntwort } from '../data/buchung';
 import LiveTrailer from '../components/LiveTrailer.astro';
 import { aktuellesNeueste } from '../data/aktuelles';
 
+const impression = (await getCollection('rueckblick')).filter(p => p.data.image && !['130-jahre-feuerwehr-loruens', 'siedlungsfest-urdorf'].includes(p.id)).sort((a,b) => b.data.date.valueOf()-a.data.date.valueOf())[0];
+const impressionDatum = new Intl.DateTimeFormat('de-AT', {month:'long',year:'numeric'});
 const staerken = [
   { title: 'Duo, Trio oder Solo', text: 'Duo mit Silvio, Trio auf Anfrage, Solo auf Anfrage.' },
   { title: 'Vielseitiges Repertoire', text: 'Schlager, Oktoberfest- und Après-Ski-Hits, Pop und Rock.' },
@@ -153,6 +156,18 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     </div>
   </section>
 
+  {impression && impression.data.image && (
+  <section class="section" aria-labelledby="impressionen-titel">
+    <div class="wrap grid grid--2">
+      <Image src={impression.data.image} alt={impression.data.imageAlt ?? impression.data.title} class="photo" widths={[480,800,1200]} sizes="(max-width: 760px) 100vw, 560px" />
+      <div><h2 id="impressionen-titel">Impressionen von unseren Auftritten</h2>
+      <h3>{impression.data.title}</h3>
+      <p>{impressionDatum.format(impression.data.date)} – {impression.data.description}</p>
+      <p><a href={u(`/rueckblick/${impression.id}/`)}>Zum Auftrittsbericht</a></p>
+      <a class="btn" href={u('/rueckblick/')}>Weitere Impressionen</a></div>
+    </div>
+  </section>
+  )}
   <Testimonials limit={3} googleOnly />
 
 
