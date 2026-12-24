@@ -372,15 +372,12 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     if (navigation?.type === 'reload') {
       window.addEventListener('pageshow', (event) => {
         if (event.persisted || location.hash || !matchMedia('(max-width: 960px)').matches) return;
-        const bildAusrichten = () => {
+        requestAnimationFrame(() => {
           const foto = document.querySelector<HTMLImageElement>('.stage__band');
           if (foto && scrollY > 0 && scrollY <= foto.clientHeight / 3) {
             window.scrollTo({ top: 0, behavior: 'instant' });
           }
-        };
-        // Je nach Browser steht die Scrollposition erst im nächsten Frame fest.
-        if (scrollY > 0) bildAusrichten();
-        else requestAnimationFrame(bildAusrichten);
+        });
       }, { once: true });
     }
 
