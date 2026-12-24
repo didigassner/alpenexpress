@@ -139,14 +139,16 @@
 #frauen-wie-ihr a:hover { text-decoration: underline; }
 #frauen-wie-ihr a svg { width: 1.2em; height: 1.2em; }
 @media (max-width: 960px) {
+  /* Nur Sprungziele sanft anfahren, nie die beim Neuladen gespeicherte Position. */
+  html:has(.stage):not(:has(:target)) { scroll-behavior: auto; }
   .stage .btn { padding-inline: .8em; }
-  .stage__band { bottom: 5%; width: 57%; }
+  .stage__band { bottom: 0; max-height: 100%; }
   .single { gap: 12px; padding: 12px; grid-template-columns: 56px minmax(0, 1fr) auto; }
   #frauen-wie-ihr .player { gap: 10px; }
   #frauen-wie-ihr a { padding-left: 12px; }
 }
 @media (max-width: 720px) {
-  .stage { padding-bottom: 20px; }
+  .stage { padding-block: clamp(8px, 3vw, 16px) 20px; }
   .stage .stage__sky { height: min(98vw, 480px); }
   .stage::before { height: min(98vw, 480px); background: linear-gradient(0deg, var(--night) 5%, transparent 48%); }
   .stage__band { width: min(99%, 470px); max-height: none; inset: 0 0 auto; margin: auto; }
