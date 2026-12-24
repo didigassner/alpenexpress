@@ -366,29 +366,6 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
   </section>
   </div>
   <script>
-    // Nach einem Reload kann die Scrollposition erst nach dem ersten Bild zurückkehren.
-    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
-    const foto = document.querySelector<HTMLImageElement>('.stage__band');
-    if (foto && navigation?.type === 'reload' && !location.hash && matchMedia('(max-width: 960px)').matches) {
-      const start = new AbortController();
-      const { signal } = start;
-      const beenden = () => start.abort();
-      // Ab der ersten Bedienung gehört die Scrollposition dem Besucher.
-      for (const typ of ['touchstart', 'pointerdown', 'wheel', 'keydown', 'focusin', 'hashchange', 'pagehide']) {
-        window.addEventListener(typ, beenden, { capture: true, passive: true, signal });
-      }
-      const ausrichten = () => {
-        if (signal.aborted || scrollY <= 0) return;
-        if (location.hash || scrollY > foto.clientHeight / 3) return beenden();
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      };
-      window.addEventListener('pageshow', () => {
-        window.addEventListener('scroll', ausrichten, { passive: true, signal });
-        requestAnimationFrame(ausrichten);
-        window.setTimeout(beenden, 1500);
-      }, { once: true, signal });
-    }
-
     const trailerLink = document.querySelector('.stage a[href="#live-trailer"]');
     trailerLink?.addEventListener('click', (event) => {
       if (!(event instanceof MouseEvent) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
