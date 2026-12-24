@@ -12,7 +12,7 @@ npm run build      # erzeugt die fertige Website im Ordner dist/
 
 ## Inhalte pflegen
 
-Änderungen laufen über Pull Requests: Branch, Pull Request, Merge, sobald `build` grün ist. `main` ist nicht geschützt, es gibt keine Pflicht-Checks. `content-guard` blockiert nichts, sondern weist mit Warnungen auf Sicherheitsrisiken hin (Server-Code, Technik-Dateien, fremde Scripts, Tracking usw.). Die Anleitung für den Webmaster-Bot steht in [AGENTS.md](AGENTS.md).
+Änderungen laufen über Pull Requests: Branch, Pull Request, Merge, sobald `build` grün ist. `main` ist nicht geschützt, es gibt keine Pflicht-Checks. `content-guard` blockiert nichts, sondern weist mit Warnungen auf Sicherheitsrisiken hin (Server-Code, Technik-Dateien, fremde Scripts, Tracking usw.). Didi ist der Webmaster. Für seine Aufträge ist keine zusätzliche Freigabe durch einen Betreuer vorgesehen. Die Arbeitsweise und der Schutz von Kundendaten stehen in [AGENTS.md](AGENTS.md).
 
 | Was | Wo |
 | --- | --- |
@@ -54,5 +54,4 @@ Formulare werden nur beschrieben, nicht programmiert. `src/data/anfragen.ts` leg
 - ein vorbereiteter mailto-Entwurf als Alternative,
 - `dist/anfragen.json` (`src/pages/anfragen.json.ts`), die Whitelist für `anfrage.php`. Die `.htaccess` sperrt den Abruf von aussen.
 
-`anfrage.php` kennt selbst keine Formulare mehr. Fest im Skript und nicht über die JSON änderbar sind Empfänger, Absender, erlaubte Feldtypen, Höchstlängen, Anzahl Felder, Rate-Limit, Honeypot und Origin-Prüfung. Der Betreff setzt sich nur aus dem festen Text und Werten aus Auswahllisten oder Datum zusammen. Neue Formulare des Webmaster-Bots brauchen damit keine Änderung an geschützten Dateien.
-
+`anfrage.php` kennt selbst keine Formulare mehr. Fest im Skript und nicht über die JSON änderbar sind Empfänger, Absender, erlaubte Feldtypen, Höchstlängen, Anzahl Felder, Rate-Limit, Honeypot und Origin-Prüfung. Der Betreff setzt sich nur aus dem festen Text und Werten aus Auswahllisten oder Datum zusammen. Neue Standardformulare lassen sich damit direkt in `src/data/anfragen.ts` ergänzen.

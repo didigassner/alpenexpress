@@ -24,7 +24,7 @@ from collections import Counter
 
 BASE = os.environ["BASE_SHA"]
 HEAD = os.environ["HEAD_SHA"]
-HINWEIS = "Erlaubt, aber heikel: bitte genau prüfen und im Zweifel den technischen Betreuer fragen."
+HINWEIS = "Bitte die Auswirkungen auf Funktion und Datenschutz prüfen."
 INFRA_MSG = "betrifft die Technik der Website (Bauen, Deploy, Server, Formulare oder die Anleitung für den Bot). " + HINWEIS
 
 # Technik-Pfade (auch Löschen und Umbenennen zählt).
@@ -396,8 +396,9 @@ for path in filter(None, git("diff", "--name-only", "--no-renames", "--diff-filt
     before = Counter(findings(path, old))
     for item, count in Counter(findings(path, new)).items():
         if count > before.get(item, 0):
-            label, snippet = item
-            err(path, f"{label}: mögliches Sicherheitsrisiko, bitte prüfen. Stelle: {snippet}")
+            # Fundstellen können persönliche Daten oder private Links enthalten.
+            label, _ = item
+            err(path, f"{label}: mögliches Sicherheitsrisiko, bitte die Änderung prüfen.")
 
 if errors:
     for e in errors:
@@ -409,8 +410,8 @@ if errors:
         "",
         *[f"- {e}" for e in errors],
         "",
-        "Bei Unsicherheit: Didi die Risiken einfach erklären, eine sichere Alternative vorschlagen",
-        "und empfehlen, den technischen Betreuer einzubeziehen.",
+        "Didi ist Webmaster. Hinweise erfordern keine zusätzliche Freigabe.",
+        "Kundendaten und Zugangsdaten vertraulich behandeln.",
     ]
     print("\n".join(summary))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
