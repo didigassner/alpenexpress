@@ -34,7 +34,7 @@ const themen = [...alpiThemen].sort((a,b) => Number(a.id === 'fanclub') - Number
       <Image src={alpiBild} width={60} alt="" />
       <div>
         <h2 id="alpi-titel" tabindex="-1" autofocus>Frag Alpi</h2>
-        <span>Fragen &amp; Antworten der Band</span>
+        <span>Songliste &amp; häufige Fragen</span>
       </div>
       <button type="button" class="schliessen" aria-label="Alpi schliessen"><Icon name="close" /></button>
     </header>
@@ -47,10 +47,11 @@ const themen = [...alpiThemen].sort((a,b) => Number(a.id === 'fanclub') - Number
     <div class="inhalt">
       <section data-ansicht="start">
         <h3>{ALPI_GRUSS}</h3>
+        <p class="orientierung" id="alpi-hilfe">Ich suche in unseren Antworten und Liedern. Preise und freie Termine klärt Didi persönlich.</p>
         <div class="suche">
           <label class="visually-hidden" for="alpi-suchfrage">Deine Frage oder ein Lied</label>
-          <input id="alpi-suchfrage" type="search" enterkeyhint="search" placeholder="Frage, Lied oder Interpret" maxlength="160" autocomplete="off" />
-          <button type="button" class="btn" data-suchen>Fragen <Icon name="arrow" /></button>
+          <input id="alpi-suchfrage" aria-describedby="alpi-hilfe" type="search" enterkeyhint="search" placeholder="Frage oder Lied" maxlength="160" autocomplete="off" />
+          <button type="button" class="btn" data-suchen>Suchen <Icon name="arrow" /></button>
         </div>
         <div class="vorschlaege" aria-label="Passende Vorschläge" role="group" hidden></div>
         <div class="beispiele">
@@ -192,8 +193,12 @@ const themen = [...alpiThemen].sort((a,b) => Number(a.id === 'fanclub') - Number
         <a href={u('/mediathek/')} data-link="mediathek">Alle Hörproben &amp; Videos</a>
         <a href={u('/duo/')} data-link="band">Unsere Besetzungen</a>
         <a href={u('/didie/')} data-link="musiker">Didi &amp; Band</a>
-        <a href={u('/kontakt/')} data-link="kontakt">Didi Martin kontaktieren</a>
+        <a href={u('/kontakt/#anfrage')} data-link="kontakt">Zum Kontaktformular</a>
       </template>
+    </div>
+    <div class="persoenlich">
+      <span>Antwort fehlt?</span>
+      <a href={u('/kontakt/')}>Didi kontaktieren <Icon name="arrow" /></a>
     </div>
   </dialog>
 </div>
@@ -245,7 +250,35 @@ const themen = [...alpiThemen].sort((a,b) => Number(a.id === 'fanclub') - Number
     margin-left: auto; border: 1px solid #89aeca; background: #263d52; color: white;
     width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; flex: none; cursor: pointer;
   }
-  .schliessen:hover { background: var(--accent); }
+  .schliessen:hover { background: #355a78; }
+  dialog { --ink: #081d32; --accent: #20547b; --accent-dark: #133853; }
+  .inhalt .orientierung { color: #35516b; margin-top: -.35rem; }
+  .persoenlich {
+    flex: none; display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 4px 12px;
+    background: #081d32; color: white; font-weight: 650;
+    padding: 10px clamp(14px, 3vw, 24px) max(10px, env(safe-area-inset-bottom));
+  }
+  .persoenlich a {
+    display: inline-flex; align-items: center; gap: 8px; justify-content: center;
+    padding: 9px 16px; border-radius: 30px; text-decoration: none;
+    color: #061527; background: #ffcb62; min-height: 46px; line-height: 1.3;
+  }
+  .persoenlich a:hover { background: #ffe4aa; }
+  .persoenlich :global(svg) { width: 20px; height: 20px; }
+  .inhalt:has(.ergebnis:not([hidden])) .beispiele { display: none; }
+  .inhalt .ergebnis { margin-top: 16px; border-color: #dd9e25; }
+  .inhalt .aktionen :global(.btn) { text-align: center; }
+  @media (max-width: 410px), (max-height: 480px) {
+    .persoenlich span { display: none; }
+    .persoenlich a { flex: 1; }
+  }
+  @media (max-height: 480px) {
+    .persoenlich { padding-block: 4px; }
+    .kopf img, .kopf span { display: none; }
+    dialog .kopf { padding-block: 4px; }
+    .leiste { max-height: 25dvh; overflow-y: auto; }
+  }
   .inhalt { overflow-y: auto; overscroll-behavior: contain; flex: 1; padding: clamp(16px, 3vw, 26px); scroll-padding: 12px; }
   .inhalt h3 { margin: 0 0 16px; font-size: clamp(1.7rem, 5vw, 2.2rem); }
   .inhalt h4 { font-size: 1.1rem; line-height: 1.4; margin: 1.1rem 0 .6rem; }

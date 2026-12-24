@@ -12,6 +12,8 @@ import AudioList from '../components/AudioList.astro';
 import { frauenWieIhr } from '../data/media';
 import '../styles/buehne.css';
 import teilen from '../assets/img/alpenexpress-buehne.jpg';
+import tal from '../assets/img/alpental.webp';
+import '../styles/reise.css';
 import buehne from '../assets/img/buehne.webp';
 import musiker from '../assets/img/musiker.webp';
 import brautpaar from '../assets/img/brautpaar-blumenstrauss.webp';
@@ -35,11 +37,9 @@ const feste = [
   { foto: festzelt, titel: 'Vereinsfest', ziel: '/vereinsfeste/' },
 ];
 const staerken = [
-  { title: 'Duo, Trio oder Solo', text: 'Duo mit Silvio, Trio auf Anfrage, Solo auf Anfrage.' },
   { title: 'Vielseitiges Repertoire', text: 'Schlager, Oktoberfest- und Après-Ski-Hits, Pop und Rock.' },
-  { title: 'Spielzeit nach Vereinbarung', text: 'Regulär bis zu sechs Stunden Musik mit wenigen kurzen Pausen. Längere Spielzeiten gerne auf Anfrage. Beginn und Ende stimmen wir individuell mit dir ab.' },
+  { title: 'Bis zu sechs Stunden', text: 'Wir machen nur kurze Pausen. Beginn und Ende vereinbaren wir mit euch. Längere Spielzeiten sind auf Anfrage möglich.' },
   { title: 'Bis 500 Gäste', text: 'Für grössere Veranstaltungen stimmen wir die passende Ton- und Lichttechnik mit dir ab.' },
-  { title: 'Wiederkehrende Buchungen', text: 'Veranstalter buchen immer wieder – beim Firmen-Oktoberfest in Zürich schon zum siebten Mal in Folge.' },
 ];
 
 const faq = [
@@ -123,6 +123,11 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     </div>
   </section>
 
+  <div class="reise">
+    <div class="reise__blick" aria-hidden="true">
+      <Image src={tal} alt="" widths={[900, 1280, 1792]} sizes="(max-width: 720px) 1000px, 100vw" loading="eager" fetchpriority="low" />
+    </div>
+
   <section class="festtage" aria-labelledby="gruss">
     <div class="wrap festtage__inner">
       <div class="weihnachtsgruss__rahmen">
@@ -138,10 +143,10 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     </div>
   </section>
 
-  <section class="section section--white" id="live-trailer" aria-labelledby="musik">
+  <section class="section" id="live-trailer" aria-labelledby="musik">
     <div class="wrap">
-      <span class="eyebrow">Reinhören</span>
-      <h2 id="musik">So klingt die Alpenexpress Partyband</h2>
+      <span class="eyebrow etappe">Reinhören</span>
+      <h2 id="musik">So klingen wir live</h2>
       <div class="grid grid--2 align-start">
         <div>
           <h3 id="live-trailer-titel">Live-Trailer</h3>
@@ -164,8 +169,8 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
 
   <section class="section intro" aria-labelledby="anlaesse">
     <div class="wrap">
-      <span class="eyebrow">Euer Fest</span>
-      <h2 id="anlaesse">Für welchen Anlass suchst du Musik?</h2>
+      <span class="eyebrow etappe">Euer Fest</span>
+      <h2 id="anlaesse">Wo feiern wir mit euch?</h2>
       <div class="anlaesse">
         {feste.map(({ foto, titel, ziel }) => (
           <a href={u(ziel)}>
@@ -180,7 +185,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
         <div>
           <span class="eyebrow">Didi Martin &amp; Silvio</span>
           <h2>Musik, die Generationen verbindet!</h2>
-          <p>Wir spielen für euch im Duo, auf Anfrage auch im Trio oder solo. Lernt uns kennen und findet die passende Besetzung für euer Fest.</p>
+          <p>Wir spielen für euch im Duo, auf Anfrage auch im Trio oder solo. Beim Firmen-Oktoberfest in Zürich waren wir schon zum siebten Mal in Folge dabei.</p>
           <div class="btn-row">
             <a class="weiter" href={u('/didie/')}>Didi &amp; Band <Icon name="arrow" /></a>
             <a class="weiter" href={u('/duo/')}>Besetzungen <Icon name="arrow" /></a>
@@ -221,14 +226,12 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     </div>
   </section>
 
-  <section class="section section--dark">
+  <section class="section leistungen">
     <div class="wrap grid grid--2 align-start">
       <div>
         <span class="eyebrow">Ohne Mehrkosten</span>
         <h2>Das ist bei uns inklusive</h2>
-        <p class="lead">
-          Du sollst dein Fest geniessen können, statt dich um Technik zu kümmern. Deshalb gehört bei uns mehr dazu als nur die Musik.
-        </p>
+
         <ul class="checklist">
           {included.map((i) => <li>{i}</li>)}
         </ul>
@@ -241,12 +244,12 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     </div>
   </section>
 
-  <section class="section section--white buchungsbereich" aria-labelledby="buchungsbereich-titel">
+  <section class="section buchungsbereich" aria-labelledby="buchungsbereich-titel">
     <div class="wrap grid grid--2 buchungsbereich__inner">
       <img src={buchungsFoto.src} alt="Alpenexpress Partyband live in Lorüns mit farbigem Bühnenlicht" class="photo" width="848" height="478" loading="lazy" decoding="async" />
       <div>
-        <h2 id="buchungsbereich-titel">Euer Fest – unsere Musik</h2>
-        <p>Ob Hochzeit, Firmenfeier oder Vereinsfest: Wir sorgen für Live-Musik und Stimmung, passend zu eurem Anlass.</p>
+        <h2 id="buchungsbereich-titel">Wann ist euer Fest?</h2>
+        <p>Schickt uns Datum, Ort und Anlass. Didi prüft persönlich, ob euer Termin frei ist.</p>
         <div class="btn-row">
           <a class="btn" href={u('/kontakt/#anfrage')}>Wunschtermin anfragen</a>
           <a class="weiter" href={u('/kontakt/')}>Kontakt &amp; Buchung <Icon name="arrow" /></a>
@@ -259,7 +262,8 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
   {impression && impression.data.image && (
   <section class="section" aria-labelledby="impressionen-titel">
     <div class="wrap">
-      <h2 id="impressionen-titel">Impressionen von unseren Auftritten</h2>
+      <span class="eyebrow etappe">Unterwegs mit der Band</span>
+      <h2 id="impressionen-titel">Unsere Live-Momente</h2>
       <div class="grid grid--2 align-start">
         <div>
           <Image src={impression.data.image} alt={impression.data.imageAlt ?? impression.data.title} class="photo" widths={[480,800,1200]} sizes="(max-width: 760px) 100vw, 560px" />
@@ -316,7 +320,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
   </section>
 
 
-  <section class="section section--white" aria-labelledby="regionen-titel">
+  <section class="section" aria-labelledby="regionen-titel">
     <div class="wrap">
       <span class="eyebrow">Einsatzgebiete</span>
       <h2 id="regionen-titel">Partyband in Vorarlberg und der Ostschweiz</h2>
@@ -337,7 +341,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
 
   <section class="section" id="haeufige-fragen">
     <div class="wrap narrow">
-      <span class="eyebrow">Gut zu wissen</span>
+      <span class="eyebrow etappe">Gut zu wissen</span>
       <h2>Häufige Fragen</h2>
       <div class="faq">
         {
@@ -353,13 +357,14 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     </div>
   </section>
 
-  <section class="section section--white" id="fanclub" aria-labelledby="fanclub-titel">
+  <section class="section" id="fanclub" aria-labelledby="fanclub-titel">
     <div class="wrap">
-      <h2 id="fanclub-titel" class="stahlblaue-linie">Alpenexpress-Fanclub</h2>
+      <h2 id="fanclub-titel">Alpenexpress-Fanclub</h2>
       <p>Gemeinsame Auftrittsbesuche, Fantreffen und mehr.</p>
       <a class="btn" href={u('/fanbereich/#fanclub')}>Zum Fanbereich</a>
     </div>
   </section>
+  </div>
   <script>
     const trailerLink = document.querySelector('.stage a[href="#live-trailer"]');
     trailerLink?.addEventListener('click', (event) => {
@@ -378,11 +383,6 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
 
 
 <style>
-  #live-trailer { --accent: #20547b; --accent-dark: #143859; }
-  #live-trailer h3 { color: #285677; }
-  .section.intro .weiter, .section.intro .eyebrow { color: #204e70; }
-  .section.intro h2, #live-trailer h2 { color: #0c243b; }
-  .festtage { background: #fbf3e5; border-bottom: 1px solid var(--line); }
   .festtage__inner {
     display: grid;
     grid-template-columns: minmax(0, 320px) 1fr;
@@ -390,14 +390,14 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     gap: clamp(24px, 4vw, 56px);
     padding-block: 32px;
   }
-  .festtage .eyebrow { color: #805012; margin-bottom: 6px; }
+  .festtage .eyebrow { margin-bottom: 6px; }
   .festtage h2 { margin-bottom: .2em; }
   .festtage p { margin: 0; max-width: 48ch; }
   .weihnachtsgruss__rahmen {
     padding: 4px;
     border: 2px solid #bc9456;
     border-radius: 12px;
-    background: #fff;
+    background: #081b30;
     box-shadow: var(--shadow);
   }
   .weihnachtsgruss__rahmen video, .loruens-video video {
@@ -421,7 +421,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
   }
   .weiter :global(svg), .anlaesse a :global(svg) { width: 1.15em; height: 1.15em; flex: none; }
   #live-trailer .weiter { margin-top: 12px; }
-  .intro { background: #edf3f7; }
+
   .bandinfo {
     display: grid;
     grid-template-columns: minmax(0, 280px) 1fr;
@@ -548,7 +548,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
   }
 
   .staerken {
-    background: #153855;
+
     color: #fff;
     padding-block: clamp(20px, 3vw, 32px);
   }
@@ -568,11 +568,6 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     gap: 4px;
   }
 
-  @media (min-width: 48rem) and (max-width: 72rem) {
-    .staerken__liste { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    .staerken__liste li { grid-column: span 2; }
-    .staerken__liste li:nth-child(n+4) { grid-column: span 3; }
-  }
 
   .staerken__liste strong {
     color: #ffda8b;
@@ -655,12 +650,5 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     padding: 0 24px 20px;
     color: var(--muted);
   }
-  .stahlblaue-linie::after {
-    content: '';
-    display: block;
-    width: 2.75rem;
-    height: 2px;
-    background: var(--stahlblau);
-    margin-top: .6rem;
-  }
+
 </style>
