@@ -14,19 +14,12 @@ import { audio, videos } from '../data/media';
 >
   <PageHero eyebrow="Mediathek" title="Hörproben & Videos" lead="So klingt die Alpenexpress Partyband.">
     <div class="btn-row hero-links">
-      <a class="btn" href="#live-trailer">Live-Trailer</a>
-      <a class="btn btn--ghost" href="#hoerproben">Hörproben</a>
+      <a class="btn" href="#hoerproben">Hörproben</a>
+      <a class="btn btn--ghost" href="#live-trailer">Live-Trailer</a>
       <a class="btn btn--ghost" href="#videos">Videos</a>
       <a class="btn btn--ghost" href={u('/repertoire/')}>Repertoire</a>
     </div>
   </PageHero>
-
-  <section class="section section--white" id="live-trailer" aria-labelledby="live-trailer-h">
-    <div class="wrap">
-      <h2 id="live-trailer-h">Alpenexpress Partyband live</h2>
-      <LiveTrailer titelId="live-trailer-h" />
-    </div>
-  </section>
 
   <section class="section" id="hoerproben" aria-labelledby="hoerproben-h">
     <div class="wrap">
@@ -45,6 +38,13 @@ import { audio, videos } from '../data/media';
     </div>
   </section>
 
+  <section class="section section--white" id="live-trailer" aria-labelledby="live-trailer-h">
+    <div class="wrap">
+      <h2 id="live-trailer-h">Alpenexpress Partyband live</h2>
+      <LiveTrailer titelId="live-trailer-h" />
+    </div>
+  </section>
+
   <section class="section section--white" id="videos" aria-labelledby="videos-h">
     <div class="wrap">
       <h2 id="videos-h">Videos</h2>
@@ -52,9 +52,14 @@ import { audio, videos } from '../data/media';
       <VideoGrid videos={videos} />
     </div>
   </section>
+  <section class="section" aria-labelledby="repertoire-buchung">
+    <div class="wrap"><h2 id="repertoire-buchung">Musik für euer Fest</h2><p>Entdeckt unser Repertoire oder fragt eure Wunschbesetzung unverbindlich an.</p><div class="btn-row hero-links"><a class="btn" href={u('/repertoire/')}>Zum vollständigen Repertoire</a><a class="btn" href={u('/kontakt/#anfrage')}>Unverbindlich anfragen</a></div></div>
+  </section>
 </Base>
 
 <style>
+  .hero-links .btn { min-height:44px; white-space:normal; }
+
   .hero-links {
     margin-top: 24px;
   }
