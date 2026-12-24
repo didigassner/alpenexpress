@@ -24,11 +24,6 @@ const themen = [...alpiThemen].sort((a,b) => Number(a.id === 'fanclub') - Number
 ---
 
 <div class="alpi">
-  <button class="alpi__oeffnen" type="button" aria-haspopup="dialog" aria-controls="alpi-fenster">
-    <Image src={alpiBild} alt="" width={54} height={54} />
-    <span><strong>Frag Alpi</strong>Fragen, Musik &amp; Wünsche</span>
-    <Icon name="arrow" />
-  </button>
   <noscript><a href={u('/kontakt/')}>Fragen direkt an Didi Martin</a></noscript>
   <dialog id="alpi-fenster" aria-labelledby="alpi-titel" data-termine={termine} data-belegt={JSON.stringify(belegteTage())} data-klick-ziel={u('/klick.php')}>
     <header class="kopf">
@@ -234,17 +229,8 @@ const themen = [...alpiThemen].sort((a,b) => Number(a.id === 'fanclub') - Number
 
 <style>
   :global(html.alpi-offen) { overflow: hidden; }
-  .alpi { margin-block: 20px; }
-  .alpi__oeffnen {
-    display: inline-flex; gap: 14px; align-items: center; padding: 10px 18px 10px 10px;
-    max-width: 100%; color: white; background: var(--ink); border: 1px solid #72899c;
-    border-radius: 16px; text-align: left; font: inherit; line-height: 1.4; cursor: pointer;
-  }
-  .alpi__oeffnen:hover { background: #234760; }
-  .alpi__oeffnen strong { display: block; font-size: 1.2rem; color: #ffda92; }
-  .alpi__oeffnen img, .kopf img { border-radius: 50%; flex: none; }
-  .alpi__oeffnen :global(svg), .direkt :global(svg), .schnell :global(svg), .schliessen :global(svg) { width: 22px; height: 22px; flex: none; }
-  @media (scripting: none) { .alpi__oeffnen { display: none; } }
+  .kopf img { border-radius: 50%; flex: none; }
+  .direkt :global(svg), .schnell :global(svg), .schliessen :global(svg) { width: 22px; height: 22px; flex: none; }
   dialog {
     width: min(94vw, 640px); height: min(90vh, 810px); height: min(90dvh, 810px);
     max-width: none; max-height: none; margin: auto; padding: 0; border: 0;

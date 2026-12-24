@@ -508,7 +508,6 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
     const rect = dialog.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
   });
-  dialog.parentElement!.querySelector<HTMLButtonElement>('.alpi__oeffnen')!.onclick = () => oeffnen(false);
   const anker = () => {
     if (location.hash === '#frag-alpi' || location.hash === '#alpi-songliste') oeffnen(location.hash === '#alpi-songliste');
   };

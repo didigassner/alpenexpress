@@ -4,7 +4,6 @@ import { u } from '../lib/url';
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import alpiBild from '../assets/img/alpi.jpg';
 import Alpi from '../components/Alpi.astro';
 import { ALPI_ENABLED } from '../data/alpi';
 import Icon from '../components/Icon.astro';
@@ -114,13 +113,6 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
             <a class="btn" href={u('/kontakt/#anfrage')}>Auftritt anfragen <Icon name="arrow" /></a>
             <a class="btn btn--ghost" href="#live-trailer"><Icon name="play" /> Live-Trailer</a>
           </div>
-          {ALPI_ENABLED && (
-            <a class="stage__alpi" href="#frag-alpi" aria-haspopup="dialog" aria-controls="alpi-fenster">
-              <Image src={alpiBild} width={112} height={112} loading="eager" alt="" />
-              <span><strong>Frag Alpi</strong>Was feiert ihr? Erzähl mal!</span>
-              <Icon name="arrow" />
-            </a>
-          )}
         </div>
       </div>
       <div class="single" id="frauen-wie-ihr">

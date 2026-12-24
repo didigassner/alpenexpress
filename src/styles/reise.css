@@ -127,9 +127,6 @@
 .reise #fanclub { text-align: center; }
 .reise #fanclub .wrap h2 { color: var(--gold); }
 .reise .alpi { --accent: #20547b; --accent-dark: #133853; --muted: #48566c; }
-.reise .alpi .alpi__oeffnen { width: 100%; background: #14324e; border-color: #6a90ad; }
-.reise .alpi .alpi__oeffnen:hover { background: #1d486c; }
-.reise .alpi .alpi__oeffnen > svg { margin-left: auto; }
 .reise #alpi-fenster .inhalt :is(h2,h3) { color: var(--ink); text-shadow: none; }
 .reise #alpi-fenster .inhalt .btn { color: white; background: #20547b; }
 .reise #alpi-fenster .inhalt .btn:hover { background: #133853; }
