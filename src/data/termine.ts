@@ -17,7 +17,7 @@ export type Termin = {
 // Öffentliche Auftritte für den Abreisskalender auf der Startseite (#termine).
 // Neuer Termin: Eintrag unten ergänzen (Reihenfolge egal, wird nach Datum sortiert).
 // Vergangene Termine werden beim Build automatisch ausgeblendet.
-export const termine: Termin[] = [
+const alleTermine: (Termin & { sichtbar?: boolean })[] = [
   {
     title: 'Tanzabend',
     date: '2026-12-05T20:00',
@@ -29,6 +29,7 @@ export const termine: Termin[] = [
   },
   {
     title: 'Helden der Berge',
+    sichtbar: false,
     date: '2027-01-30T20:00',
     time: 'ab 20 Uhr',
     location: 'Schindlersaal',
@@ -38,6 +39,8 @@ export const termine: Termin[] = [
     flyerAlt: 'Helden der Berge – Alpenexpress Partyband live im Trio, Samstag, 30. Jänner 2027, ab 20 Uhr, Schindlersaal, Kennelbach, Ski-Club Kennelbach',
   },
 ];
+
+export const termine: Termin[] = alleTermine.filter((t) => t.sichtbar !== false);
 
 export const kommendeTermine = () => {
   const heute = new Date();
