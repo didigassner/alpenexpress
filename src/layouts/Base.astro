@@ -181,6 +181,11 @@ const website = {
         if (!endpunkt || !navigator.sendBeacon) return;
         try {
           const url = new URL(link.href);
+          const kontakt = url.protocol === 'mailto:' ? 'email' : url.protocol === 'tel:' ? 'telefon' : url.origin === location.origin && url.pathname.replace(/\/$/, '') === '/verfuegbarkeit' ? 'termin' : null;
+          if (kontakt) {
+            navigator.sendBeacon(endpunkt, new Blob([JSON.stringify({ ereignis: 'externer-link', ziel: kontakt })], { type: 'application/json' }));
+            return;
+          }
           if (!['http:', 'https:'].includes(url.protocol)) return;
           const host = url.hostname.replace(/^www\./, '');
           if (host === 'alpenexpress.at' || host === location.hostname.replace(/^www\./, '')) return;
@@ -194,6 +199,12 @@ const website = {
           // Ein Statistikfehler darf nie die Navigation beeinflussen.
         }
       };
+      document.addEventListener('play', (event) => {
+        const media = event.target;
+        const endpunkt = document.body?.dataset.klickEndpunkt;
+        if (!endpunkt || !navigator.sendBeacon || !(media instanceof HTMLMediaElement)) return;
+        navigator.sendBeacon(endpunkt, new Blob([JSON.stringify({ ereignis: 'externer-link', ziel: media instanceof HTMLVideoElement ? 'video' : 'audio' })], { type: 'application/json' }));
+      }, true);
       document.addEventListener('click', zielMelden);
       document.addEventListener('auxclick', zielMelden);
     </script>
