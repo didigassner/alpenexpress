@@ -6,7 +6,6 @@ import Base from '../layouts/Base.astro';
 import Alpi from '../components/Alpi.astro';
 import { ALPI_ENABLED } from '../data/alpi';
 import Icon from '../components/Icon.astro';
-import ContactBand from '../components/ContactBand.astro';
 import Testimonials from '../components/Testimonials.astro';
 import AudioList from '../components/AudioList.astro';
 import { frauenWieIhr } from '../data/media';
@@ -149,13 +148,14 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
           <a class="btn" href={u('/verfuegbarkeit/')}>Wunschtermin prüfen</a>
           <a class="btn" href={u('/kontakt/')}>Unverbindlich anfragen</a>
         </div>
+        <p><a href={site.phoneHref}>{site.phone}</a> · <a href={`mailto:${site.email}`}>{site.email}</a></p>
       </div>
     </div>
   </section>
 
   <Testimonials limit={3} googleOnly />
 
-  <ContactBand />
+
 
   {hotelSpecialActive && (
   <section class="hotel-hinweis" id="hotel-special" aria-labelledby="hotel-hinweis-titel">
