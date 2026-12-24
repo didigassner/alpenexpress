@@ -34,7 +34,7 @@ main.bandseiten {
   margin-bottom: -100svh;
   z-index: -1;
   background: linear-gradient(90deg, #041627c9, #04162796 75%, #0416278c),
-    url('../assets/img/alpental.webp') center 53% / cover no-repeat;
+    var(--bild-alpental) center 53% / cover no-repeat;
   pointer-events: none;
 }
 @supports (animation-timeline: scroll(root)) {
@@ -64,7 +64,7 @@ main.bandseiten {
 .bandseiten .page-hero {
   color: #fff;
   background: linear-gradient(90deg, #041426ed 0%, #041426aa 43%, #04142612 85%),
-    linear-gradient(0deg,#061527 0%, transparent 36%), url('../assets/img/buehne.webp') center 59% / cover;
+    linear-gradient(0deg,#061527 0%, transparent 36%), var(--bild-buehne) center 59% / cover;
   padding-block: clamp(48px, 6vw, 96px);
 }
 #inhalt.bandseiten .page-hero h1 {
@@ -92,7 +92,7 @@ main.bandseiten {
 .bandseiten .page-hero:has(.duo-buehne) .hero-with-media { gap: 0; }
 .bandseiten .page-hero:has(.duo-buehne) { background-position: center,center,center 32%; }
 .bandseiten:has(#song-suche) .page-hero {
-  background-image: linear-gradient(90deg,#041426f0 7%,#04142677 48%,transparent 80%), linear-gradient(0deg,#061527,transparent 30%), url('../assets/img/mikrofon.webp');
+  background-image: linear-gradient(90deg,#041426f0 7%,#04142677 48%,transparent 80%), linear-gradient(0deg,#061527,transparent 30%), var(--bild-mikrofon);
   background-position: center, center, center 43%;
 }
 #inhalt.bandseiten:has(#song-suche) .page-hero h1 { max-width: 13ch; }
@@ -132,7 +132,7 @@ main.bandseiten {
 }
 .bandseiten + .contact-band {
   background: linear-gradient(90deg,#04172bf2,#04172ba6), linear-gradient(0deg,#051425, transparent 70%),
-    url('../assets/img/alpental.webp') center 82% / cover;
+    var(--bild-alpental) center 82% / cover;
   border-top: 1px solid #ffffff24;
 }
 .bandseiten :focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px #153d64; }
@@ -183,12 +183,12 @@ main.bandseiten {
 
 @media (max-width: 860px) {
   .bandseiten .page-hero {
-    background-image: linear-gradient(90deg,#041426e0,#04142699), linear-gradient(0deg,#061527,transparent 42%), url('../assets/img/buehne.webp');
+    background-image: linear-gradient(90deg,#041426e0,#04142699), linear-gradient(0deg,#061527,transparent 42%), var(--bild-buehne);
     background-position: center,center,right center;
   }
   .bandseiten .page-hero .hero-with-media .duo-buehne { max-width: 340px; }
   .bandseiten .page-hero:has(.duo-buehne) .hero-with-media > div { padding-top: 0; }
-  .bandseiten:has(#song-suche) .page-hero { background-image: linear-gradient(90deg,#041426f0,#04142688),linear-gradient(0deg,#061527,transparent 55%),url('../assets/img/mikrofon.webp'); }
+  .bandseiten:has(#song-suche) .page-hero { background-image: linear-gradient(90deg,#041426f0,#04142688),linear-gradient(0deg,#061527,transparent 55%),var(--bild-mikrofon); }
 }
 @media (max-width: 550px) {
   #inhalt.bandseiten .page-hero h1 { font-size: clamp(2.6rem, 11vw, 3.75rem); }
@@ -197,7 +197,7 @@ main.bandseiten {
 
 /* Mediathek */
 .bandseiten .musikbuehne {
-  background: linear-gradient(0deg,#061527,transparent 34%), url('../assets/img/mikrofon.webp') center 43% / cover;
+  background: linear-gradient(0deg,#061527,transparent 34%), var(--bild-mikrofon) center 43% / cover;
   padding-block: clamp(42px, 5vw, 76px) 36px;
 }
 .musikbuehne .wrap { display: grid; justify-items: start; gap: 30px; }
@@ -270,7 +270,7 @@ main.bandseiten {
 @media (max-width: 660px) {
   .bandseiten .musikbuehne {
     background: linear-gradient(0deg,#061527 6%, transparent 52%) center top / 100% 76vw no-repeat,
-      url('../assets/img/mikrofon.webp') 79% top / auto 76vw no-repeat, #061527;
+      var(--bild-mikrofon) 79% top / auto 76vw no-repeat, #061527;
     padding-block: 36px 12px;
   }
   .musikbuehne .wrap { gap: 18px; grid-template-columns: minmax(0, 1fr); }
