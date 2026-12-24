@@ -208,7 +208,6 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
     if (!row) return;
     proben.forEach(p => { p.hidden = p !== row; });
     el('.proben').hidden = false;
-    row.querySelector('audio')!.preload = 'metadata';
   }
   function musikZeigen(auswahl: Song[], begriffe: string[], unsicher = false) {
     antworten(unsicher ? 'Meinst du diesen Titel?' : auswahl.length === 1 ? 'Den haben wir drauf!' : 'Das könnte euch gefallen',

@@ -73,13 +73,17 @@ const { tracks, optional = false } = Astro.props;
       slider.style.setProperty('--gespielt', `${100 * audio.currentTime / duration}%`);
     };
     let warten: number;
+    let gestartet = false;
     const fehler = () => {
       clearTimeout(warten);
-      status.textContent = 'Wiedergabe nicht möglich. Zum Wiederholen auf Play drücken.';
+      // Ein Fehler beim Vorladen der Dauer bedeutet noch keinen fehlgeschlagenen Abspielversuch.
+      if (gestartet) status.textContent = 'Wiedergabe nicht möglich. Zum Wiederholen auf Play drücken.';
       sync();
     };
     play.addEventListener('click', async () => {
       if (!audio.paused && !audio.error) return audio.pause();
+      gestartet = true;
+      status.textContent = '';
       if (audio.error) audio.load();
       warten = window.setTimeout(() => { status.textContent = 'Hörprobe wird geladen …'; }, 450);
       try {
@@ -112,7 +116,6 @@ const { tracks, optional = false } = Astro.props;
     audio.addEventListener('error', fehler);
     position();
     sync();
-    if (audio.error) fehler();
     audio.hidden = true;
     audio.controls = false;
     player.hidden = false;
