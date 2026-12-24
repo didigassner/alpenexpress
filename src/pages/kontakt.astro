@@ -74,6 +74,7 @@ import { buchungSchritte } from '../data/buchung';
   <script>
     import { wunschlisteAnfrageKey } from '../lib/alpi-wunschliste';
 
+    const parameter = new URLSearchParams(location.search);
     const nachricht = document.querySelector<HTMLTextAreaElement>('#anfrage textarea[name="nachricht"]');
     if (nachricht && location.hash === '#anfrage') {
       try {
@@ -84,6 +85,13 @@ import { buchungSchritte } from '../data/buchung';
         }
       } catch {
         // Das Anfrageformular bleibt verfügbar, wenn der Browser den Speicher sperrt.
+      }
+    }
+
+    if (nachricht && location.hash === '#anfrage' && parameter.get('lied') === 'dini-seel') {
+      const wunsch = 'Unser Musikwunsch für das Fest ist «Dini Seel la bambala la».';
+      if (!nachricht.value.includes('Dini Seel la bambala la')) {
+        nachricht.value = [nachricht.value, wunsch].filter(Boolean).join('\n\n');
       }
     }
 
@@ -114,7 +122,6 @@ import { buchungSchritte } from '../data/buchung';
       });
     }
 
-    const parameter = new URLSearchParams(location.search);
     const anlass = parameter.get('anlass');
     const anlassFeld = document.querySelector<HTMLSelectElement>('#anfrage select[name="anlass"]');
     if (anlassFeld) {

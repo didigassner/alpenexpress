@@ -3,6 +3,8 @@ import { u } from '../lib/url';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import SchweizerMusik from '../components/SchweizerMusik.astro';
+import { hoerprobenFuer } from '../data/media';
 import Icon from '../components/Icon.astro';
 import duoBass from '../assets/img/alpenexpress-duo-bass.webp';
 ---
@@ -18,8 +20,15 @@ import duoBass from '../assets/img/alpenexpress-duo-bass.webp';
   >
     <div class="btn-row hero-links">
       <a class="btn" href={u('/kontakt/')}>Unverbindlich anfragen <Icon name="arrow" /></a>
+      <a href="#hoerproben">«Vogulisi» live hören</a>
     </div>
   </PageHero>
+
+  <SchweizerMusik
+    titel="Wer singt beim «Vogulisi» mit?"
+    einleitung="Didi stimmt an, ihr singt mit. Schaut euch «Vogulisi» an oder tanzt mit uns zu «Hulapalu» in Sarmenstorf."
+    tracks={hoerprobenFuer('Schlager', 'Pop & Party')}
+  />
 
   <section class="section">
     <div class="wrap grid grid--2 align-start">

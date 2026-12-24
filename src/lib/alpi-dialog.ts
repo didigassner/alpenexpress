@@ -339,6 +339,22 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
     }
     const worte = songBegriffe(q);
     const lied = worte.join(' ');
+    const mundart = /\b(schweizer(deutsch|isch)? (lieder|musik|songs|hits|mundart|horproben)|schweizerdeutsch|schwi{1,2}t?zerdu{1,2}tsch|mundart|lieder fur (die )?schweiz)\b/.test(q);
+    const vogulisi = /\bvog[eu]ll?isi\b/.test(q);
+    const dini = /\b(dini seel|(?:chli |la )?bamb[ae]l(?:[ae]l)?[aeo])\b/.test(q);
+    if (tag === undefined && (mundart || vogulisi || dini) && !['frei', 'kosten', 'angebot'].includes(thema ?? '')) {
+      const favoriten = ['vogulisi', 'dini seel la bambala la', 'ewigi liebi', 'alperose', '079'];
+      const rang = (song: Song) => favoriten.includes(song.key) ? favoriten.indexOf(song.key) : favoriten.length;
+      const auswahl = songs.filter(song => vogulisi || dini
+        ? (vogulisi && song.key === favoriten[0]) || (dini && song.key === favoriten[1])
+        : song.genre === 'Schweizer Mundart')
+        .sort((a, b) => rang(a) - rang(b));
+      if (auswahl.length) {
+        musikZeigen(auswahl, ['schweizer mundart']);
+        if (vogulisi || !dini) link('schweiz');
+        return;
+      }
+    }
     const genau = songs.filter(song => song.key === q || (lied && song.key === lied));
     if (!exakt && genau.length && tag === undefined && (!thema || genau.some(song => song.key === q))) return musikZeigen(genau, worte);
     const vergleich = /\bduo\b.*\btrio\b|\btrio\b.*\bduo\b|welche besetzung|was (?:passt|empfiehlt|empfehlt|ratet) ihr/.test(q);

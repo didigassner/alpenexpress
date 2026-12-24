@@ -18,7 +18,7 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
     <a href={u('/')} class="header__logo" aria-label={`${site.name} – zur Startseite`}>
       {path.replace(/\/$/, '') !== u('/roy-black') ? (
         <span class="header__original" aria-hidden="true">
-          <img src={zeichen.src} alt="" width="42" height="43" />
+          <img class:list={{ 'header__drehen': path === u('/') }} src={zeichen.src} alt="" width="42" height="43" />
           <img src={schrift.src} alt="" width="108" height="19" />
         </span>
       ) : (
@@ -124,6 +124,10 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
   }
 
   .header__original { filter: brightness(0) invert(1); display: flex; align-items: center; gap: 9px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .header__drehen { animation: zeichen-drehen 2s ease-in-out 1; }
+  }
+  @keyframes zeichen-drehen { to { transform: rotate(360deg); } }
   .header__original img { height: auto; min-width: 0; }
   .header__original img:last-child { width: 145px; }
   @media (max-width: 34rem) {
