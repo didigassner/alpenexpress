@@ -1,76 +1,95 @@
 ---
 import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
 import AudioList from '../components/AudioList.astro';
 import VideoGrid from '../components/VideoGrid.astro';
 import LiveTrailer from '../components/LiveTrailer.astro';
-import { audio, videos } from '../data/media';
+import { audio, videos, frauenWieIhr } from '../data/media';
+import mikrofon from '../assets/img/mikrofon.webp';
+
+const genres = audio.map(({ genre, tracks }) => ({
+  genre, tracks: tracks.filter(t => t.file !== frauenWieIhr.file),
+})).filter(g => g.tracks.length);
 ---
 
 <Base
   title="Hörproben & Videos"
   description="Hörproben und Live-Videos der Alpenexpress Partyband: Party, Austropop, Schlager, Balladen, Hochzeits- und Weihnachtslieder zum Reinhören."
+  image={mikrofon}
 >
-  <PageHero eyebrow="Mediathek" title="Hörproben & Videos" lead="So klingt die Alpenexpress Partyband.">
-    <div class="btn-row hero-links">
-      <a class="btn" href="#hoerproben">Hörproben</a>
-      <a class="btn btn--ghost" href="#live-trailer">Live-Trailer</a>
-      <a class="btn btn--ghost" href="#videos">Videos</a>
-      <a class="btn btn--ghost" href={u('/repertoire/')}>Repertoire</a>
-    </div>
-  </PageHero>
-
-  <section class="section" id="hoerproben" aria-labelledby="hoerproben-h">
+  <section class="musikbuehne" aria-labelledby="musik-titel">
     <div class="wrap">
-      <h2 id="hoerproben-h">Hörproben</h2>
-      <p class="lead">Wir ergänzen nach und nach Live-Hörproben mit unserer aktuellen Besetzung. Einige ältere Aufnahmen stammen noch aus einer früheren Besetzung und werden schrittweise ersetzt. So könnt ihr euch ein Bild davon machen, wie wir heute live klingen.</p>
-      <div class="audio-genres">
-        {
-          audio.map((g) => (
-            <div>
-              <h3>{g.genre}</h3>
-              <AudioList tracks={g.tracks} />
-            </div>
-          ))
-        }
+      <span class="eyebrow">Alpenexpress Partyband</span>
+      <h1 id="musik-titel">Musik <em>&amp; Videos</em></h1>
+      <div class="premiere">
+        <AudioList tracks={[frauenWieIhr]} />
+        <p>Eigenkomposition von Didi Martin mit HitComet</p>
       </div>
+      <nav class="musikziele" aria-label="Musik und Videos">
+        <a href="#hoerproben">Hörproben</a>
+        <a href="#live-trailer"><Icon name="play" /> Live-Trailer</a>
+        <a href="#videos">Videos</a>
+        <a href={u('/repertoire/')}>Repertoire <Icon name="arrow" /></a>
+      </nav>
     </div>
   </section>
-
-  <section class="section section--white" id="live-trailer" aria-labelledby="live-trailer-h">
+  <section class="section" id="hoerproben" aria-labelledby="hoerproben-h">
     <div class="wrap">
-      <h2 id="live-trailer-h">Alpenexpress Partyband live</h2>
+      <span class="eyebrow">Nach Musikrichtung</span>
+      <h2 id="hoerproben-h">Hörproben</h2>
+      <div class="stilwahl" role="group" aria-label="Musikrichtung wählen" hidden>
+        <button type="button" aria-pressed="true" data-stil="">Alle</button>
+        {genres.map(g => <button type="button" aria-pressed="false" data-stil={g.genre}>{g.genre}</button>)}
+      </div>
+      <p role="status" class="visually-hidden" data-stil-status></p>
+      <div class="audio-genres">
+        {genres.map(g => (
+          <div data-genre={g.genre}>
+            <h3>{g.genre}</h3>
+            <AudioList tracks={g.tracks} />
+          </div>
+        ))}
+      </div>
+      <p class="besetzung">Einige Aufnahmen stammen aus einer früheren Besetzung. Wir ergänzen laufend neue Live-Hörproben.</p>
+    </div>
+  </section>
+  <section class="section" id="live-trailer" aria-labelledby="live-trailer-h">
+    <div class="wrap konzert">
+      <div>
+        <span class="eyebrow">Live-Trailer</span>
+        <h2 id="live-trailer-h">Alpenexpress Partyband live</h2>
+        <a class="btn" href={u('/kontakt/#anfrage')}>Auftritt anfragen <Icon name="arrow" /></a>
+      </div>
       <LiveTrailer titelId="live-trailer-h" />
     </div>
   </section>
-
-  <section class="section section--white" id="videos" aria-labelledby="videos-h">
+  <section class="section" id="videos" aria-labelledby="videos-h">
     <div class="wrap">
+      <span class="eyebrow">Auf der Bühne und im Fernsehen</span>
       <h2 id="videos-h">Videos</h2>
-      <p class="lead">Stimmung und gute Laune mit der Alpenexpress Partyband – live von Festen, Feiern und aus dem Fernsehen.</p>
       <VideoGrid videos={videos} />
     </div>
   </section>
-  <section class="section" aria-labelledby="repertoire-buchung">
-    <div class="wrap"><h2 id="repertoire-buchung">Musik für euer Fest</h2><p>Entdeckt unser Repertoire oder fragt eure Wunschbesetzung unverbindlich an.</p><div class="btn-row hero-links"><a class="btn" href={u('/repertoire/')}>Zum vollständigen Repertoire</a><a class="btn" href={u('/kontakt/#anfrage')}>Unverbindlich anfragen</a></div></div>
-  </section>
+  <script>
+    const auswahl = document.querySelector<HTMLElement>('.stilwahl')!;
+    const tasten = auswahl.querySelectorAll<HTMLButtonElement>('[data-stil]');
+    const gruppen = document.querySelectorAll<HTMLElement>('[data-genre]');
+    const status = document.querySelector<HTMLElement>('[data-stil-status]')!;
+    auswahl.hidden = false;
+    for (const taste of tasten) {
+      taste.addEventListener('click', () => {
+        const stil = taste.dataset.stil;
+        for (const knopf of tasten) knopf.setAttribute('aria-pressed', String(knopf === taste));
+        let anzahl = 0;
+        for (const gruppe of gruppen) {
+          gruppe.hidden = !!stil && gruppe.dataset.genre !== stil;
+          const player = gruppe.querySelectorAll('audio');
+          if (gruppe.hidden) player.forEach(medium => medium.pause());
+          else anzahl += player.length;
+        }
+        status.textContent = (stil || 'Alle Musikrichtungen') + ' – ' + anzahl + (anzahl === 1 ? ' Hörprobe' : ' Hörproben');
+      });
+    }
+  </script>
 </Base>
-
-<style>
-  .hero-links .btn { min-height:44px; white-space:normal; }
-
-  .hero-links {
-    margin-top: 24px;
-  }
-
-  .audio-genres {
-    display: grid;
-    gap: 32px 24px;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
-  }
-
-  .audio-genres h3 {
-    color: var(--accent);
-  }
-</style>

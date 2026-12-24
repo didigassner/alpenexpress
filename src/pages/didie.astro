@@ -3,6 +3,7 @@ import { u } from '../lib/url';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import duoBuehne from '../assets/img/musiker.webp';
 import didiPortraet from '../assets/img/didi-biografie-santina.webp';
 import silvioPortraet from '../assets/img/silvio-biografie.webp';
 import alpiBild from '../assets/img/alpi.jpg';
@@ -42,7 +43,9 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
   title="Didi Martin – Frontmann, Management & Band"
   description="Alpenexpress Partyband aus Vorarlberg. Live-Musik für Hochzeiten, Firmenfeiern, Zeltfeste, Oktoberfeste und Après-Ski."
 >
-  <PageHero eyebrow="Über uns" title="Didi Martin & Alpenexpress" lead="Musik für Generationen – live aus Vorarlberg. Uns verbindet die Freude daran, gemeinsam Musik zu machen." />
+  <PageHero eyebrow="Über uns" title="Didi Martin & Alpenexpress" lead="Musik für Generationen – live aus Vorarlberg. Uns verbindet die Freude daran, gemeinsam Musik zu machen." showArtistBrand={false}>
+    <Image slot="media" src={duoBuehne} class="duo-buehne" widths={[440, 760, 1147]} sizes="(max-width: 860px) 90vw, 500px" alt="Silvio am Bass und Didi Martin mit seiner Keytar" loading="eager" />
+  </PageHero>
   <section class="section" aria-labelledby="besetzungen-titel">
     <div class="wrap">
       <h2 id="besetzungen-titel">Unsere Besetzungen</h2>

@@ -1,6 +1,7 @@
 ---
 import { u, isPreview } from '../lib/url';
 import '../styles/global.css';
+import '../styles/bandseiten.css';
 import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -117,7 +118,7 @@ const website = {
         </div>
       </header>
     ) : <Header />}
-    <main id="inhalt" tabindex="-1">
+    <main id="inhalt" tabindex="-1" class:list={{ bandseiten: !artistPage && Astro.url.pathname !== u('/') }}>
       <slot />
       {Astro.url.pathname.replace(/\/$/, '').startsWith(u('/monatspost/')) && <MonatspostAktionen />}
     </main>
