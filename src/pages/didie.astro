@@ -42,16 +42,26 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
   title="Didi Martin – Frontmann, Management & Band"
   description="Alpenexpress Partyband aus Vorarlberg. Live-Musik für Hochzeiten, Firmenfeiern, Zeltfeste, Oktoberfeste und Après-Ski."
 >
-  <PageHero eyebrow="Über uns" title="Didi Martin & Alpenexpress" />
-  <div class="wrap btn-row"><a href={u('/duo/')}>Unsere Besetzungen</a><a href={u('/rueckblick/')}>Auftrittsarchiv</a></div>
+  <PageHero eyebrow="Über uns" title="Didi Martin & Alpenexpress" lead="Musik für Generationen – live aus Vorarlberg. Uns verbindet die Freude daran, gemeinsam Musik zu machen." />
+  <section class="section" aria-labelledby="besetzungen-titel">
+    <div class="wrap">
+      <h2 id="besetzungen-titel">Unsere Besetzungen</h2>
+      <div class="besetzungen-grid">
+        <article class="card"><h3>Solo auf Anfrage</h3><p>Didi Martin mit Gesang und Keyboard.</p><a class="btn" href={u('/duo/#solo')}>Mehr zum Solo</a></article>
+        <article class="card"><h3>Duo</h3><p>Didi und Silvio mit zwei Stimmen, Keyboard und Bass.</p><a class="btn" href={u('/duo/#duo')}>Mehr zum Duo</a></article>
+        <article class="card"><h3>Trio auf Anfrage</h3><p>Drei Stimmen und voller Bandsound für grössere Feste.</p><a class="btn" href={u('/duo/#trio')}>Mehr zum Trio</a></article>
+      </div>
+    </div>
+  </section>
 
   <section class="section section--white" aria-labelledby="musiker">
     <div class="wrap prose musiker">
       <span class="eyebrow">Die Band</span>
       <h2 id="musiker">Didi Martin und seine Band – Biografien</h2>
 
-      <p>Uns verbindet die Freude daran, gemeinsam Musik zu machen.</p>
 
+
+      <div class="profile-grid">
       {
         musiker.map((person) => (
           <article class:list={[{ "frontmann": person.name === "Didi Martin" }]}>
@@ -68,10 +78,11 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
           </article>
         ))
       }
+      </div>
       <article>
-        <h3>Alpi</h3>
+        <h3>Alpi – unser Maskottchen</h3>
         <Image src={alpiBild} alt="Alpi mit grünem Trachtenhut und blauem Janker" class="photo" width={180} loading="lazy" />
-        <p>Servus, ich bin Alpi! Ab Jänner stellen wir euch unser neues Bandmitglied vor.</p>
+        <p>Servus, ich bin Alpi! Ich begleite die Alpenexpress Partyband.</p>
       </article>
     </div>
   </section>
@@ -133,9 +144,19 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
 
     </div>
   </section>
+  <section class="section section--white" aria-labelledby="weiter-titel">
+    <div class="wrap"><h2 id="weiter-titel">Erlebt uns live</h2>
+      <div class="btn-row"><a class="btn" href={u('/rueckblick/')}>Auftrittsarchiv</a><a class="btn" href={u('/kontakt/')}>Unverbindlich anfragen</a></div>
+    </div>
+  </section>
 </Base>
 
 <style>
+  .besetzungen-grid, .profile-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 240px),1fr)); gap: 24px; }
+  .besetzungen-grid .btn { min-height: 44px; white-space: normal; }
+  .profile-grid article { min-width: 0; }
+  .profile-grid .photo { max-width: 100%; height: auto; }
+
   .historie-bilder figure { margin: 0; }
   .historie-bilder figcaption { margin-top: 0.5rem; }
 
