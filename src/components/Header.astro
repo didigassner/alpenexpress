@@ -15,7 +15,7 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
     <a href={u('/')} class="header__logo" aria-label={`${site.name} – zur Startseite`}>
       {path.replace(/\/$/, '') !== u('/roy-black') ? (
         <span class="header__original" aria-hidden="true">
-          <img class:list={[{ "header__zeichen": path === u("/") }]} src={zeichen.src} alt="" width="42" height="43" />
+          <img src={zeichen.src} alt="" width="42" height="43" />
           <img src={schrift.src} alt="" width="108" height="19" />
         </span>
       ) : (
@@ -26,7 +26,7 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
       )}
     </a>
 
-    <a class="btn header__cta" href={u('/kontakt/#anfrage')}>Auftritt anfragen</a>
+    <a class="btn header__cta header__cta--mobile" href={u('/kontakt/#anfrage')}>Anfragen</a>
 
     <button class="header__toggle" type="button" aria-expanded="false" aria-controls="hauptnavigation">
       <Icon name="menu" class="icon-open" />
@@ -47,6 +47,7 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
         }
       </ul>
     </nav>
+    <a class="btn header__cta header__cta--desktop" href={u('/kontakt/#anfrage')}>Auftritt anfragen</a>
   </div>
 </header>
 
@@ -58,13 +59,25 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
     document.documentElement.classList.toggle('nav-open', open);
   };
 
+  const mobile = window.matchMedia('(max-width: 67rem)');
+  mobile.addEventListener('change', () => setOpen(false));
+
+  const closeOutside = (event: Event) => {
+    if (toggle?.getAttribute('aria-expanded') !== 'true' || !(event.target instanceof Node)) return;
+    if (!toggle.contains(event.target) && !navigation?.contains(event.target)) setOpen(false);
+  };
+  document.addEventListener('click', closeOutside);
+  document.addEventListener('focusin', closeOutside);
+  navigation?.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('a')) setOpen(false);
+  });
+
   toggle?.addEventListener('click', () => {
     setOpen(toggle.getAttribute('aria-expanded') !== 'true');
   });
 
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || toggle?.getAttribute('aria-expanded') !== 'true') return;
-    if (event.target !== toggle && !(event.target instanceof Node && navigation?.contains(event.target))) return;
 
     event.preventDefault();
     setOpen(false);
@@ -77,7 +90,7 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgb(247 244 238 / 0.92);
+    background: rgb(255 255 255 / 0.97);
     backdrop-filter: saturate(1.4) blur(10px);
     border-bottom: 1px solid var(--line);
   }
@@ -92,19 +105,20 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
 
   .header__logo {
     display: inline-flex;
-    padding: 8px 12px;
+    padding-block: 8px;
     border-radius: 10px;
     background: #fff;
   }
 
-  .header__original { display: grid; justify-items: center; gap: 4px; }
-  .header__original img { height: auto; }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .header__zeichen { animation: zeichen-drehen 2s ease-in-out 1; }
+  .header__original { display: flex; align-items: center; gap: 9px; }
+  .header__original img { height: auto; min-width: 0; }
+  .header__original img:last-child { width: 145px; }
+  @media (max-width: 34rem) {
+    .header__original img:first-child { width: 32px; }
+    .header__original img:last-child { width: 106px; }
+    .header__cta { font-size: .95rem; }
+    .header__inner { min-height: 64px; }
   }
-
-  @keyframes zeichen-drehen { to { transform: rotate(360deg); } }
 
   .header__marke {
     display: grid;
@@ -136,7 +150,7 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
     border-radius: 8px;
     color: var(--text);
     font-weight: 550;
-    font-size: 0.95rem;
+    font-size: 1rem;
     text-decoration: none;
     white-space: nowrap;
   }
@@ -185,7 +199,9 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
     display: block;
   }
 
-  @media (min-width: 1251px) {
+  .header__cta--mobile { display: none; }
+
+  @media (width > 67rem) {
     .header__logo,
     .header__cta {
       flex-shrink: 0;
@@ -209,14 +225,17 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
     }
   }
 
-  @media (max-width: 1250px) {
+  @media (max-width: 67rem) {
+    .header__cta--desktop { display: none; }
+    .header__cta--mobile { display: inline-flex; flex: none; white-space: nowrap; }
+    .header__original { min-width: 0; }
     .header__inner {
       gap: 8px;
     }
 
     .header__logo {
       min-width: 0;
-      padding-inline: 8px;
+      padding-inline: 0;
     }
 
     .header__original img {
@@ -239,7 +258,8 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
       background: var(--paper);
       border-bottom: 1px solid var(--line);
       box-shadow: 0 16px 24px rgb(0 0 0 / 0.08);
-      max-height: calc(100dvh - 72px);
+      max-height: calc(100dvh - 100%);
+      overscroll-behavior: contain;
       overflow-y: auto;
     }
 
@@ -262,5 +282,11 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
       box-shadow: inset 3px 0 0 var(--accent);
       padding-left: 14px;
     }
+  }
+  @media (max-width: 67rem) and (scripting: none) {
+    .header { position: static; }
+    .header__inner { flex-wrap: wrap; }
+    .header__toggle { display: none; }
+    .header__nav { position: static; display: flex; width: 100%; max-height: none; }
   }
 </style>

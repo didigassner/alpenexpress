@@ -1,10 +1,12 @@
 ---
 import { u } from '../lib/url';
+import Icon from './Icon.astro';
 import type { Track } from '../data/media';
 interface Props {
   tracks: Track[];
 }
 const { tracks } = Astro.props;
+const playLabel = (t: Track) => t.title.includes('Medley') ? 'Medley abspielen' : 'Refrain abspielen';
 ---
 
 <ul class="audio-list">
@@ -16,45 +18,69 @@ const { tracks } = Astro.props;
           {t.artist && <span>{t.artist}</span>}
         </div>
         {t.playOnly && (
-          <button type="button" class="btn audio__play" data-play-only aria-label={`Refrain abspielen: ${t.title}`}>Refrain abspielen</button>
+          <button type="button" class="btn audio__play" hidden data-play-only={playLabel(t)} data-title={t.title} aria-label={`${playLabel(t)}: ${t.title}`}>
+            <Icon name="play" /><span>{playLabel(t)}</span>
+          </button>
         )}
-        <audio hidden={t.playOnly} aria-label={t.artist ? `Hörprobe: ${t.title} – ${t.artist}` : `Hörprobe: ${t.title}`} controls={!t.playOnly} controlslist="nodownload" preload="none" src={u(`/audio/${t.file}`)}>
+        <audio aria-label={t.artist ? `Hörprobe: ${t.title} – ${t.artist}` : `Hörprobe: ${t.title}`} controls controlslist="nodownload" preload="none" src={u(`/audio/${t.file}`)}>
           Dein Browser kann diese Hörprobe nicht abspielen.
         </audio>
+        <span class="audio__status" role="status"></span>
       </li>
     ))
   }
 </ul>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>('[data-play-only]').forEach((button) => {
-    const audio = button.closest('.audio')?.querySelector('audio');
-    if (!audio) return;
+  document.querySelectorAll<HTMLElement>('.audio').forEach((row) => {
+    const audio = row.querySelector('audio');
+    const status = row.querySelector<HTMLElement>('.audio__status');
+    if (!audio || !status) return;
+    audio.addEventListener('error', () => {
+      status.textContent = 'Die Hörprobe konnte nicht geladen werden.';
+    });
+    audio.addEventListener('playing', () => { status.textContent = ''; });
+
+    const button = row.querySelector<HTMLButtonElement>('[data-play-only]');
+    if (!button) return;
+    const label = button.querySelector('span')!;
     const sync = () => {
-      button.textContent = audio.paused ? 'Refrain abspielen' : 'Pause';
-      button.setAttribute('aria-label', (audio.paused ? 'Refrain abspielen: ' : 'Pause: ') + (audio.getAttribute('aria-label') ?? ''));
+      const text = audio.paused ? button.dataset.playOnly! : 'Pause';
+      label.textContent = text;
+      button.setAttribute('aria-label', `${text}: ${button.dataset.title}`);
+      button.classList.toggle('is-playing', !audio.paused);
     };
-    button.addEventListener('click', () => {
-      if (audio.paused) audio.play().catch(() => { button.textContent = 'Erneut versuchen'; });
-      else audio.pause();
+    button.addEventListener('click', async () => {
+      if (!audio.paused) return audio.pause();
+      if (audio.error) audio.load();
+      try {
+        await audio.play();
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+        status.textContent = 'Wiedergabe fehlgeschlagen. Bitte erneut versuchen.';
+        sync();
+      }
     });
     audio.addEventListener('play', sync);
     audio.addEventListener('pause', sync);
     audio.addEventListener('ended', sync);
+    audio.hidden = true;
+    audio.controls = false;
+    button.hidden = false;
   });
 
-  // Nur eine Hörprobe gleichzeitig abspielen
-  document.addEventListener(
-    'play',
-    (e) => {
-      document.querySelectorAll('audio').forEach((a) => a !== e.target && a.pause());
-    },
-    true,
-  );
+  // Hörproben und lokale Videos sollen einander nicht überlagern.
+  document.addEventListener('play', (event) => {
+    if (!(event.target instanceof HTMLMediaElement) || event.target.paused) return;
+    document.querySelectorAll<HTMLMediaElement>('audio, video').forEach((media) => {
+      if (media !== event.target && !media.paused) media.pause();
+    });
+  }, true);
 </script>
 
 <style>
   .audio-list {
+    container-type: inline-size;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -83,7 +109,23 @@ const { tracks } = Astro.props;
     font-size: 0.9rem;
   }
 
-  .audio__play { justify-self: start; min-height: 44px; }
+  .audio__play { justify-self: start; min-height: 44px; padding: .6em 1em; }
+  .audio__play[hidden], .audio__play.is-playing :global(svg), .audio__status:empty { display: none; }
+  .audio__play.is-playing::before {
+    content: '';
+    width: .72em;
+    height: .9em;
+    border-inline: .24em solid;
+  }
+  .audio__status { color: var(--accent-dark); }
+  .audio, .audio audio { min-width: 0; }
+  @container (min-width: 26rem) {
+    .audio:has(.audio__play:not([hidden])) {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+    .audio__status { grid-column: 1 / -1; }
+  }
 
   .audio audio {
     width: 100%;

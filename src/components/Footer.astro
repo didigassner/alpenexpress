@@ -34,7 +34,8 @@ const year = new Date().getFullYear();
       <p class="footer__title">Seiten</p>
       <ul>
         {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-        <li><a href={u('/kontakt/')}>Kontakt</a></li>
+        <li><a href={u('/repertoire/')}>Repertoire</a></li>
+        <li><a href={u('/rueckblick/')}>Rückblick</a></li>
         <li><a href={u('/aktuelles/')}>Aktuelles</a></li>
         <li><a href={u('/fanbereich/')}>Fanbereich</a></li>
       </ul>
@@ -45,7 +46,6 @@ const year = new Date().getFullYear();
       <ul>
         <li><a href={u('/partyband-vorarlberg/')}>Partyband Vorarlberg</a></li>
         <li><a href={u('/ostschweiz/')}>Partyband Ostschweiz</a></li>
-        <li><a href={u('/verfuegbarkeit/')}>Nächster öffentlicher Termin</a></li>
       </ul>
     </nav>
 
@@ -130,8 +130,17 @@ const year = new Date().getFullYear();
     padding: 0;
     margin: 0;
     display: grid;
-    gap: 6px;
+    gap: 4px;
   }
+
+  .footer li a, address a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    text-decoration: underline;
+    text-decoration-color: #727983;
+  }
+  .footer li a:hover, address a:hover { text-decoration-color: currentColor; }
 
   address {
     font-style: normal;

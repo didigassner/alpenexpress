@@ -3,14 +3,14 @@
 
 :root {
   --stahlblau: #3e6580;
-  --ink: #16181d;
-  --ink-2: #23262e;
+  --ink: #101c29;
+  --ink-2: #1d3043;
   --paper: #f7f4ee;
   --card: #ffffff;
   --text: #1d1f24;
   --muted: #5a5f69;
   --line: #e3ddd2;
-  --accent: #c8341b;
+  --accent: #b93019;
   --accent-dark: #a62a14;
   --on-dark: #ffffff;
   --radius: 14px;
@@ -30,7 +30,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 5.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -47,6 +47,7 @@ body {
   font-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
   line-height: 1.65;
   text-rendering: optimizeLegibility;
+  overflow-wrap: anywhere;
 }
 
 img {
@@ -120,7 +121,7 @@ p {
 }
 
 .section {
-  padding-block: clamp(56px, 8vw, 104px);
+  padding-block: clamp(36px, 5vw, 68px);
 }
 
 .section--dark {
@@ -166,12 +167,17 @@ p {
   justify-content: center;
   gap: 0.5em;
   min-height: 48px;
-  padding: 0.75em 1.4em;
+  min-width: 0;
+  max-width: 100%;
+  text-align: center;
+  text-wrap: balance;
+  padding: .8em 1.25em;
   border-radius: 999px;
   border: 2px solid transparent;
   background: var(--accent);
   color: #fff;
   font: inherit;
+  line-height: 1.35;
   font-weight: 650;
   text-decoration: none;
   cursor: pointer;
@@ -291,11 +297,14 @@ p {
 .page-hero {
   background: var(--ink);
   color: #f2efe8;
-  padding-block: clamp(48px, 8vw, 96px) clamp(40px, 6vw, 72px);
+  padding-block: clamp(32px, 5vw, 64px);
 }
 
+.page-hero .eyebrow { color: #f3c983; }
+.page-hero h1::after { background: #89aeca; }
 .page-hero .lead {
-  color: #c4bfb4;
+  color: #e2e8ef;
+  margin-bottom: 0;
 }
 
 .prose {
@@ -321,7 +330,7 @@ p {
 }
 
 .skip-link {
-  position: absolute;
+  position: fixed;
   left: 12px;
   top: -100px;
   z-index: 100;
@@ -352,4 +361,31 @@ p {
     margin: 0;
     text-align: left;
   }
+}
+
+.grid > *, .anfrage__feld, .anfrage__feld > :is(input, select, textarea) {
+  min-width: 0;
+}
+
+.anfrage .anfrage__form .anfrage__feld :is(input:not([type='radio'], [type='checkbox']), select, textarea) {
+  border-color: #788493;
+}
+
+.anfrage .anfrage__form .anfrage__feld :is(input, select, textarea):focus-visible {
+  border-color: var(--stahlblau);
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.anfrage .anfrage__feld--halb { align-content: end; }
+.anfrage__option { min-height: 44px; cursor: pointer; }
+
+@media (max-width: 36rem) {
+  .btn-row > .btn { flex: 1 1 auto; }
+  .anfrage .anfrage__form { padding: 16px; }
+  .anfrage .anfrage__senden { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
 }

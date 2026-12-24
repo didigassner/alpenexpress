@@ -24,49 +24,55 @@ const saenger = ['Didi', 'Silvio', 'Alex'].filter((name) =>
 
   <section class="section">
     <div class="wrap">
-      <section class="wish-intro" aria-labelledby="wunschliste-titel">
-        <h2 id="wunschliste-titel">Song-Wunschliste für dein Fest</h2>
-        <p>Such nach Liedern, hake deine Favoriten an und ergänze fehlende Titel als Wunsch.</p>
-        <a class="btn" href={u('/#alpi-songliste')}>Song-Wunschliste öffnen</a>
-      </section>
+      <div class="wish-intro">
+        <Image src={alpiBild} alt="Alpi mit grünem Trachtenhut und blauem Janker" width={90} loading="lazy" />
+        <div>
+          <h2>Song-Wunschliste für dein Fest</h2>
+          <p>Mit Alpi kannst du Favoriten auswählen und eigene Wünsche ergänzen.</p>
+        </div>
+        <a class="btn" href={u('/#alpi-songliste')}>Wunschliste öffnen</a>
+      </div>
 
       <div class="search" data-klick-ziel={u('/klick.php')}>
-        <label for="song-suche">Lied, Interpret oder Gesang suchen</label>
-        <input id="song-suche" type="search" placeholder="z. B. Gabalier oder Hulapalu" autocomplete="off" />
-        <label for="song-gesang">Songliste auswählen</label>
-        <select id="song-gesang">
-          <option value="">Gesamtliste ({repertoire.length} Titel)</option>
-          {saenger.map((name) => (
-            <option value={name}>
-              Songliste {name} ({repertoire.filter((song) => song.singer.split(/ (?:oder|und) /).includes(name)).length} Titel)
-            </option>
-          ))}
-        </select>
+        <div>
+          <label for="song-suche">Lied, Interpret oder Gesang suchen</label>
+          <input id="song-suche" type="search" placeholder="z. B. Gabalier oder Hulapalu" autocomplete="off" />
+        </div>
+        <div>
+          <label for="song-gesang">Nach Gesang filtern</label>
+          <select id="song-gesang">
+            <option value="">Gesamtliste ({repertoire.length} Titel)</option>
+            {saenger.map((name) => (
+              <option value={name}>
+                Songliste {name} ({repertoire.filter((song) => song.singer.split(/ (?:oder|und) /).includes(name)).length} Titel)
+              </option>
+            ))}
+          </select>
+        </div>
+        <button class="btn reset" type="button" hidden>Filter löschen</button>
+      </div>
+      <div role="status">
+        <p class="search__count"></p>
         <p class="search__empty" hidden>Nichts gefunden? Fehlt ein Titel, heisst das nicht, dass wir ihn nicht spielen. Sonderwünsche gibt es nach Absprache.</p>
       </div>
 
-      <div class="grid grid--2 align-start">
-        <aside>
-          <Image src={alpiBild} alt="Alpi mit grünem Trachtenhut und blauem Janker" width={180} loading="lazy" />
-        </aside>
-        <section class="card genre" aria-labelledby="titelliste">
-          <h2 id="titelliste">Alphabetische Songliste</h2>
-          <ul>
-            {repertoire.map(({ title, artist, singer }) => (
-              <li data-singer={singer} data-song-search={`${title} ${artist ?? ''} `}>
-                {title}
-                {artist && <span> – {artist}</span>}
-                {singer && <span> · Gesang: <span data-singer-name>{singer}</span></span>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
+      <section class="card genre" aria-labelledby="titelliste">
+        <h2 id="titelliste">Alphabetische Songliste</h2>
+        <ul>
+          {repertoire.map(({ title, artist, singer }) => (
+            <li data-singer={singer} data-song-search={`${title} ${artist ?? ''} `}>
+              {title}
+              {artist && <span> – {artist}</span>}
+              {singer && <span> · Gesang: <span data-singer-name>{singer}</span></span>}
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <div class="card wish">
         <h2>Dein Lieblingslied fehlt?</h2>
         <p>Fehlt ein Titel in der Liste, heisst das nicht, dass wir ihn nicht spielen. Sonderwünsche gibt es nach Absprache. Zum Einstudieren brauchen wir ausreichend Vorlauf. Eine feste Frist oder eine Zusage im Voraus gibt es nicht.</p>
-        <a class="btn" href={u('/kontakt/')} data-klick="anfrage-songliste">Wunschtitel anfragen</a>
+        <a class="btn" href={u('/kontakt/#anfrage')} data-klick="anfrage-songliste">Wunschtitel anfragen</a>
       </div>
     </div>
   </section>
@@ -79,24 +85,37 @@ const saenger = ['Didi', 'Silvio', 'Alex'].filter((name) =>
   const list = document.querySelector<HTMLElement>('.genre');
   const songs = list?.querySelectorAll<HTMLLIElement>('[data-song-search]');
 
+  const count = document.querySelector<HTMLElement>('.search__count');
+  const reset = document.querySelector<HTMLButtonElement>('.reset');
+  const suchtext = (s: string) => s.toLowerCase().normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[’‘]/g, "'");
+
   const aktualisieren = () => {
-    const q = input?.value.trim().toLowerCase() ?? '';
+    const q = suchtext(input?.value.trim() ?? '');
     const name = filter?.value ?? '';
     let hits = 0;
     songs?.forEach((song) => {
       const gesang = song.dataset.singer ?? '';
       const zeigeGesang = name || gesang;
       const match = (!name || gesang.split(/ (?:oder|und) /).includes(name))
-        && (!q || `${song.dataset.songSearch ?? ''}${zeigeGesang}`.toLowerCase().includes(q));
+        && (!q || suchtext(`${song.dataset.songSearch ?? ''}${gesang}`).includes(q));
       song.hidden = !match;
       const anzeigename = song.querySelector<HTMLElement>('[data-singer-name]');
       if (anzeigename) anzeigename.textContent = zeigeGesang;
       if (match) hits++;
     });
+    if (count) count.textContent = hits ? `${hits} von ${songs?.length} Titeln` : '';
+    if (reset) reset.hidden = !q && !name;
     if (list) list.hidden = hits === 0;
     if (empty) empty.hidden = hits > 0;
   };
 
+  reset?.addEventListener('click', () => {
+    if (input) input.value = '';
+    if (filter) filter.value = '';
+    aktualisieren();
+    input?.focus();
+  });
   input?.addEventListener('input', aktualisieren);
   filter?.addEventListener('change', aktualisieren);
   aktualisieren();
@@ -117,35 +136,26 @@ const saenger = ['Didi', 'Silvio', 'Alex'].filter((name) =>
 </script>
 
 <style>
-  .jump {
-    margin-top: 28px;
+  .wish-intro, .search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+    margin-bottom: 24px;
   }
-
-  .jump .tags li {
-    padding: 0;
-    background: rgb(255 255 255 / 0.06);
-    border-color: rgb(255 255 255 / 0.15);
-  }
-
-  .jump a {
-    display: block;
-    padding: 0.35em 0.9em;
-    color: #f2efe8;
-    text-decoration: none;
-  }
-
-  .jump a:hover {
-    color: var(--on-dark);
-  }
-
-  .wish-intro {
-    max-width: 640px;
-    margin-bottom: 32px;
-  }
-
-  .search {
-    max-width: 520px;
-    margin-bottom: 32px;
+  .wish-intro div { flex: 1 1 22rem; }
+  .wish-intro h2 { font-size: 2rem; margin-bottom: .2em; }
+  .wish-intro p { margin: 0; }
+  .search { align-items: end; margin-bottom: 12px; }
+  .search > div { flex: 1 1 20rem; min-width: 0; }
+  .reset[hidden] { display: none; }
+  .reset { background: var(--stahlblau); }
+  .reset:hover { background: var(--ink); }
+  .search__count { font-weight: 650; }
+  .search__count:empty { display: none; }
+  @media (max-width: 40rem) {
+    .wish-intro img { display: none; }
+    .wish-intro { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
   }
 
   .search label {
@@ -154,9 +164,6 @@ const saenger = ['Didi', 'Silvio', 'Alex'].filter((name) =>
     margin-bottom: 6px;
   }
 
-  .search label[for='song-gesang'] {
-    margin-top: 12px;
-  }
 
   .search input,
   .search select {
@@ -164,7 +171,7 @@ const saenger = ['Didi', 'Silvio', 'Alex'].filter((name) =>
     min-height: 48px;
     padding: 10px 16px;
     font: inherit;
-    border: 1px solid var(--line);
+    border: 1px solid #788493;
     border-radius: 12px;
     background: var(--card);
   }
@@ -174,13 +181,7 @@ const saenger = ['Didi', 'Silvio', 'Alex'].filter((name) =>
     color: var(--muted);
   }
 
-  .genres {
-    columns: 3 300px;
-    column-gap: 24px;
-  }
-
   .genre {
-    break-inside: avoid;
     margin-bottom: 24px;
   }
 
@@ -190,6 +191,9 @@ const saenger = ['Didi', 'Silvio', 'Alex'].filter((name) =>
   }
 
   .genre ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    column-gap: 32px;
     list-style: none;
     padding: 0;
     margin: 0;

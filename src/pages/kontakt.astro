@@ -1,5 +1,4 @@
 ---
-import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
@@ -13,14 +12,18 @@ import { buchungSchritte } from '../data/buchung';
   description="Unverbindlich anfragen: Telefon, WhatsApp oder E-Mail an die Alpenexpress Partyband. Kostenloses Angebot für deine Hochzeit, Geburtstagsfeier, Firmenfeier oder dein Vereinsfest."
   noContactBand
 >
-  <PageHero eyebrow="Kontakt" title="Lass uns über dein Fest reden" lead="Erzähl uns von deinem Fest. Wir melden uns mit einem unverbindlichen Angebot." />
-  <section class="section kontakt-einstieg" aria-label="Buchungsmöglichkeiten"><div class="wrap btn-row"><a class="btn" href={u('/verfuegbarkeit/')}>Wunschtermin prüfen</a><a class="btn" href="#anfrage">Unverbindlich anfragen</a></div></section>
+  <PageHero eyebrow="Kontakt & Buchung" title="Lass uns über dein Fest reden" lead="Didi Martin prüft deinen Wunschtermin persönlich. Du bekommst ein unverbindliches Angebot.">
+    <div class="btn-row kontakt-einstieg">
+      <a class="btn" href="#anfrage">Wunschtermin anfragen <Icon name="arrow" /></a>
+      <a class="btn btn--ghost" href="#direkt">Telefon, WhatsApp &amp; E-Mail</a>
+    </div>
+  </PageHero>
 
   <section class="section">
     <div class="wrap contact">
-      <aside class="contact__direct">
-        <h2>Direkt erreichbar</h2>
-        <p>Per WhatsApp erreichst du Didi am schnellsten. Wir melden uns so rasch wie möglich.</p>
+      <section class="contact__direct" id="direkt" aria-labelledby="direkt-titel">
+        <h2 id="direkt-titel">Direkt erreichbar</h2>
+        <p>Per WhatsApp erreichst du Didi Martin am schnellsten. Wir melden uns so rasch wie möglich.</p>
         <div class="contact__links">
           <a class="card contact__link" href={site.phoneHref}>
             <Icon name="phone" />
@@ -41,9 +44,9 @@ import { buchungSchritte } from '../data/buchung';
           {site.region}, {site.country}
         </p>
 
-      </aside>
+      </section>
 
-      <div class="card contact__form" id="anfrage">
+      <div class="contact__form" id="anfrage">
         <h2>Unverbindliche Anfrage senden</h2>
         <p class="hint">Fülle aus, was du schon weisst.</p>
         <Anfrage typ="kontakt" mailAlternative={false} />
@@ -131,9 +134,12 @@ import { buchungSchritte } from '../data/buchung';
 </Base>
 
 <style>
-  .kontakt-einstieg { padding-block: 24px; }
-  .kontakt-einstieg .btn { min-height:44px; white-space:normal; }
-  @media (max-width: 600px) { .kontakt-einstieg .btn-row { display:grid; grid-template-columns:1fr; gap:12px; } }
+  .kontakt-einstieg { margin-top: 24px; }
+  #offene-fragen[hidden] { display: none; }
+  #offene-fragen { display: grid; gap: 6px; }
+  .anfrage__feld input[type="checkbox"] { width: 24px; height: 24px; vertical-align: middle; accent-color: var(--accent); }
+  .anfrage__feld label { padding-block: 6px; cursor: pointer; }
+  @media (max-width: 600px) { .kontakt-einstieg { display:grid; grid-template-columns:1fr; gap:12px; } }
 
   .ablauf ol {
     margin: 0;
