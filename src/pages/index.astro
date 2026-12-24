@@ -127,7 +127,10 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
             { title: "What You're Proposing", artist: 'Status Quo', file: 'what-youre-proposing.mp3' },
             { title: 'Dem Land Tirol die Treue', file: 'dem-land-tirol-die-treue.mp3' },
           ]} />
-          <a class="weiter" href={u('/mediathek/')}>Alle Hörproben &amp; Videos <Icon name="arrow" /></a>
+          <div class="btn-row">
+            <a class="weiter" href={u('/mediathek/')}>Alle Hörproben &amp; Videos <Icon name="arrow" /></a>
+            {ALPI_ENABLED && <a class="weiter" href="#alpi-songliste">Lied wünschen <Icon name="arrow" /></a>}
+          </div>
         </div>
       </div>
     </div>
@@ -314,7 +317,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
           ))
         }
       </div>
-      {ALPI_ENABLED && <Alpi inline />}
+      {ALPI_ENABLED && <Alpi />}
     </div>
   </section>
 

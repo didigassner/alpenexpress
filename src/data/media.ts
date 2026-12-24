@@ -15,6 +15,11 @@ export const audio: { genre: string; tracks: Track[] }[] = [
   { genre: "Weihnachten", tracks: [{ title: "Weihnachten-Medley", file: 'Alpenexpress_Weihnachtsmedley.mp3', playOnly: true }] },
 ];
 
+// Anlassseiten verwenden ausschliesslich veröffentlichte Hörproben der Mediathek.
+export function hoerprobenFuer(...genres: string[]): Track[] {
+  return genres.flatMap(genre => audio.find(gruppe => gruppe.genre === genre)?.tracks.slice(0, 1) ?? []);
+}
+
 const thumbs = import.meta.glob<{ default: ImageMetadata }>('../assets/videos/*.jpg', { eager: true });
 const thumb = (id: string) => thumbs[`../assets/videos/${id}.jpg`].default;
 

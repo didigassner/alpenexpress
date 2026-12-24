@@ -3,6 +3,7 @@ import { u } from '../lib/url';
 import Icon from './Icon.astro';
 import zeichen from '../assets/img/alpenexpress-stahlblau-zeichen.webp';
 import schrift from '../assets/img/alpenexpress-stahlblau-schrift.webp';
+import { ALPI_ENABLED } from '../data/alpi';
 import { nav, site } from '../data/site';
 
 const path = Astro.url.pathname;
@@ -45,6 +46,7 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
             </li>
           ))
         }
+        {ALPI_ENABLED && <li><a class="header__alpi" href={u('/#frag-alpi')}>Frag Alpi</a></li>}
       </ul>
     </nav>
     <a class="btn header__cta header__cta--desktop" href={u('/kontakt/#anfrage')}>Auftritt anfragen</a>
@@ -59,7 +61,7 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
     document.documentElement.classList.toggle('nav-open', open);
   };
 
-  const mobile = window.matchMedia('(max-width: 67rem)');
+  const mobile = window.matchMedia('(max-width: 73rem)');
   mobile.addEventListener('change', () => setOpen(false));
 
   const closeOutside = (event: Event) => {
@@ -155,6 +157,11 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
     white-space: nowrap;
   }
 
+  .header__nav ul .header__alpi {
+    color: #234760;
+    background: #e6eff5;
+    font-weight: 700;
+  }
   .header__nav ul a:hover {
     background: rgb(0 0 0 / 0.05);
   }
@@ -201,7 +208,7 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
 
   .header__cta--mobile { display: none; }
 
-  @media (width > 67rem) {
+  @media (width > 73rem) {
     .header__logo,
     .header__cta {
       flex-shrink: 0;
@@ -225,7 +232,7 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
     }
   }
 
-  @media (max-width: 67rem) {
+  @media (max-width: 73rem) {
     .header__cta--desktop { display: none; }
     .header__cta--mobile { display: inline-flex; flex: none; white-space: nowrap; }
     .header__original { min-width: 0; }
@@ -283,7 +290,7 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
       padding-left: 14px;
     }
   }
-  @media (max-width: 67rem) and (scripting: none) {
+  @media (max-width: 73rem) and (scripting: none) {
     .header { position: static; }
     .header__inner { flex-wrap: wrap; }
     .header__toggle { display: none; }
