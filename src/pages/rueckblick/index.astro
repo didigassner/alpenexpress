@@ -10,16 +10,16 @@ import alpi from '../../assets/img/alpi.jpg';
 // Diese Berichte haben noch kein Foto vom jeweiligen Auftritt.
 const ersatzfoto = new Set(['130-jahre-feuerwehr-loruens', 'siedlungsfest-urdorf']);
 const posts = (await getCollection('rueckblick')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const aktuellePosts = posts.slice(0, 3);
-const archivPosts = posts.slice(3);
-const fmt = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'long', year: 'numeric' });
+const aktuellePosts = posts.filter(p => p.data.image && !ersatzfoto.has(p.id));
+const archivPosts = posts.slice(0, 0);
+const fmt = new Intl.DateTimeFormat('de-AT', { month: 'long', year: 'numeric' });
 ---
 
 <Base
-  title="Rückblick – Auftritte & Feste"
+  title="Auftrittsarchiv – Auftritte & Feste"
   description="Rückblick auf Auftritte der Alpenexpress Partyband: Hochzeiten, Oktoberfeste, Vereinsfeste, Firmen- und Weihnachtsfeiern in Vorarlberg und der Schweiz."
 >
-  <PageHero eyebrow="Rückblick" title="Feste, die in Erinnerung bleiben" lead="Eine Auswahl vergangener Auftritte – von der Traumhochzeit bis zum vollen Festzelt." />
+  <PageHero eyebrow="Auftrittsarchiv" title="Feste, die in Erinnerung bleiben" lead="Eine Auswahl vergangener Auftritte – von der Traumhochzeit bis zum vollen Festzelt." />
 
   <section class="section">
     <div class="wrap">
