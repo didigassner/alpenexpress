@@ -4,10 +4,9 @@ import PageHero from '../components/PageHero.astro';
 import { u } from '../lib/url';
 import { Image } from 'astro:assets';
 import AudioList from '../components/AudioList.astro';
-import { audio } from '../data/media';
+import { hoerprobenFuer } from '../data/media';
 import photo from '../assets/img/alpenexpress-trio-lederhosen.webp';
-const files = ["dem-land-tirol-die-treue.mp3","der-jodelautomat.mp3"];
-const tracks = files.flatMap((file) => audio.flatMap((group) => group.tracks).filter((track) => track.file === file));
+const tracks = hoerprobenFuer('Volksmusik', 'Schlager');
 ---
 <Base title="Oktoberfestband für die Schweiz" description="Live-Musik im Duo oder Trio für Firmen-Oktoberfeste, Vereine und Festzelte.">
   <div class="rauten" aria-hidden="true"></div>

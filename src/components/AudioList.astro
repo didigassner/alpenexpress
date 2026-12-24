@@ -1,75 +1,123 @@
 ---
 import { u } from '../lib/url';
-import Icon from './Icon.astro';
 import type { Track } from '../data/media';
+import Icon from './Icon.astro';
+
 interface Props {
   tracks: Track[];
+  optional?: boolean;
 }
-const { tracks } = Astro.props;
-const playLabel = (t: Track) => t.title.includes('Medley') ? 'Medley abspielen' : 'Refrain abspielen';
+const { tracks, optional = false } = Astro.props;
 ---
 
+{tracks.length === 0 && <a href={u('/mediathek/#hoerproben')}>Zu den Hörproben</a>}
 <ul class="audio-list">
-  {
-    tracks.map((t) => (
-      <li class="audio">
-        <div class="audio__meta">
-          <strong>{t.title}</strong>
-          {t.artist && <span>{t.artist}</span>}
+  {tracks.map((t) => (
+    <li class="audio" data-audio-title={t.title} hidden={optional}>
+      <div class="audio__meta">
+        <strong>{t.title}</strong>
+        {t.artist && <span>{t.artist}</span>}
+        {t.playOnly && !t.title.includes('Medley') && <span>Refrain</span>}
+      </div>
+      <audio aria-label={`Hörprobe: ${t.title}`} controls controlslist="nodownload" preload={optional ? 'none' : 'metadata'} src={u(`/audio/${t.file}`)}>
+        Dein Browser kann diese Hörprobe nicht abspielen.
+      </audio>
+      <div class="player" hidden>
+        <button type="button" class="player__play" aria-label={`Abspielen: ${t.title}`}>
+          <Icon name="play" />
+        </button>
+        <div class="player__track">
+          <input type="range" min="0" max="1" value="0" step="1" disabled aria-label={`Wiedergabeposition: ${t.title}`} />
+          <div class="player__time" aria-hidden="true"><span>0:00</span><span>–:––</span></div>
         </div>
-        {t.playOnly && (
-          <button type="button" class="btn audio__play" hidden data-play-only={playLabel(t)} data-title={t.title} aria-label={`${playLabel(t)}: ${t.title}`}>
-            <Icon name="play" /><span>{playLabel(t)}</span>
-          </button>
-        )}
-        <audio aria-label={t.artist ? `Hörprobe: ${t.title} – ${t.artist}` : `Hörprobe: ${t.title}`} controls controlslist="nodownload" preload="none" src={u(`/audio/${t.file}`)}>
-          Dein Browser kann diese Hörprobe nicht abspielen.
-        </audio>
-        <span class="audio__status" role="status"></span>
-      </li>
-    ))
-  }
+        <button type="button" class="player__sound" aria-label={`Stummschalten: ${t.title}`}>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9h4l5-4v14l-5-4H3z" />
+            <path class="waves" d="M16 8q3 4 0 8M19 5q6 7 0 14" />
+            <path class="silent" d="M16 10l5 5m0-5-5 5" />
+          </svg>
+        </button>
+      </div>
+      <span class="audio__status" role="status"></span>
+    </li>
+  ))}
 </ul>
 
 <script>
-  document.querySelectorAll<HTMLElement>('.audio').forEach((row) => {
-    const audio = row.querySelector('audio');
-    const status = row.querySelector<HTMLElement>('.audio__status');
-    if (!audio || !status) return;
-    audio.addEventListener('error', () => {
-      status.textContent = 'Die Hörprobe konnte nicht geladen werden.';
-    });
-    audio.addEventListener('playing', () => { status.textContent = ''; });
-
-    const button = row.querySelector<HTMLButtonElement>('[data-play-only]');
-    if (!button) return;
-    const label = button.querySelector('span')!;
+  const zeit = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  document.querySelectorAll<HTMLElement>('[data-audio-title]').forEach((row) => {
+    const audio = row.querySelector('audio')!;
+    const player = row.querySelector<HTMLElement>('.player')!;
+    const play = player.querySelector<HTMLButtonElement>('.player__play')!;
+    const sound = player.querySelector<HTMLButtonElement>('.player__sound')!;
+    const slider = player.querySelector('input')!;
+    const [elapsed, total] = player.querySelectorAll('.player__time span');
+    const status = row.querySelector<HTMLElement>('.audio__status')!;
+    const title = row.dataset.audioTitle;
     const sync = () => {
-      const text = audio.paused ? button.dataset.playOnly! : 'Pause';
-      label.textContent = text;
-      button.setAttribute('aria-label', `${text}: ${button.dataset.title}`);
-      button.classList.toggle('is-playing', !audio.paused);
+      const playing = !audio.paused && !audio.ended && !audio.error;
+      play.classList.toggle('playing', playing);
+      play.setAttribute('aria-label', `${playing ? 'Pause' : 'Abspielen'}: ${title}`);
+      sound.classList.toggle('muted', audio.muted);
+      sound.setAttribute('aria-label', `${audio.muted ? 'Ton einschalten' : 'Stummschalten'}: ${title}`);
     };
-    button.addEventListener('click', async () => {
-      if (!audio.paused) return audio.pause();
+    const position = () => {
+      const duration = audio.duration;
+      slider.disabled = !Number.isFinite(duration) || duration <= 0;
+      if (slider.disabled) return;
+      slider.max = String(Math.ceil(duration));
+      slider.value = String(audio.currentTime);
+      elapsed.textContent = zeit(audio.currentTime);
+      total.textContent = zeit(duration);
+      slider.setAttribute('aria-valuetext', `${elapsed.textContent} von ${total.textContent}`);
+      slider.style.setProperty('--gespielt', `${100 * audio.currentTime / duration}%`);
+    };
+    let warten: number;
+    const fehler = () => {
+      clearTimeout(warten);
+      status.textContent = 'Wiedergabe nicht möglich. Zum Wiederholen auf Play drücken.';
+      sync();
+    };
+    play.addEventListener('click', async () => {
+      if (!audio.paused && !audio.error) return audio.pause();
       if (audio.error) audio.load();
+      warten = window.setTimeout(() => { status.textContent = 'Hörprobe wird geladen …'; }, 450);
       try {
         await audio.play();
       } catch (error) {
-        if (error instanceof DOMException && error.name === 'AbortError') return;
-        status.textContent = 'Wiedergabe fehlgeschlagen. Bitte erneut versuchen.';
-        sync();
+        if (!(error instanceof DOMException && error.name === 'AbortError')) fehler();
       }
     });
-    audio.addEventListener('play', sync);
-    audio.addEventListener('pause', sync);
-    audio.addEventListener('ended', sync);
+    slider.addEventListener('keydown', (event) => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      audio.currentTime = Math.min(audio.duration, Math.max(0, audio.currentTime + (event.key === 'ArrowLeft' ? -5 : 5)));
+      position();
+    });
+    slider.addEventListener('input', () => {
+      audio.currentTime = Math.min(audio.duration, slider.valueAsNumber);
+      position();
+    });
+    sound.addEventListener('click', () => { audio.muted = !audio.muted; });
+    for (const event of ['timeupdate', 'durationchange', 'loadedmetadata']) audio.addEventListener(event, position);
+    for (const event of ['play', 'playing', 'volumechange', 'pause', 'ended']) {
+      audio.addEventListener(event, () => {
+        if (event === 'playing' || event === 'pause') {
+          clearTimeout(warten);
+          if (!audio.error) status.textContent = '';
+        }
+        sync();
+      });
+    }
+    audio.addEventListener('error', fehler);
+    position();
+    sync();
+    if (audio.error) fehler();
     audio.hidden = true;
     audio.controls = false;
-    button.hidden = false;
+    player.hidden = false;
   });
 
-  // Hörproben und lokale Videos sollen einander nicht überlagern.
   document.addEventListener('play', (event) => {
     if (!(event.target instanceof HTMLMediaElement) || event.target.paused) return;
     document.querySelectorAll<HTMLMediaElement>('audio, video').forEach((media) => {
@@ -79,56 +127,58 @@ const playLabel = (t: Track) => t.title.includes('Medley') ? 'Medley abspielen' 
 </script>
 
 <style>
-  .audio-list {
-    container-type: inline-size;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 12px;
-  }
-
+  .audio-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
   .audio {
-    display: grid;
-    gap: 8px;
     padding: 14px 16px;
-    background: var(--card);
+    background: white;
+    color: var(--ink);
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 14px;
+    min-width: 0;
   }
-
-  .audio__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0 10px;
-  }
-
-  .audio__meta span {
-    color: var(--muted);
-    font-size: 0.9rem;
-  }
-
-  .audio__play { justify-self: start; min-height: 44px; padding: .6em 1em; }
-  .audio__play[hidden], .audio__play.is-playing :global(svg), .audio__status:empty { display: none; }
-  .audio__play.is-playing::before {
-    content: '';
-    width: .72em;
-    height: .9em;
-    border-inline: .24em solid;
-  }
-  .audio__status { color: var(--accent-dark); }
-  .audio, .audio audio { min-width: 0; }
-  @container (min-width: 26rem) {
-    .audio:has(.audio__play:not([hidden])) {
-      grid-template-columns: 1fr auto;
-      align-items: center;
-    }
-    .audio__status { grid-column: 1 / -1; }
-  }
-
-  .audio audio {
-    width: 100%;
+  .audio__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+  .audio__meta span { color: var(--muted); font-size: .92rem; }
+  .audio audio { width: 100%; }
+  .audio__status { color: var(--accent-dark); font-size: .95rem; }
+  .player { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+  .player[hidden], .audio[hidden], .playing :global(svg), .muted .waves, .player__sound:not(.muted) .silent { display: none; }
+  .player button {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 0;
+    padding: 0;
+    flex: none;
+    width: 48px;
     height: 48px;
+    color: var(--ink);
+    background: #e8eff4;
+  }
+  .player .player__play { width: 54px; height: 54px; background: var(--accent); color: white; }
+  .player__play :global(svg) { width: 34px; height: 34px; }
+  .player__play.playing::before { content: ''; width: 16px; height: 20px; border-inline: 6px solid; }
+  .player .player__play:hover { background: var(--accent-dark); }
+  .player__sound:hover { color: var(--accent); }
+  .player__track { min-width: 0; flex: 1; position: relative; }
+  .player input {
+    display: block;
+    appearance: none;
+    width: 100%;
+    margin: 0;
+    height: 44px;
+    cursor: pointer;
+    color: var(--stahlblau);
+    background: linear-gradient(to right, currentColor var(--gespielt, 0%), #c3ced7 0) center / 100% 6px no-repeat;
+  }
+  .player input:disabled { cursor: default; }
+  .player input::-webkit-slider-thumb { appearance: none; height: 20px; width: 20px; background: currentColor; border-radius: 50%; }
+  .player input::-moz-range-thumb { height: 20px; width: 20px; background: currentColor; border-radius: 50%; border: none; }
+  .player__time { display: flex; justify-content: space-between; font-size: .875rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  @media (forced-colors: active) { .player input { appearance: auto; } }
+  @media (max-width: 380px) {
+    .audio { padding: 12px; }
+    .player { gap: 8px; }
+    .player button { width: 44px; height: 44px; }
   }
 </style>

@@ -4,9 +4,9 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import AudioList from '../components/AudioList.astro';
-import { audio } from '../data/media';
+import { hoerprobenFuer } from '../data/media';
 import pokal from '../assets/img/festzelt-vereinsfest.webp';
-const tracks = audio.flatMap(({ tracks }) => tracks).filter(({ file }) => file === 'auf-uns.mp3');
+const tracks = hoerprobenFuer('Volksmusik', 'Pop & Party');
 const inquiryUrl = u('/kontakt/') + '#anfrage';
 ---
 <Base title="Liveband für Vereins-, Dorf- und Zeltfeste" description="Liveband im Duo oder Trio für Vereins-, Dorf- und Zeltfeste sowie Turniere in Vorarlberg, der Ostschweiz, Liechtenstein, im Bodenseeraum und im Allgäu.">

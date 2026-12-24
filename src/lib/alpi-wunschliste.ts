@@ -32,6 +32,7 @@ export function wunschlisteEinrichten(besetzungErmitteln: () => string | undefin
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('Bild konnte nicht erstellt werden');
     const zeilen = auswahl.flatMap((song) => song.match(/.{1,44}(?:\s|$)|.{1,44}/gu) ?? [song]);
+    if (zeilen.length > 200) throw new Error('Liste zu lang für ein Bild');
     canvas.width = 1000;
     canvas.height = 260 + zeilen.length * 38;
     ctx.fillStyle = '#fff';
@@ -50,6 +51,9 @@ export function wunschlisteEinrichten(besetzungErmitteln: () => string | undefin
   };
 
   const aktualisieren = () => {
+    status.textContent = '';
+    panel.querySelector<HTMLElement>('[data-leer]')!.hidden = titel.size > 0;
+    document.querySelectorAll('[data-anzahl]').forEach((el) => { el.textContent = String(titel.size); });
     liste.replaceChildren(...Array.from(titel, (song) => {
       const row = document.createElement('li');
       const entfernen = document.createElement('button');
@@ -68,7 +72,7 @@ export function wunschlisteEinrichten(besetzungErmitteln: () => string | undefin
     kopieren.disabled = teilen.disabled = merken.disabled = !titel.size;
     anfrage.hidden = !titel.size;
     datei = undefined;
-    if (titel.size) {
+    if (titel.size && navigator.share) {
       const vorbereitet = teilenDatei(ueberschrift(), [...titel]);
       vorbereitet.catch(() => {});
       datei = vorbereitet;
@@ -77,10 +81,19 @@ export function wunschlisteEinrichten(besetzungErmitteln: () => string | undefin
 
   const hinzufuegen = () => {
     const song = eingabe.value.trim();
-    if (!song) return;
+    if (!song) {
+      status.textContent = 'Gib zuerst einen Titel ein.';
+      eingabe.focus();
+      return;
+    }
+    if ([...titel].some((t) => t.toLocaleLowerCase() === song.toLocaleLowerCase())) {
+      status.textContent = 'Dieser Titel steht schon auf deiner Liste.';
+      return;
+    }
     titel.add(song);
     eingabe.value = '';
     aktualisieren();
+    status.textContent = 'Wunsch hinzugefügt.';
   };
 
   songs.forEach((song) => song.addEventListener('change', () => {
@@ -130,6 +143,14 @@ export function wunschlisteEinrichten(besetzungErmitteln: () => string | undefin
   });
 
   anfrage.addEventListener('click', (event) => {
+    const ziel = new URL(anfrage.href);
+    const art = anlass.selectedOptions[0].textContent!.trim();
+    if (art !== 'Feier') ziel.searchParams.set('anlass', art === 'Vereinsfest' ? 'Vereinsfest / Zeltfest' : art);
+    else ziel.searchParams.delete('anlass');
+    const formation = panel.querySelector<HTMLSelectElement>('[data-formation]')?.value;
+    if (formation) ziel.searchParams.set('besetzung', formation === 'solo' ? 'Solo (auf Anfrage)' : formation === 'trio' ? 'Trio' : 'Duo');
+    else ziel.searchParams.delete('besetzung');
+    anfrage.href = ziel.href;
     const besetzung = besetzungErmitteln() ?? 'Besetzung: noch offen';
     const anzahlNachGesang = new Map<string, number>();
     const wunschtitel = [...titel].map((song) => {
@@ -157,12 +178,19 @@ export function wunschlisteEinrichten(besetzungErmitteln: () => string | undefin
       await navigator.clipboard.writeText([ueberschrift(), '', ...titel].join('\n'));
       status.textContent = 'Wunschliste kopiert.';
     } catch {
-      status.textContent = 'Die Wunschliste konnte nicht kopiert werden.';
+      status.textContent = 'Markiere den Text und kopiere ihn von Hand.';
+      const text = document.createElement('textarea');
+      text.readOnly = true;
+      text.setAttribute('aria-label', 'Wunschliste zum Kopieren');
+      text.value = [ueberschrift(), '', ...titel].join('\n');
+      status.append(text);
+      text.focus();
+      text.select();
     }
   });
   teilen.addEventListener('click', async () => {
     try {
-      const file = await datei;
+      const file = await (datei ?? teilenDatei(ueberschrift(), [...titel]));
       if (!file) return;
       if (navigator.canShare?.({ files: [file] })) {
         await navigator.share({ files: [file] });
@@ -177,7 +205,7 @@ export function wunschlisteEinrichten(besetzungErmitteln: () => string | undefin
       status.textContent = 'Wunschliste als Bild heruntergeladen.';
     } catch (error) {
       if (!(error instanceof DOMException && error.name === 'AbortError')) {
-        status.textContent = 'Die Wunschliste konnte nicht geteilt werden.';
+        status.textContent = 'Das Bild konnte nicht erstellt werden. Bitte kopiere die Wunschliste als Text.';
       }
     }
   });

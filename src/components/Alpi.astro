@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import Anfrage from './Anfrage.astro';
+import AudioList from './AudioList.astro';
+import Icon from './Icon.astro';
 import { u } from '../lib/url';
 import alpiBild from '../assets/img/alpi.jpg';
 import didiPortraet from '../assets/img/didi-biografie.webp';
@@ -8,337 +10,198 @@ import silvioPortraet from '../assets/img/silvio-biografie.webp';
 import { songKategorien } from '../data/alpi-kategorien';
 import { repertoire } from '../data/repertoire';
 import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
+import { site } from '../data/site';
+import { audio } from '../data/media';
+import { kommendeTermine, formatDatum } from '../data/termine';
 
-interface Props {
-  inline?: boolean;
-}
-
-const { inline = false } = Astro.props;
-
+const naechster = kommendeTermine()[0];
+const termine = naechster
+  ? `${naechster.title} am ${formatDatum(naechster.date)}, ${naechster.time}, ${[naechster.location, naechster.place].filter(Boolean).join(', ')}.`
+  : 'Derzeit ist kein nächster öffentlicher Auftritt angekündigt. Deinen eigenen Termin kannst du jederzeit anfragen.';
+const katalog = repertoire.map(({title, artist, singer}) => [title, artist ?? '', singer, songKategorien(title)]);
+const themen = [...alpiThemen].sort((a,b) => Number(a.id === 'fanclub') - Number(b.id === 'fanclub'));
 ---
 
-<div class:list={["alpi", inline ? "alpi--inline" : "alpi--floating"]}>
-  <button class:list={["alpi__oeffnen", { btn: inline }]} type="button" aria-expanded="false" aria-controls="alpi-fenster" aria-describedby={inline ? undefined : "alpi-klickhinweis"}>
-    {!inline && <Image class="alpi__bild" src={alpiBild} alt="" width={44} height={44} densities={[1, 2]} loading="eager" />}
-    <span class="alpi__name">Frag Alpi</span>
+<div class="alpi">
+  <button class="alpi__oeffnen" type="button" aria-haspopup="dialog" aria-controls="alpi-fenster">
+    <Image src={alpiBild} alt="" width={54} height={54} />
+    <span><strong>Frag Alpi</strong>Fragen, Musik &amp; Wünsche</span>
+    <Icon name="arrow" />
   </button>
-  {!inline && <p id="alpi-klickhinweis" class="alpi__klickhinweis">Hier klicken für Fragen und Antworten zur Band.</p>}
-  <div class="alpi__hintergrund" hidden></div>
-  <div id="alpi-fenster" class="alpi__fenster" role="dialog" aria-modal="true" aria-labelledby="alpi-titel" hidden>
-    <div class="alpi__kopf">
-      <Image class="alpi__bild alpi__bild--kopf" src={alpiBild} alt="" width={56} height={56} densities={[1, 2]} />
-      <div class="alpi__titel">
-        <p id="alpi-titel">Alpi</p>
-        <p class="alpi__kennzeichnung">Fragenhilfe mit festen Antworten</p>
+  <noscript><a href={u('/kontakt/')}>Fragen direkt an Didi Martin</a></noscript>
+  <dialog id="alpi-fenster" aria-labelledby="alpi-titel" data-termine={termine} data-klick-ziel={u('/klick.php')}>
+    <header class="kopf">
+      <Image src={alpiBild} width={60} alt="" />
+      <div>
+        <h2 id="alpi-titel" tabindex="-1" autofocus>Frag Alpi</h2>
+        <span>Fragen &amp; Antworten der Band</span>
       </div>
-      <button class="alpi__schliessen" type="button" aria-label="Schliessen"><span aria-hidden="true">✕</span><span class="alpi__schliessen-text" aria-hidden="true"> Schliessen</span></button>
+      <button type="button" class="schliessen" aria-label="Alpi schliessen"><Icon name="close" /></button>
+    </header>
+    <div class="leiste" hidden>
+      <button type="button" data-zurueck>‹ Zurück</button>
+      <button type="button" data-start>Neue Frage</button>
+      <button type="button" data-ziel="auswahl">Wünsche (<span data-anzahl>0</span>)</button>
     </div>
 
-    <div class="alpi__inhalt" tabindex="-1">
-      <div class="alpi__ansicht" data-ansicht="themen">
-        <p class="alpi__gruss" tabindex="-1">{ALPI_GRUSS}</p>
-        <div class="alpi__suche">
-          <label for="alpi-suchfrage">Frage an Alpi?</label>
-          <input id="alpi-suchfrage" type="search" placeholder="Hier eingeben" aria-describedby="alpi-fragebeispiele" maxlength="160" />
-          <button type="button" class="btn" data-alpi-suchen>Frage stellen</button>
-          <p id="alpi-fragebeispiele">Zum Beispiel: Wie lange spielt ihr? Können wir uns ein Lied wünschen?</p>
-          <p data-alpi-status role="status"></p>
-          <div data-alpi-antwortlinks></div>
-          <a class="btn" href={`${u('/repertoire/')}#titelliste`} data-alpi-repertoire data-klick="stil-songliste" data-klick-ziel={u('/klick.php')} hidden>Songliste öffnen</a>
-          <ul data-alpi-treffer hidden></ul>
-          <button type="button" data-alpi-alle hidden>Alle passenden Titel anzeigen</button>
-          <p data-alpi-lieblingstitel hidden>Die angezeigten Titel spielen wir selbst. Wenn Sie für Ihren Braut- oder einstudierten Showtanz eine bestimmte Originalaufnahme möchten, können Sie uns den Titel als MP3 zukommen lassen. Dann spielen wir genau diese Aufnahme ab. Das vereinbaren Sie direkt mit Didi.</p>
-          <a data-alpi-kontakt href={u('/kontakt/')} data-termin={u('/wunschtermin/')} hidden>Didi kontaktieren</a>
+    <div class="inhalt">
+      <section data-ansicht="start">
+        <h3>{ALPI_GRUSS}</h3>
+        <div class="suche">
+          <label class="visually-hidden" for="alpi-suchfrage">Deine Frage oder ein Lied</label>
+          <input id="alpi-suchfrage" type="search" enterkeyhint="search" placeholder="Frage, Lied oder Interpret" maxlength="160" autocomplete="off" />
+          <button type="button" class="btn" data-suchen>Fragen <Icon name="arrow" /></button>
         </div>
-        <details>
-          <summary class="btn alpi__bandausfall">Band ausgefallen?</summary>
-          <p>Didi hilft. Senden Sie ihm Ihre Anfrage. Er klärt mit Ihnen, was kurzfristig möglich ist.</p>
-          <Anfrage typ="didi-hilft" />
-        </details>
-        <ul class="alpi__themen">
-          {
-            alpiThemen.map((thema) => (
-              <li>
-                <button class="alpi__thema" type="button" data-ziel={`thema-${thema.id}`}>
-                  {thema.titel}
-                </button>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-
-      {
-        alpiThemen.map((thema) => (
-          <div class="alpi__ansicht" data-ansicht={`thema-${thema.id}`} hidden>
-            <button class="alpi__zurueck" type="button" data-ziel="themen">
-              Zurück zu den Themen
-            </button>
-            <h2 tabindex="-1">{thema.titel}</h2>
-            {thema.hinweis && <p class="alpi__hinweis">{thema.hinweis}</p>}
-            {thema.hinweis && (
-              <p class="alpi__aktionen">
-                <a class="btn" href={u('/kontakt/')}>
-                  Didi kontaktieren
-                </a>
-              </p>
-            )}
-            <div class="alpi__fragen">
-              {thema.fragen.map((eintrag, index) => {
-                const frageId = `alpi-frage-${thema.id}-${index}`;
-                const antwortId = `alpi-antwort-${thema.id}-${index}`;
-                return (
-                  <div class="alpi__frageblock">
-                    <button
-                      class="alpi__frage"
-                      data-suchvarianten={eintrag.suchvarianten?.join("|")}
-                      type="button"
-                      id={frageId}
-                      aria-expanded="false"
-                      aria-controls={antwortId}
-                    >
-                      {eintrag.frage}
-                    </button>
-                    <div class="alpi__antwort" id={antwortId} role="region" aria-labelledby={frageId} hidden>
-                      <p>{eintrag.antwort}</p>
-                      {eintrag.aktionen && eintrag.aktionen.length > 0 && (
-                        <p class="alpi__aktionen">
-                          {eintrag.aktionen.map((aktion) =>
-                            aktion.typ !== 'link' ? (
-                              <button class="btn" type="button" data-ziel={aktion.typ}>
-                                {aktion.label}
-                              </button>
-                            ) : (
-                              <a class="btn" href={u(aktion.href)}>
-                                {aktion.label}
-                              </a>
-                            ),
-                          )}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+        <div class="vorschlaege" aria-label="Passende Vorschläge" role="group" hidden></div>
+        <div class="beispiele">
+          <button type="button">Was kostet ihr?</button>
+          <button type="button">Wie lange spielt ihr?</button>
+          <button type="button">Frauen wie ihr</button>
+        </div>
+        <section class="ergebnis" hidden>
+          <h4 tabindex="-1" data-antwort-titel></h4>
+          <p data-alpi-status role="status"></p>
+          <div class="proben" hidden>
+            <AudioList tracks={audio.flatMap(g => g.tracks)} optional />
           </div>
-        ))
-      }
+          <div class="aktionen" data-antwortlinks></div>
+          <ul class="songs" data-treffer></ul>
+          <button type="button" class="weiter" data-erneut>Weitere Frage stellen</button>
+        </section>
 
-      <div class="alpi__ansicht" data-ansicht="termin" hidden>
-        <button class="alpi__zurueck" type="button" data-alpi-termin-zurueck>Zurück</button>
-        <h2 tabindex="-1">Wunschtermin anfragen</h2>
-        <p>Schicken Sie Didi Ihre unverbindliche Anfrage. Er prüft persönlich, ob Ihr Wunschtermin frei ist.</p>
+        <div class="schnell">
+          <button type="button" data-ziel="termin">Wunschtermin <Icon name="arrow" /></button>
+          <button type="button" data-ziel="proben">Hörproben <Icon name="play" /></button>
+          <button type="button" data-ziel="songliste">Songliste <Icon name="arrow" /></button>
+          <button type="button" data-ziel="auswahl">Wünsche (<span data-anzahl>0</span>) <Icon name="arrow" /></button>
+        </div>
+        <h4>Fragen nach Thema</h4>
+        <div class="themen">
+          {themen.map(t => <button type="button" data-ziel={`thema-${t.id}`}>{t.titel}</button>)}
+          <button type="button" data-ziel="notfall">Band ausgefallen?</button>
+        </div>
+        <div class="direkt">
+          <a href={site.phoneHref}><Icon name="phone" /> {site.phone}</a>
+          <a href={site.whatsappHref} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp</a>
+        </div>
+      </section>
+
+      {themen.map(t => (
+        <section data-ansicht={`thema-${t.id}`} hidden>
+          <h3 tabindex="-1">{t.titel}</h3>
+          {t.hinweis && <p>{t.hinweis}</p>}
+          {t.fragen.map(f => (
+            <details data-frage={f.thema} data-varianten={f.suchvarianten?.join('|')}>
+              <summary>{f.frage}</summary>
+              <p>{f.antwort}</p>
+              <div class="aktionen">
+                {f.aktionen?.map(a => a.typ === 'link'
+                  ? <a class="btn" href={u(a.href)}>{a.label}</a>
+                  : <button type="button" class="btn" data-ziel={a.typ}>{a.label}</button>)}
+              </div>
+            </details>
+          ))}
+          <div class="aktionen">
+            <button type="button" class="btn" data-ziel="termin">Wunschtermin anfragen</button>
+            <a class="weiter" href={u('/kontakt/')}>Kontakt zu Didi Martin</a>
+          </div>
+        </section>
+      ))}
+
+      <section data-ansicht="termin" hidden>
+        <h3 tabindex="-1">Wunschtermin anfragen</h3>
+        <p>Didi Martin prüft deinen Termin persönlich. Erst mit „Anfrage senden“ übermittelst du deine Angaben.</p>
         <Anfrage typ="wunschtermin" mailAlternative={false} />
         <p><a href={u('/datenschutz/#alpi')}>Datenschutz bei Alpi</a></p>
-      </div>
+      </section>
+      <section data-ansicht="notfall" hidden>
+        <h3 tabindex="-1">Band ausgefallen?</h3>
+        <p>Didi Martin klärt mit dir, was kurzfristig möglich ist.</p>
+        <a class="btn" href={site.phoneHref}><Icon name="phone" /> {site.phone}</a>
+        <Anfrage typ="didi-hilft" />
+      </section>
 
-      <div class="alpi__ansicht" data-ansicht="songliste" hidden>
-        <button class="alpi__zurueck" type="button" data-ziel="thema-musik">
-          Zurück
-        </button>
-        <h2 tabindex="-1">Songliste</h2>
-        <p class="alpi__hinweis">Alphabetische Repertoireliste mit Interpret oder Fassung und Gesang bei Alpenexpress.</p>
-        <label for="alpi-song-sortierung">Wie möchten Sie die Songliste anzeigen?</label>
-        <select id="alpi-song-sortierung">
-          <option value="titel">Nach Titel A–Z</option>
-          <option value="interpret">Nach Interpret A–Z</option>
+      <section data-ansicht="songliste" hidden>
+        <h3 tabindex="-1">Songliste</h3>
+        <p>Hake deine Lieblingstitel an. Unter „Wünsche“ kannst du deine Liste bearbeiten und teilen.</p>
+        <label for="alpi-song">Titel, Interpret, Gesang oder Musikrichtung</label>
+        <input id="alpi-song" type="search" placeholder="z. B. Hulapalu oder Austropop" autocomplete="off" />
+        <div class="sortierung">
+          <select aria-label="Songliste sortieren" id="alpi-song-sortierung">
+            <option value="titel">Titel A–Z</option>
+            <option value="interpret">Interpret A–Z</option>
+          </select>
+          <button type="button" class="weiter" data-reset>Alle Titel</button>
+        </div>
+        <p role="status" data-titelzahl></p>
+        <ul class="songs" data-katalog={JSON.stringify(katalog)}></ul>
+        <button type="button" data-ziel="auswahl" class="btn">Eigene Wünsche ergänzen</button>
+      </section>
 
-        </select>
-        <section data-wunschliste data-logo={u('/downloads/logos/Alpenexpress-Stahlblau.svg')} data-alpi={alpiBild.src}>
-          <h3>Meine Songauswahl</h3>
-          <div class="alpi__besetzung" data-besetzung>
-            <h4>Besetzungen ansehen</h4>
-            <label>Gewünschte Besetzung
-              <select data-formation>
-                <option value="">Bitte auswählen</option>
-                <option value="solo">Solo mit Didi</option>
-                <option value="tanz">Duo mit Didi und Silvio</option>
-                <option value="rock">Duo für Rock und Party</option>
-                <option value="trio">Trio</option>
-              </select>
-            </label>
-            <button type="button" class="btn" data-besetzung-anzeigen>Besetzung anzeigen</button>
-            <p data-besetzung-text role="status"></p>
-            <div class="alpi__portraets">
-              <Image src={didiPortraet} width={110} alt="Didi Martin" data-portraet="didi" hidden />
-              <Image src={silvioPortraet} width={110} alt="Silvio" data-portraet="silvio" hidden />
-              <Image src={alpiBild} width={110} alt="Alpi" data-portraet="platzhalter" hidden />
-            </div>
-          </div>
-          <label>Anlass
-            <select data-wunschanlass>
-              <option value="meine Feier">Feier</option>
-              <option value="meine Hochzeit">Hochzeit</option>
-              <option value="meinen Geburtstag">Geburtstag</option>
-              <option value="meine Firmenfeier">Firmenfeier</option>
-              <option value="mein Vereinsfest">Vereinsfest</option>
+      <section data-ansicht="auswahl" data-wunschliste data-logo={u('/downloads/logos/Alpenexpress-Stahlblau.svg')} data-alpi={alpiBild.src} hidden>
+        <h3 tabindex="-1">Meine Wunschliste</h3>
+        <p data-leer>Noch keine Titel ausgewählt. Suche in der Songliste oder ergänze deinen eigenen Wunsch.</p>
+        <button type="button" class="btn" data-ziel="songliste">Songliste öffnen <Icon name="arrow" /></button>
+        <ul data-wunsch-auswahl></ul>
+        <label for="eigener-titel">Eigener Wunschtitel</label>
+        <div class="suche">
+          <input type="text" id="eigener-titel" data-wunschtitel maxlength="160" placeholder="Titel und Interpret" />
+          <button type="button" class="btn" data-wunsch-hinzufuegen>Hinzufügen</button>
+        </div>
+        <label>Anlass
+          <select data-wunschanlass>
+            <option value="meine Feier">Feier</option>
+            <option value="meine Hochzeit">Hochzeit</option>
+            <option value="meinen Geburtstag">Geburtstag</option>
+            <option value="meine Firmenfeier">Firmenfeier</option>
+            <option value="mein Vereinsfest">Vereinsfest</option>
+          </select>
+        </label>
+        <div data-besetzung>
+          <label>Besetzung
+            <select data-formation>
+              <option value="">Noch offen</option>
+              <option value="solo">Solo mit Didi Martin</option>
+              <option value="tanz">Duo mit Didi Martin und Silvio</option>
+              <option value="rock">Duo für Rock und Party</option>
+              <option value="trio">Trio</option>
             </select>
           </label>
-          <label>Weiterer Wunschtitel <input type="text" data-wunschtitel maxlength="160" /></label>
-          <button type="button" class="btn" data-wunsch-hinzufuegen>Titel hinzufügen</button>
-          <ul data-wunsch-auswahl></ul>
-          <button type="button" class="btn" data-wunsch-kopieren disabled>Wunschliste kopieren</button>
-          <button type="button" class="btn" data-wunsch-teilen disabled>Wunschliste teilen</button>
-          <p>Wenn du die Wunschliste für später merkst, bleiben deine Titel und der Anlass in diesem Browser, bis du die gespeicherte Liste löschst. <a href={u("/datenschutz/#musikwunschliste")}>Datenschutz zur Wunschliste</a></p>
-          <button type="button" class="btn" data-wunsch-merken disabled>Wunschliste für später merken</button>
-          <button type="button" class="btn" data-wunsch-vergessen hidden>Gespeicherte Wunschliste löschen</button>
-          <p>Wenn du die Wunschliste für später merkst, bleibt sie nur in diesem Browser gespeichert.</p>
-          <a class="btn" data-wunsch-anfrage href={u('/kontakt/#anfrage')} hidden>Unverbindliche Anfrage</a>
-          <p>Die Anfrage ist unverbindlich. Du kannst deine Nachricht vor dem Senden prüfen.</p>
-          <p data-wunsch-status role="status"></p>
-        </section>
-        <ul class="alpi__songs">
-          {
-            repertoire.map((song) => (
-              <li data-song={song.title} data-interpret={song.artist} data-kategorie={songKategorien(song.title)}>
-                <label><input type="checkbox" data-wunsch-song data-gesang={song.singer} value={song.title} /> {song.title}</label>
-                {song.artist && <span> – {song.artist}</span>}
-                {song.singer && <span> · Gesang: {song.singer}</span>}
-              </li>
-            ))
-          }
-        </ul>
-      </div>
+          <p data-besetzung-text role="status"></p>
+          <div class="portraets">
+            <Image src={didiPortraet} width={100} alt="Didi Martin" data-portraet="didi" hidden />
+            <Image src={silvioPortraet} width={100} alt="Silvio" data-portraet="silvio" hidden />
+          </div>
+        </div>
+        <p data-wunsch-status role="status"></p>
+        <div class="aktionen">
+          <a class="btn" data-wunsch-anfrage href={u('/kontakt/#anfrage')} hidden>Ins Anfrageformular übernehmen</a>
+          <button type="button" class="weiter" data-wunsch-kopieren disabled>Kopieren</button>
+          <button type="button" class="weiter" data-wunsch-teilen disabled>Als Bild teilen</button>
+        </div>
+        <p>Vor dem Senden kannst du die Nachricht prüfen. Beim Merken bleiben Titel und Anlass nur in diesem Browser gespeichert. <a href={u('/datenschutz/#musikwunschliste')}>Datenschutz</a></p>
+        <button type="button" class="weiter" data-wunsch-merken disabled>Wunschliste für später merken</button>
+        <button type="button" class="weiter" data-wunsch-vergessen hidden>Gespeicherte Wunschliste löschen</button>
+      </section>
+
+      <template data-links>
+        <a href={site.phoneHref} data-link="telefon">{site.phone}</a>
+        <a href={site.whatsappHref} target="_blank" rel="noopener" data-link="whatsapp">WhatsApp</a>
+        <a href={`mailto:${site.email}`} data-link="mail">{site.email}</a>
+        <a href={u('/verfuegbarkeit/')} data-link="termine">Öffentliche Termine</a>
+        <a href={u('/mediathek/')} data-link="mediathek">Alle Hörproben &amp; Videos</a>
+        <a href={u('/duo/')} data-link="band">Unsere Besetzungen</a>
+        <a href={u('/didie/')} data-link="musiker">Didi &amp; Band</a>
+        <a href={u('/kontakt/')} data-link="kontakt">Didi Martin kontaktieren</a>
+      </template>
     </div>
-  </div>
+  </dialog>
 </div>
 
 <script>
-  import { wunschlisteEinrichten } from "../lib/alpi-wunschliste";
-
-  const songListe = document.querySelector<HTMLUListElement>('.alpi__songs');
-  const sortierung = document.querySelector<HTMLSelectElement>('#alpi-song-sortierung');
-  const deutsch = new Intl.Collator('de', { sensitivity: 'base', numeric: true });
-  const sortiereSongs = () => {
-    if (!songListe || !sortierung) return;
-    const songs = Array.from(songListe.querySelectorAll<HTMLLIElement>('[data-song]'));
-    songs.sort((a, b) => {
-      if (sortierung.value === 'interpret') {
-        const aName = a.dataset.interpret || '';
-        const bName = b.dataset.interpret || '';
-        const nachInterpret = Number(!aName) - Number(!bName) || deutsch.compare(aName, bName);
-        if (nachInterpret) return nachInterpret;
-      }
-      return deutsch.compare(a.dataset.song ?? '', b.dataset.song ?? '');
-    });
-    songListe.append(...songs);
-  };
-  sortierung?.addEventListener('change', sortiereSongs);
-  sortiereSongs();
-
-  const besetzung = document.querySelector<HTMLElement>('[data-besetzung]');
-  const formation = besetzung?.querySelector<HTMLSelectElement>('[data-formation]');
-
-
-  const besetzungText = besetzung?.querySelector<HTMLElement>('[data-besetzung-text]');
-  const portraets = besetzung?.querySelectorAll<HTMLImageElement>('[data-portraet]');
-  const trioText = 'Das Trio deckt unser gesamtes Musikprogramm von Volksmusik bis Hardrock ab und kann für jede Veranstaltung angefragt werden.';
-  const duoTexte = {
-    tanz: ['Didi und Silvio', 'Freuen Sie sich auf ausgewählte Klassiker und einen stilvollen Abend auf der Tanzfläche. Auch Line Dance gehört zum Programm.'],
-    rock: ['Duo für Rock und Party', 'Freuen Sie sich auf tanzbare Klassiker, kräftigen Rock und Hardrock.'],
-  } as const;
-
-  const besetzungAnzeigen = () => {
-    if (!formation || !besetzungText || !portraets) return;
-    const auswahl = formation.value;
-    for (const foto of portraets) foto.hidden = true;
-    if (!auswahl) {
-      besetzungText.textContent = 'Wählen Sie eine Besetzung, um mehr darüber zu erfahren.';
-      return;
-    }
-    if (auswahl === 'solo') {
-      besetzungText.textContent = 'Didi spielt als Alleinunterhalter. Fragen Sie Ihren Wunschtermin direkt bei ihm an.';
-      return 'Gewünschte Besetzung: Solo';
-    }
-    if (auswahl === 'trio') {
-      besetzungText.textContent = trioText;
-      return 'Gewünschte Besetzung: Trio';
-    }
-    if (auswahl !== 'tanz' && auswahl !== 'rock') return;
-    const [namen, programmText] = duoTexte[auswahl];
-    besetzungText.textContent = programmText;
-    for (const foto of portraets) {
-      foto.hidden = !(foto.dataset.portraet === 'didi' || (auswahl === 'tanz' && foto.dataset.portraet === 'silvio')
-        || (auswahl === 'rock' && foto.dataset.portraet === 'platzhalter' && Date.now() < Date.parse('2027-01-01T00:00:00+01:00')));
-    }
-    return `Gewünschte Besetzung: Duo mit ${namen}`;
-  };
-  besetzung?.querySelector('[data-besetzung-anzeigen]')?.addEventListener('click', besetzungAnzeigen);
-  wunschlisteEinrichten(besetzungAnzeigen);
-  const wurzel = document.querySelector<HTMLElement>('.alpi');
-  const oeffnen = wurzel?.querySelector<HTMLButtonElement>('.alpi__oeffnen');
-  const fenster = wurzel?.querySelector<HTMLElement>('.alpi__fenster');
-  const hintergrund = wurzel?.querySelector<HTMLElement>('.alpi__hintergrund');
-  const schliessen = wurzel?.querySelector<HTMLButtonElement>('.alpi__schliessen');
-  const inhalt = wurzel?.querySelector<HTMLElement>('.alpi__inhalt');
-
-  const fokusierbar = 'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled])';
-  // Merkt sich, über welchen Knopf eine Ansicht geöffnet wurde, damit «Zurück» dort wieder ankommt.
-  const herkunft = new Map<string, HTMLElement>();
-  let aktuelleAnsicht = 'themen';
-
-  const ansichtZeigen = (name: string, ausloeser?: HTMLElement) => {
-    if (!wurzel) return;
-    const vorher = aktuelleAnsicht;
-    if (ausloeser) herkunft.set(vorher, ausloeser);
-    wurzel.querySelectorAll<HTMLElement>('.alpi__ansicht').forEach((ansicht) => {
-      ansicht.hidden = ansicht.dataset.ansicht !== name;
-    });
-    aktuelleAnsicht = name;
-    if (inhalt) inhalt.scrollTop = 0;
-    const sichtbar = wurzel.querySelector<HTMLElement>(`.alpi__ansicht[data-ansicht="${name}"]`);
-    // Beim Zurückgehen auf den Knopf, über den man gekommen ist, sonst auf die Überschrift.
-    const zurueckZu = herkunft.get(name);
-    const ziel = zurueckZu && sichtbar?.contains(zurueckZu) ? zurueckZu : sichtbar?.querySelector<HTMLElement>('h2, .alpi__gruss');
-    ziel?.focus({ preventScroll: !zurueckZu });
-    if (zurueckZu) zurueckZu.scrollIntoView({ block: 'center' });
-  };
-
-  const terminAnsicht = wurzel?.querySelector<HTMLElement>('[data-ansicht="termin"]');
-  const terminDatum = terminAnsicht?.querySelector<HTMLInputElement>('input[name="datum"]');
-  const terminAnlass = terminAnsicht?.querySelector<HTMLSelectElement>('select[name="anlass"]');
-  terminAnsicht?.querySelector('[data-alpi-termin-zurueck]')?.addEventListener('click', () => ansichtZeigen('thema-kontakt'));
-  let audio: AudioContext | undefined;
-
-  const antwortTon = async () => {
-    if (!window.AudioContext) return;
-
-    try {
-      audio ??= new AudioContext();
-      if (audio.state === 'suspended') await audio.resume();
-      if (audio.state !== 'running') return;
-
-      const start = audio.currentTime;
-      const ton = audio.createOscillator();
-      const lautstaerke = audio.createGain();
-      ton.frequency.setValueAtTime(660, start);
-      ton.frequency.setValueAtTime(880, start + 0.06);
-      lautstaerke.gain.setValueAtTime(0.001, start);
-      lautstaerke.gain.linearRampToValueAtTime(0.08, start + 0.014);
-      lautstaerke.gain.exponentialRampToValueAtTime(0.001, start + 0.17);
-      ton.connect(lautstaerke);
-      lautstaerke.connect(audio.destination);
-      ton.start(start);
-      ton.stop(start + 0.18);
-      ton.addEventListener('ended', () => {
-        ton.disconnect();
-        lautstaerke.disconnect();
-      }, { once: true });
-    } catch {
-      // Die Fragenhilfe funktioniert auch, wenn der Browser Audio blockiert.
-    }
-  };
-
-  const suche = wurzel?.querySelector<HTMLInputElement>('#alpi-suchfrage');
-  const status = wurzel?.querySelector<HTMLElement>('[data-alpi-status]');
-  const antwortLinks = wurzel?.querySelector<HTMLElement>('[data-alpi-antwortlinks]');
-  const liste = wurzel?.querySelector<HTMLUListElement>('[data-alpi-treffer]');
-  const alle = wurzel?.querySelector<HTMLButtonElement>('[data-alpi-alle]');
-  const kontakt = wurzel?.querySelector<HTMLAnchorElement>('[data-alpi-kontakt]');
-  const kontaktUrl = kontakt?.href;
-  const repertoireLink = wurzel?.querySelector<HTMLAnchorElement>('[data-alpi-repertoire]');
-  const klickZiel = repertoireLink?.dataset.klickZiel ?? '';
+  import { alpiEinrichten } from '../lib/alpi-dialog';
+  const dialog = document.querySelector<HTMLDialogElement>('#alpi-fenster');
+  const klickZiel = dialog?.dataset.klickZiel ?? '';
   const klickSenden = (ereignis: string) => {
     if (!klickZiel || !navigator.sendBeacon) return;
     try {
@@ -347,679 +210,126 @@ const { inline = false } = Astro.props;
       // Der Klick soll auch ohne Zählung weitergehen.
     }
   };
-  wurzel?.addEventListener('click', (event) => {
-    const ziel = (event.target as HTMLElement | null)?.closest('a');
-    if (!ziel || !wurzel.contains(ziel)) return;
-    if (ziel.getAttribute('data-klick') !== 'stil-songliste') return;
-    klickSenden('stil-songliste');
-  });
-  const lieblingstitel = wurzel?.querySelector<HTMLElement>('[data-alpi-lieblingstitel]');
-  const norm = (text: string) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/g, ' ').trim();
-  const ignorieren = new Set('habt ihr haben sie wir spielt spielen spielst du auch song songs lied lieder titel musik von im in fur zum zur bitte mir kannst kann zeig zeigen an alle ganze gesamte welche was gibt es ich suche nach ein eine den das'.split(' '));
-  const gleichbedeutend: Record<string, string> = { balladen: 'ballade', partyhits: 'party' };
-  let treffer: string[] = [];
-
-  const zeigen = (vollstaendig: boolean) => {
-    if (!liste || !alle || !status) return;
-    const auswahl = vollstaendig ? treffer : treffer.slice(0, 5);
-    liste.replaceChildren(...auswahl.map((titel) => {
-      const element = document.createElement('li');
-      element.textContent = titel;
-      return element;
-    }));
-    liste.hidden = auswahl.length === 0;
-    alle.hidden = vollstaendig || treffer.length <= auswahl.length;
-    if (auswahl.length) {
-      status.textContent = alle.hidden ? 'Hier sind die Treffer aus unserer Songliste.' : 'Hier sind fünf Beispiele. Wir haben noch viele mehr!';
-    }
-  };
-
-  const suchen = () => {
-    if (!suche || !status || !kontakt) return;
-    const frage = norm(suche.value);
-    if (!frage) return;
-    antwortLinks?.replaceChildren();
-    if (repertoireLink) repertoireLink.hidden = true;
-    const begriffe = frage.split(' ').filter((wort) => !ignorieren.has(wort)).map((wort) => gleichbedeutend[wort] ?? wort);
-    const privat = /\b(privat(?:leben|adresse|nummer)?|familienstand|partnerin|ehefrau|ehemann|verheiratet|beziehung|hausadresse|wohnadresse|wohnst|wohnt|geburtsdatum)\b/.test(frage);
-    if (privat) {
-      treffer = [];
-      zeigen(false);
-      if (lieblingstitel) lieblingstitel.hidden = true;
-      kontakt.hidden = true;
-      status.textContent = 'Ich beantworte Fragen zur Alpenexpress Partyband und zu unserem öffentlichen Musikangebot.';
-      void antwortTon();
-      return;
-    }
-    const dritterMusiker = /\b(dritt\w*|neu\w*)\s+(mann|musiker|gitarrist|mitglied)\b/.test(frage)
-      || (/\bwer\b/.test(frage) && /\btrio\b/.test(frage))
-      ;
-    const vorJanner = new Date() < new Date('2027-01-01T00:00:00+01:00');
-    if (vorJanner && dritterMusiker) {
-      treffer = [];
-      zeigen(false);
-      if (lieblingstitel) lieblingstitel.hidden = true;
-      kontakt.hidden = true;
-      status.textContent = 'Oh, das darf ich noch nicht verraten. Das soll eine Überraschung bleiben. Ab 1. Jänner 2027 erfahren Sie, wer der dritte Musiker ist.';
-      void antwortTon();
-      return;
-    }
-    const termin = /\b(wunschtermin|termin|verfugbarkeit|buchung)\b/.test(frage);
-    if (termin && terminDatum && terminAnlass) {
-      const datum = suche.value.match(/\b(?:(\d{4}-\d{2}-\d{2})|(\d{1,2})\.(\d{1,2})\.(\d{4}))\b/);
-      if (datum) terminDatum.value = datum[1] ?? `${datum[4]}-${datum[3].padStart(2, '0')}-${datum[2].padStart(2, '0')}`;
-      const anlass = suche.value.match(/\b(hochzeit|geburtstag|firmenfeier|vereinsfest|weihnachtsfeier|silvester)\b/i);
-      if (anlass) {
-        const wert = anlass[0][0].toUpperCase() + anlass[0].slice(1).toLowerCase();
-        terminAnlass.value = wert === 'Vereinsfest' ? 'Vereinsfest / Zeltfest' : wert === 'Silvester' ? 'Anderer Anlass' : wert;
-      }
-      ansichtZeigen('termin');
-      return;
-    }
-    const brauttanz = /\b(brauttanz|hochzeitstanz|eroffnungstanz|showtanz)\b/.test(frage);
-    const persoenlich = /\b(lieblingstitel|lieblingslied|wunschtitel|wunschlied|personlich\w*)\b/.test(frage);
-    const songliste = /\b(song\s*liste|repertoire(?:\s*liste)?|titel\s*liste|lieder\s*liste|programm)\b/.test(frage);
-    if (songliste && !termin && !brauttanz && !persoenlich) {
-      treffer = [];
-      zeigen(false);
-      if (lieblingstitel) lieblingstitel.hidden = true;
-      kontakt.hidden = true;
-      if (repertoireLink) repertoireLink.hidden = false;
-      status.textContent = 'Ja, hier finden Sie unsere alphabetische Songliste.';
-      void antwortTon();
-      return;
-    }
-    const genaueFrage = [...(wurzel?.querySelectorAll<HTMLButtonElement>('.alpi__frage') ?? [])]
-      .find((button) => [button.textContent ?? '', ...(button.dataset.suchvarianten?.split('|') ?? [])]
-        .some((variante) => norm(variante) === frage));
-    const antwortBlock = document.getElementById(genaueFrage?.getAttribute('aria-controls') ?? '');
-    const genaueAntwort = antwortBlock?.querySelector('p')?.textContent?.trim();
-    if (genaueAntwort) {
-      treffer = [];
-      zeigen(false);
-      if (lieblingstitel) lieblingstitel.hidden = true;
-      kontakt.hidden = true;
-      status.textContent = genaueAntwort;
-      antwortLinks?.append(...Array.from(antwortBlock?.querySelectorAll<HTMLAnchorElement>('.alpi__aktionen a') ?? [], (link) => link.cloneNode(true)));
-      void antwortTon();
-      return;
-    }
-    const songs = Array.from(wurzel?.querySelectorAll<HTMLElement>('[data-song]') ?? []);
-    const passend = (text: string) => begriffe.length > 0 && begriffe.every((wort) => norm(text).includes(wort));
-    const genannt = persoenlich || brauttanz
-      ? songs.filter((song) => {
-        const titel = norm(song.dataset.song ?? '');
-        return titel.length >= 3 && ` ${frage} `.includes(` ${titel} `);
-      }).sort((a, b) => (b.dataset.song?.length ?? 0) - (a.dataset.song?.length ?? 0))[0]
-      : undefined;
-    const kategorien = (genannt?.dataset.kategorie ?? '').split(';').map(norm).filter(Boolean);
-    const passendeSongs = termin ? [] : songs.filter((song) => {
-      if (brauttanz) return /\b(hochzeitslieder|hochzeit pop ballade)\b/.test(norm(song.dataset.kategorie ?? ''));
-      if (persoenlich && kategorien.length) {
-        return (song.dataset.kategorie ?? '').split(';').map(norm).some((kategorie) => kategorien.includes(kategorie));
-      }
-      return passend([song.dataset.song, song.dataset.interpret, song.dataset.kategorie].join(' '));
-    });
-    const auswahl = genannt && !termin ? [genannt, ...passendeSongs] : passendeSongs;
-    treffer = [...new Set(auswahl.map((song) => song.dataset.song ?? '').filter(Boolean))];
-    kontakt.href = (termin ? kontakt.dataset.termin : kontaktUrl) ?? kontakt.href;
-    kontakt.hidden = treffer.length > 0 && !brauttanz && !persoenlich;
-    if (lieblingstitel) lieblingstitel.hidden = termin || (!brauttanz && !persoenlich);
-    zeigen(brauttanz || persoenlich || /\b(alle|ganze|gesamte|vollstandig)\b/.test(frage));
-    if (treffer.length && (brauttanz || persoenlich) && alle?.hidden) {
-      status.textContent = 'Hier sind die Titel aus der erfragten Kategorie.';
-    }
-    const einzelnerTitel = !termin && !brauttanz && !persoenlich && treffer.length === 1
-      && norm(treffer[0]).split(' ').filter((wort) => !ignorieren.has(wort)).join(' ') === begriffe.join(' ');
-    if (einzelnerTitel && liste) {
-      status.textContent = 'Ja, den spielen wir.';
-      liste.hidden = true;
-    }
-    if (!treffer.length) {
-      const frageKnopf = [...(wurzel?.querySelectorAll<HTMLButtonElement>('.alpi__frage') ?? [])]
-        .find((button) => passend(button.textContent ?? ''));
-      const antwort = document.getElementById(frageKnopf?.getAttribute('aria-controls') ?? '')?.querySelector('p')?.textContent?.trim();
-      status.textContent = termin
-        ? 'Didi prüft persönlich, ob Ihr Wunschtermin noch frei ist.'
-        : antwort ?? 'Wenn Ihre Frage offenbleibt, wenden Sie sich bitte direkt an Didi. Er hilft Ihnen gerne persönlich weiter.';
-    }
-    void antwortTon();
-  };
-
-  wurzel?.querySelector('[data-alpi-suchen]')?.addEventListener('click', suchen);
-  suche?.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter') suchen();
-  });
-  alle?.addEventListener('click', () => {
-    zeigen(true);
-    liste?.firstElementChild?.setAttribute('tabindex', '-1');
-    (liste?.firstElementChild as HTMLElement | null)?.focus();
-    void antwortTon();
-  });
-
-  const zu = (offen: boolean) => {
-    if (!oeffnen || !fenster) return;
-    fenster.hidden = !offen;
-    if (hintergrund) hintergrund.hidden = !offen;
-    document.documentElement.classList.toggle('alpi-offen', offen);
-    oeffnen.setAttribute('aria-expanded', offen ? 'true' : 'false');
-    oeffnen.setAttribute('aria-label', offen ? 'Alpi schliessen' : 'Alpi öffnen, Fragen und Antworten');
-    if (offen) {
-      herkunft.clear();
-      ansichtZeigen('themen');
-      void antwortTon();
-    } else {
-      oeffnen.focus();
-    }
-  };
-
-  oeffnen?.setAttribute('aria-label', 'Alpi öffnen, Fragen und Antworten');
-  oeffnen?.addEventListener('click', () => zu(fenster?.hidden !== false));
-
-  // Die Visitenkarte öffnet Alpi direkt über diesen Anker.
-  const alpiDirektOeffnen = () => {
-    if (window.location.hash === '#frag-alpi' || window.location.hash === '#alpi-songliste') {
-      zu(true);
-      if (window.location.hash === '#alpi-songliste') {
-        ansichtZeigen('songliste');
-        klickSenden('stil-songliste');
-      }
-    }
-  };
-  alpiDirektOeffnen();
-  window.addEventListener('hashchange', alpiDirektOeffnen);
-  // Ein erneuter Klick auf denselben Anker löst kein hashchange aus.
-  document.querySelectorAll<HTMLAnchorElement>('a[href$="#alpi-songliste"], a[href$="#frag-alpi"]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      if (link.target && link.target !== '_self') return;
-      if (link.href !== window.location.href) return;
-      event.preventDefault();
-      alpiDirektOeffnen();
-    });
-  });
-  schliessen?.addEventListener('click', () => zu(false));
-  hintergrund?.addEventListener('click', () => zu(false));
-
-  wurzel?.addEventListener('click', (event) => {
-    const ziel = event.target as HTMLElement | null;
-    const knopf = ziel?.closest<HTMLButtonElement>('[data-ziel]');
-    if (knopf && wurzel.contains(knopf) && knopf.dataset.ziel) {
-      ansichtZeigen(knopf.dataset.ziel, knopf.classList.contains('alpi__zurueck') ? undefined : knopf);
-      if (knopf.dataset.ziel === 'songliste') klickSenden('stil-songliste');
-      return;
-    }
-    const frage = ziel?.closest<HTMLButtonElement>('.alpi__frage');
-    if (!frage || !wurzel.contains(frage)) return;
-    const antwort = document.getElementById(frage.getAttribute('aria-controls') ?? '');
-    if (!antwort) return;
-    const offen = frage.getAttribute('aria-expanded') === 'true';
-    frage.setAttribute('aria-expanded', offen ? 'false' : 'true');
-    antwort.hidden = offen;
-    if (!offen) void antwortTon();
-    if (!offen) antwort.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  });
-
-  fenster?.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      zu(false);
-      return;
-    }
-    if (event.key !== 'Tab' || fenster.hidden) return;
-    const elemente = Array.from(fenster.querySelectorAll<HTMLElement>(fokusierbar)).filter(
-      (el) => el.offsetParent !== null,
-    );
-    if (elemente.length === 0) return;
-    const erstes = elemente[0];
-    const letztes = elemente[elemente.length - 1];
-    const aktiv = document.activeElement;
-    if (event.shiftKey && (aktiv === erstes || !elemente.includes(aktiv as HTMLElement))) {
-      event.preventDefault();
-      letztes.focus();
-    } else if (!event.shiftKey && aktiv === letztes) {
-      event.preventDefault();
-      erstes.focus();
-    }
-  });
+  if (dialog) alpiEinrichten(dialog, () => klickSenden('stil-songliste'));
 </script>
 
 <style>
-  .alpi [data-wunsch-anfrage][hidden], .alpi [data-stilwahl][hidden], .alpi [data-wunschliste][hidden], .alpi__songs[hidden] { display: none; }
-  .alpi__besetzung { margin-block: 1rem; padding: 1rem; border: 1px solid currentColor; border-radius: .5rem; }
-  .alpi__besetzung label { display: block; margin-block: .5rem; }
-  .alpi__portraets { display: flex; gap: .75rem; }
-  .alpi__portraets img { max-width: 42%; height: auto; object-fit: contain; }
-  .alpi__portraets img[hidden] { display: none; }
-  .alpi__suche {
-
-    margin-block: 1rem;
+  :global(html.alpi-offen) { overflow: hidden; }
+  .alpi { margin-block: 20px; }
+  .alpi__oeffnen {
+    display: inline-flex; gap: 14px; align-items: center; padding: 10px 18px 10px 10px;
+    max-width: 100%; color: white; background: var(--ink); border: 1px solid #72899c;
+    border-radius: 16px; text-align: left; font: inherit; line-height: 1.4; cursor: pointer;
   }
-  .alpi__suche label { display: block; font-weight: 700; }
-  .alpi__suche input { width: 100%; min-height: 48px; margin-block: .4rem; padding: .5rem; font: inherit; border: 2px solid var(--stahlblau); border-radius: .4rem; background: #fff; color: #14191e; }
-  .alpi__suche [data-alpi-suchen] { background: var(--stahlblau); border-color: var(--stahlblau); color: #fff; }
-  .alpi__suche input:focus-visible, .alpi__suche [data-alpi-suchen]:focus-visible { outline: 3px solid var(--stahlblau); outline-offset: 3px; }
-
-  /* Seite dahinter scrollt nicht mit, solange Alpi offen ist. */
-  :global(html.alpi-offen) {
-    overflow: hidden;
+  .alpi__oeffnen:hover { background: #234760; }
+  .alpi__oeffnen strong { display: block; font-size: 1.2rem; color: #ffda92; }
+  .alpi__oeffnen img, .kopf img { border-radius: 50%; flex: none; }
+  .alpi__oeffnen :global(svg), .direkt :global(svg), .schnell :global(svg), .schliessen :global(svg) { width: 22px; height: 22px; flex: none; }
+  @media (scripting: none) { .alpi__oeffnen { display: none; } }
+  dialog {
+    width: min(94vw, 640px); height: min(90vh, 810px); height: min(90dvh, 810px);
+    max-width: none; max-height: none; margin: auto; padding: 0; border: 0;
+    background: white; color: var(--ink); border-radius: 20px; overflow: hidden;
+    box-shadow: 0 16px 75px #001a3066;
   }
-
-  /* Platz unter dem Footer, damit der Alpi-Knopf keinen Text verdeckt. */
-  :global(body:has(.alpi--floating) .footer) {
-    padding-bottom: 72px;
+  dialog[open] { display: flex; flex-direction: column; }
+  dialog::backdrop { background: #071523ad; }
+  .kopf {
+    display: flex; align-items: center; gap: 14px; padding: 16px 22px;
+    background: var(--ink); color: white;
   }
-
-  .alpi--inline {
-    position: relative;
-    z-index: 60;
-    margin-top: 1.5rem;
+  .kopf h2 { font-size: 2rem; margin: 0; line-height: 1; letter-spacing: .04em; }
+  .kopf span { color: #d3e2ef; font-size: .925rem; }
+  .kopf img { border: 2px solid #efc783; }
+  .schliessen {
+    margin-left: auto; border: 1px solid #89aeca; background: #263d52; color: white;
+    width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; flex: none; cursor: pointer;
   }
-
-  :global(.btn-row) > .alpi--inline {
-    margin-top: 0;
+  .schliessen:hover { background: var(--accent); }
+  .inhalt { overflow-y: auto; overscroll-behavior: contain; flex: 1; padding: clamp(16px, 3vw, 26px); scroll-padding: 12px; }
+  .inhalt h3 { margin: 0 0 16px; font-size: clamp(1.7rem, 5vw, 2.2rem); }
+  .inhalt h4 { font-size: 1.1rem; line-height: 1.4; margin: 1.1rem 0 .6rem; }
+  [tabindex="-1"]:focus { outline: none; box-shadow: none; }
+  .inhalt [hidden], .leiste[hidden], .proben[hidden] { display: none; }
+  .inhalt p { margin: .55rem 0 1rem; line-height: 1.55; }
+  .suche { display: flex; align-items: stretch; gap: 10px; }
+  .suche .btn { flex: none; padding-inline: 1.1em; border-radius: 12px; }
+  .suche input, #alpi-song, .inhalt select, .inhalt :global([data-wunsch-status] textarea) {
+    display: block; width: 100%; min-width: 0; height: 52px; border: 2px solid #647c90;
+    background: white; color: var(--ink); border-radius: 10px; font: inherit; font-weight: 450; padding: 0 12px;
   }
-
-  .alpi--floating {
-    position: fixed;
-    right: 16px;
-    bottom: 16px;
-    z-index: 60;
+  .inhalt label { display: block; margin: 12px 0 6px; font-weight: 650; }
+  .inhalt label select { margin-top: 6px; }
+  .beispiele, .aktionen, .leiste, .direkt, .sortierung { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .vorschlaege { margin-top: 6px; border: 1px solid #91a6b8; border-radius: 12px; }
+  .vorschlaege :global(button) {
+    display: block; min-height: 46px; width: 100%; padding: 8px 12px;
+    color: #214663; text-align: left; background: transparent; font: inherit; font-weight: 600;
+    border: 0; cursor: pointer;
   }
-
-  .alpi--floating .alpi__oeffnen {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 52px;
-    padding: 0 18px 0 4px;
-    border: 2px solid var(--on-dark);
-    border-radius: 999px;
-    background: var(--ink);
-    color: #fff;
-    font-family: var(--display);
-    font-size: 1.45rem;
-    letter-spacing: 0.04em;
-    line-height: 1;
-    cursor: pointer;
-    box-shadow: var(--shadow);
+  .vorschlaege :global(button + button) { border-top: 1px solid #c3ced7; }
+  .vorschlaege :global(button:hover) { background: #ebf2f7; }
+  .beispiele { margin: 12px 0 18px; }
+  .beispiele button, .schnell button, .themen button, .leiste button, dialog :global(.weiter), [data-wunsch-auswahl] :global(button) {
+    font: inherit; font-weight: 650; line-height: 1.35; min-height: 44px; cursor: pointer; border: 0;
+    color: #214663; background: #ebf2f7; border-radius: 10px; padding: .55em .75em; text-align: left;
   }
-
-  .alpi__bild {
-    flex: none;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 2px solid var(--on-dark);
-    object-fit: cover;
-    background: #fff;
+  .beispiele button { font-size: .925rem; border-radius: 22px; }
+  .schnell, .themen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .schnell button { background: var(--ink); color: #fff; padding: 16px; }
+  .schnell :global(svg) { float: right; color: #ffda92; }
+  .themen button { background: white; border: 1px solid #91a6b8; min-height: 52px; }
+  .leiste { flex: none; justify-content: space-between; padding: 6px 12px; background: #ebf2f7; }
+  .leiste button { padding: .4em; }
+  .leiste button:last-child { background: var(--stahlblau); color: white; }
+  .leiste button:hover, .schnell button:hover, .themen button:hover, .beispiele button:hover, dialog :global(.weiter:hover:not(:disabled)) {
+    background: #295474; color: #fff;
   }
-
-  .alpi__klickhinweis {
-    max-width: 15rem;
-    margin: 0.3rem 0 0;
-    padding: 0.25rem 0.5rem;
-    border-radius: 0.4rem;
-    background: var(--ink);
-    color: #fff;
-    font-size: 0.8rem;
+  .direkt { justify-content: space-between; margin-top: 16px; }
+  .direkt a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 650; }
+  .ergebnis { background: #f3f7fa; border-left: 4px solid var(--stahlblau); border-radius: 10px; padding: 16px; margin-bottom: 20px; }
+  .ergebnis h4 { margin: 0; }
+  .aktionen { margin-block: 14px; }
+  .aktionen:empty, .songs:empty, [data-wunsch-status]:empty { display: none; }
+  dialog :global(.weiter) { background: white; border: 1px solid #91a6b8; display: inline-flex; align-items: center; }
+  dialog :global(.weiter:disabled) { color: var(--muted); background: #eee; cursor: default; }
+  details[data-frage] { border-bottom: 1px solid #afbfcb; }
+  details[data-frage] summary { padding: 14px 0; font-weight: 650; cursor: pointer; }
+  details[data-frage][open] summary { color: var(--accent-dark); }
+  .sortierung { margin-top: 8px; }
+  .sortierung select { width: auto; flex: 1; }
+  .songs, [data-wunsch-auswahl] { padding: 0; margin: 12px 0; list-style: none; }
+  .songs :global(label), [data-wunsch-auswahl] :global(li) {
+    display: flex; gap: 12px; align-items: center; padding: 10px 4px; min-height: 54px;
+    border-bottom: 1px solid #c3ced7; font-weight: 650; line-height: 1.4; cursor: pointer;
   }
-
-  .alpi__bild--kopf {
-    width: 56px;
-    height: 56px;
+  .songs :global(input) { flex: none; height: 24px; width: 24px; accent-color: var(--stahlblau); }
+  .songs :global(label:has(:checked)) { background: #e6f4ea; }
+  .songs :global(small) { display: block; font-size: .9rem; font-weight: 450; color: #475664; }
+  [data-wunsch-auswahl] :global(li) { justify-content: space-between; cursor: auto; }
+  [data-wunsch-auswahl] :global(button) { color: var(--accent-dark); background: #fff2ed; }
+  .portraets { display: flex; gap: 10px; }
+  .portraets img { object-fit: cover; height: 100px; border-radius: 12px; }
+  [role="status"] { font-weight: 550; }
+  @media (max-width: 640px), (max-height: 520px) {
+    dialog { width: 100%; height: 100dvh; border-radius: 0; }
+    .kopf { padding: max(10px, env(safe-area-inset-top)) 14px 10px; gap: 10px; }
+    .kopf img { width: 46px; }
+    .kopf span { font-size: .83rem; }
+    .inhalt { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+    .leiste { gap: 2px; padding: 4px 8px; font-size: .94rem; }
+    .schnell button { padding: 14px 10px; }
+    .schnell :global(svg) { display: none; }
+    .suche .btn { padding-inline: .8em; }
+    .suche .btn :global(svg) { display: none; }
+    .beispiele { gap: 6px; }
+    .ergebnis { padding: 12px; }
   }
-
-  .alpi__titel {
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-
-  .alpi__name {
-    padding-top: 0.1em;
-  }
-
-  .alpi--floating .alpi__oeffnen:hover,
-  .alpi--floating .alpi__oeffnen:focus-visible {
-    background: var(--accent);
-  }
-
-  .alpi__hintergrund {
-    position: fixed;
-    inset: 0;
-    background: rgb(15 17 21 / 0.45);
-  }
-
-  [data-alpi-repertoire][hidden],
-  .alpi__hintergrund[hidden],
-  .alpi__fenster[hidden] {
-    display: none;
-  }
-
-  .alpi__fenster {
-    position: fixed;
-    right: 16px;
-    bottom: 84px;
-    width: min(440px, calc(100vw - 32px));
-    max-height: min(calc(100vh - 110px), 680px);
-    max-height: min(calc(100dvh - 110px), 680px);
-    display: flex;
-    flex-direction: column;
-    background: #fff;
-    color: var(--text);
-    border: 2px solid var(--ink);
-    border-radius: 16px;
-    box-shadow: var(--shadow);
-    overflow: hidden;
-  }
-
-  .alpi__kopf {
-    flex: none;
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    align-items: center;
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .alpi__kopf p {
-    margin: 0;
-    font-family: var(--display);
-    font-size: 2rem;
-    line-height: 1;
-  }
-
-  .alpi__kennzeichnung {
-    margin-top: 0.25em !important;
-    font-family: var(--font) !important;
-    font-size: 0.95rem !important;
-    font-weight: 700;
-    color: var(--accent);
-  }
-
-  .alpi__inhalt {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-    padding: 16px;
-  }
-
-  /* Handy: Alpi füllt den ganzen Bildschirm, Kopf mit «Schliessen» bleibt immer sichtbar. */
-  @media (max-width: 600px) {
-    .alpi__fenster {
-      inset: 0;
-      width: auto;
-      max-height: none;
-      border: 0;
-      border-radius: 0;
-      box-shadow: none;
-    }
-
-    .alpi__kopf {
-      padding-top: max(12px, env(safe-area-inset-top));
-    }
-
-    .alpi__inhalt {
-      padding-bottom: max(24px, env(safe-area-inset-bottom));
-    }
-
-    .alpi__kopf {
-      gap: 10px;
-    }
-
-    .alpi__bild--kopf {
-      width: 48px;
-      height: 48px;
-    }
-
-    /* Auf schmalen Handys nur das Kreuz, damit der Untertitel Platz hat. */
-    .alpi__schliessen-text {
-      display: none;
-    }
-
-    .alpi__schliessen {
-      min-width: 52px;
-      padding: 0;
-      font-size: 1.4rem;
-    }
-
-    :global(html.alpi-offen) .alpi__oeffnen {
-      display: none;
-    }
-  }
-
-  .alpi__schliessen,
-  .alpi__thema,
-  .alpi__frage,
-  .alpi__zurueck,
-  .alpi__aktionen .btn {
-    min-height: 52px;
-    font-size: 1.1rem;
-  }
-
-  .alpi__schliessen,
-  .alpi__zurueck,
-  .alpi__thema,
-  .alpi__frage {
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-    border-radius: 12px;
-  }
-
-  .alpi__schliessen {
-    flex: none;
-    padding: 0.4em 0.9em;
-    border: 2px solid var(--ink);
-    background: #fff;
-    color: var(--text);
-  }
-
-  .alpi__schliessen:hover,
-  .alpi__zurueck:hover {
-    background: var(--paper);
-  }
-
-  .alpi__inhalt:focus,
-  .alpi__gruss:focus,
-  .alpi__inhalt h2:focus {
-    outline: none;
-  }
-
-  .alpi__gruss,
-  .alpi__hinweis {
-    font-size: 1.1rem;
-    margin: 0 0 12px;
-  }
-
-  .alpi__themen {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 8px;
-  }
-
-  .alpi__thema,
-  .alpi__frage {
-    width: 100%;
-    text-align: left;
-    padding: 0.7em 1em;
-  }
-
-  .alpi__thema {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    border: 2px solid var(--ink);
-    background: var(--ink);
-    color: #fff;
-  }
-
-  .alpi__thema::after {
-    content: '›';
-    font-size: 1.5em;
-    line-height: 1;
-  }
-
-  .alpi__thema:hover,
-  .alpi__thema:focus-visible {
-    background: var(--accent);
-    border-color: var(--accent);
-  }
-
-  .alpi__zurueck {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4em;
-    margin-bottom: 10px;
-    padding: 0.4em 0.9em;
-    border: 2px solid var(--ink);
-    background: #fff;
-    color: var(--text);
-  }
-
-  .alpi__zurueck::before {
-    content: '‹';
-    font-size: 1.4em;
-    line-height: 1;
-  }
-
-  .alpi__inhalt h2 {
-    font-size: 1.8rem;
-    margin: 0 0 0.5em;
-  }
-
-  .alpi__fragen {
-    display: grid;
-    gap: 8px;
-  }
-
-  .alpi__frage {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    border: 2px solid var(--line);
-    background: var(--paper);
-    color: var(--text);
-  }
-
-  .alpi__frage::after {
-    content: '+';
-    flex: none;
-    font-size: 1.4em;
-    line-height: 1;
-  }
-
-  .alpi__frage[aria-expanded='true']::after {
-    content: '−';
-  }
-
-  .alpi__frage:hover,
-  .alpi__frage:focus-visible,
-  .alpi__frage[aria-expanded='true'] {
-    border-color: var(--ink);
-    background: #fff;
-  }
-
-  .alpi__antwort {
-    margin: 0;
-    padding: 12px 4px 8px;
-    font-size: 1.08rem;
-  }
-
-  .alpi__antwort p {
-    margin: 0 0 0.7em;
-  }
-
-  .alpi__aktionen {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 0 0 12px;
-  }
-
-  .alpi__aktionen .btn {
-    text-decoration: none;
-  }
-
-  .alpi__songs {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    font-size: 1.05rem;
-  }
-
-  .alpi__songs li {
-    padding: 0.35em 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .alpi__songs span {
-    color: var(--muted);
-  }
-  .alpi__bandausfall.btn {
-    background: #2f633a;
-    border-color: #2f633a;
-    color: #fff;
-    width: fit-content;
-  }
-
-  .alpi__bandausfall.btn:hover {
-    background: #254f2e;
-    border-color: #254f2e;
-    color: #fff;
-  }
-
-  .alpi__bandausfall.btn:focus-visible {
-    outline: 3px solid #2f633a;
-    outline-offset: 3px;
-  }
-
-  /* Nur schmale Handys. Tablets und Computer behalten den Knopf mit Text. */
-  @media (max-width: 480px) {
-    .alpi--floating {
-      right: max(12px, env(safe-area-inset-right, 0px));
-      bottom: max(12px, env(safe-area-inset-bottom, 0px));
-    }
-
-    .alpi--floating .alpi__oeffnen {
-      width: 52px;
-      height: 52px;
-      min-width: 52px;
-      min-height: 52px;
-      padding: 0;
-      justify-content: center;
-      gap: 0;
-      border-radius: 50%;
-      overflow: hidden;
-    }
-
-    .alpi--floating .alpi__bild {
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .alpi--floating .alpi__name,
-    .alpi--floating .alpi__klickhinweis {
-      position: absolute !important;
-      width: 1px;
-      height: 1px;
-      margin: 0;
-      padding: 0;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-    }
-
-    :global(body:has(.alpi--floating) .footer) {
-      padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
-    }
+  @media (max-width: 365px) {
+    .suche { flex-wrap: wrap; }
+    .suche .btn { width: 100%; }
+    .schnell, .themen { grid-template-columns: 1fr; }
+    .leiste { font-size: .875rem; }
+    .leiste button { padding-inline: .2em; }
   }
 </style>

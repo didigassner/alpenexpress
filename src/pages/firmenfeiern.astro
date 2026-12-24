@@ -4,10 +4,10 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import AudioList from '../components/AudioList.astro';
-import { audio } from '../data/media';
+import { hoerprobenFuer } from '../data/media';
 import partylicht from '../assets/img/symbol-partylicht.jpg';
 
-const tracks = audio.flatMap(({ tracks }) => tracks).filter(({ file }) => file === 'auf-uns.mp3');
+const tracks = hoerprobenFuer('Pop & Party', 'Austropop');
 const inquiryUrl = u('/kontakt/') + '#anfrage';
 ---
 
