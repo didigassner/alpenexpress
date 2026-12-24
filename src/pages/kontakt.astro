@@ -9,11 +9,12 @@ import { buchungSchritte } from '../data/buchung';
 ---
 
 <Base
-  title="Kontakt & Anfrage"
+  title="Kontakt & Buchung"
   description="Unverbindlich anfragen: Telefon, WhatsApp oder E-Mail an die Alpenexpress Partyband. Kostenloses Angebot für deine Hochzeit, Geburtstagsfeier, Firmenfeier oder dein Vereinsfest."
   noContactBand
 >
   <PageHero eyebrow="Kontakt" title="Lass uns über dein Fest reden" lead="Erzähl uns von deinem Fest. Wir melden uns mit einem unverbindlichen Angebot." />
+  <section class="section kontakt-einstieg" aria-label="Buchungsmöglichkeiten"><div class="wrap btn-row"><a class="btn" href={u('/verfuegbarkeit/')}>Wunschtermin prüfen</a><a class="btn" href="#anfrage">Unverbindlich anfragen</a></div></section>
 
   <section class="section">
     <div class="wrap contact">
@@ -39,11 +40,11 @@ import { buchungSchritte } from '../data/buchung';
           {site.street}, {site.zip} {site.city}<br />
           {site.region}, {site.country}
         </p>
-        <p><a href={u('/verfuegbarkeit/')}>Nächsten öffentlichen Termin ansehen</a></p>
+
       </aside>
 
       <div class="card contact__form" id="anfrage">
-        <h2>Anfrage senden</h2>
+        <h2>Unverbindliche Anfrage senden</h2>
         <p class="hint">Fülle aus, was du schon weisst.</p>
         <Anfrage typ="kontakt" mailAlternative={false} />
         <template id="anfrage-fragen">
@@ -130,6 +131,10 @@ import { buchungSchritte } from '../data/buchung';
 </Base>
 
 <style>
+  .kontakt-einstieg { padding-block: 24px; }
+  .kontakt-einstieg .btn { min-height:44px; white-space:normal; }
+  @media (max-width: 600px) { .kontakt-einstieg .btn-row { display:grid; grid-template-columns:1fr; gap:12px; } }
+
   .ablauf ol {
     margin: 0;
     padding-left: 1.3em;
