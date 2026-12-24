@@ -580,6 +580,11 @@ function statistikExterneZiele(): array
         'ziel-25' => 'Tyrolis – CD',
         'ziel-26' => 'VOL.at – Martinifeier',
         'ziel-27' => 'RZG – Feuerwehr Lorüns',
+        'email' => 'E-Mail-Klicks',
+        'telefon' => 'Telefon-Klicks',
+        'termin' => 'Terminprüfung geöffnet',
+        'audio' => 'Hörprobe gestartet',
+        'video' => 'Video gestartet',
         'weitere' => 'Weitere externe Links',
     ];
 }
@@ -667,6 +672,11 @@ function statistikWochenzahlErhoehen(string $feld, ?DateTimeImmutable $jetzt = n
         $bucket = $daten['wochen'][$woche] ?? statistikLeereWoche();
         $bucket += ['seitenaufrufe' => 0, 'auftrittsanfragen' => 0];
         $bucket[$feld]++;
+        $monat = $jetzt->format('Y-m');
+        $daten['monate'][$monat][$feld] = (int) ($daten['monate'][$monat][$feld] ?? 0) + 1;
+        if ($feld === 'seitenaufrufe' && $seite !== null && (isset($daten['monate'][$monat]['seiten'][$seite]) || count($daten['monate'][$monat]['seiten'] ?? []) < 500)) {
+            $daten['monate'][$monat]['seiten'][$seite] = (int) ($daten['monate'][$monat]['seiten'][$seite] ?? 0) + 1;
+        }
         if ($feld === 'seitenaufrufe' && $seite !== null) {
             $bucket['seiten'] ??= [];
             if (isset($bucket['seiten'][$seite]) || count($bucket['seiten']) < 500) {
@@ -699,11 +709,39 @@ function statistikMailStand(?array $daten, ?DateTimeImmutable $jetzt = null): ar
     return ['woche' => $text, 'versendet' => $wann];
 }
 
+function statistikMonatsmail(array &$daten, DateTimeImmutable $jetzt, callable $senden): void
+{
+    $monat = $jetzt->modify('first day of last month')->format('Y-m');
+    if (isset($daten['monatsmail'][$monat]) || !isset($daten['monate'][$monat])) return;
+    if (($daten['monatsversuch'][$monat] ?? 0) > $jetzt->getTimestamp()) return;
+    $bucket = $daten['monate'][$monat];
+    $vor = $jetzt->modify('first day of last month')->modify('-1 month')->format('Y-m');
+    $zeilen = ['Monatsrückblick Alpenexpress: ' . $monat, 'Nur erfasste Summen; Einführungsmonat möglicherweise unvollständig.'];
+    foreach (['seitenaufrufe'=>'Seitenaufrufe','auftrittsanfragen'=>'Versendete Auftrittsanfragen'] as $key=>$label) {
+        $zeilen[] = $label . ': ' . ($bucket[$key] ?? 'keine Messdaten') . ' | Vormonat: ' . ($daten['monate'][$vor][$key] ?? 'keine Messdaten');
+    }
+    $seiten = $bucket['seiten'] ?? [];
+    arsort($seiten, SORT_NUMERIC);
+    $zeilen[] = 'Seiten nach Aufrufen (nicht erfasste Seiten fehlen):';
+    foreach ($seiten as $seite=>$zahl) $zeilen[] = $seite . ': ' . $zahl;
+    $zeilen[] = 'Kontakt- und Medienklicks sowie externe Links:';
+    foreach (statistikExterneZiele() as $id=>$name) {
+        $zeilen[] = $name . ': ' . ($daten['externeMonate'][$monat][$id] ?? 0) . ' | Vormonat: ' . ($daten['externeMonate'][$vor][$id] ?? 'keine Messdaten');
+    }
+    $zeilen[] = 'Auswertung: stark besuchte Seiten als Einstieg nutzen; schwach besuchte Inhalte auf Auffindbarkeit und Buchungsnutzen prüfen. Klicks sind keine Buchungen.';
+    if ($senden('Monatsrückblick Alpenexpress ' . $monat, implode("\n", $zeilen))) {
+        $daten['monatsmail'][$monat] = $jetzt->format('c');
+    } else {
+        $daten['monatsversuch'][$monat] = $jetzt->getTimestamp() + 3600;
+    }
+}
+
 function statistikWochenmailAnstossen(?DateTimeImmutable $jetzt = null, ?callable $senden = null): bool
 {
     $jetzt ??= statistikJetzt();
     $senden ??= 'statistikMailWirklich';
     $status = statistikAendern(function (array &$daten) use ($jetzt, $senden): bool {
+        statistikMonatsmail($daten, $jetzt, $senden);
         return statistikWochenmail($daten, $jetzt, $senden);
     });
     return $status === true;
