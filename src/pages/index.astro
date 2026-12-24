@@ -175,11 +175,14 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     <div class="wrap grid grid--2">
       <div>
         <span class="eyebrow">Herzlich willkommen</span>
-        <h2>Didi Martin – das Gesicht von Alpenexpress</h2>
+        <h2>Didi Martin &amp; Alpenexpress Partyband</h2>
         <p>
-          Ich bin Didi Martin, Frontmann und musikalischer Leiter der Alpenexpress Partyband. Was wir auf der Bühne spielen, stimmen wir auf dein Fest und deine Gäste ab.
+          Live-Musik, Stimmung und beste Unterhaltung für Hochzeiten, Firmenfeiern und Vereinsfeste. Ob Solo, Duo oder Trio – wir bieten die passende Besetzung für euren Anlass.
         </p>
-        <a href={u('/didie/')}>Mehr über Didi und die Band <Icon name="arrow" class="inline-icon" /></a>
+        <div class="btn-row">
+          <a href={u('/didie/')}>Didi &amp; Band kennenlernen <Icon name="arrow" class="inline-icon" /></a>
+          <a href={u('/duo/')}>Unsere Besetzungen <Icon name="arrow" class="inline-icon" /></a>
+        </div>
       </div>
       <Image src={duoFoto} alt="Didi Martin am Keyboard und Silvio am Bass" class="photo" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 560px" />
     </div>
