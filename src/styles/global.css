@@ -367,11 +367,9 @@ p {
   min-width: 0;
 }
 
-.anfrage .anfrage__form .anfrage__feld :is(input:not([type='radio'], [type='checkbox']), select, textarea) {
-  border-color: #788493;
-}
-
-.anfrage .anfrage__form .anfrage__feld :is(input, select, textarea):focus-visible {
+/* Die bestehende Komponente bezieht ihre Rahmenfarbe aus --line. */
+.anfrage__feld { --line: #687889; }
+.anfrage .anfrage__form[data-anfrage] .anfrage__feld :is(input, select, textarea):focus-visible {
   border-color: var(--stahlblau);
   outline: 3px solid var(--ink);
   outline-offset: 2px;
