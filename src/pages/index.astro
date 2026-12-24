@@ -11,7 +11,7 @@ import Testimonials from '../components/Testimonials.astro';
 import AudioList from '../components/AudioList.astro';
 import { frauenWieIhr } from '../data/media';
 import didie from '../assets/img/didie-martin.jpg';
-import buchungsFoto from '../assets/videos/alpenexpress-live-trailer-poster.webp';
+import buchungsFoto from '../assets/img/alpenexpress-live-loruens.webp';
 import duoFoto from '../assets/img/alpenexpress-duo-bass.webp';
 import hotelSpecial from '../assets/img/hotel-special-2027.webp';
 import { site } from '../data/site';
@@ -143,7 +143,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
 
   <section class="section section--white buchungsbereich" aria-labelledby="buchungsbereich-titel">
     <div class="wrap grid grid--2 buchungsbereich__inner">
-      <Image src={buchungsFoto} alt="Alpenexpress Partyband – Live-Trailer" class="photo" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 560px" />
+      <Image src={buchungsFoto} alt="Alpenexpress Partyband live in Lorüns mit farbigem Bühnenlicht" class="photo" widths={[480, 800]} sizes="(max-width: 760px) 100vw, 560px" />
       <div>
         <h2 id="buchungsbereich-titel">Euer Fest – unsere Musik</h2>
         <p>Ob Hochzeit, Firmenfeier oder Vereinsfest: Wir sorgen für Live-Musik und Stimmung, passend zu eurem Anlass.</p>
