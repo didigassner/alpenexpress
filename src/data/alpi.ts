@@ -4,7 +4,7 @@
 export const ALPI_ENABLED = true;
 
 export const ALPI_GRUSS =
-  'Servus! Was möchtest du wissen?';
+  'Servus, ich bin Alpi!';
 
 export type AlpiAktion =
   | { typ: 'link'; label: string; href: string }
@@ -46,19 +46,19 @@ export const alpiThemen: AlpiThema[] = [
       {
         thema: 'hochzeit',
         frage: 'Spielt ihr auf Hochzeiten?',
-        antwort: 'Ja, wir spielen live auf Hochzeiten. Wir stimmen die Musik mit euch ab und richten sie nach euren Gästen aus.',
+        antwort: 'Gratuliere euch! Habt ihr schon ein Lied, bei dem ihr euch beide sofort anschaut? Das wär mein erster Kandidat für euren Hochzeitstanz. Den Rest stimmen wir mit euch ab.',
         suchvarianten: ['Spielt ihr bei Hochzeiten?', 'Spielt ihr auf unserer Hochzeit?', 'Spielen Sie auf Hochzeiten?', 'Kann man euch für eine Hochzeit buchen?'],
         aktionen: [{ typ: 'link', label: 'Zur Hochzeitsseite', href: '/hochzeit/' }],
       },
       {
         thema: 'trauung',
         frage: "Spielt ihr auch bei der kirchlichen Trauung?",
-        antwort: "Kirchliche Trauung und Sektempfang begleiten wir jeweils nur auf Anfrage.",
+        antwort: 'Gern auf Anfrage! Für die kirchliche Trauung klärt Didi Martin mit euch, was vor Ort möglich ist.',
       },
       {
         thema: 'empfang',
         frage: "Könnt ihr schon beim Sektempfang spielen?",
-        antwort: "Kirchliche Trauung und Sektempfang begleiten wir jeweils nur auf Anfrage.",
+        antwort: 'Ein bisschen Musik zum Anstossen? Den Sektempfang begleiten wir gern auf Anfrage.',
       },
       {
         thema: 'tanz',
@@ -78,7 +78,7 @@ export const alpiThemen: AlpiThema[] = [
       {
         thema: 'orte',
         frage: "Könnt ihr bei derselben Hochzeit an mehreren Orten spielen?",
-        antwort: "Ja, nach Absprache spielen wir zum Beispiel beim Apéro draussen und später im Saal. Bitte stimmen Sie die Spielorte und Zeiten vorab mit Didi ab. Wir planen die passende Technik und halten die Vereinbarung im Vertrag fest.",
+        antwort: 'Erst Apéro im Freien, dann ab in den Saal? Das geht nach Absprache. Klärt Orte und Zeiten mit Didi Martin, damit wir die Technik planen und alles im Vertrag festhalten können.',
       },
     ],
   },
@@ -89,23 +89,23 @@ export const alpiThemen: AlpiThema[] = [
       {
         thema: 'geburtstag',
         frage: 'Spielt ihr auch bei Geburtstagen?',
-        antwort: 'Ja, wir spielen bei Geburtstagen und Familienfeiern. Musikwünsche und den Ablauf stimmen wir mit dir ab.',
+        antwort: 'Klar! Welches Lied bringt das Geburtstagskind garantiert auf die Tanzfläche? Pack es gleich auf die Wunschliste. Den Ablauf besprechen wir mit dir.',
         aktionen: [{ typ: 'link', label: 'Musik zum Geburtstag', href: '/geburtstag/' }],
       },
       {
         thema: 'firma',
         frage: "Spielt ihr bei Weihnachtsfeiern und Firmenjubiläen?",
-        antwort: "Ja. Vom Empfang über dezente Musik beim Essen bis zur Tanzmusik stimmen wir den Ablauf auf Ihren Anlass ab.",
+        antwort: 'Klar, vom Empfang bis zur letzten Tanzrunde. Beim Essen bleibt die Musik so dezent, dass ihr euch am Tisch noch gut unterhalten könnt.',
       },
       {
         thema: 'leise',
         frage: "Könnt ihr zum Essen leise spielen?",
-        antwort: "Wir richten uns ganz nach Ihrem Ablauf. Zum Empfang oder Essen spielen wir dezent, später gerne Tanz oder Party, je nachdem, was Sie möchten.",
+        antwort: 'Klar, beim Essen soll man sein Gegenüber verstehen. Wir spielen erst dezent und drehen auf, wenn ihr tanzen wollt.',
       },
       {
         thema: 'mikro',
         frage: "Können wir eure Technik für Ansprachen und Präsentationen nutzen?",
-        antwort: "Ja. Wir haben Mikrofone für Ansprachen und einen Beamer für Präsentationen auf einer Leinwand. Kabel und Laptop-Halter sind ebenfalls vorhanden. Sagen Sie Didi einfach vorher, was Sie brauchen.",
+        antwort: 'Klar! Mikrofone für Reden, Beamer, Leinwand, Kabel und Laptop-Halter sind da. Sag Didi Martin vorher kurz, was du brauchst.',
       },
     ],
   },
@@ -116,7 +116,7 @@ export const alpiThemen: AlpiThema[] = [
       {
         thema: 'verein',
         frage: 'Spielt ihr bei Vereinsfesten?',
-        antwort: 'Ja, wir spielen bei Vereinsfeiern, Turnieren und Zeltfesten. Die passende Besetzung und Technik besprichst du mit Didi Martin.',
+        antwort: 'Ob Vereinsabend, Turnier oder Festzelt, wir sind gern dabei! Wie gross ihr feiert, hilft Didi Martin bei der Planung von Band und Technik.',
         aktionen: [{ typ: 'link', label: 'Vereins- und Zeltfeste', href: '/vereinsfeste/' }],
       },
       {
@@ -127,12 +127,12 @@ export const alpiThemen: AlpiThema[] = [
       {
         thema: 'oktober',
         frage: "Spielt ihr auch auf Oktoberfesten?",
-        antwort: "Ja, wir begleiten Oktoberfeste mit Tanzmusik, volkstümlicher Musik und Partyhits. Didi bespricht mit Ihnen die passende Besetzung.",
+        antwort: 'Oktoberfest? Da packen wir Tanzmusik, volkstümliche Musik und Partyhits ein. Welche Besetzung passt, besprichst du mit Didi Martin.',
       },
       {
         thema: 'zelt',
         frage: "Welche Besetzung passt zum Zeltfest?",
-        antwort: "Bei grösseren Veranstaltungen spielen wir ausschliesslich im Trio. Oft ist schon eine Tonanlage vor Ort. Falls Sie zusätzliche Ton- oder Lichttechnik brauchen, organisieren wir diese gerne mit einem unserer Veranstaltungstechnik-Partner. Was Sie brauchen, besprechen wir vorab mit Ihnen.",
+        antwort: 'Bei grossen Festen spielen wir ausschliesslich im Trio. Steht im Zelt schon eine Anlage? Sag uns kurz, was da ist. Zusätzliche Technik organisieren wir bei Bedarf mit unseren Partnern.',
       },
     ],
   },
@@ -143,17 +143,17 @@ export const alpiThemen: AlpiThema[] = [
       {
         thema: 'gala',
         frage: "Spielt ihr beim Galadinner und danach zum Tanz?",
-        antwort: "Ja, sehr gerne. Beim Galadinner begleiten wir Sie mit dezenter Live-Musik. Danach spielen wir auf Wunsch Tanzmusik und Partysongs. Für den ganzen Abend richten wir uns auf der Bühne oder an einem festen Platz im Saal ein.",
+        antwort: 'Zum Galadinner spielen wir dezent, danach gern Tanzmusik und Partyhits. Für den Abend brauchen wir einen festen Platz im Saal oder auf der Bühne.',
       },
       {
         thema: 'silvester',
         frage: "Wie frage ich für Silvester an?",
-        antwort: "Melden Sie sich möglichst früh bei Didi. Er braucht nur das Jahr, den Ort und die gewünschte Spielzeit, um den Abend mit Ihnen zu planen.",
+        antwort: 'Für Silvester meldest du dich am besten früh bei Didi Martin. Jahr, Ort und Spielzeit reichen fürs Erste.',
       },
       {
         thema: 'mehrtage',
         frage: "Können Sie auch mehrtägig spielen, zum Beispiel über Silvester?",
-        antwort: "Ja, auf jeden Fall, sehr gerne. Wir spielen auch an mehreren Tagen für Sie, gerne auch über Silvester. Meistens bieten wir uns aus Kostengründen als Duo an, auf Wunsch auch im Trio. Welche Tage und Spielzeiten Sie sich wünschen, besprechen Sie direkt mit Didi.",
+        antwort: 'Klar, auch über Silvester! Für mehrere Tage bieten wir meist das Duo an, auf Wunsch auch das Trio. Die genauen Zeiten planst du mit Didi Martin.',
       },
     ],
   },
@@ -169,17 +169,17 @@ export const alpiThemen: AlpiThema[] = [
       {
         thema: 'duo',
         frage: "Welches Duo passt zu unserem Fest?",
-        antwort: "Im Duo spielen Didi Martin am Keyboard und Silvio am Bass oder Schlagzeug. Beide singen. Didi Martin berät dich, welche Besetzung zu deinem Fest passt.",
+        antwort: 'Im Duo hörst du Didi Martin am Keyboard und Silvio am Bass oder Schlagzeug. Gesungen wird zu zweit!',
       },
       {
         thema: 'trio',
         frage: "Wann empfiehlt sich das Trio?",
-        antwort: 'Im Trio spielen wir von Volksmusik bis Hardrock. Diese Besetzung eignet sich besonders für Feste, bei denen du dir viel musikalische Abwechslung wünschst.',
+        antwort: 'Im Trio kommt die Gitarre dazu. Wenn bei euch erst geschunkelt und später gerockt wird, reicht das Programm von Volksmusik bis Hardrock.',
       },
       {
         thema: 'solo',
         frage: "Kann man Didi auch als Solisten buchen?",
-        antwort: "Ja, sehr gerne. Didi spielt solo auf Anfrage, sofern am selben Termin kein Auftritt im Duo oder Trio geplant ist.",
+        antwort: 'Didi Martin kannst du auch solo anfragen, wenn an dem Tag kein Auftritt im Duo oder Trio geplant ist.',
       },
       {
         thema: 'akustisch',
@@ -205,24 +205,24 @@ export const alpiThemen: AlpiThema[] = [
       {
         thema: 'region',
         frage: 'Wo spielt ihr?',
-        antwort: 'Wir kommen aus Ludesch in Vorarlberg. Wir spielen in Österreich, der Schweiz, Liechtenstein und Süddeutschland. Andere Regionen sind auf Anfrage möglich.',
+        antwort: 'Daheim sind wir in Ludesch in Vorarlberg. Wir spielen in Österreich, der Schweiz, Liechtenstein und Süddeutschland. Weiter weg? Frag ruhig an!',
         aktionen: [{ typ: 'link', label: 'Kontakt aufnehmen', href: '/kontakt/' }],
       },
       {
         thema: 'musik',
         frage: "Welche Musik spielt ihr?",
-        antwort: "Wir spielen Schlager, Oldies, Austropop, Volksmusik, Rock und Partyhits. Du kannst direkt in der Songliste stöbern und deine Favoriten auswählen.",
+        antwort: 'Von Austropop und Schlager über Oldies und Volksmusik bis zu Rock und Partyhits. Sag mir einen Lieblingssong, dann schau ich gleich in unsere Liste.',
       },
       {
         thema: 'hoeren',
         frage: "Wo können wir euch hören?",
-        antwort: 'Hier kannst du direkt eine Hörprobe starten. In der Mediathek findest du weitere Aufnahmen und unsere Live-Videos.',
+        antwort: 'Drück auf Play! Hier kommt der Refrain von «Frauen wie ihr». Lust auf mehr? Die Medleys findest du gleich hier.',
         aktionen: [{ typ: 'link', label: 'Hörproben anhören', href: '/mediathek/' }],
       },
       {
         thema: 'liste',
         frage: "Wo finden wir eure Songliste?",
-        antwort: "Öffne die Songliste und suche nach Titel, Interpret oder Musikrichtung. Markiere deine Favoriten für die Wunschliste.",
+        antwort: 'Gib einfach einen Titel, eine Band oder eine Musikrichtung ein. Ein Häkchen und dein Favorit ist auf der Wunschliste.',
         aktionen: [{ typ: 'songliste', label: 'Songliste öffnen' }],
       },
       {
@@ -252,12 +252,12 @@ export const alpiThemen: AlpiThema[] = [
       {
         thema: 'dauer',
         frage: "Wie lange spielt ihr?",
-        antwort: "Wir spielen regulär bis zu sechs Stunden mit kurzen Pausen. Beginn, Ende und eine mögliche Verlängerung besprichst du mit Didi Martin.",
+        antwort: 'Bis zu sechs Stunden mit kurzen Pausen. Und wenn dann noch die Tanzfläche voll ist? Eine Verlängerung kannst du mit Didi Martin absprechen.',
       },
       {
         thema: 'gaeste',
         frage: "Wie viele Gäste könnt ihr beschallen?",
-        antwort: 'Mit unserer Anlage begleiten wir je nach Veranstaltungsort Feste mit bis zu 500 Gästen. Grössere Veranstaltungen besprichst du am besten direkt mit Didi Martin.',
+        antwort: 'Mit unserer Anlage schaffen wir je nach Location bis zu 500 Gäste. Bei grösseren Festen plant Didi Martin die Technik mit dir.',
       },
       {
         thema: 'strom',
@@ -268,14 +268,14 @@ export const alpiThemen: AlpiThema[] = [
       {
         thema: 'platz',
         frage: "Wie viel Platz braucht ihr?",
-        antwort: "Plane für das Duo etwa 3 × 2 Meter und für das Trio etwa 4 × 3 Meter ein. Die Details klärst du mit Didi Martin.",
+        antwort: 'Fürs Duo reichen rund 3 × 2 Meter, fürs Trio planst du am besten 4 × 3 Meter ein. Wenn es knapp wird, sprich kurz mit Didi Martin.',
         suchvarianten: ['Platzbedarf', 'Platz fürs Duo', 'Platz fürs Trio', 'Bühnengrösse'],
       },
       {
         thema: 'aufbau',
         frage: "Wann baut ihr auf?",
         suchvarianten: ["Aufbauzeit", "Wie lange dauert der Aufbau?"],
-        antwort: "Wir sind je nach Besetzung zwei bis drei Stunden vor Spielbeginn vor Ort, um aufzubauen, uns einzurichten und den Soundcheck zu machen.",
+        antwort: 'Wir sind je nach Besetzung zwei bis drei Stunden vor dem ersten Ton da. Dann haben wir Zeit für Aufbau und Soundcheck.',
       },
       {
         thema: 'schutz',
@@ -315,7 +315,7 @@ export const alpiThemen: AlpiThema[] = [
       {
         thema: 'pausen',
         frage: "Läuft in den Spielpausen Musik weiter?",
-        antwort: "Ja, wenn nichts anderes vereinbart ist, sorgt die Band in den Spielpausen für Hintergrundmusik.",
+        antwort: 'Auch wenn wir kurz durchschnaufen, läuft Hintergrundmusik weiter, ausser ihr habt etwas anderes mit uns vereinbart.',
       },
       {
         thema: 'dj',
@@ -359,12 +359,12 @@ export const alpiThemen: AlpiThema[] = [
       {
         thema: 'kosten',
         frage: "Was kostet ein Auftritt?",
-        antwort: "Der Preis hängt von der Spielzeit, dem Ort und der Besetzung ab. Nenne Didi Martin deinen Termin, den Ort und den Anlass. Du bekommst ein kostenloses, unverbindliches Angebot.",
+        antwort: 'Der Preis hängt von Ort, Spielzeit und Besetzung ab. Didi Martin macht dir ein kostenloses Angebot. Du entscheidest dann in Ruhe.',
       },
       {
         thema: 'frei',
         frage: "Ist mein Termin noch frei?",
-        antwort: "Didi Martin prüft deinen Wunschtermin persönlich. Eine Anfrage ist noch keine Buchung.",
+        antwort: 'Nenn mir ein Datum mit Jahr, dann schau ich im Kalender nach. Die Zusage bekommst du persönlich von Didi Martin.',
         aktionen: [
           { typ: 'termin', label: 'Terminanfrage vorbereiten' },
         ],
@@ -372,12 +372,12 @@ export const alpiThemen: AlpiThema[] = [
       {
         thema: 'angebot',
         frage: "Welche Angaben braucht Didi für ein Angebot?",
-        antwort: 'Nenne uns am besten Datum, Anlass, Veranstaltungsort und gewünschte Spielzeit. Falls du schon eine Besetzung im Kopf hast, gib sie gerne mit an.',
+        antwort: 'Datum, Ort, Anlass und Spielzeit helfen uns beim Angebot. Duo oder Trio noch offen? Kein Problem, Didi Martin berät dich gern.',
       },
       {
         thema: 'bindung',
         frage: "Ist meine Terminanfrage schon eine Buchung?",
-        antwort: 'Die Terminanfrage ist unverbindlich. Didi Martin bestätigt dir den Termin persönlich. Verbindlich gebucht ist er erst mit dem Vertrag.',
+        antwort: 'Du kannst ganz entspannt anfragen. Didi Martin bestätigt den Termin persönlich. Verbindlich wird die Buchung erst mit dem Vertrag.',
       },
       {
         thema: 'vertrag',

@@ -16,8 +16,18 @@ export function datumAus(text: string) {
   return Number.isFinite(date.getTime()) && date.toISOString().startsWith(wert) ? wert : null;
 }
 
+// Fehlende Jahreszahlen nie stillschweigend ergänzen. Besucher wählen selbst.
+export function ohneJahr(text: string) {
+  const kurz = text.match(/\b(\d{1,2})\s*[./]\s*(\d{1,2})\b(?!\s*[./]\s*\d|\s*Uhr)/i);
+  const lang = norm(text).replace(/janner|jaenner/g, 'januar').replace(/maerz/g, 'marz')
+    .match(/\b(\d{1,2}) (\w+)\b(?! \d{4})/);
+  const monat = kurz ? Number(kurz[2]) : lang ? monate.indexOf(lang[2]) + 1 : 0;
+  if (!monat || monat > 12) return;
+  return String(kurz?.[1] ?? lang![1]).padStart(2, '0') + '.' + String(monat).padStart(2, '0') + '.';
+}
+
 const anlasse: [RegExp, string][] = [
-  [/hochzeit|trauung|heirat|braut/, 'Hochzeit'], [/geburtstag/, 'Geburtstag'],
+  [/hochzeit|trauung|heirat|braut/, 'Hochzeit'], [/geburtstag|familienfeier|\b(?:mein|dein|sein|ihr|unser)[a-z]* [2-9]0er\b/, 'Geburtstag'],
   [/vereins|zeltfest/, 'Vereinsfest / Zeltfest'], [/weihnachtsfeier/, 'Weihnachtsfeier'],
   [/jubilaum/, 'Jubiläum'], [/firma|firmen|betrieb/, 'Firmenfeier'], [/silvester|hotel|oktoberfest/, 'Anderer Anlass'],
 ];
@@ -32,7 +42,7 @@ const regeln: [string, RegExp][] = [
   ['vertrag', /vertrag|rechnung/],
   ['zahlen', /bezahl|zahlung|anzahlung|fallig/],
   ['inklusive', /inklusi|enthalten|inbegriffen|fahrtkosten|inkludiert|dabei.*preis/],
-  ['kosten', /kostet|kosten|kosts|was kost|preis|gage|teuer|honorar|budget|verlangt|nehmt ihr|was kostet|wie viel.*(?:euro|geld)/],
+  ['kosten', /kostet|kosten|kosts|was kost|preis|\bgage|teuer|honorar|budget|verlangt|was nimmt|was nehmt|wie ?viel.*(?:euro|geld)/],
   ['angebot', /angebot|welche angaben/],
   ['termine', /offentlich|nachst.*(mal|termin|auftritt|konzert|gig|live)|auftritte|konzerte|live erleben|wann.*(spielt|tretet|live|sehen)|wo.*live (sehen|erleben)|auftrittstermine|^termine$/],
   ['kontakt', /telefon|anrufen|handy|rufnummer|nummer|whats ?app|e ?mail|erreich|kontakt|anschreiben/],
@@ -47,7 +57,7 @@ const regeln: [string, RegExp][] = [
   ['technik', /technik|anlage|licht|tontechnik/], ['essen', /verpfleg|getrank|essen.*musiker/],
   ['laden', /anliefer|ausladen|zufahrt/], ['garderobe', /garderobe|umkleide/], ['sicherheit', /sicherheit/],
   ['plan', /ablauf|planung/], ['dj', /\bdj\b/],
-  ['frei', /wunschtermin|termin|buchung|buchen|buchbar|verfugbar|verfuegbar|noch (frei|zeit)|anfrag|habt ihr zeit|seid ihr frei/],
+  ['frei', /wunschtermin|termin|buchung|buchen|buchbar|verfugbar|verfuegbar|noch (frei|zeit)|anfrag|habt ihr .*zeit|habt ihr zeit|seid ihr frei|(?:such|brauch)\w* (?:noch )?(?:eine? )?(?:party|live)?band|termincheck|reservier|engagieren/],
   ['tanz', /brauttanz|hochzeitstanz|eroffnungstanz|erster tanz|showtanz/],
   ['verzug', /brautverzug|brautstehlen/], ['trauung', /trauung|kirchlich/], ['empfang', /sektempfang|apero/],
   ['orte', /mehreren orten|ortswechsel/], ['frueh', /fruhschoppen|dammerschoppen/],
@@ -61,7 +71,7 @@ const regeln: [string, RegExp][] = [
   ['region', /woher|wo (spielt|tretet|kommt|seid)|wie weit|region|vorarlberg|schweiz|liechtenstein|deutschland|osterreich|tirol/],
   ['besetzung', /wer (spielt|singt|ist|gehort)|musiker|besetzung|instrument|bandmitglied|silvio|didi martin/],
   ['duo', /\bduo\b|zu zweit/], ['trio', /\btrio\b|zu dritt/], ['solo', /solist|solo|alleinunterhalter/],
-  ['hochzeit', /hochzeit|heirat/], ['geburtstag', /geburtstag|familienfeier/],
+  ['hochzeit', /hochzeit|heirat/], ['geburtstag', /geburtstag|familienfeier|\b(?:mein|dein|sein|ihr|unser)[a-z]* [2-9]0er\b/],
   ['firma', /firma|firmen|betriebsfest|weihnachtsfeier|jubilaum/], ['verein', /verein/],
 ];
 export const themaAus = (text: string) => regeln.find(([, regel]) => regel.test(text))?.[0];

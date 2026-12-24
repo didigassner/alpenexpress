@@ -2,14 +2,17 @@ export const wunschlisteAnfrageKey = "alpenexpress-wunschliste-anfrage";
 
 const gespeicherteWunschlisteKey = 'alpenexpress-gespeicherte-wunschliste';
 
-export function wunschlisteEinrichten(besetzungErmitteln: () => string | undefined) {
+export function wunschlisteEinrichten(
+  besetzungErmitteln: () => string | undefined,
+  uebernehmen: (text: string, art: string, formation: string) => boolean,
+) {
   const panel = document.querySelector<HTMLElement>('[data-wunschliste]');
   const liste = panel?.querySelector<HTMLUListElement>('[data-wunsch-auswahl]');
   const anlass = panel?.querySelector<HTMLSelectElement>('[data-wunschanlass]');
   const eingabe = panel?.querySelector<HTMLInputElement>('[data-wunschtitel]');
   const kopieren = panel?.querySelector<HTMLButtonElement>('[data-wunsch-kopieren]');
   const teilen = panel?.querySelector<HTMLButtonElement>('[data-wunsch-teilen]');
-  const anfrage = panel?.querySelector<HTMLAnchorElement>('[data-wunsch-anfrage]');
+  const anfrage = panel?.querySelector<HTMLButtonElement>('[data-wunsch-anfrage]');
   const merken = panel?.querySelector<HTMLButtonElement>('[data-wunsch-merken]');
   const vergessen = panel?.querySelector<HTMLButtonElement>('[data-wunsch-vergessen]');
   const status = panel?.querySelector<HTMLElement>('[data-wunsch-status]');
@@ -72,7 +75,7 @@ export function wunschlisteEinrichten(besetzungErmitteln: () => string | undefin
     kopieren.disabled = teilen.disabled = merken.disabled = !titel.size;
     anfrage.hidden = !titel.size;
     datei = undefined;
-    if (titel.size && navigator.share) {
+    if (titel.size && typeof navigator.share === 'function') {
       const vorbereitet = teilenDatei(ueberschrift(), [...titel]);
       vorbereitet.catch(() => {});
       datei = vorbereitet;
@@ -142,16 +145,11 @@ export function wunschlisteEinrichten(besetzungErmitteln: () => string | undefin
     }
   });
 
-  anfrage.addEventListener('click', (event) => {
-    const ziel = new URL(anfrage.href);
+  const insFormular = () => {
+    if (!titel.size) return false;
     const art = anlass.selectedOptions[0].textContent!.trim();
-    if (art !== 'Feier') ziel.searchParams.set('anlass', art === 'Vereinsfest' ? 'Vereinsfest / Zeltfest' : art);
-    else ziel.searchParams.delete('anlass');
     const formation = panel.querySelector<HTMLSelectElement>('[data-formation]')?.value;
-    if (formation) ziel.searchParams.set('besetzung', formation === 'solo' ? 'Solo (auf Anfrage)' : formation === 'trio' ? 'Trio' : 'Duo');
-    else ziel.searchParams.delete('besetzung');
-    anfrage.href = ziel.href;
-    const besetzung = besetzungErmitteln() ?? 'Besetzung: noch offen';
+    const besetzung = besetzungErmitteln();
     const anzahlNachGesang = new Map<string, number>();
     const wunschtitel = [...titel].map((song) => {
       const gesang = gesangNachTitel.get(song) || 'offen';
@@ -159,19 +157,13 @@ export function wunschlisteEinrichten(besetzungErmitteln: () => string | undefin
       return `– ${song} (Gesang: ${gesang})`;
     });
     const gesangsuebersicht = [...anzahlNachGesang].map(([gesang, anzahl]) => `${gesang}: ${anzahl}`).join(', ');
-    const nachricht = [besetzung, `Gesang (${titel.size} Titel): ${gesangsuebersicht}`, '', ueberschrift(), '', ...wunschtitel].join('\n');
-    if (nachricht.length > 4000) {
-      event.preventDefault();
-      status.textContent = 'Die Wunschliste ist für das Formular zu lang. Bitte teile sie als Bild.';
-      return;
-    }
-    try {
-      sessionStorage.setItem(wunschlisteAnfrageKey, nachricht);
-    } catch {
-      event.preventDefault();
-      status.textContent = 'Die Wunschliste konnte nicht übernommen werden. Bitte kopiere oder teile sie.';
-      return;
-    }
+    const nachricht = [besetzung, `Gesang (${titel.size} Titel): ${gesangsuebersicht}`, '', ueberschrift(), '', ...wunschtitel]
+      .filter(zeile => zeile !== undefined).join('\n');
+    return uebernehmen(nachricht, art === 'Feier' ? '' : art === 'Vereinsfest' ? 'Vereinsfest / Zeltfest' : art,
+      !formation ? '' : formation === 'solo' ? 'Solo (auf Anfrage)' : formation === 'trio' ? 'Trio' : 'Duo');
+  };
+  anfrage.addEventListener('click', () => {
+    if (!insFormular()) status.textContent = 'Deine Liste passt nicht mehr ins Nachrichtenfeld. Kürze sie bitte oder teile sie als Bild.';
   });
   kopieren.addEventListener('click', async () => {
     try {
@@ -209,4 +201,5 @@ export function wunschlisteEinrichten(besetzungErmitteln: () => string | undefin
       }
     }
   });
+  return insFormular;
 }

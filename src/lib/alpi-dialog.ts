@@ -1,5 +1,6 @@
+import { feierPlanen } from './alpi-plan';
 import { wunschlisteEinrichten } from './alpi-wunschliste';
-import { norm, themaAus, datumAus, anlassAus, songBegriffe, aehnlich } from './alpi-suche';
+import { norm, themaAus, datumAus, ohneJahr, songBegriffe, aehnlich } from './alpi-suche';
 
 export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: () => void) {
   const el = <T extends HTMLElement = HTMLElement>(selector: string) => dialog.querySelector<T>(selector)!;
@@ -19,7 +20,19 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
   const sortierung = el<HTMLSelectElement>('#alpi-song-sortierung');
   const formation = el<HTMLSelectElement>('[data-formation]');
   const datum = el<HTMLInputElement>('[data-ansicht="termin"] [name="datum"]');
-  const anlass = el<HTMLSelectElement>('[data-ansicht="termin"] [name="anlass"]');
+  const plan = feierPlanen(dialog);
+  const verlauf = el<HTMLDetailsElement>('.verlauf');
+  const archiv = el('[data-verlauf]');
+  const eigeneFrage = el('[data-meine-frage]');
+  const fuss = el('.persoenlich');
+  const weiterfragen = el('[data-weiterfragen]');
+  weiterfragen.onclick = () => {
+    suche.focus({preventScroll:true});
+    suche.scrollIntoView({block:'center'});
+  };
+  const mitListe = el<HTMLButtonElement>('[data-liste-einfuegen]');
+  const info = el('[data-liste-info]');
+  let insFormular: ReturnType<typeof wunschlisteEinrichten>;
   const heute = () => new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Vienna', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
   for (const select of dialog.querySelectorAll<HTMLSelectElement>('select[name="anlass"]')) {
     if (!select.value || select.selectedIndex === 0) select.add(new Option('Bitte auswählen', '', true, true), 0);
@@ -69,7 +82,16 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
     if (zeilen.size) return;
     for (const song of songs) zeilen.set(song, songZeile(song));
     katalog.append(...zeilen.values());
-    wunschlisteEinrichten(besetzung);
+    insFormular = wunschlisteEinrichten(besetzung, (text, art, band) => {
+      if (!plan.wuensche(text, art, band)) return false;
+      if (ansicht !== 'termin') wechseln('termin', el('[data-wunsch-anfrage]'));
+      info.textContent = 'Deine Musikwünsche stehen jetzt im Nachrichtenfeld.';
+      return true;
+    });
+    mitListe.onclick = () => {
+      plan.anlassAbgleichen();
+      if (!insFormular?.()) info.textContent = 'Bitte kürze die Liste oder die Nachricht, damit beides ins Formular passt.';
+    };
   }
   const zeigeTreffer = (auswahl: Song[]) => {
     const sichtbar = new Set(auswahl);
@@ -105,6 +127,15 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
     if (ausloeser) stapel.push({name: ansicht, fokus: ausloeser, top: inhalt.scrollTop});
     pausieren();
     ansicht = name;
+    weiterfragen.hidden = name !== 'start' || antwort.hidden;
+    fuss.hidden = name === 'termin' || name === 'notfall' || plan.fertig;
+    if (name === 'termin') {
+      datum.min = heute();
+      plan.zeigen();
+      info.textContent = '';
+      mitListe.hidden = !Number(el('[data-anzahl]').textContent) || plan.fertig;
+    }
+    if (name === 'auswahl') plan.anlassAbgleichen();
     const ziel = el(`[data-ansicht="${name}"]`);
     for (const block of dialog.querySelectorAll<HTMLElement>('[data-ansicht]')) block.hidden = block !== ziel;
     el('.leiste').hidden = name === 'start';
@@ -124,15 +155,14 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
       if (vorher.fokus.isConnected && vorher.fokus.offsetHeight) vorher.fokus.focus({preventScroll:true});
     }
   };
-  function neueFrage() {
+  function zumChat() {
     stapel.length = 0;
-    antwort.hidden = true;
     wechseln('start');
     vorschlaege.hidden = true;
     suche.value = '';
     suche.focus();
   }
-  el('[data-erneut]').onclick = el('[data-start]').onclick = neueFrage;
+  el('[data-start]').onclick = zumChat;
   function aktion(label: string, ziel: string, knopf = true) {
     if (aktionen.querySelector(`[data-ziel="${ziel}"],[data-link="${ziel}"]`)) return;
     let element: HTMLElement;
@@ -151,7 +181,20 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
   const link = (ziel: string) => aktion('', ziel, false);
   function antworten(kopf: string, text: string) {
     pausieren();
+    if (!antwort.hidden) {
+      const zeile = document.createElement('p');
+      const frage = document.createElement('strong');
+      frage.textContent = eigeneFrage.textContent;
+      zeile.append(frage, document.createElement('br'), status.textContent ?? '');
+      archiv.append(zeile);
+      if (archiv.childElementCount > 8) archiv.firstElementChild?.remove();
+      verlauf.hidden = false;
+      verlauf.open = false;
+    }
+    plan.pause();
+    eigeneFrage.textContent = 'Du · ' + (suche.value.trim() || 'Hörproben');
     antwort.hidden = false;
+    weiterfragen.hidden = false;
     titel.textContent = kopf;
     status.textContent = text;
     aktionen.replaceChildren();
@@ -168,8 +211,8 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
     row.querySelector('audio')!.preload = 'metadata';
   }
   function musikZeigen(auswahl: Song[], begriffe: string[], unsicher = false) {
-    antworten(unsicher ? 'Meinst du diesen Titel?' : 'Aus unserer Songliste',
-      `${auswahl.length === 1 ? 'Ein Treffer' : auswahl.length + ' Treffer'}. Hake deine Favoriten an und öffne dann deine Wünsche.`);
+    antworten(unsicher ? 'Meinst du diesen Titel?' : auswahl.length === 1 ? 'Den haben wir drauf!' : 'Das könnte euch gefallen',
+      'Setz ein Häkchen bei deinen Favoriten. Die kannst du gleich mit anfragen.');
     const medley = ['schlager', 'austropop', 'pop party', 'volksmusik', 'weihnacht', 'balladen', 'duett'].find(stil =>
       begriffe.includes(stil) || (stil === 'balladen' && begriffe.includes('ballade')) || (stil === 'pop party' && begriffe.includes('party')));
     if (medley) probe(medley);
@@ -198,21 +241,44 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
       genaueFragen.set(norm(variante), f.dataset.frage!);
     }
   }
-  const terminKnopf = () => aktion('Wunschtermin anfragen', 'termin');
+  let datumOhneJahr = '';
   function suchen() {
-    const q = norm(suche.value).replace(/^(hallo|hey|servus|gruss gott) alpi /, '');
+    const q = norm(suche.value).replace(/^(?:(?:hallo|hey|hi|servus|gruss gott|gruezi|grueass di|gruss dich|grias di|sali|hoi|seas|moin) )?alpi /, '');
     filter.value = '';
-    const tag = datumAus(suche.value);
-    const art = anlassAus(q);
+    const eingabe = datumOhneJahr && /^\d{4}$/.test(q) ? datumOhneJahr + q : suche.value;
+    const tag = datumAus(eingabe);
+    datumOhneJahr = '';
     const exakt = genaueFragen.get(q);
     let thema = exakt ?? themaAus(q);
     if (!q) {
-      antworten('Was möchtest du wissen?', 'Gib eine Frage ein oder wähle eines der Beispiele.');
+      antworten('Ich bin ganz Ohr!', 'Schreib mir zum Beispiel «Hochzeit in Feldkirch» oder frag nach einem Lied.');
       suche.focus();
       return;
     }
+    if (/^(?:(?:servus|hallo|hey|hi|hoi|sali|grias di) )?(?:wie geht(?:s| s| es)(?: dir)?|was geht(?: ab)?|alles (?:klar|gut)|wie laufts)(?: alpi)?$/.test(q)) {
+      antworten('Bestens, die Boxen sind warm!', 'Und bei dir? Schon in Feierlaune oder noch auf der Suche nach der passenden Musik?');
+      aktion('Hörproben', 'proben');
+      plan.vorschlaege('Ich suche eine Band', 'Erzähl einen Witz');
+      return;
+    }
+    if (/^(hallo|servus|hi|hey|hallochen|seas|gruss gott|gruss dich|grias di|gruss di|gruezi|gruzi|hoi|sali|moin|guten tag|guten morgen|guten abend|hallo zusammen|hilfe)( alpi)?$/.test(q) ||
+        /^(wer bist du|wer ist alpi|was kannst du|wie geht s|wie gehts|wie geht es dir|bist du (ein bot|eine ki|echt)|alpi)$/.test(q)) {
+      antworten('Servus aus dem Ländle!', 'Ich bin Alpi, der digitale Bandkumpel. Ich kenne die Songs und den Kalender. Was hast du vor?');
+      plan.vorschlaege('Wir heiraten!', 'Geburtstag', 'Was kostet ihr?');
+      aktion('Erst mal reinhören', 'proben');
+      return;
+    }
+    if (/^(?:(?:vielen|herzlichen) )?(?:danke|dankeschon|dank|merci|super|cool|geil|klasse|perfekt|passt|mega|top|genial|klingt gut|ihr seid super|tschuss|pfiat di|bis bald)(?: (?:dir|euch|alpi|vielmals|super|cool|danke|sehr|schon|passt))*$/.test(q)) {
+      antworten('Sehr gern!', plan.zusammenfassung() ? 'Dein Entwurf ist noch da. Schau ihn dir in Ruhe an, bevor du ihn abschickst.' : 'Wenn dir auf dem Heimweg noch ein Lied einfällt, weisst du ja, wo du mich findest.');
+      return;
+    }
+    if (/\b(witz|zum lachen|lustiges)\b/.test(q)) {
+      antworten('Einer geht immer!', 'Warum nimmt der Bassist eine Leiter mit zum Auftritt? Weil er heute die hohen Töne übernehmen soll.');
+      aktion('Lieber Musik hören', 'proben');
+      return;
+    }
     if (/\b(privatadresse|privatnummer|privatleben|familienstand|partnerin|ehefrau|ehemann|verheiratet|beziehung|hausadresse|wohnadresse|wohnst|wohnt|geburtsdatum)\b/.test(q)) {
-      antworten('Über die Band', 'Ich beantworte Fragen zum Musikangebot und zu öffentlichen Auftritten.');
+      antworten('Über die Band', 'Privates bleibt bei der Band. Über die Musik verrate ich dir dafür gern mehr!');
       return;
     }
     if (Date.now() < Date.parse('2027-01-01T00:00:00+01:00') && /(?:dritt|neu)\w* (mann|musiker|gitarrist|mitglied)|wer.*trio|gitarrist/.test(q)) {
@@ -220,22 +286,22 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
       return;
     }
     if (thema === 'kontakt' || /\b(rueckruf|ruckruf|zuruckrufen|zurueckrufen|ansprechpartner|personlich sprechen|jemanden sprechen|an wen|echter mensch|mensch sprechen|mit (?:didi(?: martin)?|euch|der band|jemandem) (?:reden|sprechen)|didi (?:fragen|schreiben|erreichen)|keine antwort|hilft mir nicht|verstehst mich nicht)\b/.test(q)) {
-      antworten('Didi Martin erreichen', 'Wähle das Kontaktformular, ruf Didi an oder schreib ihm direkt. Deine Frage hier wird nicht automatisch verschickt.');
-      link('kontakt'); link('telefon'); link('whatsapp'); link('mail');
+      antworten('Didi Martin erreichen', 'Per WhatsApp erreichst du Didi Martin am schnellsten. Lieber reden? Ruf ihn einfach an.');
+      link('telefon'); link('whatsapp'); link('mail'); link('kontakt');
       return;
     }
     if (/frauen wie (ihr|wir|du|sie)|frauen wie (m|d)ir/.test(q)) {
-      antworten('Unser eigener Titel', 'Hier kannst du dir den Refrain anhören.');
+      antworten('Frauen wie ihr', 'Das ist unser eigener Song! Drück auf Play und hör in den Refrain rein.');
       probe('frauen wie ihr');
-      link('mediathek');
+      aktion('Mehr hören', 'proben');
       return;
     }
-    const medley = ['schlager', 'austropop', 'pop party', 'volksmusik', 'weihnachts', 'balladen', 'duett']
-      .find(stil => q.includes(stil.replace('pop party', 'party').replace('weihnachts', 'weihnacht')));
-    if (medley && /medley|anhoren|horprobe|abspielen|horen|reinh[oö]ren/.test(q)) {
-      antworten('Zum Anhören', 'Hier ist eine Hörprobe aus unserem Programm.');
+    const medley = ['schlager', 'austropop', 'pop party', 'volksmusik', 'weihnachten', 'balladen', 'duett']
+      .find(stil => q.includes(stil.replace('pop party', 'party').replace('weihnachten', 'weihnacht')));
+    if (medley && /medley|anhoeren|anhoren|hoerprobe|horprobe|abspielen|hoeren|horen|reinh[oö]ren/.test(q)) {
+      antworten('Dreh ruhig auf!', 'Drück auf Play für einen Vorgeschmack auf die Tanzfläche.');
       probe(medley);
-      link('mediathek');
+      aktion('Alle Hörproben', 'proben');
       return;
     }
     if (/^(meine )?(song )?wunsch ?liste( offnen)?$/.test(q)) {
@@ -245,10 +311,9 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
     if (!exakt && /hochzeit|brauttanz|eroffnungstanz/.test(q) && /welche lieder|vorschlag|empfehl|welche songs|lied(er)? fur|hochzeitslieder|song(s)? fur|ideen/.test(q)) {
       return musikZeigen(songs.filter(song => song.text.includes('hochzeitslieder')), ['hochzeitslieder']);
     }
-    if (thema === 'termine' && tag === undefined) {
+    if (thema === 'termine') {
       antworten('Öffentliche Auftritte', dialog.dataset.termine!);
       link('termine');
-      terminKnopf();
       return;
     }
     if (thema === 'technik') {
@@ -256,33 +321,72 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
       aktion('Spielzeit und Technik', 'thema-spielzeit');
       return;
     }
-    if (tag !== undefined && !['absage','notfall','kosten'].includes(thema ?? '')) thema = 'frei';
-    if (!exakt && thema === 'frei' && tag === undefined && /\bbuchen\b/.test(q)) {
-      const anlassFrage = themaAus(q.replace(/\bbuchen\b/g, ''));
-      if (['geburtstag','firma','hochzeit','verein','solo','duo','trio'].includes(anlassFrage ?? '')) thema = anlassFrage;
+    if (/\b(?:(?:wie (?:lauft|geht|funktioniert)|ablauf).*(?:buchung|buchen)|wie buche ich euch)\b/.test(q)) {
+      antworten('So kommt die Band zu euch', 'Du fragst unverbindlich an. Didi Martin prüft den Termin und schickt dir ein kostenloses Angebot. Sag am besten innerhalb von fünf Tagen Bescheid. Die Bestätigung kommt per E-Mail, verbindlich wird es mit dem Vertrag.');
+      plan.weiter();
+      return;
     }
-    if (art && !exakt && thema && ['hochzeit','geburtstag','firma','verein'].includes(thema)) {
-      anlass.value = art;
-    }
-    if (thema === 'frei' || thema === 'kosten' || thema === 'angebot') {
-      datum.min = heute();
-      if (tag !== undefined) datum.value = '';
-      if (art) anlass.value = art;
-      if (tag === null || (tag && tag < datum.min)) {
-        antworten('Datum prüfen', tag === null ? 'Dieses Datum gibt es nicht. Bitte prüfe Tag, Monat und Jahr.' : 'Dieses Datum ist schon vorbei. Bitte nenne ein zukünftiges Datum.');
-        terminKnopf();
-        return;
-      }
-      if (tag) datum.value = tag;
-      const besetzung = /\btrio\b/.test(q) ? 'Trio' : /\bduo\b/.test(q) ? 'Duo' : /\bsolo\b/.test(q) ? 'Solo (auf Anfrage)' : '';
-      for (const radio of dialog.querySelectorAll<HTMLInputElement>('[data-ansicht="termin"] [name="besetzung"]')) {
-        if (besetzung && radio.value === besetzung) radio.checked = true;
-      }
+    datum.min = heute();
+    const kurz = tag === undefined && !['absage','notfall','vertrag','dauer'].includes(thema ?? '') && ohneJahr(eingabe);
+    if (kurz) {
+      plan.eintragen(suche.value, undefined, thema);
+      datumOhneJahr = kurz;
+      const jahr = Number(datum.min.slice(0,4));
+      const optionen = [jahr, jahr+1, jahr+2, jahr+3, jahr+4]
+        .map(j => kurz + j).filter(wert => (datumAus(wert) ?? '') >= datum.min).slice(0,2);
+      antworten('Welches Jahr meinst du?', optionen.length ? 'Für den ' + kurz + ' fehlt mir noch das Jahr. Dann schau ich gleich im Kalender nach.' : 'Bitte prüfe das Datum und schreib mir Tag, Monat und Jahr.');
+      plan.vorschlaege(...optionen);
+      return;
     }
     const worte = songBegriffe(q);
-    const genau = songs.filter(song => song.key === q || (worte.length && song.key === worte.join(' ')));
-    if (!exakt && genau.length && tag === undefined) return musikZeigen(genau, worte);
-    if (q.length >= 3 && !exakt && (!thema || ['liste','wunsch','hoeren','besetzung'].includes(thema))) {
+    const lied = worte.join(' ');
+    const genau = songs.filter(song => song.key === q || (lied && song.key === lied));
+    if (!exakt && genau.length && tag === undefined && (!thema || genau.some(song => song.key === q))) return musikZeigen(genau, worte);
+    const vergleich = /\bduo\b.*\btrio\b|\btrio\b.*\bduo\b|welche besetzung|was (?:passt|empfiehlt|empfehlt|ratet) ihr/.test(q);
+    const buchung = ['frei','kosten','angebot','hochzeit','geburtstag','firma','verein','oktober','zelt','silvester','gala','solo','duo','trio'];
+    const direkt = /^(ja bitte|ja|gerne|anfragen|jetzt anfragen|buchen|jetzt buchen|anfrage offnen|angebot anfragen|ich (?:mochte|will) euch buchen)$/.test(q);
+    if (direkt && (plan.aktiv || !/^ja|^gerne/.test(q))) {
+      wechseln('termin', suche);
+      return;
+    }
+    const detail = !['absage','notfall','bindung','vertrag','zahlen','ersatz','termine'].includes(thema ?? '');
+    const mitPlan = detail && (plan.aktiv || tag !== undefined || buchung.includes(thema ?? '') || vergleich ||
+      /(?:\d+ (?:gaeste|gaste|personen|leute|pax)|wir feiern|wir planen|unser fest|anderer anlass|^in \w+)/.test(q));
+    if (mitPlan && (tag === null || (tag && tag < datum.min))) {
+      antworten('Schau kurz aufs Datum', tag === null ? 'Den Tag gibt es so nicht. Welches Datum meintest du?' : 'Der Tag ist schon vorbei. Wann wollt ihr feiern?');
+      return;
+    }
+    if (thema === 'gaeste' && /hochzeit|heirat/.test(q) && !/wie viele|maximal|kapazitat/.test(q)) thema = 'hochzeit';
+    const erfasst = mitPlan && plan.eintragen(suche.value, tag, thema);
+    const kosten = thema === 'kosten';
+    if (vergleich && !kosten) {
+      antworten('Zwei oder drei?', 'Im Duo spielen Didi Martin und Silvio mit Keyboard und Bass oder Schlagzeug. Im Trio kommt die Gitarre dazu. Didi Martin berät dich gern, was zu eurer Feier passt.');
+      plan.vorschlaege('Duo', 'Trio', 'Was kostet ihr?');
+      link('band');
+      return;
+    }
+    if (mitPlan && (buchung.includes(thema ?? '') || (erfasst && (!thema || ['gaeste','region'].includes(thema))) ||
+        (tag && !thema) || /wir feiern|wir planen|unser fest/.test(q))) {
+      const auskunft = fragen.find(f => f.dataset.frage === thema)?.querySelector('p')?.textContent;
+      const erklaerung = thema === 'frei' ? (tag ? '' : 'Ich schau gern für euch nach. Die Anfrage ist unverbindlich.')
+        : thema === 'gaeste' && Number(el<HTMLInputElement>('[data-ansicht="termin"] [name="gaeste"]').value) <= 500
+          ? 'Prima, damit kann Didi Martin schon planen.' : auskunft;
+      const daten = plan.zusammenfassung();
+      const kopf = daten || (kosten ? 'Was kostet der Abend?' : 'Auf geht’s!');
+      const termin = tag || thema === 'frei' || plan.voll ? plan.kalender() : '';
+      antworten(kopf, [erklaerung, termin]
+        .filter(Boolean).join(' ') || 'Alles klar, so steht’s jetzt in deinem Entwurf.');
+      if (plan.fertig) return;
+      if (plan.voll) {
+        link('telefon');
+        return;
+      }
+      plan.weiter();
+      if (thema === 'hochzeit') plan.vorschlaege('Ideen für den Brauttanz');
+      if (thema === 'geburtstag') aktion('Lied aussuchen', 'songliste');
+      return;
+    }
+    if (q.length >= 3 && !exakt && (!thema || ['liste','wunsch','hoeren'].includes(thema))) {
       const begriffe = worte.filter(w => !/^(songliste|repertoire|spiel|horproben?|anhoren|medley|schon|wunschlied)$/.test(w));
       if (begriffe.length) {
         const passt = songs.filter(song => begriffe.every(w => song.text.includes(w)));
@@ -297,10 +401,7 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
     }
     const faq = fragen.find(f => f.dataset.frage === thema);
     if (faq) {
-      const datumText = tag && datum.value === tag && ['frei','kosten','angebot'].includes(thema!)
-        ? 'Ich habe den ' + tag.split('-').reverse().join('.') + (art ? ' (' + art + ')' : '') + ' ins Formular eingetragen. ' : '';
-      const fragetext = faq.querySelector('summary')!.textContent!;
-      antworten(exakt || datumText ? fragetext : 'Ähnliche Frage · ' + fragetext, datumText + faq.querySelector('p')!.textContent!);
+      antworten('Alpi', faq.querySelector('p')!.textContent!);
       for (const a of faq.querySelectorAll('.aktionen > *')) aktionen.append(a.cloneNode(true));
       if (thema === 'hoeren') {
         probe('frauen wie ihr');
@@ -310,17 +411,13 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
       if (thema === 'besetzung') link('musiker');
       if (['musik','liste','wunsch','anleitung','tanz'].includes(thema!)) aktion('Songliste öffnen', 'songliste');
       if (['duo','trio','solo','besetzung'].includes(thema!)) link('band');
-      if (['kosten','angebot','frei','inklusive','hochzeit','geburtstag','firma','verein','solo','duo','trio'].includes(thema!)) terminKnopf();
-      if (!aktionen.children.length) link('kontakt');
+      if (thema === 'absage') { link('telefon'); link('mail'); }
+      if (thema === 'musik') aktion('Reinhören', 'proben');
+      if (thema === 'tanz') plan.vorschlaege('Ideen für den Brauttanz');
       return;
     }
-    if (/^(hallo|servus|hallo alpi|gruss gott|gruss dich|hi|hey|guten tag|hilfe)$/.test(q)) {
-      antworten('Servus!', 'Frag mich zum Beispiel nach der Spielzeit, einem Lied, den Kosten oder einem Wunschtermin.');
-      aktion('Hörproben', 'proben'); terminKnopf();
-      return;
-    }
-    antworten('Frag Didi persönlich', 'Dazu finde ich keine passende Antwort. Schreib Didi über das Kontaktformular oder ruf ihn an. Deine Frage hier wird nicht automatisch verschickt.');
-    link('kontakt');
+    antworten('Da frag ich lieber nach', 'Meinst du die Musik, einen Termin oder die Kosten? Wenn es um etwas Spezielles geht, hilft dir Didi Martin persönlich.');
+    plan.vorschlaege('Welche Musik spielt ihr?', 'Termin prüfen', 'Was kostet ihr?');
     link('telefon');
     link('whatsapp');
     if (/\b(lied|song|titel|musikwunsch|interpret|wunschlied)\b/.test(q)) aktion('Lied wünschen', 'auswahl');
@@ -329,7 +426,10 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
   const frageStellen = () => {
     vorschlaege.hidden = true;
     suchen();
-    if (ansicht === 'start' && !antwort.hidden && suche.value.trim()) {
+    const eingabe = suche.value.trim();
+    suche.value = '';
+    suche.placeholder = 'Schreib mir …';
+    if (ansicht === 'start' && !antwort.hidden && eingabe) {
       // Erst nach dem Einfügen von Links und Hörproben die fertige Antwort sichtbar machen.
       antwort.scrollIntoView({block: 'start'});
     }
@@ -339,12 +439,11 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
     if (event.key === 'Enter' && !event.isComposing) { event.preventDefault(); frageStellen(); }
   });
   suche.oninput = () => {
-    pausieren();
-    antwort.hidden = true;
     const q = norm(suche.value);
     vorschlaege.hidden = true;
-    if (q.length < 3 || datumAus(q) !== undefined) return;
+    if (plan.aktiv || q.length < 3 || datumAus(suche.value) !== undefined) return;
     const thema = themaAus(q);
+    if (q.split(' ').length > 2 && !fragen.some(f => norm(f.querySelector('summary')!.textContent!).startsWith(q))) return;
     const passend = fragen.filter(f => f.dataset.frage === thema || norm(f.querySelector('summary')!.textContent!).includes(q));
     const optionen = passend.map(f => f.querySelector('summary')!.textContent!);
     if ('frauen wie ihr'.includes(q)) optionen.unshift('Frauen wie ihr');
@@ -363,8 +462,8 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
   dialog.addEventListener('click', event => {
     const button = (event.target as Element).closest('button');
     if (!button) return;
-    if (button.closest('.beispiele, .vorschlaege')) {
-      suche.value = button.textContent!;
+    if (button.dataset.frageText || button.closest('.beispiele, .vorschlaege')) {
+      suche.value = button.dataset.frageText ?? button.textContent!;
       frageStellen();
       return;
     }
@@ -372,30 +471,33 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
     if (!ziel) return;
     if (ziel === 'proben') {
       vorschlaege.hidden = true;
-      antworten('Reinhören', 'Wähle eine Hörprobe zum Abspielen.');
+      suche.value = '';
+      antworten('Was darf’s sein?', 'Von der Ballade bis zur Party. Drück bei deinem Favoriten auf Play.');
       el('.proben').hidden = false;
       for (const row of proben) row.hidden = false;
       link('mediathek');
       antwort.scrollIntoView({block:'start'});
       return;
     }
-    if (ziel === 'songliste' && !aktionen.contains(button)) filter.value = '';
-    if (ziel === 'termin') {
-      datum.min = heute();
-      if (!anlass.value) anlass.value = anlassAus(suche.value) ?? '';
+    if (ziel === 'termin' && ansicht === 'start' && suche.value.trim()) {
+      // Auch beim direkten Wechsel ins Formular nur erkennbare Festdaten übernehmen.
+      const tag = datumAus(suche.value);
+      if (tag === undefined || (tag && tag >= heute())) plan.eintragen(suche.value, tag, themaAus(norm(suche.value)));
     }
+    if (ziel === 'songliste' && !aktionen.contains(button)) filter.value = '';
     wechseln(ziel, button);
   });
   const oeffnen = (liste: boolean) => {
     if (!dialog.open) dialog.showModal();
     document.documentElement.classList.add('alpi-offen');
     einrichten();
-    stapel.length = 0;
-    antwort.hidden = true;
-    vorschlaege.hidden = true;
-    suche.value = '';
-    filter.value = '';
-    wechseln(liste ? 'songliste' : 'start');
+    if (liste) {
+      stapel.length = 0;
+      filter.value = '';
+      wechseln('songliste');
+    } else if (ansicht === 'start' && !antwort.hidden) {
+      titel.focus({preventScroll:true});
+    }
   };
   dialog.addEventListener('close', () => {
     pausieren();
@@ -415,7 +517,6 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
     a.addEventListener('click', event => {
       if (event.defaultPrevented || event.button || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
       event.preventDefault();
-      if (a.closest('nav') && document.documentElement.classList.contains('nav-open')) document.querySelector<HTMLButtonElement>('.header__toggle')?.focus();
       oeffnen(a.hash === '#alpi-songliste');
     });
   });
