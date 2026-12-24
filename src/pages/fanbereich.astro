@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import alpi from '../assets/img/alpi.jpg';
-import { site } from '../data/site';
 import Anfrage from '../components/Anfrage.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
@@ -23,15 +22,29 @@ const ausgabe = aktuellesNeueste().find((meldung) => meldung.leseHref);
       <article class="card" id="fanclub">
         <h2>Alpenexpress-Fanclub</h2>
         <p>Wir planen gemeinsame Auftrittsbesuche, Fantreffen, persönliche Begegnungen mit Didi und der Band sowie besondere Fanaktionen. Die Mitgliedschaft soll kostenlos sein.</p>
-        <p>Mit dem Absenden meldest du unverbindlich dein Interesse. Didi meldet sich bei dir.</p>
-        <Anfrage typ="fanclub-interesse" />
+        <p>Melde dich unverbindlich und bestätige deine Anfrage per E-Mail. Didi meldet sich bei dir.</p>
+        <Anfrage typ="fanclub-interesse" mailAlternative={false} />
       </article>
-      <article class="card">
+      <article class="card" id="fanclubleitung">
         <Image src={alpi} alt="Alpi" width={96} loading="lazy" />
         <h2 id="fanclubleitung-titel">Alpi sucht eine Fanclubleitung</h2>
         <p>Hast du Lust, den Fanclub mit aufzubauen und ein erstes Treffen zu organisieren? Didi und ich freuen uns auf deine Ideen.</p>
-        <a class="btn" href={`mailto:${site.email}`}>Bei Didi melden</a>
+        <Anfrage typ="fanclub-leitung" aufklappen="Bei Didi melden" mailAlternative={false} />
       </article>
     </div>
   </section>
+  <script>
+    const leitung = document.querySelector<HTMLDetailsElement>('#fanclubleitung details');
+    leitung?.addEventListener('toggle', () => {
+      if (!leitung.open) return;
+      const name = leitung.querySelector('input[name="name"]');
+      if (name && name.getBoundingClientRect().bottom > window.innerHeight) {
+        leitung.scrollIntoView({ block: 'start' });
+      }
+    });
+  </script>
 </Base>
+
+<style>
+  .grid { align-items: start; }
+</style>
