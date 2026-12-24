@@ -176,30 +176,3 @@
 @media (forced-colors: active) {
   #frauen-wie-ihr .player__track::before { display: none; }
 }
-
-.stage__alpi {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  max-width: 100%;
-  margin-top: 18px;
-  padding: 6px 16px 6px 7px;
-  background: linear-gradient(110deg, #224769ed, #081e35ed);
-  border: 1px solid #efbf6c;
-  border-radius: 38px 20px 20px 38px;
-  box-shadow: 0 6px 22px #04132766;
-  color: #fff;
-  text-decoration: none;
-  text-align: left;
-  font-size: 1rem;
-  line-height: 1.35;
-}
-.stage__alpi img { width: 56px; border-radius: 50%; flex: none; }
-.stage__alpi strong { display: block; color: var(--gold); font-size: 1.22rem; }
-.stage__alpi svg { width: 23px; height: 23px; color: var(--gold); margin-left: auto; flex: none; }
-.stage__alpi:hover { color: white; background: #244b6e; border-color: white; }
-@media (max-width: 720px) {
-  .stage__alpi { margin-top: 12px; width: min(100%, 340px); gap: 9px; }
-}
-@media (max-width: 365px) { .stage__alpi svg { display: none; } }
-@media (scripting: none) { .stage__alpi { display: none; } }
