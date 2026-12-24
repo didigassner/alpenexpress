@@ -12,6 +12,7 @@ import { repertoire } from '../data/repertoire';
 import { ALPI_GRUSS, alpiThemen } from '../data/alpi';
 import { site } from '../data/site';
 import { audio } from '../data/media';
+import { belegteTage } from '../data/belegt';
 import { kommendeTermine, formatDatum } from '../data/termine';
 
 const naechster = kommendeTermine()[0];
@@ -29,58 +30,69 @@ const themen = [...alpiThemen].sort((a,b) => Number(a.id === 'fanclub') - Number
     <Icon name="arrow" />
   </button>
   <noscript><a href={u('/kontakt/')}>Fragen direkt an Didi Martin</a></noscript>
-  <dialog id="alpi-fenster" aria-labelledby="alpi-titel" data-termine={termine} data-klick-ziel={u('/klick.php')}>
+  <dialog id="alpi-fenster" aria-labelledby="alpi-titel" data-termine={termine} data-belegt={JSON.stringify(belegteTage())} data-klick-ziel={u('/klick.php')}>
     <header class="kopf">
       <Image src={alpiBild} width={60} alt="" />
       <div>
         <h2 id="alpi-titel" tabindex="-1" autofocus>Frag Alpi</h2>
-        <span>Songliste &amp; häufige Fragen</span>
+        <span>Dein Draht zur Band</span>
       </div>
+      <button type="button" data-weiterfragen hidden>Weiterfragen</button>
       <button type="button" class="schliessen" aria-label="Alpi schliessen"><Icon name="close" /></button>
     </header>
     <div class="leiste" hidden>
       <button type="button" data-zurueck>‹ Zurück</button>
-      <button type="button" data-start>Neue Frage</button>
+      <button type="button" data-start>Zum Chat</button>
       <button type="button" data-ziel="auswahl">Wünsche (<span data-anzahl>0</span>)</button>
     </div>
 
     <div class="inhalt">
       <section data-ansicht="start">
-        <h3>{ALPI_GRUSS}</h3>
-        <p class="orientierung" id="alpi-hilfe">Ich suche in unseren Antworten und Liedern. Preise und freie Termine klärt Didi persönlich.</p>
-        <div class="suche">
-          <label class="visually-hidden" for="alpi-suchfrage">Deine Frage oder ein Lied</label>
-          <input id="alpi-suchfrage" aria-describedby="alpi-hilfe" type="search" enterkeyhint="search" placeholder="Frage oder Lied" maxlength="160" autocomplete="off" />
-          <button type="button" class="btn" data-suchen>Suchen <Icon name="arrow" /></button>
+        <div class="einstieg">
+          <h3>{ALPI_GRUSS}</h3>
+          <p class="orientierung">Schon einen Termin im Kopf oder erst mal reinhören? Leg einfach los.</p>
         </div>
-        <div class="vorschlaege" aria-label="Passende Vorschläge" role="group" hidden></div>
-        <div class="beispiele">
-          <button type="button">Was kostet ihr?</button>
-          <button type="button">Wie lange spielt ihr?</button>
-          <button type="button">Frauen wie ihr</button>
-        </div>
+        <details class="verlauf" hidden>
+          <summary>Bisheriges Gespräch</summary>
+          <div data-verlauf></div>
+        </details>
         <section class="ergebnis" hidden>
+          <p data-meine-frage></p>
           <h4 tabindex="-1" data-antwort-titel></h4>
           <p data-alpi-status role="status"></p>
           <div class="proben" hidden>
             <AudioList tracks={audio.flatMap(g => g.tracks)} optional />
           </div>
-          <div class="aktionen" data-antwortlinks></div>
           <ul class="songs" data-treffer></ul>
-          <button type="button" class="weiter" data-erneut>Weitere Frage stellen</button>
+          <div class="aktionen" data-antwortlinks></div>
+          <p data-folgefrage hidden></p>
+          <div class="auswahl" data-vorschlag></div>
         </section>
-
+        <div class="suche eingabe">
+          <label class="visually-hidden" for="alpi-suchfrage">Deine Frage oder Antwort an Alpi</label>
+          <input id="alpi-suchfrage" aria-describedby="alpi-hilfe" type="text" enterkeyhint="send" placeholder="Frag mich was …" maxlength="240" autocomplete="off" />
+          <button type="button" class="btn" data-suchen aria-label="Alpi fragen">Los <Icon name="arrow" /></button>
+        </div>
+        <div class="vorschlaege" aria-label="Passende Vorschläge" role="group" hidden></div>
+        <div class="beispiele">
+          <button type="button">Wir heiraten!</button>
+          <button type="button">Was kostet ihr?</button>
+          <button type="button">Duo oder Trio?</button>
+        </div>
+        <p id="alpi-hilfe">Der Chat bleibt in deinem Browser. Du entscheidest, ob du anfragst.</p>
         <div class="schnell">
-          <button type="button" data-ziel="termin">Wunschtermin <Icon name="arrow" /></button>
+          <button type="button" data-frage-text="Ist mein Termin noch frei?">Termin prüfen <Icon name="arrow" /></button>
           <button type="button" data-ziel="proben">Hörproben <Icon name="play" /></button>
           <button type="button" data-ziel="songliste">Songliste <Icon name="arrow" /></button>
           <button type="button" data-ziel="auswahl">Wünsche (<span data-anzahl>0</span>) <Icon name="arrow" /></button>
         </div>
-        <h4>Fragen nach Thema</h4>
-        <div class="themen">
-          {themen.map(t => <button type="button" data-ziel={`thema-${t.id}`}>{t.titel}</button>)}
-          <button type="button" data-ziel="notfall">Band ausgefallen?</button>
-        </div>
+        <details class="alle-fragen">
+          <summary>Alle Fragen nach Thema</summary>
+          <div class="themen">
+            {themen.map(t => <button type="button" data-ziel={`thema-${t.id}`}>{t.titel}</button>)}
+            <button type="button" data-ziel="notfall">Band ausgefallen?</button>
+          </div>
+        </details>
         <div class="direkt">
           <a href={site.phoneHref}><Icon name="phone" /> {site.phone}</a>
           <a href={site.whatsappHref} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp</a>
@@ -103,7 +115,6 @@ const themen = [...alpiThemen].sort((a,b) => Number(a.id === 'fanclub') - Number
             </details>
           ))}
           <div class="aktionen">
-            <button type="button" class="btn" data-ziel="termin">Wunschtermin anfragen</button>
             <a class="weiter" href={u('/kontakt/')}>Kontakt zu Didi Martin</a>
           </div>
         </section>
@@ -111,7 +122,10 @@ const themen = [...alpiThemen].sort((a,b) => Number(a.id === 'fanclub') - Number
 
       <section data-ansicht="termin" hidden>
         <h3 tabindex="-1">Wunschtermin anfragen</h3>
-        <p>Didi Martin prüft deinen Termin persönlich. Erst mit „Anfrage senden“ übermittelst du deine Angaben.</p>
+        <p>Dein Angebot ist kostenlos und unverbindlich. Erst mit «Anfrage senden» geht dein Formular an Didi Martin.</p>
+        <p data-plan hidden></p>
+        <button class="weiter" type="button" data-liste-einfuegen hidden>Musikwünsche übernehmen</button>
+        <p data-liste-info role="status"></p>
         <Anfrage typ="wunschtermin" mailAlternative={false} />
         <p><a href={u('/datenschutz/#alpi')}>Datenschutz bei Alpi</a></p>
       </section>
@@ -176,7 +190,7 @@ const themen = [...alpiThemen].sort((a,b) => Number(a.id === 'fanclub') - Number
         </div>
         <p data-wunsch-status role="status"></p>
         <div class="aktionen">
-          <a class="btn" data-wunsch-anfrage href={u('/kontakt/#anfrage')} hidden>Ins Anfrageformular übernehmen</a>
+          <button type="button" class="btn" data-wunsch-anfrage hidden>Mit Wünschen anfragen</button>
           <button type="button" class="weiter" data-wunsch-kopieren disabled>Kopieren</button>
           <button type="button" class="weiter" data-wunsch-teilen disabled>Als Bild teilen</button>
         </div>
@@ -197,8 +211,8 @@ const themen = [...alpiThemen].sort((a,b) => Number(a.id === 'fanclub') - Number
       </template>
     </div>
     <div class="persoenlich">
-      <span>Antwort fehlt?</span>
-      <a href={u('/kontakt/')}>Didi kontaktieren <Icon name="arrow" /></a>
+      <a href={site.phoneHref}><Icon name="phone" /> Didi anrufen</a>
+      <button type="button" data-ziel="termin">Unverbindlich anfragen <Icon name="arrow" /></button>
     </div>
   </dialog>
 </div>
@@ -250,6 +264,18 @@ const themen = [...alpiThemen].sort((a,b) => Number(a.id === 'fanclub') - Number
     margin-left: auto; border: 1px solid #89aeca; background: #263d52; color: white;
     width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; flex: none; cursor: pointer;
   }
+  [data-weiterfragen] {
+    margin-left: auto; padding: 8px; min-height: 44px; border-radius: 12px;
+    background: #254866; border: 0; color: white; font: inherit; font-weight: 650; cursor: pointer;
+  }
+  [data-weiterfragen]:not([hidden]) + .schliessen { margin-left: 0; }
+  @media (max-width: 470px) {
+    .kopf:has([data-weiterfragen]:not([hidden])) span { display: none; }
+    [data-weiterfragen] { font-size: .9rem; }
+  }
+  @media (max-width: 374px) {
+    .kopf:has([data-weiterfragen]:not([hidden])) img { display: none; }
+  }
   .schliessen:hover { background: #355a78; }
   dialog { --ink: #081d32; --accent: #20547b; --accent-dark: #133853; }
   .inhalt .orientierung { color: #35516b; margin-top: -.35rem; }
@@ -259,19 +285,37 @@ const themen = [...alpiThemen].sort((a,b) => Number(a.id === 'fanclub') - Number
     background: #081d32; color: white; font-weight: 650;
     padding: 10px clamp(14px, 3vw, 24px) max(10px, env(safe-area-inset-bottom));
   }
-  .persoenlich a {
+  .persoenlich a, .persoenlich button {
     display: inline-flex; align-items: center; gap: 8px; justify-content: center;
     padding: 9px 16px; border-radius: 30px; text-decoration: none;
     color: #061527; background: #ffcb62; min-height: 46px; line-height: 1.3;
   }
-  .persoenlich a:hover { background: #ffe4aa; }
+  .persoenlich button { font: inherit; border: 0; cursor: pointer; line-height: 1.25; }
+  .persoenlich button:hover { background: #ffe4a8; }
+  .persoenlich a { color: white; background: transparent; padding-inline: 0; }
+  .persoenlich a:hover { text-decoration: underline; }
+  .persoenlich[hidden], dialog :global([hidden]) { display: none; }
   .persoenlich :global(svg) { width: 20px; height: 20px; }
-  .inhalt:has(.ergebnis:not([hidden])) .beispiele { display: none; }
-  .inhalt .ergebnis { margin-top: 16px; border-color: #dd9e25; }
+  .inhalt:has(.ergebnis:not([hidden])) :is(.beispiele,.einstieg) { display: none; }
   .inhalt .aktionen :global(.btn) { text-align: center; }
-  @media (max-width: 410px), (max-height: 480px) {
-    .persoenlich span { display: none; }
-    .persoenlich a { flex: 1; }
+  .inhalt .proben:not([hidden]) { margin-top: 12px; }
+  .inhalt .ergebnis { margin-bottom: 12px; border-color: #dd9e25; }
+  .inhalt [data-meine-frage] { color: #35516b; font-size: .94rem; margin: 0 0 8px; }
+  .inhalt [data-alpi-status], .inhalt [data-folgefrage] { margin-bottom: 0; }
+  .inhalt [data-folgefrage] { font-weight: 700; }
+  .inhalt .auswahl { display: flex; flex-wrap: wrap; gap: 6px; }
+  .inhalt .auswahl:not(:empty) { margin-top: 10px; }
+  .inhalt .auswahl :global(button) { font-size: .94rem; padding: 6px 10px; }
+  .inhalt #alpi-hilfe { font-size: .9rem; color: #405970; margin: 10px 0 16px; }
+  .inhalt .eingabe { flex-wrap: nowrap; gap: 6px; }
+  .inhalt .eingabe .btn { width: auto; }
+  .verlauf summary, .alle-fragen summary { font-weight: 650; color: #20547b; padding-block: 12px; cursor: pointer; }
+  .verlauf :global(p) { border-left: 3px solid #c4d2de; padding-left: 10px; }
+  .inhalt [data-plan] { padding: 12px; background: #ebf2f7; border-radius: 12px; font-weight: 650; }
+  .inhalt [data-liste-info]:empty { display: none; }
+  @media (max-width: 500px) {
+    .persoenlich a { display: none; }
+    .persoenlich button { flex: 1; }
   }
   @media (max-height: 480px) {
     .persoenlich { padding-block: 4px; }
@@ -291,6 +335,7 @@ const themen = [...alpiThemen].sort((a,b) => Number(a.id === 'fanclub') - Number
     display: block; width: 100%; min-width: 0; height: 52px; border: 2px solid #647c90;
     background: white; color: var(--ink); border-radius: 10px; font: inherit; font-weight: 450; padding: 0 12px;
   }
+  .inhalt .suche .visually-hidden { margin: 0; }
   .inhalt label { display: block; margin: 12px 0 6px; font-weight: 650; }
   .inhalt label select { margin-top: 6px; }
   .beispiele, .aktionen, .leiste, .direkt, .sortierung { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }

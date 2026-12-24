@@ -1,6 +1,8 @@
 ---
 import { u } from '../lib/url';
 import Icon from './Icon.astro';
+import { Image } from 'astro:assets';
+import alpiBild from '../assets/img/alpi.jpg';
 import zeichen from '../assets/img/alpenexpress-stahlblau-zeichen.webp';
 import schrift from '../assets/img/alpenexpress-stahlblau-schrift.webp';
 import { ALPI_ENABLED } from '../data/alpi';
@@ -27,6 +29,12 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
       )}
     </a>
 
+    {ALPI_ENABLED && (
+      <a class="header__alpi" href={u('/#frag-alpi')} aria-haspopup={path === u('/') ? 'dialog' : undefined}>
+        <Image src={alpiBild} width={68} height={68} alt="" loading="eager" />
+        Frag Alpi
+      </a>
+    )}
     <a class="btn header__cta header__cta--mobile" href={u('/kontakt/#anfrage')}>Anfragen</a>
 
     <button class="header__toggle" type="button" aria-expanded="false" aria-controls="hauptnavigation">
@@ -46,7 +54,6 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
             </li>
           ))
         }
-        {ALPI_ENABLED && <li><a class="header__alpi" href={u('/#frag-alpi')}>Frag Alpi</a></li>}
       </ul>
     </nav>
     <a class="btn header__cta header__cta--desktop" href={u('/kontakt/#anfrage')}>Auftritt anfragen</a>
@@ -161,11 +168,43 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
     white-space: nowrap;
   }
 
-  .header__nav ul .header__alpi {
+  .header__alpi {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex: none;
+    padding: 4px 12px 4px 5px;
+    min-height: 46px;
+    border-radius: 30px;
+    background: #15334e;
     color: #ffda8b;
-    background: #ffffff12;
-    font-weight: 700;
+    border: 1px solid #efbc61;
+    text-decoration: none;
+    line-height: 1.2;
+    font-weight: 750;
   }
+  .header__alpi img { width: 34px; border-radius: 50%; }
+  .header__alpi:hover { color: white; background: #285071; }
+  @media (width > 73rem) {
+    .header__alpi { order: 1; }
+    .header__inner { gap: 10px; }
+    .header__nav ul a { padding-inline: 6px; font-size: .96rem; }
+    .header__original img:last-child { width: 126px; }
+  }
+  @media (max-width: 73rem) {
+    .header__alpi { margin-left: auto; }
+    .header__alpi + .header__cta { margin-left: 0; }
+  }
+  @media (max-width: 29rem) {
+    .header__inner:has(.header__alpi) .header__original img:last-child { display: none; }
+    .header__alpi { font-size: .94rem; padding-right: 8px; gap: 4px; }
+    .header__alpi img { width: 30px; }
+  }
+  @media (max-width: 22rem) {
+    .header__alpi img { display: none; }
+    .header__alpi { padding-inline: 7px; }
+  }
+  @media (scripting: none) { .header__alpi { display: none; } }
   .header__nav ul a:hover, .header__toggle:hover {
     background: #ffffff24;
   }
