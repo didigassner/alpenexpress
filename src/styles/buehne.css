@@ -1,0 +1,178 @@
+@font-face {
+  font-family: Yellowtail;
+  src: url('../assets/fonts/yellowtail.woff2') format('woff2');
+  font-display: swap;
+}
+.stage {
+  --gold: #ffcb62;
+  --night: #061527;
+  isolation: isolate;
+  position: relative;
+  color: #fff;
+  background: var(--night);
+  padding-bottom: 30px;
+}
+.stage .stage__sky, .stage::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  z-index: -2;
+}
+.stage::before {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(0deg, var(--night) 2%, transparent 36%), linear-gradient(90deg, #04102375 20%, transparent 70%);
+}
+.stage__main { position: relative; }
+.stage__band {
+  position: absolute;
+  width: 57%; max-height: 105%; object-fit: contain; object-position: center bottom;
+  right: -3%;
+  bottom: -3%;
+  mask-image: linear-gradient(black 80%, transparent 99%);
+  filter: drop-shadow(0 0 25px #0e2d4d70);
+  z-index: -1;
+}
+.stage__copy { padding-block: clamp(44px, 5vw, 78px) clamp(36px, 4vw, 60px); }
+.origin {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold);
+  font-size: clamp(.85rem, 1.24vw, 1rem);
+  font-weight: 750;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  margin-bottom: 1.55em;
+}
+.stage h1 {
+  font-size: min(9.35vw, 7.55rem);
+  line-height: .85;
+  letter-spacing: .003em;
+  width: max-content;
+  max-width: 100%;
+  text-shadow: 0 4px 20px #0005;
+  margin-bottom: .28em;
+}
+.stage h1::after { display: none; }
+.stage h1 em {
+  display: block;
+  width: fit-content;
+  color: var(--gold);
+  font: normal .8em/1 Yellowtail, cursive;
+  transform: rotate(-5deg);
+  margin: -.045em auto 0;
+  text-shadow: 0 3px 4px #071525, 0 6px 26px #000b;
+}
+.stage__lead {
+  font-size: clamp(1.05rem, 1.65vw, 1.32rem);
+  max-width: min(39ch, 43%);
+  line-height: 1.5;
+  font-weight: 500;
+  margin-bottom: 1.4em;
+  text-shadow: 0 2px 6px #000;
+}
+.stage .btn:not(.btn--ghost), #frauen-wie-ihr .player .player__play {
+  background: var(--gold);
+  color: var(--night);
+}
+.stage .btn:not(.btn--ghost):hover, #frauen-wie-ihr .player .player__play:hover { background: #ffe3a2; }
+.stage .btn--ghost { background: #04182bbb; border-color: #ffffffa6; }
+.stage .btn--ghost:hover { background: white; color: var(--night); }
+.single {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  gap: 20px;
+  padding: 16px 28px 16px 16px;
+  background: linear-gradient(115deg, #203b57eb, #0d2238eb 65%);
+  border: 1px solid #ffffff36;
+  border-radius: 20px;
+  box-shadow: 0 16px 40px #0003;
+}
+.single__cover { border-radius: 10px; }
+#frauen-wie-ihr .audio {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 clamp(16px, 3vw, 48px);
+  align-items: center;
+  color: white;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+#frauen-wie-ihr .audio__meta { display: grid; line-height: 1.45; }
+#frauen-wie-ihr .audio__meta strong { font-size: 1.24rem; }
+#frauen-wie-ihr .audio__meta span { color: #ccdeec; }
+#frauen-wie-ihr .audio__status { grid-column: 1/-1; color: #ffdc93; }
+#frauen-wie-ihr .player { margin: 0; gap: 20px; }
+#frauen-wie-ihr .player__sound { color: white; background: transparent; }
+#frauen-wie-ihr .player__sound:hover { background: #ffffff24; }
+#frauen-wie-ihr .player__time { color: #e4effa; }
+#frauen-wie-ihr .player__track { isolation: isolate; }
+#frauen-wie-ihr .player__track::before {
+  content: '';
+  position: absolute;
+  inset: 2px 0 auto;
+  height: 40px;
+  background: url('../assets/img/frauen-welle.svg') center / 100% 100% no-repeat;
+  z-index: -1;
+}
+#frauen-wie-ihr .player input {
+  color: var(--gold);
+  background: linear-gradient(to right, currentColor var(--gespielt, 0%), #adc5df 0) center / 100% 3px no-repeat;
+}
+#frauen-wie-ihr a {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding-left: 24px;
+  min-height: 48px;
+  border-left: 1px solid #ffffff33;
+  font-weight: 650;
+  color: var(--gold);
+  text-decoration: none;
+}
+#frauen-wie-ihr a:hover { text-decoration: underline; }
+#frauen-wie-ihr a svg { width: 1.2em; height: 1.2em; }
+@media (max-width: 960px) {
+  .stage .btn { padding-inline: .8em; }
+  .stage__band { bottom: 5%; width: 57%; }
+  .single { gap: 12px; padding: 12px; grid-template-columns: 56px minmax(0, 1fr) auto; }
+  #frauen-wie-ihr .player { gap: 10px; }
+  #frauen-wie-ihr a { padding-left: 12px; }
+}
+@media (max-width: 720px) {
+  .stage { padding-bottom: 20px; }
+  .stage__sky { height: min(98vw, 480px); }
+  .stage::before { height: min(98vw, 480px); background: linear-gradient(0deg, var(--night), transparent 49%); }
+  .stage__band { width: min(99%, 470px); max-height: none; inset: 0 0 auto; margin: auto; }
+  .stage__copy { padding: min(69vw, 340px) 0 22px; text-align: center; }
+  .origin { justify-content: center; margin-bottom: 1em; text-shadow: 0 1px 5px #000; }
+  .stage h1 { font-size: min(18.35vw, 6.1rem); margin: 0 auto .32em; }
+  .stage__lead { max-width: 39ch; margin: 0 auto 1em; font-size: 1rem; }
+  .stage .btn-row { justify-content: center; gap: 8px; }
+  .stage .btn { padding-inline: .7em; }
+  .single { grid-template-columns: 1fr; gap: 0; max-width: 500px; margin-inline: auto; }
+  .single__cover { display: none; }
+  #frauen-wie-ihr .audio { grid-template-columns: 1fr; }
+  #frauen-wie-ihr .audio__meta { display: flex; padding-inline: 5px; }
+  #frauen-wie-ihr .audio__meta strong { font-size: 1.1rem; }
+  #frauen-wie-ihr a { justify-self: center; border: 0; padding: 0; min-height: 44px; margin-bottom: -6px; }
+}
+@media (max-width: 365px) {
+  .stage .btn { font-size: .94rem; padding-inline: .6em; gap: .3em; }
+}
+#frauen-wie-ihr audio { grid-column: 1 / -1; }
+@media (prefers-reduced-motion: no-preference) {
+  #frauen-wie-ihr:has(.playing) .single__cover {
+    animation: leuchten 2s ease-in-out infinite alternate;
+  }
+  @keyframes leuchten { to { box-shadow: 0 0 20px #ffcb6266; } }
+}
+@media (forced-colors: active) {
+  #frauen-wie-ihr .player__track::before { display: none; }
+}

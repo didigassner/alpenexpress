@@ -10,6 +10,13 @@ import Icon from '../components/Icon.astro';
 import Testimonials from '../components/Testimonials.astro';
 import AudioList from '../components/AudioList.astro';
 import { frauenWieIhr } from '../data/media';
+import '../styles/buehne.css';
+import teilen from '../assets/img/alpenexpress-buehne.jpg';
+import buehne from '../assets/img/buehne.webp';
+import musiker from '../assets/img/musiker.webp';
+import brautpaar from '../assets/img/brautpaar-blumenstrauss.webp';
+import partylicht from '../assets/img/symbol-partylicht.jpg';
+import festzelt from '../assets/img/festzelt-vereinsfest.webp';
 import didie from '../assets/img/didie-martin.jpg';
 import buchungsFoto from '../assets/img/alpenexpress-live-loruens.webp';
 import loruensPoster from '../assets/videos/loruens-poster.jpg';
@@ -22,6 +29,11 @@ import { aktuellesNeueste } from '../data/aktuelles';
 
 const impression = (await getCollection('rueckblick')).filter(p => p.data.image && !['130-jahre-feuerwehr-loruens', 'siedlungsfest-urdorf'].includes(p.id)).sort((a,b) => b.data.date.valueOf()-a.data.date.valueOf())[0];
 const impressionDatum = new Intl.DateTimeFormat('de-AT', {month:'long',year:'numeric'});
+const feste = [
+  { foto: brautpaar, titel: 'Hochzeit', ziel: '/hochzeit/' },
+  { foto: partylicht, titel: 'Firmenfeier', ziel: '/firmenfeiern/' },
+  { foto: festzelt, titel: 'Vereinsfest', ziel: '/vereinsfeste/' },
+];
 const staerken = [
   { title: 'Duo, Trio oder Solo', text: 'Duo mit Silvio, Trio auf Anfrage, Solo auf Anfrage.' },
   { title: 'Vielseitiges Repertoire', text: 'Schlager, Oktoberfest- und Après-Ski-Hits, Pop und Rock.' },
@@ -78,20 +90,35 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
 <Base
   title="Alpenexpress Partyband – Live-Musik aus Vorarlberg"
   description="Alpenexpress Partyband aus Ludesch. Live-Musik für Hochzeiten, Firmenfeiern und Feste in Vorarlberg, der Ostschweiz, Liechtenstein und im süddeutschen Bodenseeraum."
+  image={teilen}
   jsonLd={[faqJsonLd]}
   noContactBand
 >
 
-  <section class="hero" aria-labelledby="band">
-    <Image src={didie} alt="Didi Martin von der Alpenexpress Partyband" class="hero__img" widths={[480, 800, 1200, 1600]} sizes="(max-width: 720px) 100vw, 60vw" loading="eager" fetchpriority="high" />
-    <div class="wrap hero__content">
-      <h1 id="band"><span>Didi Martin &amp;</span> Alpenexpress <em>Partyband</em></h1>
-      <p class="lead">
-        Live-Musik aus Vorarlberg für Hochzeiten, Firmenfeiern und Vereinsfeste. Im Duo oder Trio, solo auf Anfrage.
-      </p>
-      <div class="btn-row">
-        <a class="btn" href={u('/kontakt/#anfrage')}>Auftritt anfragen <Icon name="arrow" /></a>
-        <a class="btn btn--ghost" href="#live-trailer"><Icon name="play" /> Live-Trailer</a>
+  <section class="stage" aria-labelledby="band">
+    <Image class="stage__sky" src={buehne} widths={[800, 1280, 1920]} sizes="100vw" loading="eager" alt="" />
+    <div class="wrap">
+      <div class="stage__main">
+        <Image class="stage__band" src={musiker} widths={[480, 760, 1147]} sizes="(max-width: 720px) 100vw, (max-width: 1200px) 54vw, 644px" alt="Silvio am Bass und Didi Martin mit der Keytar" loading="eager" fetchpriority="high" />
+        <div class="stage__copy">
+          <p class="origin">
+            <svg width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 21 15 3l14 18H1ZM21 11l6-6 12 16H29M9 11l5 2 4-5" />
+            </svg>
+            Live aus Vorarlberg
+          </p>
+          <h1 id="band">Alpenexpress <em>Partyband</em></h1>
+          <p class="stage__lead">Didi Martin &amp; Band für eure Hochzeit, Firmenfeier oder euer Vereinsfest.</p>
+          <div class="btn-row">
+            <a class="btn" href={u('/kontakt/#anfrage')}>Auftritt anfragen <Icon name="arrow" /></a>
+            <a class="btn btn--ghost" href="#live-trailer"><Icon name="play" /> Live-Trailer</a>
+          </div>
+        </div>
+      </div>
+      <div class="single" id="frauen-wie-ihr">
+        <Image src={didie} width={152} height={152} class="single__cover" alt="" loading="eager" />
+        <AudioList tracks={[frauenWieIhr]} />
+        <a href="#hoerproben">Mehr Musik <Icon name="arrow" /></a>
       </div>
     </div>
   </section>
@@ -123,7 +150,6 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
         <div>
           <h3 id="hoerproben">Hörproben</h3>
           <AudioList tracks={[
-            frauenWieIhr,
             { title: "What You're Proposing", artist: 'Status Quo', file: 'what-youre-proposing.mp3' },
             { title: 'Dem Land Tirol die Treue', file: 'dem-land-tirol-die-treue.mp3' },
           ]} />
@@ -136,24 +162,30 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     </div>
   </section>
 
-  <section class="section intro">
-    <div class="wrap grid grid--2">
-      <Image src={duoFoto} alt="Didi Martin am Keyboard und Silvio am Bass" class="photo duo" widths={[360, 540, 800]} sizes="(max-width: 760px) 90vw, 360px" />
-      <div>
-        <span class="eyebrow">Didi Martin &amp; Silvio</span>
-        <h2>Musik für Generationen</h2>
-        <p>Wir spielen für euch im Duo, im Trio oder solo. Lernt uns kennen und findet die passende Besetzung für euer Fest.</p>
-        <div class="btn-row">
-          <a class="weiter" href={u('/didie/')}>Didi &amp; Band <Icon name="arrow" /></a>
-          <a class="weiter" href={u('/duo/')}>Besetzungen <Icon name="arrow" /></a>
-          <a class="weiter" href={u('/didi-martin/')}>Didi Martin <Icon name="arrow" /></a>
-        </div>
-        <h3>Für welchen Anlass suchst du Musik?</h3>
-        <div class="anlaesse">
-          <a href={u('/hochzeit/')}>Hochzeit <Icon name="arrow" /></a>
-          <a href={u('/firmenfeiern/')}>Firmenfeier <Icon name="arrow" /></a>
-          <a href={u('/vereinsfeste/')}>Vereinsfest <Icon name="arrow" /></a>
-          <a href={u('/anlaesse/')}>Weitere Anlässe <Icon name="arrow" /></a>
+  <section class="section intro" aria-labelledby="anlaesse">
+    <div class="wrap">
+      <span class="eyebrow">Euer Fest</span>
+      <h2 id="anlaesse">Für welchen Anlass suchst du Musik?</h2>
+      <div class="anlaesse">
+        {feste.map(({ foto, titel, ziel }) => (
+          <a href={u(ziel)}>
+            <Image src={foto} alt="" widths={[360, 540, 800]} sizes="(max-width: 720px) 100vw, 360px" />
+            <span>{titel} <Icon name="arrow" /></span>
+          </a>
+        ))}
+      </div>
+      <a class="weiter" href={u('/anlaesse/')}>Weitere Anlässe <Icon name="arrow" /></a>
+      <div class="bandinfo">
+        <Image src={duoFoto} alt="Silvio mit Bass und Didi Martin mit Keytar" class="photo duo" widths={[280, 480, 640]} sizes="(max-width: 600px) 70vw, 280px" />
+        <div>
+          <span class="eyebrow">Didi Martin &amp; Silvio</span>
+          <h2>Musik, die Generationen verbindet!</h2>
+          <p>Wir spielen für euch im Duo, auf Anfrage auch im Trio oder solo. Lernt uns kennen und findet die passende Besetzung für euer Fest.</p>
+          <div class="btn-row">
+            <a class="weiter" href={u('/didie/')}>Didi &amp; Band <Icon name="arrow" /></a>
+            <a class="weiter" href={u('/duo/')}>Besetzungen <Icon name="arrow" /></a>
+            <a class="weiter" href={u('/didi-martin/')}>Didi Martin <Icon name="arrow" /></a>
+          </div>
         </div>
       </div>
     </div>
@@ -252,7 +284,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
   <section class="section" id="aktuelles-titelbereich" aria-labelledby="aktuelles-titel">
     <div class="wrap">
       <h2 id="aktuelles-titel">Aktuelles</h2>
-      <p><a href="#hoerproben">Neuen Titel „Frauen wie ihr“ anhören</a></p>
+      <p><a href="#frauen-wie-ihr">Neuen Titel „Frauen wie ihr“ anhören</a></p>
       <div class="grid grid--2 meldungen">
         {
           neuesteMeldungen.map((meldung) => (
@@ -328,51 +360,28 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
       <a class="btn" href={u('/fanbereich/#fanclub')}>Zum Fanbereich</a>
     </div>
   </section>
+  <script>
+    const trailerLink = document.querySelector('.stage a[href="#live-trailer"]');
+    trailerLink?.addEventListener('click', (event) => {
+      if (!(event instanceof MouseEvent) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const start = document.querySelector<HTMLButtonElement>('#live-trailer .live-trailer__start');
+      const film = document.querySelector<HTMLVideoElement>('#live-trailer video');
+      if (!film) return;
+      event.preventDefault();
+      film.scrollIntoView({ block: 'center' });
+      if (start && !start.hidden) start.click();
+      else if (film.paused) film.play().catch(() => { film.controls = true; });
+      film.focus({ preventScroll: true });
+    });
+  </script>
 </Base>
 
 
 <style>
-  .hero {
-    position: relative;
-    isolation: isolate;
-    background: var(--ink);
-    color: white;
-  }
-
-  .hero__img {
-    position: absolute;
-    z-index: -1;
-    inset: 0 0 0 auto;
-    width: 60%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 46% 18%;
-    mask-image: linear-gradient(90deg, transparent 5%, black 47%);
-  }
-
-  .hero__content { padding-block: clamp(52px, 5vw, 84px); }
-  .hero h1 {
-    font-size: clamp(3.75rem, 8.2vw, 7.25rem);
-    line-height: .92;
-    margin-bottom: .2em;
-    letter-spacing: .01em;
-  }
-  .hero h1::after { display: none; }
-  .hero h1 span {
-    display: flex;
-    gap: .9em;
-    align-items: center;
-    font: 700 clamp(.875rem, 1.35vw, 1.1rem)/1.4 var(--font);
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    margin-bottom: 1.1em;
-  }
-  .hero h1 span::before { content: ''; width: 2.75rem; height: 3px; background: #f3c983; }
-  .hero em { display: block; font-style: normal; color: #f3c983; }
-  .hero .lead { max-width: min(45%, 42ch); color: #f4f4f4; line-height: 1.5; margin-bottom: 1.45em; }
-  .hero .btn--ghost { background: #101c2999; }
-  .hero .btn--ghost:hover { background: #fff; color: #101c29; border-color: #fff; }
-
+  #live-trailer { --accent: #20547b; --accent-dark: #143859; }
+  #live-trailer h3 { color: #285677; }
+  .section.intro .weiter, .section.intro .eyebrow { color: #204e70; }
+  .section.intro h2, #live-trailer h2 { color: #0c243b; }
   .festtage { background: #fbf3e5; border-bottom: 1px solid var(--line); }
   .festtage__inner {
     display: grid;
@@ -399,49 +408,76 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     border-radius: 7px;
   }
   @media (max-width: 720px) {
-    .hero__img {
-      width: 100%;
-      height: clamp(260px, 74vw, 380px);
-      object-position: 50% 12%;
-      mask-image: linear-gradient(black 40%, transparent 93%);
-    }
-    .hero__content { padding-block: clamp(190px, 54vw, 285px) 36px; }
-    .hero h1 { font-size: clamp(3.25rem, 14vw, 5.25rem); }
-    .hero h1 span { margin-bottom: .8em; }
-    .hero .lead { max-width: 38ch; font-size: 1.05rem; }
-    .hero .btn { padding-inline: .75em; }
+
     .festtage__inner { grid-template-columns: 1fr; gap: 16px; }
     .weihnachtsgruss__rahmen { grid-row: 2; width: min(100%, 390px); }
   }
-  @media (max-width: 365px) {
-    .hero .btn { width: 100%; }
-  }
-
-  .weiter, .anlaesse a {
+  .weiter {
     display: inline-flex;
     align-items: center;
     gap: .5em;
     min-height: 44px;
     font-weight: 650;
   }
-  .weiter :global(svg), .anlaesse :global(svg) { width: 1.15em; height: 1.15em; flex: none; }
+  .weiter :global(svg), .anlaesse a :global(svg) { width: 1.15em; height: 1.15em; flex: none; }
   #live-trailer .weiter { margin-top: 12px; }
-  .duo { max-width: 350px; justify-self: center; }
-  .intro h3 { margin-top: 1em; }
+  .intro { background: #edf3f7; }
+  .bandinfo {
+    display: grid;
+    grid-template-columns: minmax(0, 280px) 1fr;
+    align-items: center;
+    gap: clamp(24px, 5vw, 70px);
+    margin-top: 40px;
+  }
+  .duo { max-width: 280px; width: 100%; justify-self: center; }
   .anlaesse {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 12px;
   }
   .anlaesse a {
-    justify-content: space-between;
-    padding: .65em .9em;
-    border-radius: 8px;
-    border: 1px solid var(--line);
-    background: white;
+    display: grid;
+    position: relative;
+    isolation: isolate;
+    align-items: end;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    min-height: clamp(180px, 19vw, 248px);
     text-decoration: none;
   }
-  .anlaesse a:hover { border-color: currentColor; }
+  .anlaesse img {
+    z-index: -1;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 32%;
+    mask-image: linear-gradient(black 24%, #0001);
+  }
+  .anlaesse span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px;
+    font: 400 clamp(1.7rem, 3vw, 2.4rem)/1.1 var(--display);
+    text-shadow: 0 2px 6px #000;
+  }
+  .anlaesse a :global(svg) { color: #ffcb62; width: .85em; }
+  .anlaesse a:hover span { color: #ffda8b; }
+  @media (prefers-reduced-motion: no-preference) {
+    .anlaesse img { transition: transform .4s; }
+    .anlaesse a:hover img { transform: scale(1.05); }
+  }
+  @media (max-width: 720px) {
+    .anlaesse, .bandinfo { grid-template-columns: 1fr; gap: 14px; }
+    .duo { max-width: 220px; }
+    .anlaesse a { min-height: 165px; }
+  }
+
   .direkt { display: flex; flex-wrap: wrap; gap: 0 1em; margin: 12px 0 0; }
   .direkt a { padding-block: 8px; }
   .meldungen { align-items: stretch; margin-bottom: 24px; }
@@ -512,7 +548,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
   }
 
   .staerken {
-    background: var(--stahlblau);
+    background: #153855;
     color: #fff;
     padding-block: clamp(20px, 3vw, 32px);
   }
@@ -539,6 +575,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
   }
 
   .staerken__liste strong {
+    color: #ffda8b;
     font-size: 1.1rem;
   }
 
