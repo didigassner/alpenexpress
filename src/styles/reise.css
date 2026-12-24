@@ -43,7 +43,9 @@
   @media (prefers-reduced-motion: no-preference) {
     .reise__blick img {
       height: max(134vw, 155svh);
-      animation: alpenfahrt linear both;
+      animation-name: alpenfahrt;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: scroll(root);
     }
     @keyframes alpenfahrt {
@@ -118,10 +120,10 @@
 .reise .buchungsbereich .photo { border-radius: 20px; }
 .reise #impressionen-titel + .grid .photo { aspect-ratio: 16 / 9; object-position: center 44%; }
 .reise .loruens-video { gap: 22px; }
-.reise .faq details { background: var(--glas); border-color: var(--rand); }
-.reise .faq summary { color: white; }
-.reise .faq summary:hover, .reise .faq details[open] summary { color: var(--gold); }
-.reise .faq details p { color: #e6eff9; }
+.reise #haeufige-fragen .faq details { background: var(--glas); border-color: var(--rand); }
+.reise #haeufige-fragen .faq summary { color: white; }
+.reise #haeufige-fragen .faq summary:hover, .reise #haeufige-fragen .faq details[open] summary { color: var(--gold); }
+.reise #haeufige-fragen .faq details p { color: #e6eff9; }
 .reise #fanclub { text-align: center; }
 .reise #fanclub .wrap h2 { color: var(--gold); }
 .reise .alpi { --accent: #20547b; --accent-dark: #133853; --muted: #48566c; }
@@ -148,7 +150,9 @@
       height: 3px;
       transform-origin: left center;
       background: linear-gradient(90deg, #ed9e44, #ffdb86);
-      animation: wegstrecke linear both;
+      animation-name: wegstrecke;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: scroll(root);
     }
     @keyframes wegstrecke {
@@ -157,3 +161,5 @@
     }
   }
 }
+#live-trailer .live-trailer__play { color: #061527; }
+#live-trailer .live-trailer__start:hover .live-trailer__play { background: #ffe4a8; }
