@@ -92,7 +92,11 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgb(255 255 255 / 0.97);
+    background: rgb(5 19 34 / .98);
+    --line: #ffffff29;
+    --text: #fff;
+    --accent: #ffcb62;
+    --paper: #071a2d;
     backdrop-filter: saturate(1.4) blur(10px);
     border-bottom: 1px solid var(--line);
   }
@@ -109,10 +113,10 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
     display: inline-flex;
     padding-block: 8px;
     border-radius: 10px;
-    background: #fff;
+    background: transparent;
   }
 
-  .header__original { display: flex; align-items: center; gap: 9px; }
+  .header__original { filter: brightness(0) invert(1); display: flex; align-items: center; gap: 9px; }
   .header__original img { height: auto; min-width: 0; }
   .header__original img:last-child { width: 145px; }
   @media (max-width: 34rem) {
@@ -125,7 +129,7 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
   .header__marke {
     display: grid;
     gap: 2px;
-    color: #34566e;
+    color: #fff;
     line-height: 1;
   }
 
@@ -158,12 +162,12 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
   }
 
   .header__nav ul .header__alpi {
-    color: #234760;
-    background: #e6eff5;
+    color: #ffda8b;
+    background: #ffffff12;
     font-weight: 700;
   }
-  .header__nav ul a:hover {
-    background: rgb(0 0 0 / 0.05);
+  .header__nav ul a:hover, .header__toggle:hover {
+    background: #ffffff24;
   }
 
   .header__nav ul a[aria-current='page'] {
@@ -173,6 +177,7 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
   }
 
   .header__cta {
+    color: #071628;
     margin-inline-start: auto;
     min-height: 48px;
     padding: 0.5em 0.85em;
@@ -295,5 +300,11 @@ const isActive = (href: string) => (href === u('/') ? path === href : path.start
     .header__inner { flex-wrap: wrap; }
     .header__toggle { display: none; }
     .header__nav { position: static; display: flex; width: 100%; max-height: none; }
+  }
+  .header__cta:hover { color: #071628; background: #ffe3a2; }
+  @media (max-width: 370px) {
+    .header__original img:last-child { width: 76px; }
+    .header__inner { gap: 4px; }
+    .header__cta { padding-inline: 8px; }
   }
 </style>
