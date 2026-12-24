@@ -147,8 +147,8 @@
 }
 @media (max-width: 720px) {
   .stage { padding-bottom: 20px; }
-  .stage__sky { height: min(98vw, 480px); }
-  .stage::before { height: min(98vw, 480px); background: linear-gradient(0deg, var(--night), transparent 49%); }
+  .stage .stage__sky { height: min(98vw, 480px); }
+  .stage::before { height: min(98vw, 480px); background: linear-gradient(0deg, var(--night) 5%, transparent 48%); }
   .stage__band { width: min(99%, 470px); max-height: none; inset: 0 0 auto; margin: auto; }
   .stage__copy { padding: min(69vw, 340px) 0 22px; text-align: center; }
   .origin { justify-content: center; margin-bottom: 1em; text-shadow: 0 1px 5px #000; }
