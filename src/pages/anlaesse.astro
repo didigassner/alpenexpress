@@ -10,6 +10,7 @@ import { u } from '../lib/url';
     {ALPI_ENABLED && <Alpi inline />}
   </PageHero>
   <section class="section"><div class="wrap grid grid--2">
+    <article><h2><a href={u('/hochzeit/')}>Hochzeiten</a></h2><p>Live-Musik für euren Hochzeitstag.</p></article>
     {([["firmenfeiern","Firmenfeiern und Jubiläen","Live-Musik vom Empfang bis zur Party für Firmenfeiern sowie Firmen- und Vereinsjubiläen.", { path: "/rueckblick/weihnachtsfeier-zuers/", title: "Weihnachtsfeier in Zürs" }],["oktoberfest-schweiz","Oktoberfest in der Schweiz","Volkstümliche Musik und Partyhits für Festzelte, Vereine und Firmen.", { path: "/rueckblick/oktoberfest-sarmenstorf-2018/", title: "Oktoberfest in Sarmenstorf" }],["tanzmusik-rheintal","Tanzmusik im St. Galler Rheintal","Schlager und Oldies für Tanzabende."],["hotel-special","Hotel & Silvester","Live-Musik für Hotelgäste, vom Dinner bis zum Tanz."]] as const).map(([path, title, lead, example]) => (
       <article>
         <h2><a href={u('/' + path + '/')}>{title}</a></h2>
