@@ -7,7 +7,7 @@ import AudioList from '../components/AudioList.astro';
 import { hoerprobenFuer } from '../data/media';
 import partylicht from '../assets/img/symbol-partylicht.jpg';
 
-const tracks = hoerprobenFuer('Pop & Party', 'Austropop');
+const tracks = hoerprobenFuer('Pop & Party', 'Austropop', 'Weihnachten');
 const inquiryUrl = u('/kontakt/') + '#anfrage';
 ---
 
@@ -60,8 +60,9 @@ const inquiryUrl = u('/kontakt/') + '#anfrage';
 
   <section class="section section--white">
     <div class="wrap narrow">
-      <h2>Reinhören</h2>
+      <h2>Vom Betriebsfest bis zur Weihnachtsfeier</h2>
       <AudioList tracks={tracks} />
+      <p>Ihr feiert in der Schweiz? <a href={u('/ostschweiz/#vogulisi')}>Hier singt Didi «Vogulisi».</a></p>
     </div>
   </section>
 
