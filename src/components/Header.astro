@@ -6,10 +6,7 @@ import schrift from '../assets/img/alpenexpress-stahlblau-schrift.webp';
 import { nav, site } from '../data/site';
 
 const path = Astro.url.pathname;
-const hauptseiten = [
-  ...nav.filter(({ href }) => ![u('/'), u('/repertoire/')].includes(href)),
-  { href: u('/aktuelles/'), label: 'Aktuelles' },
-];
+const hauptseiten = nav;
 const isActive = (href: string) => (href === u('/') ? path === href : path.startsWith(href));
 ---
 
