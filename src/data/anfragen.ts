@@ -189,6 +189,23 @@ export const anfragen = defineAnfragen({
     ],
   },
 
+  'fanclub-leitung': {
+    titel: 'Interesse an der Fanclubleitung',
+    ton: 'du',
+    betreff: 'Alpenexpress – Interesse an der Fanclubleitung',
+    knopf: 'Anfrage an Didi senden',
+    danke: {
+      titel: 'Danke fürs Mitmachen!',
+      text: 'Deine Anfrage zur Fanclubleitung ist angekommen. Didi meldet sich bei dir.',
+    },
+    mailEinleitung: 'Hallo Didi,\n\nich interessiere mich für die Leitung des Alpenexpress-Fanclubs.',
+    felder: [
+      { name: 'name', typ: 'text', label: 'Dein Name', pflicht: true, max: 100, autocomplete: 'name' },
+      { name: 'email', typ: 'email', label: 'Deine E-Mail-Adresse', pflicht: true, autocomplete: 'email' },
+      { name: 'nachricht', typ: 'langtext', label: 'Deine Ideen oder Fragen an Didi (optional)' },
+    ],
+  },
+
   'auftritt-bewerten': {
     titel: 'Rückmeldung zum Auftritt',
     ton: 'du',
