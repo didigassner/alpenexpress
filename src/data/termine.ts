@@ -1,5 +1,4 @@
 import type { ImageMetadata } from 'astro';
-import flyerSternen2026 from '../assets/img/flyer-sternen-kriessern-2026.webp';
 import flyerKennelbach2027 from '../assets/img/flyer-kennelbach-2027.jpg';
 
 export type Termin = {
@@ -18,15 +17,6 @@ export type Termin = {
 // Neuer Termin: Eintrag unten ergänzen (Reihenfolge egal, wird nach Datum sortiert).
 // Vergangene Termine werden beim Build automatisch ausgeblendet.
 const alleTermine: (Termin & { sichtbar?: boolean })[] = [
-  {
-    title: 'Tanzabend',
-    date: '2026-12-05T20:00',
-    time: 'ab 20 Uhr',
-    location: 'Gasthaus Sternen',
-    place: 'Kriessern, Schweiz',
-    flyer: flyerSternen2026,
-    flyerAlt: 'Flyer: Tanz- und Stimmungsabend mit der Alpenexpress Partyband im Duo, Samstag, 5. Dezember 2026, ab 20 Uhr, Gasthaus Sternen, Kriessern (CH)',
-  },
   {
     title: 'Helden der Berge',
     sichtbar: false,
