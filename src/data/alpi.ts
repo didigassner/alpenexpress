@@ -49,7 +49,7 @@ export const alpiThemen: AlpiThema[] = [
       {
         thema: 'hochzeit',
         frage: 'Spielt ihr auf Hochzeiten?',
-        antwort: 'Gratuliere euch! Habt ihr schon ein Lied, bei dem ihr euch beide sofort anschaut? Das wär mein erster Kandidat für euren Hochzeitstanz. Den Rest stimmen wir mit euch ab.',
+        antwort: 'Ja, wir spielen live auf Hochzeiten. Gratuliere euch! Habt ihr schon ein Lied, bei dem ihr euch beide sofort anschaut? Das wär mein erster Kandidat für euren Hochzeitstanz. Den Rest stimmen wir mit euch ab.',
         suchvarianten: ['Spielt ihr bei Hochzeiten?', 'Spielt ihr auf unserer Hochzeit?', 'Spielen Sie auf Hochzeiten?', 'Kann man euch für eine Hochzeit buchen?'],
         aktionen: [{ typ: 'link', label: 'Zur Hochzeitsseite', href: '/hochzeit/' }],
       },
