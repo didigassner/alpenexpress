@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "postbuild": "node scripts/besetzung.mjs",
     "preview": "astro preview",
     "build:dev": "SITE_TARGET=dev astro build"
   },

@@ -44,7 +44,7 @@ function veranstalterPlakatPdf(array $buchung): ?string
     $farben = [
         'solo' => ['0.27 0.41 0.54', '1 1 1', 'LIVE SOLO'],
         'duo' => ['0.96 0.80 0.29', '0.09 0.15 0.22', 'LIVE IM DUO – DIDI UND SILVIO'],
-        'duo-alex' => ['0.96 0.80 0.29', '0.09 0.15 0.22', 'LIVE IM DUO – DIDI UND ALEX'],
+        'duo-alex' => ['0.96 0.80 0.29', '0.09 0.15 0.22', veranstalterNameFrei() ? 'LIVE IM DUO – DIDI UND ALEX' : 'LIVE IM DUO'],
         'trio' => ['0.95 0.47 0.20', '0.09 0.15 0.22', 'LIVE IM TRIO'],
     ];
     if (!isset($farben[$paket]) || !function_exists('iconv') ) {
