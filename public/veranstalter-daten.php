@@ -28,12 +28,17 @@ if (PHP_SAPI !== 'cli' && realpath((string) ($_SERVER['SCRIPT_FILENAME'] ?? ''))
 
 require_once __DIR__ . '/klick-daten.php';
 
+function veranstalterNameFrei(?DateTimeImmutable $jetzt = null): bool
+{
+    return ($jetzt ?? veranstalterJetzt()) >= new DateTimeImmutable('2027-01-01T00:00:00+01:00');
+}
+
 function veranstalterPakete(): array
 {
     return [
         'solo' => 'Solo',
         'duo' => 'Didi und Silvio – Alpenexpress Duo',
-        'duo-alex' => 'Didi und Alex – Alpenexpress Duo',
+        'duo-alex' => veranstalterNameFrei() ? 'Didi und Alex – Alpenexpress Duo' : 'Duo mit Didi Martin und Gitarre',
         'trio' => 'Trio',
         'roy-black' => 'Didi Martin – Roy-Black-Hommage',
     ];
@@ -732,6 +737,8 @@ function veranstalterZipErstellen(array $buchung, DateTimeImmutable $jetzt): ?st
         new RecursiveDirectoryIterator($quelle, FilesystemIterator::SKIP_DOTS)
     );
     $foto = veranstalterPressefoto($buchung);
+    $vorStart = !veranstalterNameFrei($jetzt);
+    $fotoImZip = $vorStart && $foto === 'duo-alex-lederhosen.webp' ? 'duo-gitarre-lederhosen.webp' : $foto;
     $dateiliste = [];
     foreach ($iterator as $datei) {
         if (!$datei instanceof SplFileInfo || !$datei->isFile()) {
@@ -754,6 +761,9 @@ function veranstalterZipErstellen(array $buchung, DateTimeImmutable $jetzt): ?st
             || (str_starts_with($relativ, 'Pressefotos/') && $relativ !== 'Pressefotos/' . $foto)) {
             continue;
         }
+        if ($fotoImZip !== $foto && $relativ === 'Pressefotos/' . $foto) {
+            $relativ = 'Pressefotos/' . $fotoImZip;
+        }
         $angabe = $relativ;
         if (str_starts_with($relativ, 'Pressefotos/')) {
             $bild = @getimagesize($real);
@@ -764,8 +774,15 @@ function veranstalterZipErstellen(array $buchung, DateTimeImmutable $jetzt): ?st
         $dateiliste[] = $angabe;
         if ($relativ === 'Texte/Pressetext.txt' && $foto !== null) {
             $pressetext = file_get_contents($real);
+            if ($vorStart && is_string($pressetext) && in_array($buchung['paket'], ['duo-alex', 'trio'], true)) {
+                $pressetext = str_replace(
+                    ['live im Duo – Didi und Alex', 'Didi Martin und Alex.', 'Alex an der Gitarre'],
+                    ['live im Duo', 'Didi Martin und den Gitarristen.', 'der Gitarrist'],
+                    $pressetext
+                );
+            }
             if (!is_string($pressetext) || $zip->addFromString($relativ,
-                str_replace(['silvio-bass.webp', 'alpenexpress-duo-gitarre.webp'], $foto, $pressetext)) !== true) {
+                str_replace(['silvio-bass.webp', 'alpenexpress-duo-gitarre.webp'], $fotoImZip, $pressetext)) !== true) {
                 $zip->close();
                 @unlink($tmp);
                 return null;
@@ -1335,7 +1352,7 @@ function veranstalterSelbsttest(): int
             $komplett = $komplett && !in_array($fremd[$paket], $namen, true);
             if ($paket === 'trio' && is_string($zip)) {
                 $trioText = veranstalterZipText($zip, 'Texte/Pressetext.txt');
-                $komplett = $komplett && str_contains($trioText, 'Silvio am Bass') && str_contains($trioText, 'Alex an der Gitarre') && !str_contains($trioText, 'Silvio an der Gitarre');
+                $komplett = $komplett && str_contains($trioText, 'Silvio am Bass') && (str_contains($trioText, 'Alex') === veranstalterNameFrei($start)) && !str_contains($trioText, 'Silvio an der Gitarre');
             }
             $pruefe($komplett, 'Paket ' . $paket . ' enthält nur seine eigenen Dateien');
             if (is_string($zip)) {

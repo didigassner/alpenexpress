@@ -43,7 +43,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($_POST['aktion'] ?? '') ==
     if (!statistikUrsprungErlaubt()) {
         veranstalterDownloadSeite(403, 'Anfrage nicht möglich', 'Bitte öffne das Formular direkt auf unserer Website.');
     }
-    $anfrage = veranstalterPruefungAnfordern($_POST, veranstalterJetzt());
+    $eingabe = $_POST;
+    if (($eingabe['paket'] ?? '') === 'duo-gitarre') {
+        $eingabe['paket'] = 'duo-alex';
+    }
+    $anfrage = veranstalterPruefungAnfordern($eingabe, veranstalterJetzt());
     if ($anfrage === null) {
         veranstalterDownloadSeite(400, 'Anfrage konnte nicht erfasst werden',
             'Bitte prüfe deine Angaben. Falls du die Anfrage schon abgeschickt hast, warte auf unsere Rückmeldung.',
