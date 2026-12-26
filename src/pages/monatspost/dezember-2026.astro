@@ -1,6 +1,7 @@
 ---
 import { u } from '../../lib/url';
 import Base from '../../layouts/Base.astro';
+import MonatspostAktionen from '../../components/MonatspostAktionen.astro';
 import { Image } from 'astro:assets';
 import auftritt from '../../assets/img/monatspost-auftritt.jpg';
 import kriessernDuo from '../../assets/rueckblick/kriessern-duo.webp';
@@ -14,6 +15,7 @@ import kriessernTanz from '../../assets/rueckblick/kriessern-tanz.webp';
       <p>Ausgabe 1 · November 2026 · veröffentlicht am 1. Dezember 2026</p>
     </div>
   </header>
+  <MonatspostAktionen />
   <article class="section section--white monatspost">
     <div class="wrap narrow">
       <Image src={auftritt} alt="Didi Martin und ein Bandkollege bei einem Live-Auftritt" class="auftrittsfoto" widths={[480, 720, 848]} sizes="(max-width: 720px) 100vw, 720px" />

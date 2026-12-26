@@ -8,7 +8,7 @@ import Footer from '../components/Footer.astro';
 import SeiteTeilen from '../components/SeiteTeilen.astro';
 import ContactBand from '../components/ContactBand.astro';
 import { site } from '../data/site';
-import MonatspostAktionen from '../components/MonatspostAktionen.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import ogDefault from '../assets/img/didie-martin.jpg';
 import albumCover from '../assets/img/didi-martin-ich-denk-an-dich.webp';
 
@@ -136,12 +136,12 @@ const website = {
     ) : <Header />}
     <main id="inhalt" tabindex="-1" class:list={{ bandseiten: bandseite }}>
       <slot />
-      {Astro.url.pathname.replace(/\/$/, '').startsWith(u('/monatspost/')) && <MonatspostAktionen />}
     </main>
     {!artistPage && !noContactBand && <ContactBand />}
     {artistPage ? (
       <footer class="artist-footer">
         <div class="wrap">
+          <SocialLinks youtube />
           <SeiteTeilen title={fullTitle} variante="hell" />
           <p class="artist-footer__links">
             <a href={u('/impressum/')}>Impressum</a>

@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+interface Props { youtube?: boolean; }
+const { youtube = false } = Astro.props;
+const links = [
+  { name: 'whatsapp', href: site.whatsappHref, label: 'Didi Martin per WhatsApp kontaktieren' },
+  { name: 'facebook', href: site.facebook, label: 'Alpenexpress Partyband auf Facebook' },
+  { name: 'instagram', href: site.instagram, label: 'Alpenexpress Partyband auf Instagram' },
+  ...(youtube ? [{ name: 'youtube', href: site.youtube, label: 'Alpenexpress Partyband auf YouTube' }] as const : []),
+] as const;
+---
+<div class="social-links" role="group" aria-label="Social Media und WhatsApp">
+  {links.map(({ name, href, label }) => (
+    <a class:list={['social-link', name]} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+      <Icon name={name} />
+    </a>
+  ))}
+</div>
+<style>
+  .social-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .social-links .social-link {
+    display: inline-grid; place-items: center; flex: 0 0 44px;
+    width: 44px; height: 44px; border-radius: 50%; color: #fff;
+    text-decoration: none; border: 1px solid #ffffff50;
+  }
+  .whatsapp { background: #128c7e; }
+  .facebook { background: #0866ff; }
+  .instagram { background: #a51d77; }
+  .youtube { background: #c00; }
+  .social-links .social-link:hover { color: #fff; filter: brightness(1.13); }
+  .social-link:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; box-shadow: 0 0 0 5px #586b80; }
+  .social-link :global(svg) { width: 24px; height: 24px; }
+  @media print { .social-links { display: none !important; } }
+</style>

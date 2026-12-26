@@ -90,7 +90,7 @@ const themen = [...alpiThemen].sort((a,b) => Number(a.id === 'fanclub') - Number
         </details>
         <div class="direkt">
           <a href={site.phoneHref}><Icon name="phone" /> {site.phone}</a>
-          <a href={site.whatsappHref} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp</a>
+          <a href={site.whatsappHref} target="_blank" rel="noopener" aria-label="Didi Martin per WhatsApp kontaktieren" title="WhatsApp"><Icon name="whatsapp" /></a>
         </div>
       </section>
 
@@ -197,7 +197,7 @@ const themen = [...alpiThemen].sort((a,b) => Number(a.id === 'fanclub') - Number
       <template data-links>
         <a href={u('/ostschweiz/#vogulisi')} data-link="schweiz">«Vogulisi» live hören</a>
         <a href={site.phoneHref} data-link="telefon">{site.phone}</a>
-        <a href={site.whatsappHref} target="_blank" rel="noopener" data-link="whatsapp">WhatsApp</a>
+        <a href={site.whatsappHref} target="_blank" rel="noopener" data-link="whatsapp" aria-label="Didi Martin per WhatsApp kontaktieren" title="WhatsApp"><Icon name="whatsapp" /></a>
         <a href={`mailto:${site.email}`} data-link="mail">{site.email}</a>
         <a href={u('/verfuegbarkeit/')} data-link="termine">Öffentliche Termine</a>
         <a href={u('/mediathek/')} data-link="mediathek">Alle Hörproben &amp; Videos</a>
