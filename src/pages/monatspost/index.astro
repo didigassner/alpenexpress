@@ -2,6 +2,7 @@
 import { u } from '../../lib/url';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import MonatspostAktionen from '../../components/MonatspostAktionen.astro';
 
 const ausgaben = [
   {
@@ -15,6 +16,7 @@ const ausgaben = [
 
 <Base title="Alpenexpress-Monatspost – Archiv" description="Alle Ausgaben der Alpenexpress-Monatspost online lesen.">
   <PageHero title="Monatspost-Archiv" lead="Hier finden Sie die Ausgaben der Alpenexpress-Monatspost zum Online-Lesen." />
+  <MonatspostAktionen />
   <section class="section">
     <div class="wrap narrow">
       {ausgaben.map((ausgabe) => (

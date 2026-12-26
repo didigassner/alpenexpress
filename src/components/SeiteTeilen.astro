@@ -19,8 +19,8 @@ const mailHref = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIC
   <div class="teilen-zeile">
     <strong>Seite teilen</strong>
     <div class="wege">
-      <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-        <Icon name="whatsapp" /> WhatsApp
+      <a class="whatsapp-teilen" href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="Seite über WhatsApp teilen" title="Seite über WhatsApp teilen">
+        <Icon name="whatsapp" />
       </a>
       <a href={mailHref}><Icon name="mail" /> E-Mail</a>
       <button type="button" data-copy hidden>
@@ -103,6 +103,9 @@ const mailHref = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIC
   .wege :is(button,a):hover { background: #254766; border-color: #98b3ca; color: white; }
   .wege :is(button,a):hover :global(svg) { color: white; }
   .wege :global(svg) { width: 20px; height: 20px; flex: none; color: var(--farbe); }
+  .wege .whatsapp-teilen { color: #fff; background: #128c7e; border-color: #128c7e; }
+  .wege .whatsapp-teilen :global(svg) { color: #fff; width: 24px; height: 24px; }
+  .wege .whatsapp-teilen:hover { background: #087267; }
   button svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .seite-teilen [hidden] { display: none; }
   [role="status"] { margin: 0; font-weight: 650; color: var(--farbe); }

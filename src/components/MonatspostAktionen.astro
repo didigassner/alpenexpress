@@ -1,7 +1,17 @@
+---
+import SocialLinks from './SocialLinks.astro';
+---
 <div class="wrap narrow monatspost-aktionen">
+        <div class="monatspost-social">
+          <strong>Folgt uns</strong>
+          <SocialLinks />
+        </div>
         <div class="btn-row">
           <button type="button" class="btn" id="monatspost-teilen">Teilen</button>
-          <button type="button" class="btn btn--ghost" id="monatspost-drucken">Drucken</button>
+          <button type="button" class="btn btn--ghost" id="monatspost-drucken" aria-label="Monatspost drucken">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6zM17 12h1"/></svg>
+            Drucken
+          </button>
         </div>
         <p id="monatspost-status" role="status"></p>
         <label id="monatspost-linkfeld" hidden>
@@ -41,18 +51,45 @@
 
 <style>
   .monatspost-aktionen {
-    margin-top: 20px;
-    margin-bottom: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 18px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
   }
 
   .monatspost-aktionen p:empty {
     display: none;
   }
 
+  .monatspost-social { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .monatspost-aktionen :global(button svg) { width: 22px; height: 22px; }
   @media print {
-    :global(body > :not(main)),
-    .monatspost-aktionen {
-      display: none !important;
+    @page { size: A4 portrait; margin: 15mm; }
+    :global(body > :not(main)), .monatspost-aktionen { display: none !important; }
+    :global(html), :global(body), :global(main) {
+      background: white !important; color: #111 !important; margin: 0 !important;
+      padding: 0 !important; min-height: 0 !important; font-size: 11pt; line-height: 1.45;
     }
+    :global(main .wrap), :global(main .narrow) {
+      width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important;
+    }
+    :global(main .section), :global(main .monatspost-kopf) {
+      background: white !important; color: #111 !important; padding: 0 !important; margin: 0 0 5mm !important;
+    }
+    :global(main h1), :global(main h2), :global(main h3) { color: #111 !important; break-after: avoid; }
+    :global(main h1) { font-size: 24pt !important; }
+    :global(main h2) { font-size: 16pt !important; }
+    :global(main h3) { font-size: 13pt !important; }
+    :global(main h1::after) { display: none !important; }
+    :global(main p), :global(main li) { orphans: 3; widows: 3; }
+    :global(main figure), :global(main aside), :global(main img) { break-inside: avoid; }
+    :global(main img) { max-height: 65mm !important; max-width: 100% !important; width: auto !important; height: auto !important; }
+    :global(main .btn), :global(main .card) { background: white !important; color: #111 !important; box-shadow: none !important; }
+    :global(main a) { color: #111 !important; text-decoration: underline; }
   }
 </style>

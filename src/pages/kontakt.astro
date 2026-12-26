@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import Anfrage from '../components/Anfrage.astro';
 import { site } from '../data/site';
 import { buchungSchritte } from '../data/buchung';
@@ -29,15 +30,12 @@ import { buchungSchritte } from '../data/buchung';
             <Icon name="phone" />
             <span><small>Anrufen</small>{site.phone}</span>
           </a>
-          <a class="card contact__link" href={site.whatsappHref} target="_blank" rel="noopener">
-            <Icon name="whatsapp" />
-            <span><small>WhatsApp</small>Nachricht schreiben</span>
-          </a>
           <a class="card contact__link" href={`mailto:${site.email}?subject=Anfrage%20%C3%BCber%20Alpenexpress-Webseite`}>
             <Icon name="mail" />
             <span><small>E-Mail</small>{site.email}</span>
           </a>
         </div>
+        <SocialLinks />
         <p class="contact__person">
           <strong>{site.person}</strong><br />
           {site.street}, {site.zip} {site.city}<br />
@@ -207,6 +205,7 @@ import { buchungSchritte } from '../data/buchung';
   }
 
   .contact__person {
+    margin-top: 20px;
     color: var(--muted);
   }
 

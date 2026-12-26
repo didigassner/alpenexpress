@@ -4,7 +4,7 @@ import partnerLogo from '../assets/img/artistenfuerdich-logo.webp';
 import komet from '../assets/img/hitcomet-symbol.webp';
 import platte from '../assets/img/gassner-symbol.webp';
 import { u } from '../lib/url';
-import Icon from './Icon.astro';
+import SocialLinks from './SocialLinks.astro';
 import SeiteTeilen from './SeiteTeilen.astro';
 import { nav, site } from '../data/site';
 
@@ -24,11 +24,7 @@ const year = new Date().getFullYear();
         {site.claim}<br />
         Auftritte in Österreich, der Schweiz, Liechtenstein und Süddeutschland.
       </p>
-      <div class="footer__social">
-        <a href={site.facebook} target="_blank" rel="noopener" aria-label="Alpenexpress Partyband auf Facebook"><Icon name="facebook" /></a>
-        <a href={site.youtube} target="_blank" rel="noopener" aria-label="Alpenexpress Partyband auf YouTube"><Icon name="youtube" /></a>
-        <a href={site.instagram} target="_blank" rel="noopener" aria-label="Alpenexpress auf Instagram"><Icon name="instagram" /></a>
-      </div>
+      <SocialLinks youtube />
     </div>
 
     <nav aria-label="Seiten">
@@ -153,24 +149,6 @@ const year = new Date().getFullYear();
     line-height: 1.8;
   }
 
-  .footer__social {
-    display: flex;
-    gap: 10px;
-  }
-
-  .footer__social a {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: #183550;
-  }
-
-  .footer__social svg {
-    width: 20px;
-    height: 20px;
-  }
 
   .footer__marken {
     display: grid;
