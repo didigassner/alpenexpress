@@ -3,23 +3,22 @@ import { u } from '../../lib/url';
 import Base from '../../layouts/Base.astro';
 import MonatspostAktionen from '../../components/MonatspostAktionen.astro';
 import { Image } from 'astro:assets';
-import auftritt from '../../assets/img/monatspost-auftritt.jpg';
+import buehne from '../../assets/img/buehne.webp';
 import kriessernDuo from '../../assets/rueckblick/kriessern-duo.webp';
 import kriessernTanz from '../../assets/rueckblick/kriessern-tanz.webp';
 ---
 
-<Base title="Alpenexpress-Monatspost – November 2026" description="November-Ausgabe der Alpenexpress-Monatspost zum Online-Lesen, veröffentlicht am 1. Dezember 2026.">
-  <header class="monatspost-kopf">
+<Base title="Alpenexpress-Magazin – November 2026" description="November-Ausgabe der Alpenexpress-Magazin zum Online-Lesen, veröffentlicht am 1. Dezember 2026.">
+  <header class="monatspost-kopf" style={`--magazin-bg: url(${buehne.src})`}>
     <div class="wrap narrow">
-      <h1>Alpenexpress-Monatspost</h1>
+      <h1>Alpenexpress-Magazin</h1>
       <p>Ausgabe 1 · November 2026 · veröffentlicht am 1. Dezember 2026</p>
     </div>
   </header>
   <MonatspostAktionen />
-  <article class="section section--white monatspost">
+  <article class="section monatspost">
     <div class="wrap narrow">
-      <Image src={auftritt} alt="Didi Martin und ein Bandkollege bei einem Live-Auftritt" class="auftrittsfoto" widths={[480, 720, 848]} sizes="(max-width: 720px) 100vw, 720px" />
-      <p>Servus, liebe Musikfreunde! Schön, dass ihr bei unserer ersten Alpenexpress-Monatspost dabei seid. Zum Start schauen wir auf ein paar schöne Auftritte zurück und verraten euch, was es bei uns Neues gibt.</p>
+      <p>Servus, liebe Musikfreunde! Schön, dass ihr bei unserer ersten Alpenexpress-Magazin dabei seid. Zum Start schauen wir auf ein paar schöne Auftritte zurück und verraten euch, was es bei uns Neues gibt.</p>
       <h2>Fanpost – Alpi sucht eine Fanclubleitung</h2>
       <p>Lust, den Alpenexpress-Fanclub mit aufzubauen und zu leiten? Die ersten gemeinsamen Auftrittsbesuche und ein Fantreffen wären ein schöner Anfang. Lass uns klein anfangen und gemeinsam schauen, was daraus wächst. Ob du schon eine Idee hast oder einfach neugierig bist, Didi und ich freuen uns über jede Nachricht.</p>
       <p><a class="btn" href={u('/fanbereich/#fanclubleitung-titel')}>Bei Didi melden</a></p>
@@ -64,7 +63,7 @@ import kriessernTanz from '../../assets/rueckblick/kriessern-tanz.webp';
       <p>Musikalische Grüße aus Ludesch Didi und die Alpenexpress Partyband</p>
       <h2>Neu seit 2. Dezember</h2>
       <p>Alpis Song-Wunschliste ist seit 2. Dezember online. Unter <a href={u('/aktuelles/')}>«Aktuelles»</a> könnt ihr sie gleich ausprobieren. In der Dezember-Ausgabe stellen wir sie euch genauer vor.</p>
-      <p><strong>Die Dezember-Ausgabe der Alpenexpress-Monatspost erscheint am <time datetime="2027-01-01">1. Jänner 2027</time>.</strong></p>
+      <p><strong>Die Dezember-Ausgabe der Alpenexpress-Magazin erscheint am <time datetime="2027-01-01">1. Jänner 2027</time>.</strong></p>
 
     </div>
   </article>
@@ -90,7 +89,7 @@ import kriessernTanz from '../../assets/rueckblick/kriessern-tanz.webp';
   }
 
   .monatspost-kopf {
-    background: var(--stahlblau);
+    background: linear-gradient(90deg, #081b30dd, #081b3066), var(--magazin-bg) center / cover;
     color: #fff;
     padding: clamp(32px, 7vw, 64px) 0;
   }
@@ -129,13 +128,17 @@ import kriessernTanz from '../../assets/rueckblick/kriessern-tanz.webp';
 
   .monatspost h2,
   .frage-des-monats h3 {
-    color: var(--stahlblau);
+    color: #ffda8b;
   }
 
   .frage-des-monats {
     border-left: 4px solid var(--stahlblau);
-    background: #f0f4f8;
+    background: #142d46;
     padding: 18px 22px;
     margin: 24px 0;
   }
+  .monatspost { background: #081b30; color: #fff; }
+  .monatspost a { color: #ffda8b; }
+  .monatspost-kopf p { font-size: .85rem; }
+  @media print { .monatspost, .monatspost-kopf, .frage-des-monats { background: white !important; color: #182639 !important; } .monatspost h2, .monatspost h3, .monatspost a { color: #182639 !important; } }
 </style>
