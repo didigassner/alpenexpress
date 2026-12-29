@@ -23,6 +23,7 @@ ErrorDocument 404 /404.html
   # Erlaubte PHP-Dateien. Alles andere bleibt gesperrt.
   # klick.php zählt anonyme Klicks, statistik.php zeigt die Übersicht.
   RewriteRule ^anfrage\.php$ - [L]
+  RewriteRule ^hitcomet\.php$ - [L]
   RewriteRule ^klick\.php$ - [L]
   RewriteRule ^klick-woche\.php$ - [L]
   RewriteRule ^statistik\.php$ - [L]
