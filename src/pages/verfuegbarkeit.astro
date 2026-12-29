@@ -1,18 +1,21 @@
 ---
 import { u } from '../lib/url';
+import { kommendeTermine } from '../data/termine';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Abreisskalender from '../components/Abreisskalender.astro';
 import Icon from '../components/Icon.astro';
+
+const hatOeffentlicheTermine = kommendeTermine().length > 0;
 ---
 
 <Base
-  title="Nächster öffentlicher Termin"
-  description="Der nächste öffentliche Auftritt der Alpenexpress Partyband."
+  title="Termine & Buchung"
+  description="Frag deinen Wunschtermin bei der Alpenexpress Partyband an und sieh dir veröffentlichte Auftritte an."
 >
   <PageHero
     eyebrow="Live dabei"
-    title="Nächster öffentlicher Termin"
+    title="Termine & Buchung"
     lead="Du planst ein eigenes Fest? Didi Martin prüft deinen Wunschtermin persönlich."
   >
     <div class="btn-row hero-links">
@@ -20,11 +23,13 @@ import Icon from '../components/Icon.astro';
     </div>
   </PageHero>
 
-  <section class="section">
-    <div class="wrap">
-      <Abreisskalender />
-    </div>
-  </section>
+  {hatOeffentlicheTermine && (
+    <section class="section" aria-label="Öffentliche Auftritte">
+      <div class="wrap">
+        <Abreisskalender />
+      </div>
+    </section>
+  )}
 </Base>
 
 <style>
