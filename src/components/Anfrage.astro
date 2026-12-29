@@ -148,7 +148,13 @@ const Huelle = aufklappen ? 'details' : 'div';
       )
     }
 
-    <button class="btn anfrage__senden" type="submit">
+    <p class="anfrage__hinweis" id={id('bestaetigungshinweis')}>
+      {sie
+        ? 'Bitte bestätigen Sie Ihre Anfrage nach dem Absenden per E-Mail. Erst dann erhalten wir sie.'
+        : 'Bitte bestätige deine Anfrage nach dem Absenden per E-Mail. Erst dann erhalten wir sie.'}
+    </p>
+
+    <button class="btn anfrage__senden" type="submit" aria-describedby={id('bestaetigungshinweis')}>
       <Icon name="mail" /> {a.knopf}
     </button>
   </form>
