@@ -11,7 +11,7 @@ import { site } from '../../data/site';
 
 export async function getStaticPaths() {
   const posts = await getCollection('rueckblick');
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 1).map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 
 const { post } = Astro.props;
