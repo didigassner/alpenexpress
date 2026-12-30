@@ -29,7 +29,7 @@ import { buchungAntwort } from '../data/buchung';
 import LiveTrailer from '../components/LiveTrailer.astro';
 import { aktuellesNeueste } from '../data/aktuelles';
 
-const impression = (await getCollection('rueckblick')).filter(p => p.data.image && !['130-jahre-feuerwehr-loruens', 'siedlungsfest-urdorf'].includes(p.id)).sort((a,b) => b.data.date.valueOf()-a.data.date.valueOf())[0];
+const impression = (await getCollection('rueckblick')).sort((a,b) => b.data.date.valueOf()-a.data.date.valueOf())[0];
 const impressionDatum = new Intl.DateTimeFormat('de-AT', {month:'long',year:'numeric'});
 const feste = [
   { foto: brautpaar, titel: 'Hochzeit', ziel: '/hochzeit/' },
@@ -270,7 +270,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
           <h3>{impression.data.title}</h3>
           <p>{impressionDatum.format(impression.data.date)} – {impression.data.description}</p>
           <p><a href={u(`/rueckblick/${impression.id}/`)}>Zum Auftrittsbericht</a></p>
-          <a class="btn" href={u('/rueckblick/')}>Weitere Impressionen</a>
+          <a class="btn" href={u('/rueckblick/')}>Zum Rückblick</a>
         </div>
         <div class="loruens-video">
           <h3 id="loruens-video-titel">Live-Impressionen aus Lorüns</h3>
