@@ -10,10 +10,10 @@ import PageHero from '../components/PageHero.astro';
 import { u } from '../lib/url';
 const anlaesse = [
   {bild:festzelt, path:'/vereinsfeste/', title:'Vereins- und Zeltfeste', text:'Tanzmusik und Partyhits für Vereinsfeiern, Turniere und Feste im Zelt.'},
-  {bild:partylicht, path:'/firmenfeiern/', title:'Firmenfeiern und Jubiläen', text:'Live-Musik vom Empfang bis zur Party für Firmen- und Vereinsjubiläen.', example:{path:'/rueckblick/weihnachtsfeier-zuers/',title:'Weihnachtsfeier in Zürs'}},
+  {bild:partylicht, path:'/firmenfeiern/', title:'Firmenfeiern und Jubiläen', text:'Live-Musik vom Empfang bis zur Party für Firmen- und Vereinsjubiläen.', example:'Weihnachtsfeier in Zürs'},
   {bild:hochzeit, path:'/hochzeit/', title:'Hochzeiten', text:'Live-Musik für euren Hochzeitstag – vom Empfang bis zur Party.'},
   {path:'/geburtstag/', title:'Geburtstagsfeiern', text:'Musik für runde Geburtstage und Familienfeiern.'},
-  {path:'/oktoberfest-schweiz/', title:'Oktoberfeste', text:'Volkstümliche Musik und Partyhits für Festzelte, Vereine und Firmen.',example:{path:'/rueckblick/oktoberfest-sarmenstorf-2018/',title:'Oktoberfest in Sarmenstorf'}},
+  {path:'/oktoberfest-schweiz/', title:'Oktoberfeste', text:'Volkstümliche Musik und Partyhits für Festzelte, Vereine und Firmen.',example:'Oktoberfest in Sarmenstorf'},
   {path:'/tanzmusik-rheintal/', title:'Tanzabende', text:'Schlager und Oldies für Tanzabende, auch im St. Galler Rheintal.'},
   {path:'/hotel-special/', title:'Hotel & Silvester', text:'Live-Musik für Hotelgäste, vom Dinner bis zum Tanz.'},
   {path:'/kontakt/#anfrage', title:'Après-Ski', text:'Stimmungslieder und Partyhits für Après-Ski-Veranstaltungen.', booking:true},
@@ -31,7 +31,7 @@ const anlaesse = [
           <article class="card anlass">
             {a.bild && <Image src={a.bild} alt="" widths={[360, 540, 800]} sizes="(max-width: 640px) 100vw, 360px" />}
             <h3>{a.title}</h3><p>{a.text}</p>
-            {a.example && <p><a href={u(a.example.path)}>{a.example.title} – Auftrittsbericht</a></p>}
+            {a.example && <p>{a.example}</p>}
             <a class="btn" href={u(a.path)} aria-label={a.booking ? 'Après-Ski unverbindlich anfragen' : 'Mehr erfahren: ' + a.title}>{a.booking ? 'Unverbindlich anfragen' : 'Mehr erfahren'}</a>
           </article>
         ))}
