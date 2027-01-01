@@ -18,6 +18,14 @@ export type Meldung = {
 export const aktuelles: Meldung[] = [
   {
     date: '2027-01-01',
+    title: 'Alpenexpress-Monatspost – Ausgabe 2/2026 · Dezember',
+    text: 'Willkommen Alex! Neues aus der Band, unser Rückblick auf Kriessern und ein Ausblick auf 2027.',
+    href: '/monatspost/januar-2027/',
+    leseHref: '/monatspost/januar-2027/',
+    link: 'Alpenexpress-Monatspost lesen',
+  },
+  {
+    date: '2027-01-01',
     title: 'Neu bei Alpenexpress: Alex – Gitarre und Gesang',
     text: 'Herzlich willkommen in unserer Partyband!',
     href: '/didie/#alex',
