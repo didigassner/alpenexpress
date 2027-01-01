@@ -20,7 +20,8 @@ const SENDER = 'website@alpenexpress.at';
 const CONFIRM_FORM = 'kontakt';
 const VERIFY_TTL = 3600;
 const CONFIRM_LOCK_SECONDS = 600;
-const LIMIT_PER_IP = 5;    // pro Stunde
+const CONFIRM_ATTEMPTS = 3;
+const LIMIT_PER_IP = 10;    // pro Stunde
 const LIMIT_TOTAL = 50;    // pro 24 Stunden, Schutz vor Mail-Flut aus vielen Quellen
 const MIN_FILL_MS = 3000;  // schneller füllt kein Mensch das Formular aus
 const MAX_FIELDS = 20;
@@ -259,12 +260,13 @@ function claimConfirmationSlot(string $email): bool
         }
     }
 
-    foreach ($entries as $entry) {
-        if ($entry['h'] === $key) {
-            flock($handle, LOCK_UN);
-            fclose($handle);
-            return false;
-        }
+    $attempts = count(array_filter($entries, function ($entry) use ($key) {
+        return $entry['h'] === $key;
+    }));
+    if ($attempts >= CONFIRM_ATTEMPTS) {
+        flock($handle, LOCK_UN);
+        fclose($handle);
+        return false;
     }
 
     $entries[] = ['h' => $key, 't' => $now];
