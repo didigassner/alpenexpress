@@ -543,5 +543,5 @@ $lines = array_merge($lines, $long, ['', '--', 'Mit „Antworten“ geht die Mai
 if (rateLimited()) {
     respond(429, 'limit');
 }
-queueRequest($typ, $isTest ? '[Interner Test] ' . $subject : $subject, $lines, $replyTo);
+deliverRequest($typ, $isTest ? '[Interner Test] ' . $subject : $subject, $lines, $replyTo);
 respond(200);
