@@ -49,7 +49,7 @@ const faq = [
   },
   {
     q: 'Duo oder Trio – was passt zu meinem Fest?',
-    a: `Im Duo spielt Didi Martin am Keyboard mit Silvio am Bass. Das Trio ist auf Anfrage buchbar. Solo ist Didi Martin auf Anfrage buchbar. Didi Martin und Silvio wohnen in Vorarlberg. Welche Besetzung zu deinem Fest passt, besprichst du persönlich mit Didi Martin. Diese Beratung gibt es nur auf persönliche Anfrage, über das Anfrageformular oder per E-Mail an ${site.email}.`,
+    a: `Im Duo spielt Didi Martin am Keyboard mit Silvio am Bass. Im Trio ergänzt Alex die Band mit Gitarre und Gesang. Das Trio ist auf Anfrage buchbar. Solo ist Didi Martin auf Anfrage buchbar. Alle drei wohnen in Vorarlberg. Welche Besetzung zu deinem Fest passt, besprichst du persönlich mit Didi Martin. Diese Beratung gibt es nur auf persönliche Anfrage, über das Anfrageformular oder per E-Mail an ${site.email}.`,
   },
   {
     q: 'Kannst du auch mein Wunschlied spielen?',
@@ -128,6 +128,14 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
       <Image src={tal} alt="" widths={[900, 1280, 1792]} sizes="(max-width: 720px) 1000px, 100vw" loading="eager" fetchpriority="low" />
     </div>
 
+  <section class="section" id="neujahrsgruss" aria-labelledby="gruss">
+    <div class="wrap narrow">
+      <span class="eyebrow">Neujahrsgruss</span>
+      <h2 id="gruss">Frohes neues Jahr!</h2>
+      <p>Die Alpenexpress Partyband wünscht euch ein glückliches, gesundes und musikalisches Jahr 2027!</p>
+    </div>
+  </section>
+
   <section class="section" id="live-trailer" aria-labelledby="musik">
     <div class="wrap">
       <span class="eyebrow etappe">Reinhören</span>
@@ -168,9 +176,9 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
       <div class="bandinfo">
         <Image src={duoFoto} alt="Silvio mit Bass und Didi Martin mit Keytar" class="photo duo" widths={[280, 480, 640]} sizes="(max-width: 600px) 70vw, 280px" />
         <div>
-          <span class="eyebrow">Didi Martin &amp; Silvio</span>
+          <span class="eyebrow">Didi Martin, Silvio &amp; Alex</span>
           <h2>Musik, die Generationen verbindet!</h2>
-          <p>Wir spielen für euch im Duo, auf Anfrage auch im Trio oder solo. Beim Firmen-Oktoberfest in Zürich waren wir schon zum siebten Mal in Folge dabei.</p>
+          <p>Wir spielen für euch im Duo, auf Anfrage auch im Trio mit Alex an der Gitarre und am Mikrofon oder solo. Beim Firmen-Oktoberfest in Zürich waren wir schon zum siebten Mal in Folge dabei.</p>
           <div class="btn-row">
             <a class="weiter" href={u('/didie/')}>Didi &amp; Band <Icon name="arrow" /></a>
             <a class="weiter" href={u('/duo/')}>Besetzungen <Icon name="arrow" /></a>
