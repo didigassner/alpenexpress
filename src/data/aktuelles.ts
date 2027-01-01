@@ -1,3 +1,5 @@
+import alexPortraet from '../assets/img/alex-biografie.jpg';
+
 // Meldungen für /aktuelles/ und die Startseite. Neueste zuerst.
 // Neue Meldung: einen Eintrag ergänzen. date ist ein ISO-Datum (YYYY-MM-DD).
 
@@ -8,10 +10,21 @@ export type Meldung = {
   kurztext?: string;
   href: string;
   leseHref?: string;
+  bild?: ImageMetadata;
+  bildAlt?: string;
   link: string;
 };
 
 export const aktuelles: Meldung[] = [
+  {
+    date: '2027-01-01',
+    title: 'Neu bei Alpenexpress: Alex – Gitarre und Gesang',
+    text: 'Herzlich willkommen in unserer Partyband!',
+    href: '/didie/#alex',
+    link: 'Alex kennenlernen',
+    bild: alexPortraet,
+    bildAlt: 'Porträt von Alex vor blauem Hintergrund',
+  },
   {
     date: '2026-12-02',
     title: 'Alpi stellt die neue Song-Wunschliste vor',

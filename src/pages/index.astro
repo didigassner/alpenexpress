@@ -128,21 +128,6 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
       <Image src={tal} alt="" widths={[900, 1280, 1792]} sizes="(max-width: 720px) 1000px, 100vw" loading="eager" fetchpriority="low" />
     </div>
 
-  <section class="festtage" aria-labelledby="gruss">
-    <div class="wrap festtage__inner">
-      <div class="weihnachtsgruss__rahmen">
-        <video controls playsinline preload="none" poster={u('/videos/weihnachtsgruss-2026.jpg')} aria-label="Alpenexpress Partyband wünscht frohe Festtage und ein gesundes neues Jahr">
-          <source src={u('/videos/weihnachtsgruss-2026.mp4')} type="video/mp4" />
-        </video>
-      </div>
-      <div>
-        <span class="eyebrow">Unser Weihnachtsgruss</span>
-        <h2 id="gruss">Frohe Festtage!</h2>
-        <p>Wir wünschen euch ein gesundes neues Jahr. Viel Freude mit unserem Weihnachtsvideo!</p>
-      </div>
-    </div>
-  </section>
-
   <section class="section" id="live-trailer" aria-labelledby="musik">
     <div class="wrap">
       <span class="eyebrow etappe">Reinhören</span>
@@ -295,6 +280,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
             <article class="card">
               <time datetime={meldung.date}>{meldungDatum.format(new Date(`${meldung.date}T12:00:00`))}</time>
               <h3>{meldung.title}</h3>
+              {meldung.bild && <Image src={meldung.bild} alt={meldung.bildAlt ?? ""} class="photo" width={240} loading="lazy" />}
               <p>{meldung.kurztext ?? meldung.text}</p>
               {(
                 <p>
@@ -383,34 +369,12 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
 
 
 <style>
-  .festtage__inner {
-    display: grid;
-    grid-template-columns: minmax(0, 320px) 1fr;
-    align-items: center;
-    gap: clamp(24px, 4vw, 56px);
-    padding-block: 32px;
-  }
-  .festtage .eyebrow { margin-bottom: 6px; }
-  .festtage h2 { margin-bottom: .2em; }
-  .festtage p { margin: 0; max-width: 48ch; }
-  .weihnachtsgruss__rahmen {
-    padding: 4px;
-    border: 2px solid #bc9456;
-    border-radius: 12px;
-    background: #081b30;
-    box-shadow: var(--shadow);
-  }
-  .weihnachtsgruss__rahmen video, .loruens-video video {
+  .loruens-video video {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
     background: var(--ink);
     border-radius: 7px;
-  }
-  @media (max-width: 720px) {
-
-    .festtage__inner { grid-template-columns: 1fr; gap: 16px; }
-    .weihnachtsgruss__rahmen { grid-row: 2; width: min(100%, 390px); }
   }
   .weiter {
     display: inline-flex;

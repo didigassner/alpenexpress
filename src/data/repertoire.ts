@@ -2263,7 +2263,7 @@ const songs = [
 
 // Astro erstellt die öffentliche Liste beim Build. Die geplante Veröffentlichung
 // am 1. Jänner baut die Website nach dem Freischalttermin erneut.
-const alexFreigabe = Date.parse('2027-01-01T00:00:00+01:00');
+const alexFreigabe = Date.parse('2027-01-01T06:00:00+01:00');
 const alexSichtbar = Date.now() >= alexFreigabe;
 
 export const repertoire = songs
