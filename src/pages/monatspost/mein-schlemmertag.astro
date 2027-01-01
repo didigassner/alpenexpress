@@ -1,0 +1,90 @@
+---
+import { u } from '../../lib/url';
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Didi kocht – Mein Schlemmertag" description="Ein festliches Vier-Gänge-Menü für vier Personen mit Einkaufsliste und Zeitplan von Didi Martin.">
+  <article class="section rezeptseite">
+    <div class="wrap narrow">
+      <a href={u('/monatspost/januar-2027/#didi-kocht')}>Zurück zur Monatspost</a>
+      <h1>Didi kocht – Mein Schlemmertag</h1>
+      <section class="rezept" aria-label="Rezept für vier Personen">
+        <img src={u('/monatspost/didi-kaeppi.jpg')} alt="Didi Martin mit seinem Käppi" width="160" height="200" loading="lazy" />
+        <div>
+          <p>Vom Vogerlsalat bis zur Baileys-Creme – mein Vier-Gänge-Menü für vier Personen könnt ihr schon am Vortag vorbereiten. Im Rezept findet ihr auch die Einkaufsliste und meinen Zeitplan.</p>
+          <div class="rezept-links">
+            <button type="button" id="rezept-teilen">Rezept teilen</button>
+            <a href={u('/monatspost/mein-schlemmertag.pdf')} download>Rezept herunterladen (PDF)</a>
+          </div>
+          <p role="status" id="rezept-status"></p>
+          <label hidden id="rezept-fallback">Rezeptlink zum Kopieren <input type="url" readonly /></label>
+        </div>
+      </section>
+      <p>Servus! Vielen Dank, dass du dich für meine Rezepte interessierst. Heute gibt’s ein festliches Vier-Gänge-Menü. Viel Spaß beim Nachkochen und vor allem guten Appetit! Liebe Grüße, dein Didi.</p>
+      <h2>1. Vogerlsalat mit ölarmem Honig-Senf-Dressing</h2>
+      <p>200 g Vogerlsalat, 200 g Kirschtomaten, 1 kleine rote Zwiebel, 50 g Parmesanspäne. Dressing: 40 ml Essig, 60 ml Wasser, 30 ml Öl, je 2 TL Honig und Senf, ½ TL Salz, 1 Prise Pfeffer. Salat waschen und trocknen, Tomaten halbieren, Zwiebel fein schneiden. Dressing im Schraubglas kräftig schütteln. Erst vor dem Servieren vermengen und Parmesan darübergeben.</p>
+      <h2>2. Gemüseconsommé mit Grießnockerln</h2>
+      <p>1,5 l Wasser, 1 Bund Suppengrün, 1 große Zwiebel, 2 Lorbeerblätter, 5 Pfefferkörner, ½ TL Salz (nach Geschmack), 1 Prise Muskat, 8 fertige Grießnockerln, 1 EL Schnittlauch. Gemüse waschen, putzen, in 2 cm große Stücke schneiden. Zwiebel halbieren, Schnittflächen ohne Öl etwa 5 Minuten dunkelbraun rösten. Gemüse, Zwiebel, Lorbeer und Pfeffer mit kaltem Wasser aufsetzen, aufkochen, 45–60 Minuten sanft köcheln. Durch ein feines Sieb abgießen, abschmecken. Nockerln nach Packungsanleitung erwärmen, mit Schnittlauch servieren.</p>
+      <h2>3. Gefüllte Schweinefiletröllchen mit Rotweinsauce, Speckbohnen und Parmesanpolenta</h2>
+      <h3>Röllchen</h3>
+      <p>2 Schweinefilets (zusammen 750–800 g), 150 g Frischkäse, 1 Knoblauchzehe, 1 EL Schnittlauch, ½ TL Paprika, ¼ TL Zitronenabrieb, 1 TL Senf, je 1 Prise Chili und Pfeffer, ¼ TL Salz; optional 12 dünne Scheiben Rauchschinken und 100 g würziger Käse. Silberhaut entfernen, jedes Filet in sechs Stücke schneiden, zwischen Folie flachklopfen. Frischkäse mit Gewürzen verrühren; optional Schinken und Käse klein schneiden und unter die Füllung mischen. Füllung aufstreichen, einrollen, bei Bedarf mit Zahnstochern fixieren. In eine Auflaufform legen, mit Sauce übergießen, ohne Anbraten im vorgeheizten Ofen bei 160 °C Ober-/Unterhitze 30–35 Minuten garen; bei Bedarf länger, bis die Kerntemperatur mindestens 70 °C für zwei Minuten erreicht. Drei Röllchen pro Person.</p>
+      <h3>Rotweinsauce</h3>
+      <p>500 g Rinderknochen, 2 Zwiebeln, 1 Knoblauchzehe, 1 EL Tomatenmark, 375 ml Rotwein, 30 g Mehl, 1 EL Öl, ca. 1 l Wasser (bei Bedarf nachgießen), 5 Pfefferkörner, 1 Lorbeerblatt, 3 Wacholderbeeren, 2 Zweige Thymian, 2 EL Petersilie, ½ TL Salz nach Geschmack. Knochen und grob geschnittene Zwiebeln in Öl kräftig anrösten (ca. 15 Minuten), Knoblauch und Tomatenmark kurz mitrösten, Mehl einrühren, mit Wein portionsweise ablöschen. Wasser und Gewürze zugeben, 2–3 Stunden sanft köcheln, abseihen und auf gewünschte Konsistenz einkochen. Ergibt ungefähr 1 l, abhängig von Verdunstung.</p>
+      <h3>Speckbohnen</h3>
+      <p>500 g grüne Bohnen, 100 g Speck, 1 Knoblauchzehe, 1 EL Butter (15 g), ½ TL Salz, 1 Prise Pfeffer. Bohnen putzen, in Salzwasser mindestens 10–12 Minuten kochen, abgießen und kalt abschrecken. Speck klein schneiden und anbraten, Butter und gehackten Knoblauch zugeben, Bohnen 3–5 Minuten darin schwenken, abschmecken.</p>
+      <h3>Parmesanpolenta</h3>
+      <p>200 g Polenta, 800 ml Gemüsebrühe, 50 g geriebener Parmesan, 30 g Butter, je 1 Prise Salz und Pfeffer. Brühe aufkochen, Polenta unter Rühren einrieseln lassen. Bei niedriger Hitze nach Packungsanleitung garen (Instant ca. 5 Minuten). Butter und Parmesan einrühren, abschmecken; bei Bedarf heiße Brühe ergänzen. Frisch servieren.</p>
+      <h2>4. Baileys-Creme</h2>
+      <p>250 g Mascarpone, 200 ml Schlagobers, 40 g Staubzucker, 60 ml Baileys, 100 g Biskotten, 100 ml kalter Kaffee, 2 TL Kakao. Mascarpone, Zucker und Baileys glatt rühren, steif geschlagenes Obers unterheben. Biskotten kurz in Kaffee tauchen und mit Creme in vier Gläser schichten. Mindestens vier Stunden kalt stellen, vor dem Servieren Kakao darüberstreuen. Enthält Alkohol.</p>
+      <h2>Einkaufsliste für vier Personen</h2>
+      <p><strong>Gemüse</strong> 200 g Vogerlsalat, 200 g Kirschtomaten, 1 kleine rote Zwiebel, 3 weitere Zwiebeln, 1 Bund Suppengrün, 3 Knoblauchzehen, 500 g grüne Bohnen, 1 unbehandelte Zitrone, Schnittlauch (2 EL), Petersilie (2 EL), Thymian (2 Zweige).</p>
+      <p><strong>Fleisch</strong> 2 Schweinefilets (750–800 g), 500 g Rinderknochen, 100 g Speck, optional 12 Scheiben Rauchschinken.</p>
+      <p><strong>Milchprodukte</strong> 100 g Parmesan (50 g Späne, 50 g gerieben), 150 g Frischkäse, 45 g Butter, 250 g Mascarpone, 200 ml Schlagobers, optional 100 g würziger Käse.</p>
+      <p><strong>Vorrat</strong> 8 Grießnockerln, 200 g Polenta, 800 ml Gemüsebrühe, 100 g Biskotten, 40 g Staubzucker, 100 ml Kaffee, 2 TL Kakao, 375 ml Rotwein, 60 ml Baileys, 40 ml Essig, 45 ml Öl, 2 TL Honig, 3 TL Senf, 1 EL Tomatenmark, 30 g Mehl.</p>
+      <p><strong>Gewürze</strong> 3 Lorbeerblätter, 10 Pfefferkörner, 3 Wacholderbeeren, ½ TL Paprika, 1 Prise Chili, 1 Prise Muskat, ca. 2 TL Salz und gemahlener Pfeffer nach Geschmack.</p>
+      <h2>Zeitplan</h2>
+      <p><strong>Vortag</strong> Sauce und Suppe kochen, rasch abkühlen und kalt stellen; Dessert zubereiten; Röllchen füllen und abgedeckt bei höchstens 4 °C lagern; Bohnen vorkochen, rasch abkühlen und kalt stellen; Dressing schütteln.</p><p><strong>Am Tag</strong> Suppe und Sauce erhitzen, Röllchen 30–35 Minuten bzw. bis zur sicheren Kerntemperatur garen, Salat frisch anrichten, Bohnen schwenken, Polenta frisch kochen, Dessert mit Kakao vollenden.</p>
+    </div>
+  </article>
+</Base>
+<script>
+  document.getElementById('rezept-teilen')?.addEventListener('click', async () => {
+    const link = document.querySelector<HTMLAnchorElement>('.rezept a[download]');
+    if (!link) return;
+    const url = new URL('mein-schlemmertag/', link.href).href;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'Didi kocht – Mein Schlemmertag', url });
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+      }
+    }
+    const info = document.getElementById('rezept-status');
+    try {
+      await navigator.clipboard.writeText(url);
+      if (info) info.textContent = 'Rezeptlink kopiert.';
+    } catch {
+      const field = document.getElementById('rezept-fallback');
+      const input = field?.querySelector('input');
+      if (field && input) {
+        field.hidden = false;
+        input.value = url;
+        input.focus();
+        input.select();
+      }
+    }
+  });
+</script>
+<style>
+  .rezeptseite { background: #081b30; color:white; line-height:1.65; overflow-wrap:anywhere; }
+  .rezeptseite :is(h1,h2,h3,a), .rezept h2 { color:#ffda8b; }
+  .rezept { display:grid; grid-template-columns: minmax(0,160px) minmax(0,1fr); align-items:start; gap:1.25rem; padding:1.4rem 0; border-block:1px solid #af945e; margin-block:2rem; }
+  .rezept h2 { margin:0; scroll-margin-top:8rem; }
+  .rezept img { width:100%; max-width:160px; height:auto; border-radius:10px; }
+  .rezept-links {display:flex; flex-wrap:wrap; gap:.7rem;}
+  .rezept-links a, .rezept-links button { font:inherit; font-weight:700; padding:.7rem 1rem; text-decoration:underline; border:1px solid #ffda8b; border-radius:.4rem; cursor:pointer; color:#ffda8b; background:#142d46; overflow-wrap:anywhere; }
+  .rezept-links :is(a,button):focus-visible { outline:3px solid white; outline-offset:3px; }
+  .rezept input { width:100%; font:inherit; }
+  @media(max-width:620px){.rezept{grid-template-columns:minmax(0,1fr)}}
+  @media print { .rezept-links, #rezept-status, #rezept-fallback {display:none} .rezeptseite,.rezeptseite :is(h1,h2,h3,a),.rezept h2{color:black;background:white} h2,h3{break-after:avoid} }
+</style>
