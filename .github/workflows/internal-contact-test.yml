@@ -1,0 +1,27 @@
+name: Interner Kontaktformular-Test
+on:
+  push:
+    branches: [internal-contact-test-20270101]
+    paths: ['.github/workflows/internal-contact-test.yml']
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Live-Formular einmalig absenden (keine echte Buchung)
+        run: |
+          set -euo pipefail
+          curl --silent --show-error --fail-with-body --max-time 30 \
+            -H 'Accept: application/json' \
+            -H 'Origin: https://www.alpenexpress.at' \
+            -H 'Cache-Control: no-cache' \
+            --data-urlencode 'typ=kontakt' \
+            --data-urlencode 'name=Interner Funktionstest' \
+            --data-urlencode 'email=office@alpenexpress.at' \
+            --data-urlencode 'anlass=Anderer Anlass' \
+            --data-urlencode 'dauer=15000' \
+            --data-urlencode 'homepage=' \
+            --data-urlencode 'nachricht=Hast du meinen Test erhalten? Interner Funktionstest 2027-01-01 KF-0940 – keine Buchung.' \
+            https://www.alpenexpress.at/anfrage.php | tee /tmp/contact-response.json
+          python3 -c 'import json; d=json.load(open("/tmp/contact-response.json")); assert d["ok"] is True'
