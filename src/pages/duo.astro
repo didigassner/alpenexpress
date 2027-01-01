@@ -5,7 +5,10 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import didie from '../assets/img/didie-martin.jpg';
-import duoBass from '../assets/img/alpenexpress-duo-bass.webp';
+import duoSilvio from '../assets/img/duo-didi-silvio-lederhosen-warmgrau.webp';
+import duoAlex from '../assets/img/duo-didi-alex-lederhosen-warmgrau.webp';
+import trioHemd from '../assets/img/alpenexpress-trio-hemd.webp';
+import trioLederhosen from '../assets/img/alpenexpress-trio-lederhosen.webp';
 ---
 
 <Base
@@ -30,14 +33,12 @@ import duoBass from '../assets/img/alpenexpress-duo-bass.webp';
     <div class="wrap band-block">
       <div class="grid grid--2 align-start">
         <figure>
-          <Image
-            src={duoBass}
-            alt="Die Alpenexpress Partyband im Duo vor blauem Hintergrund: links Silvio am Bass, mit Schiebermütze, weissem Hemd und blauem E-Bass, rechts Didi Martin am Keyboard, mit schwarzer Schirmmütze und Umhänge-Keyboard an einem Standmikrofon. Beide tragen schwarze Hosen."
-            class="photo"
-            widths={[480, 800, 1200]}
-            sizes="(max-width: 760px) 100vw, 560px"
-            loading="lazy"
-          />
+          <Image src={duoSilvio} alt="Didi Martin mit Keyboard und Silvio am Bass, in Lederhosen vor warmgrauem Hintergrund" class="photo" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 560px" loading="lazy" />
+          <figcaption>Didi und Silvio – Alpenexpress Duo</figcaption>
+        </figure>
+        <figure>
+          <Image src={duoAlex} alt="Didi Martin mit Keyboard und Alex an der Gitarre, in Lederhosen vor warmgrauem Hintergrund" class="photo" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 560px" loading="lazy" />
+          <figcaption>Didi und Alex – Alpenexpress Duo</figcaption>
         </figure>
       </div>
       <div>
@@ -67,6 +68,14 @@ import duoBass from '../assets/img/alpenexpress-duo-bass.webp';
         </div>
       </div>
       <div class="grid grid--2 align-start">
+        <figure>
+          <Image src={trioHemd} alt="Silvio am Bass, Didi Martin am Keyboard und Alex an der Gitarre in weissen Hemden" class="photo" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 560px" loading="lazy" />
+          <figcaption>Alpenexpress Partyband Trio in weissen Hemden</figcaption>
+        </figure>
+        <figure>
+          <Image src={trioLederhosen} alt="Silvio am Bass, Didi Martin am Keyboard und Alex an der Gitarre in Lederhosen" class="photo" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 560px" loading="lazy" />
+          <figcaption>Alpenexpress Partyband Trio in Lederhosen</figcaption>
+        </figure>
       </div>
     </div>
   </section>

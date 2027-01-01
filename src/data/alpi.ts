@@ -167,7 +167,7 @@ export const alpiThemen: AlpiThema[] = [
       {
         thema: 'besetzung',
         frage: "Wer spielt bei Alpenexpress?",
-        antwort: 'Didi Martin spielt Keyboard und singt. Silvio singt und spielt Bass oder Schlagzeug. Im Trio kommt ein dritter Musiker mit Gitarre und Gesang dazu.',
+        antwort: 'Didi Martin spielt Keyboard und singt. Silvio singt und spielt Bass oder Schlagzeug. Alex singt und spielt E- und Akustikgitarre.',
       },
       {
         thema: 'duo',

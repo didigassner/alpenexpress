@@ -17,4 +17,9 @@ export const musiker = [
       'Silvio ist in Salzburg geboren und lebt in Hohenems. Schon mit acht Jahren stand er gemeinsam mit seinem Vater auf der Bühne. Er ist ausgebildeter Schlagzeuger, Bassist und Sänger und spielt auch Keyboard. Seine Schwerpunkte sind Schlager, volkstümliche Musik sowie Tanz- und Unterhaltungsmusik.',
     ],
   },
+  {
+    name: 'Alex',
+    rolle: 'Gitarre und Gesang',
+    absaetze: ['Er singt und spielt E- und Akustikgitarre in der Alpenexpress Partyband.'],
+  },
 ];
