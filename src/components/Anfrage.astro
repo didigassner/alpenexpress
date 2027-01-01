@@ -50,8 +50,8 @@ const Huelle = aufklappen ? 'details' : 'div';
 <Huelle class:list={['anfrage', { 'anfrage--hervorgehoben': hervorgehoben, 'anfrage--aufklappbar': aufklappen }]}>
   {aufklappen && <summary class="btn anfrage__oeffnen">{aufklappen}</summary>}
   <div class="anfrage__erfolg" id={id('erfolg')} tabindex="-1" role="status" hidden>
-    <h3>{sie ? 'Prüfen Sie Ihr E-Mail-Postfach' : 'Schau jetzt in dein E-Mail-Postfach'}</h3>
-    <p>{sie ? 'Bitte öffnen Sie die Bestätigungsmail und bestätigen Sie Ihre Anfrage.' : 'Bitte öffne die Bestätigungsmail und bestätige deine Anfrage.'}</p>
+    <h3>{sie ? 'Vielen Dank für Ihre Anfrage!' : 'Vielen Dank für deine Anfrage!'}</h3>
+    <p>{sie ? 'Ihre Anfrage ist bei uns eingegangen.' : 'Deine Anfrage ist bei uns eingegangen.'}</p>
   </div>
 
   <form
@@ -150,8 +150,8 @@ const Huelle = aufklappen ? 'details' : 'div';
 
     <p class="anfrage__hinweis" id={id('bestaetigungshinweis')}>
       {sie
-        ? 'Bitte bestätigen Sie Ihre Anfrage nach dem Absenden per E-Mail. Erst dann erhalten wir sie.'
-        : 'Bitte bestätige deine Anfrage nach dem Absenden per E-Mail. Erst dann erhalten wir sie.'}
+        ? 'Ihre Anfrage wird direkt an uns übermittelt.'
+        : 'Deine Anfrage wird direkt an uns übermittelt.'}
     </p>
 
     <button class="btn anfrage__senden" type="submit" aria-describedby={id('bestaetigungshinweis')}>
