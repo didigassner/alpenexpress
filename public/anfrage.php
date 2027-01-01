@@ -20,7 +20,8 @@ const SENDER = 'website@alpenexpress.at';
 const CONFIRM_FORM = 'kontakt';
 const VERIFY_TTL = 3600;
 const CONFIRM_LOCK_SECONDS = 600;
-const LIMIT_PER_IP = 5;    // pro Stunde
+const CONFIRM_ATTEMPTS = 3;
+const LIMIT_PER_IP = 10;    // pro Stunde
 const LIMIT_TOTAL = 50;    // pro 24 Stunden, Schutz vor Mail-Flut aus vielen Quellen
 const MIN_FILL_MS = 3000;  // schneller füllt kein Mensch das Formular aus
 const MAX_FIELDS = 20;
@@ -259,12 +260,13 @@ function claimConfirmationSlot(string $email): bool
         }
     }
 
-    foreach ($entries as $entry) {
-        if ($entry['h'] === $key) {
-            flock($handle, LOCK_UN);
-            fclose($handle);
-            return false;
-        }
+    $attempts = count(array_filter($entries, function ($entry) use ($key) {
+        return $entry['h'] === $key;
+    }));
+    if ($attempts >= CONFIRM_ATTEMPTS) {
+        flock($handle, LOCK_UN);
+        fclose($handle);
+        return false;
     }
 
     $entries[] = ['h' => $key, 't' => $now];
@@ -298,7 +300,7 @@ function verificationPage(string $heading, string $token = ''): void
     echo '<!doctype html><html lang="de"><meta charset="utf-8"><title>Anfrage bestätigen</title><main>';
     echo '<h1>' . htmlspecialchars($heading, ENT_QUOTES, 'UTF-8') . '</h1>';
     if ($token !== '') {
-        echo '<form method="post"><input type="hidden" name="verify" value="' . $token
+        echo '<form method="post" action="/anfrage.php"><input type="hidden" name="verify" value="' . $token
             . '"><button type="submit">Anfrage bestätigen und senden</button></form>';
     }
     echo '</main></html>';
@@ -426,7 +428,7 @@ if ($token !== null && ($method === 'GET' || $method === 'POST')) {
     @unlink($file);
     fclose($handle);
     sendReceipt($typ, $replyTo);
-    verificationPage('Danke, deine Anfrage wurde weitergeleitet');
+    verificationPage('Vielen Dank! Deine Anfrage ist bei uns eingegangen. Wir melden uns so bald wie möglich bei dir.');
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
