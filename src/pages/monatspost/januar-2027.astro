@@ -1,0 +1,119 @@
+---
+import { u } from '../../lib/url';
+import Base from '../../layouts/Base.astro';
+import MonatspostAktionen from '../../components/MonatspostAktionen.astro';
+import { Image } from 'astro:assets';
+import buehne from '../../assets/img/buehne.webp';
+import alex from '../../assets/img/alex-biografie.jpg';
+import trio from '../../assets/img/alpenexpress-trio-hemd.webp';
+import kriessernDuo from '../../assets/rueckblick/kriessern-duo.webp';
+---
+
+<Base title="Alpenexpress-Monatspost – Dezember 2026" description="Ausgabe 2 der Alpenexpress-Monatspost, veröffentlicht am 1. Jänner 2027.">
+  <header class="monatspost-kopf" style={`--magazin-bg: url(${buehne.src})`}>
+    <div class="wrap narrow">
+      <p>Didi Martin präsentiert die</p>
+      <h1>Alpenexpress-Monatspost</h1>
+      <p>Ausgabe 2 · Dezember 2026 · veröffentlicht am 1. Jänner 2027</p>
+    </div>
+  </header>
+  <MonatspostAktionen />
+  <article class="section monatspost">
+    <div class="wrap narrow">
+      <p><strong>Servus, liebe Musikfreunde!</strong></p>
+      <p>Wir wünschen euch und euren Familien ein gesundes, glückliches und musikalisches Jahr 2027! Auch für uns als Trio wünschen wir uns ein tolles, erfolgreiches Jahr mit vielen schönen Auftritten, begeistertem Publikum und viel Freude am gemeinsamen Musizieren. Danke an alle Musikfreunde und Veranstalter für euer Vertrauen!</p>
+      <h2>Servus Alex, willkommen in der Band!</h2>
+      <p>Mit dem neuen Jahr begrüßen wir Alex bei der Alpenexpress Partyband. Er bringt Gitarre und Gesang ins Trio. Schön, dass du dabei bist, Alex! Wir freuen uns auf die ersten gemeinsamen Auftritte.</p>
+      <Image src={alex} alt="Alex, Gitarre und Gesang" width={320} class="auftrittsfoto" style="max-width:320px" />
+      <h2>Das Alpenexpress-Trio</h2>
+      <p>Auch Silvio stellen wir euch noch einmal vor. Er spielt Schlagzeug, Bass und Keyboard und singt. Didi ist am Keyboard und am Mikrofon dabei. Zusammen mit Alex sind wir ab Jänner als Trio auf der Bühne.</p>
+      <Image src={trio} alt="Die Alpenexpress Partyband mit Silvio, Didi und Alex" width={760} class="auftrittsfoto" />
+      <h2>Rückblick: Tanzabend im Sternen in Kriessern</h2>
+      <p>Am 5. Dezember spielten Didi und Silvio im Duo vor vollem Haus im Gasthaus Sternen in Kriessern. Getanzt wurde zu Schlagern, Bachata, Tango und Rock ’n’ Roll. Danke an alle, die mit uns gefeiert haben!</p>
+      <Image src={kriessernDuo} alt="Didi und Silvio beim Tanzabend in Kriessern" width={760} class="auftrittsfoto" />
+      <p><a href={u('/rueckblick/tanzabend-sternen-kriessern/')}>Zum Rückblick</a></p>
+      <h2>Neues auf unserer Homepage</h2>
+      <p>Entdeckt unsere überarbeitete <a href={u('/mediathek/')}>Mediathek</a> mit Hörproben und Videos. Mit <a href={u('/#alpi-songliste')}>Alpis Musikwunschliste</a> könnt ihr eure Lieblingstitel auswählen. Auftrittsanfragen könnt ihr direkt über unsere Homepage stellen.</p>
+      <h2>Alpis Vorschau</h2>
+      <p>Freut euch auf eine stimmungsvolle Faschingszeit mit viel Live-Musik, Tanz und guter Laune! Unsere öffentlichen Auftrittstermine findet ihr rechtzeitig auf unserer Homepage.</p>
+      <h2>Ab ins Studio!</h2>
+      <p>Neben dem Fasching steht viel Studioarbeit für neue Titel der Alpenexpress Partyband an. Mehr verraten wir noch nicht – lasst euch überraschen!</p>
+      <p>Wo Alpenexpress draufsteht, ist Stimmung drin!</p>
+      <p>Musikalische Grüße<br />Didi, Silvio und Alex – eure Alpenexpress Partyband</p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  @media print {
+    .monatspost-kopf {
+      background: white;
+      color: #182639;
+      padding: 0;
+    }
+
+    .auftrittsfoto {
+      max-height: 75mm;
+      width: auto;
+      max-width: 100%;
+    }
+
+    .frage-des-monats {
+      break-inside: avoid;
+    }
+  }
+
+  .monatspost-kopf {
+    background: linear-gradient(90deg, #081b30dd, #081b3066), var(--magazin-bg) center / cover;
+    color: #fff;
+    padding: clamp(32px, 7vw, 64px) 0;
+  }
+
+  .monatspost-kopf h1 {
+    color: inherit;
+    overflow-wrap: anywhere;
+  }
+
+  .monatspost-kopf p {
+    margin-bottom: 0;
+  }
+
+  .auftrittsfoto {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 24px;
+  }
+
+  .kriessern-fotos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 16px;
+  }
+
+  .kriessern-fotos figure {
+    margin: 0;
+  }
+
+  .kriessern-fotos img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .monatspost h2,
+  .frage-des-monats h3 {
+    color: #ffda8b;
+  }
+
+  .frage-des-monats {
+    border-left: 4px solid var(--stahlblau);
+    background: #142d46;
+    padding: 18px 22px;
+    margin: 24px 0;
+  }
+  .monatspost { background: #081b30; color: #fff; }
+  .monatspost a { color: #ffda8b; }
+  .monatspost-kopf p { font-size: .85rem; }
+  @media print { .monatspost, .monatspost-kopf, .frage-des-monats { background: white !important; color: #182639 !important; } .monatspost h2, .monatspost h3, .monatspost a { color: #182639 !important; } }
+</style>
