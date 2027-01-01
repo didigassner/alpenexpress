@@ -298,7 +298,7 @@ function verificationPage(string $heading, string $token = ''): void
     echo '<!doctype html><html lang="de"><meta charset="utf-8"><title>Anfrage bestätigen</title><main>';
     echo '<h1>' . htmlspecialchars($heading, ENT_QUOTES, 'UTF-8') . '</h1>';
     if ($token !== '') {
-        echo '<form method="post"><input type="hidden" name="verify" value="' . $token
+        echo '<form method="post" action="/anfrage.php"><input type="hidden" name="verify" value="' . $token
             . '"><button type="submit">Anfrage bestätigen und senden</button></form>';
     }
     echo '</main></html>';
@@ -426,7 +426,7 @@ if ($token !== null && ($method === 'GET' || $method === 'POST')) {
     @unlink($file);
     fclose($handle);
     sendReceipt($typ, $replyTo);
-    verificationPage('Danke, deine Anfrage wurde weitergeleitet');
+    verificationPage('Vielen Dank! Deine Anfrage ist bei uns eingegangen. Wir melden uns so bald wie möglich bei dir.');
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
