@@ -29,10 +29,18 @@
 .stage__main { position: relative; }
 .stage__band {
   position: absolute;
-  width: 57%; max-height: 105%; object-fit: contain; object-position: center bottom;
+  width: 57%; max-height: 105%;
+  /* Der Ausschnitt entspricht dem bisherigen Startbild. Links Platz für den Bass lassen. */
+  aspect-ratio: 1147 / 990;
+  object-fit: cover;
+  object-position: 33% 10%;
   right: -3%;
   bottom: -3%;
-  mask-image: linear-gradient(black 80%, transparent 99%);
+  --band-fade: 80%;
+  mask-image:
+    linear-gradient(transparent, black 4%, black var(--band-fade), transparent 99%),
+    linear-gradient(to right, transparent, black 7%, black 92%, transparent);
+  mask-composite: intersect;
   filter: drop-shadow(0 0 25px #0e2d4d70);
   z-index: -1;
 }
@@ -159,7 +167,7 @@
     width: min(99%, 470px);
     max-height: none;
     margin: 0 auto max(-15%, -70px);
-    mask-image: linear-gradient(black 73%, transparent 98%);
+    --band-fade: 73%;
     filter: none;
   }
   .stage__copy { position: relative; padding: 0 0 22px; text-align: center; }
