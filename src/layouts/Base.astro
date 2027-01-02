@@ -24,6 +24,7 @@ interface Props {
   artistPage?: boolean;
   artistPortrait?: ImageMetadata;
   noindex?: boolean;
+  googleSiteVerification?: string;
   jsonLd?: Record<string, unknown>[];
 }
 
@@ -97,6 +98,9 @@ const website = {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {!isPreview && Astro.props.googleSiteVerification && (
+      <meta name="google-site-verification" content={Astro.props.googleSiteVerification} />
+    )}
     <meta name="theme-color" content="#16181d" />
     {!artistPage && <>
       <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
