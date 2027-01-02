@@ -22,7 +22,6 @@ import festzelt from '../assets/img/festzelt-vereinsfest.webp';
 import didie from '../assets/img/didie-martin.jpg';
 import buchungsFoto from '../assets/img/alpenexpress-live-loruens.webp';
 import loruensPoster from '../assets/videos/loruens-poster.jpg';
-import duoFoto from '../assets/img/alpenexpress-duo-bass.webp';
 import hotelSpecial from '../assets/img/hotel-special-2027.webp';
 import { site } from '../data/site';
 import { buchungAntwort } from '../data/buchung';
@@ -173,19 +172,6 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
         ))}
       </div>
       <a class="weiter" href={u('/anlaesse/')}>Weitere Anlässe <Icon name="arrow" /></a>
-      <div class="bandinfo">
-        <Image src={duoFoto} alt="Silvio mit Bass und Didi Martin mit Keytar" class="photo duo" widths={[280, 480, 640]} sizes="(max-width: 600px) 70vw, 280px" />
-        <div>
-          <span class="eyebrow">Didi Martin, Silvio &amp; Alex</span>
-          <h2>Musik, die Generationen verbindet!</h2>
-          <p>Wir spielen für euch im Duo, auf Anfrage auch im Trio mit Alex an der Gitarre und am Mikrofon oder solo. Beim Firmen-Oktoberfest in Zürich waren wir schon zum siebten Mal in Folge dabei.</p>
-          <div class="btn-row">
-            <a class="weiter" href={u('/didie/')}>Didi &amp; Band <Icon name="arrow" /></a>
-            <a class="weiter" href={u('/duo/')}>Besetzungen <Icon name="arrow" /></a>
-            <a class="weiter" href={u('/didi-martin/')}>Didi Martin <Icon name="arrow" /></a>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -394,14 +380,6 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
   .weiter :global(svg), .anlaesse a :global(svg) { width: 1.15em; height: 1.15em; flex: none; }
   #live-trailer .weiter { margin-top: 12px; }
 
-  .bandinfo {
-    display: grid;
-    grid-template-columns: minmax(0, 280px) 1fr;
-    align-items: center;
-    gap: clamp(24px, 5vw, 70px);
-    margin-top: 40px;
-  }
-  .duo { max-width: 280px; width: 100%; justify-self: center; }
   .anlaesse {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -445,8 +423,7 @@ const aktuelleMonatspost = aktuellesNeueste().find((meldung) => meldung.leseHref
     .anlaesse a:hover img { transform: scale(1.05); }
   }
   @media (max-width: 720px) {
-    .anlaesse, .bandinfo { grid-template-columns: 1fr; gap: 14px; }
-    .duo { max-width: 220px; }
+    .anlaesse { grid-template-columns: 1fr; gap: 14px; }
     .anlaesse a { min-height: 165px; }
   }
 

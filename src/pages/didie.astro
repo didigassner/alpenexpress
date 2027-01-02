@@ -3,7 +3,7 @@ import { u } from '../lib/url';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import duoBuehne from '../assets/img/musiker.webp';
+import trioBuehne from '../assets/img/startbild-trio.webp';
 import didiPortraet from '../assets/img/didi-biografie-santina.webp';
 import silvioPortraet from '../assets/img/silvio-biografie.webp';
 import alexPortraet from '../assets/img/alex-biografie.jpg';
@@ -53,8 +53,8 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
   title="Didi Martin – Frontmann, Management & Band"
   description="Alpenexpress Partyband aus Vorarlberg. Live-Musik für Hochzeiten, Firmenfeiern, Zeltfeste, Oktoberfeste und Après-Ski."
 >
-  <PageHero eyebrow="Über uns" title="Didi Martin & Alpenexpress" lead="Musik für Generationen – live aus Vorarlberg. Uns verbindet die Freude daran, gemeinsam Musik zu machen." showArtistBrand={false}>
-    <Image slot="media" src={duoBuehne} class="duo-buehne" widths={[440, 760, 1147]} sizes="(max-width: 860px) 90vw, 500px" alt="Silvio am Bass und Didi Martin mit seiner Keytar" loading="eager" />
+  <PageHero eyebrow="Über uns" title="Didi Martin & Alpenexpress" lead="Live-Musik aus Vorarlberg – mit Leidenschaft und Freude an der Musik." showArtistBrand={false}>
+    <Image slot="media" src={trioBuehne} class="duo-buehne trio-startbild" widths={[440, 760, 1147, 1536]} sizes="(max-width: 859px) 440px, 650px" alt="Alpenexpress Partyband im Bühnenlicht, von links Silvio am Bass, Didi Martin mit der Keytar und Alex an der Gitarre" loading="eager" />
   </PageHero>
   <section class="section" aria-labelledby="besetzungen-titel">
     <div class="wrap">
@@ -145,7 +145,7 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
       </ul>
 
       <h2 class="spaced">Kunden (Auswahl)</h2>
-      <p class="lead">Zu unseren langjährigen Kunden zählen regionale, nationale und internationale Veranstalter und Unternehmen aus ganz Europa.</p>
+      <p class="lead">Zu unseren langjährigen Kunden zählen regionale, nationale und internationale Veranstalter und Unternehmen aus ganz Europa. Beim Firmen-Oktoberfest in Zürich waren wir schon zum siebten Mal in Folge dabei.</p>
       <ul class="tags">
         {clients.map((c) => <li>{c}</li>)}
       </ul>
@@ -160,6 +160,14 @@ const clients = ['Siemens', 'Mercedes', 'Nestlé', 'Allianz', 'TUI', 'Ford', 'Me
 </Base>
 
 <style>
+  :global(.bandseiten .page-hero .hero-with-media) .duo-buehne.trio-startbild {
+    aspect-ratio: 1147 / 990;
+    object-fit: cover;
+    object-position: 33% 10%;
+    mask-image: linear-gradient(transparent, black 4%, black 80%, transparent 99%),
+                linear-gradient(to right, transparent, black 7%, black 92%, transparent);
+    mask-composite: intersect;
+  }
   .besetzungen-grid, .profile-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 240px),1fr)); gap: 24px; }
   .besetzungen-grid .btn { min-height: 44px; white-space: normal; }
   .profile-grid article { min-width: 0; }
