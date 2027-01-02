@@ -113,5 +113,8 @@ import trioLederhosen from '../assets/img/alpenexpress-trio-lederhosen.webp';
   }
 
   .duo-photos { gap: clamp(20px, 4vw, 48px); }
+  .duo-photos figure { background: #fff; padding: 12px 12px 24px; box-shadow: 0 5px 18px rgba(0,0,0,.16); color: #222; }
+  .duo-photos figure :global(img) { display: block; width: 100%; height: auto; border-radius: 0; object-fit: contain; }
+  .duo-photos figcaption { margin-top: 12px; text-align: center; }
   @media (min-width: 761px) { .duo-photos figure:nth-child(2) { margin-top: 36px; } }
 </style>
