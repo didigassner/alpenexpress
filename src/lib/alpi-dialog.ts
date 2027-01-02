@@ -357,6 +357,12 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
     }
     const genau = songs.filter(song => song.key === q || (lied && song.key === lied));
     if (!exakt && genau.length && tag === undefined && (!thema || genau.some(song => song.key === q))) return musikZeigen(genau, worte);
+    const duoUnterschied = /\b(?:unterschied|unterscheidet|rockiger|rockigere|vergleich)\b/.test(q) && /\b(?:duo|alex|silvio|besetzungen)\b/.test(q) && !/\btrio\b/.test(q);
+    if (duoUnterschied) {
+      antworten('Unsere Duo-Besetzungen', 'Mit Didi und Alex ist das Musikprogramm etwas rockiger.');
+      link('band');
+      return;
+    }
     const vergleich = /\bduo\b.*\btrio\b|\btrio\b.*\bduo\b|welche besetzung|was (?:passt|empfiehlt|empfehlt|ratet) ihr/.test(q);
     const buchung = ['frei','kosten','angebot','hochzeit','geburtstag','firma','verein','oktober','zelt','silvester','gala','solo','duo','trio'];
     const direkt = /^(ja bitte|ja|gerne|anfragen|jetzt anfragen|buchen|jetzt buchen|anfrage offnen|angebot anfragen|ich (?:mochte|will) euch buchen)$/.test(q);
