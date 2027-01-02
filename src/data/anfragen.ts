@@ -57,6 +57,12 @@ export const anfragen = defineAnfragen({
       { name: 'name', typ: 'text', label: 'Dein Name', pflicht: true, max: 100, halb: true, autocomplete: 'name' },
       { name: 'email', typ: 'email', label: 'Deine E-Mail-Adresse', pflicht: true, halb: true, autocomplete: 'email' },
       { name: 'datum', typ: 'datum', label: 'Veranstaltungstermin', pflicht: true },
+      {
+        name: 'programm',
+        typ: 'auswahl',
+        label: 'Welches Programm interessiert euch?',
+        optionen: ['Roy-Black-Hommage', 'Schlager und Evergreens', 'Beides', 'Noch offen'],
+      },
       { name: 'nachricht', typ: 'langtext', label: 'Kurze Beschreibung der Veranstaltung', pflicht: true, hinweis: 'Was feiert ihr, wo und mit ungefähr wie vielen Gästen?' },
     ],
   },
