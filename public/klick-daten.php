@@ -477,6 +477,13 @@ function statistikMailInhalt(string $woche, array $bucket): array
     $anfrage = (int) ($bucket['anfrageSongliste'] ?? 0);
     $aufrufe = $bucket['seitenaufrufe'] ?? 'keine Messdaten';
     $versendet = $bucket['auftrittsanfragen'] ?? 'keine Messdaten';
+    $seiten = $bucket['seiten'] ?? null;
+    $seitenzahl = static function (string $pfad) use ($seiten): string {
+        if (!is_array($seiten)) {
+            return 'keine Messdaten';
+        }
+        return (string) ((int) ($seiten[$pfad] ?? 0) + (int) ($seiten[rtrim($pfad, '/')] ?? 0));
+    };
     $zeilen = [
         'Wochenübersicht der anonymen Klickzählung',
         'Woche ' . $nr . '/' . $jahr . ' (' . $von . ' bis ' . $bis . ')',
@@ -485,6 +492,10 @@ function statistikMailInhalt(string $woche, array $bucket): array
         'Versendete Auftrittsanfragen: ' . $versendet,
         'Songliste öffnen: ' . $stil,
         'Wunschtitel anfragen: ' . $anfrage,
+        '',
+        'Künstlerseiten – Seitenaufrufe',
+        'Didi Martin: ' . $seitenzahl('/didi-martin/'),
+        'Roy-Black-Hommage: ' . $seitenzahl('/roy-black/'),
         '',
         'Gespeichert werden nur Summen. Keine Namen, keine IP-Adressen und keine Statistik-Cookies für Besucher.',
         '',
@@ -911,6 +922,21 @@ function statistikSelbsttest(): int
     $pruefe(!str_contains($mail, 'Schlager') && !str_contains($mail, 'Stilwahl'), 'Mail nennt keine Stile');
     $pruefe(!str_contains($mail, $passwort), 'Mail enthält kein Passwort');
     copy($mailDatei, sys_get_temp_dir() . '/klick-wochenmail-beispiel.txt');
+
+    // Die Künstlerseiten unabhängig vom Rang in der Wochenmail prüfen.
+    $testseiten = [];
+    for ($i = 1; $i <= 10; $i++) {
+        $testseiten["/test-{$i}/"] = 20;
+    }
+    $testseiten['/didi-martin/'] = 7;
+    $testseiten['/roy-black/'] = 3;
+    $testmail = statistikMailInhalt($woche, ['seiten' => $testseiten])['text'];
+    $pruefe(str_contains($testmail, "Didi Martin: 7\nRoy-Black-Hommage: 3\n"), 'Beide Künstlerseiten auch ausserhalb der Top Ten');
+    $pruefe(!str_contains($testmail, '/didi-martin/:') && str_contains($testmail, '/test-10/: 20'), 'Top Ten bleiben unverändert');
+    $testmail = statistikMailInhalt($woche, ['seiten' => ['/didi-martin/' => 1]])['text'];
+    $pruefe(str_contains($testmail, "Didi Martin: 1\nRoy-Black-Hommage: 0\n"), 'Keine Aufrufe als Null anzeigen');
+    $testmail = statistikMailInhalt($woche, [])['text'];
+    $pruefe(str_contains($testmail, "Didi Martin: keine Messdaten\nRoy-Black-Hommage: keine Messdaten\n"), 'Fehlende Messdaten von null Aufrufen unterscheiden');
 
     $beispielWoche = statistikIsoWoche($montag);
     $beispiel = statistikAendern(function (array &$daten) use ($beispielWoche): string {
