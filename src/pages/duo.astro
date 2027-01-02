@@ -13,16 +13,16 @@ import trioLederhosen from '../assets/img/alpenexpress-trio-lederhosen.webp';
 
 <Base
   title="Live-Musik in Vorarlberg als Solo, Duo oder Trio"
-  description="Live-Musik aus Vorarlberg: Didi Martin als Alleinunterhalter, im Duo mit Silvio oder im Trio. Für Tanzabende, Hochzeiten, Firmenfeiern und Zeltfeste."
+  description="Live-Musik aus Vorarlberg: Didi Martin als Alleinunterhalter, im Duo mit Silvio oder Alex oder im Trio. Für Tanzabende, Hochzeiten, Firmenfeiern und Zeltfeste."
 >
-  <PageHero eyebrow="Live-Musik aus Vorarlberg" title="Didi Martin live – Solo, Duo und Trio" lead="Didi Martin ist der Frontmann bei jeder Besetzung. Im Duo spielt er am Keyboard mit Silvio am Bass. Im Trio ergänzt Alex die Band mit Gitarre und Gesang. Solo und Trio sind auf Anfrage buchbar." />
+  <PageHero eyebrow="Live-Musik aus Vorarlberg" title="Didi Martin live – Solo, Duo und Trio" lead="Didi Martin ist der Frontmann bei jeder Besetzung. Im Duo spielt Didi Martin gemeinsam mit Silvio oder Alex. Im Trio stehen alle drei Musiker gemeinsam auf der Bühne. Solo und Trio sind auf Anfrage buchbar." />
 
   <section class="section" aria-labelledby="besetzungen">
     <div class="wrap prose">
       <h2 id="besetzungen">Welche Besetzung passt zu deinem Fest?</h2>
       <ul>
         <li><strong>Solo auf Anfrage:</strong> Didi Martin mit Gesang und Keyboard für Tanzabende, Partys und kleinere Zeltfeste. Musikalisch reicht das Programm von Volksmusik bis Rock.</li>
-        <li><strong>Duo:</strong> Didi und Silvio mit zwei Stimmen, Keyboard und Bass, etwa für Hochzeiten, Tanzabende und Firmenfeiern.</li>
+        <li><strong>Duo:</strong> Didi mit Silvio oder Alex, mit zwei Stimmen und Keyboard sowie Bass oder Gitarre, etwa für Hochzeiten, Tanzabende und Firmenfeiern.</li>
         <li><strong>Trio auf Anfrage:</strong> Drei Stimmen und voller Bandsound, etwa für Zeltfeste, Vereinsfeste und grosse Hochzeiten.</li>
       </ul>
       <p>Ob solo, im Duo oder im Trio: Uns ist wichtig, dass du und deine Gäste mit der Musik zufrieden sind. Deshalb stimmen wir Musik und Lautstärke mit dir auf dein Fest ab.</p>
@@ -31,19 +31,19 @@ import trioLederhosen from '../assets/img/alpenexpress-trio-lederhosen.webp';
 
   <section class="section">
     <div class="wrap band-block">
-      <div class="grid grid--2 align-start">
-        <figure>
-          <Image src={duoSilvio} alt="Didi Martin mit Keyboard und Silvio am Bass, in Lederhosen vor warmgrauem Hintergrund" class="photo" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 560px" loading="lazy" />
-          <figcaption>Didi und Silvio – Alpenexpress Duo</figcaption>
-        </figure>
+      <div class="grid grid--2 align-start duo-photos">
         <figure>
           <Image src={duoAlex} alt="Didi Martin mit Keyboard und Alex an der Gitarre, in Lederhosen vor warmgrauem Hintergrund" class="photo" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 560px" loading="lazy" />
           <figcaption>Didi und Alex – Alpenexpress Duo</figcaption>
         </figure>
+        <figure>
+          <Image src={duoSilvio} alt="Didi Martin mit Keyboard und Silvio am Bass, in Lederhosen vor warmgrauem Hintergrund" class="photo" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 560px" loading="lazy" />
+          <figcaption>Didi und Silvio – Alpenexpress Duo</figcaption>
+        </figure>
       </div>
       <div>
         <span class="eyebrow">Unser Motto</span>
-        <h2 id="duo">Tanzmusik im Duo mit Didi und Silvio</h2>
+        <h2 id="duo">Tanzmusik im Duo mit Didi und Silvio oder Alex</h2>
         <p>
           Vom Essen bis zur Party passen wir Musik und Lautstärke an dein Fest an. Die passende Ton- und Lichtanlage bringen wir mit.
         </p>
@@ -112,4 +112,6 @@ import trioLederhosen from '../assets/img/alpenexpress-trio-lederhosen.webp';
     margin: 0;
   }
 
+  .duo-photos { gap: clamp(20px, 4vw, 48px); }
+  @media (min-width: 761px) { .duo-photos figure:nth-child(2) { margin-top: 36px; } }
 </style>
