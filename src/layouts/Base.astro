@@ -8,7 +8,6 @@ import Footer from '../components/Footer.astro';
 import SeiteTeilen from '../components/SeiteTeilen.astro';
 import ContactBand from '../components/ContactBand.astro';
 import { site } from '../data/site';
-import SocialLinks from '../components/SocialLinks.astro';
 import ogDefault from '../assets/img/didie-martin.jpg';
 import albumCover from '../assets/img/didi-martin-ich-denk-an-dich.webp';
 
@@ -130,7 +129,7 @@ const website = {
             <img src={albumCover.src} alt="Didi Martin" width="600" height="600" />
           </span>
           {artistPortrait && <img src={artistPortrait.src} alt="Didi Martin heute, mit Käppi" width="72" height="72" style="width: 4.5rem; height: 4.5rem; object-fit: cover; object-position: center 35%; border-radius: 50%;" />}
-          <a href={u('/')}>Zur Startseite</a>
+          <a class="artist-phone" href={site.phoneHref}>Tel. {site.phone}</a>
         </div>
       </header>
     ) : <Header />}
@@ -141,7 +140,6 @@ const website = {
     {artistPage ? (
       <footer class="artist-footer">
         <div class="wrap">
-          <SocialLinks youtube />
           <SeiteTeilen title={fullTitle} variante="hell" />
           <p class="artist-footer__links">
             <a href={u('/impressum/')}>Impressum</a>
@@ -239,6 +237,14 @@ const website = {
     flex-wrap: wrap;
     gap: 12px;
     padding-block: 10px;
+  }
+  .artist-phone {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-underline-offset: .2em;
   }
   .artist-header__schriftzug {
     position: relative;
