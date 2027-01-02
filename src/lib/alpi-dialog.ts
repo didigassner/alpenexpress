@@ -359,7 +359,7 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
     if (!exakt && genau.length && tag === undefined && (!thema || genau.some(song => song.key === q))) return musikZeigen(genau, worte);
     const duoUnterschied = /\b(?:unterschied|unterscheidet|rockiger|rockigere|vergleich)\b/.test(q) && /\b(?:duo|alex|silvio|besetzungen)\b/.test(q) && !/\btrio\b/.test(q);
     if (duoUnterschied) {
-      antworten('Unsere Duo-Besetzungen', 'Mit Didi und Alex ist das Musikprogramm etwas rockiger.');
+      antworten('Unsere Duo-Besetzungen', 'Mit Didi und Alex ist das Musikprogramm wesentlich rockiger.');
       link('band');
       return;
     }
