@@ -6,7 +6,6 @@ import { getImage } from 'astro:assets';
 import Icon from '../components/Icon.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import SeiteTeilen from '../components/SeiteTeilen.astro';
 import ContactBand from '../components/ContactBand.astro';
 import { site } from '../data/site';
 import ogDefault from '../assets/img/didie-martin.jpg';
@@ -130,7 +129,7 @@ const website = {
             <img src={albumCover.src} alt="Didi Martin" width="600" height="600" />
           </span>
           {artistPortrait && <img src={artistPortrait.src} alt="Didi Martin heute, mit Käppi" width="72" height="72" style="width: 4.5rem; height: 4.5rem; object-fit: cover; object-position: center 35%; border-radius: 50%;" />}
-          <a class="artist-whatsapp" href={site.whatsappHref} target="_blank" rel="noopener noreferrer">
+          <a class="artist-whatsapp" id={artistPortrait ? 'anfrage-hommage' : undefined} href={site.whatsappHref} target="_blank" rel="noopener noreferrer">
             <Icon name="whatsapp" width="22" height="22" /> Kontakt WhatsApp
           </a>
         </div>
@@ -143,7 +142,6 @@ const website = {
     {artistPage ? (
       <footer class="artist-footer">
         <div class="wrap">
-          <SeiteTeilen title={fullTitle} variante="hell" />
           <p class="artist-footer__links">
             <a href={u('/impressum/')}>Impressum</a>
             <a href={u('/datenschutz/')}>Datenschutz</a>
@@ -275,6 +273,6 @@ const website = {
     height: auto;
   }
   .artist-footer { border-top: 1px solid var(--line); padding-block: 28px 16px; }
-  .artist-footer__links { margin: 20px 0 0; }
+  .artist-footer__links { margin: 0; }
   .artist-footer__links a + a { margin-inline-start: 1rem; }
 </style>
