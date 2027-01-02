@@ -3,12 +3,12 @@ import { u, isPreview } from '../lib/url';
 import '../styles/global.css';
 import '../styles/bandseiten.css';
 import { getImage } from 'astro:assets';
+import Icon from '../components/Icon.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SeiteTeilen from '../components/SeiteTeilen.astro';
 import ContactBand from '../components/ContactBand.astro';
 import { site } from '../data/site';
-import SocialLinks from '../components/SocialLinks.astro';
 import ogDefault from '../assets/img/didie-martin.jpg';
 import albumCover from '../assets/img/didi-martin-ich-denk-an-dich.webp';
 
@@ -130,7 +130,9 @@ const website = {
             <img src={albumCover.src} alt="Didi Martin" width="600" height="600" />
           </span>
           {artistPortrait && <img src={artistPortrait.src} alt="Didi Martin heute, mit Käppi" width="72" height="72" style="width: 4.5rem; height: 4.5rem; object-fit: cover; object-position: center 35%; border-radius: 50%;" />}
-          <a href={u('/')}>Zur Startseite</a>
+          <a class="artist-whatsapp" href={site.whatsappHref} target="_blank" rel="noopener noreferrer">
+            <Icon name="whatsapp" width="22" height="22" /> Kontakt WhatsApp
+          </a>
         </div>
       </header>
     ) : <Header />}
@@ -141,7 +143,6 @@ const website = {
     {artistPage ? (
       <footer class="artist-footer">
         <div class="wrap">
-          <SocialLinks youtube />
           <SeiteTeilen title={fullTitle} variante="hell" />
           <p class="artist-footer__links">
             <a href={u('/impressum/')}>Impressum</a>
@@ -239,6 +240,24 @@ const website = {
     flex-wrap: wrap;
     gap: 12px;
     padding-block: 10px;
+  }
+  .artist-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    color: #fff;
+    background: #086846;
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+  .artist-whatsapp:hover { color: #fff; background: #054b34; }
+  @media (max-width: 480px) {
+    .artist-whatsapp { width: 100%; }
   }
   .artist-header__schriftzug {
     position: relative;
