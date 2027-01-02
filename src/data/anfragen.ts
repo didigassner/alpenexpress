@@ -43,6 +43,30 @@ const kontaktAnfrage = {
 export const anfragen = defineAnfragen({
   kontakt: kontaktAnfrage,
 
+  'didi-martin': {
+    titel: 'Anfrage für Didi Martin',
+    ton: 'du',
+    betreff: 'Anfrage für Didi Martin',
+    betreffFelder: [],
+    knopf: 'Anfrage senden',
+    danke: {
+      titel: 'Danke für deine Anfrage!',
+      text: 'Das Management von Didi Martin meldet sich so bald wie möglich bei dir.',
+    },
+    felder: [
+      { name: 'name', typ: 'text', label: 'Dein Name', pflicht: true, max: 100, halb: true, autocomplete: 'name' },
+      { name: 'email', typ: 'email', label: 'Deine E-Mail-Adresse', pflicht: true, halb: true, autocomplete: 'email' },
+      { name: 'datum', typ: 'datum', label: 'Veranstaltungstermin', pflicht: true },
+      {
+        name: 'programm',
+        typ: 'auswahl',
+        label: 'Welches Programm interessiert euch?',
+        optionen: ['Roy-Black-Hommage', 'Schlager und Evergreens', 'Beides', 'Noch offen'],
+      },
+      { name: 'nachricht', typ: 'langtext', label: 'Kurze Beschreibung der Veranstaltung', pflicht: true, hinweis: 'Was feiert ihr, wo und mit ungefähr wie vielen Gästen?' },
+    ],
+  },
+
   'didi-hilft': {
     ...kontaktAnfrage,
     titel: 'Didi hilft',

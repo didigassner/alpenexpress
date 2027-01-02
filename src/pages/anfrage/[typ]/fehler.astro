@@ -16,6 +16,17 @@ const lead = sie
   : 'Deine Anfrage konnte leider nicht gesendet werden. Bitte geh zurück und prüfe deine Angaben, vor allem die E-Mail-Adresse – oder schreib uns direkt.';
 ---
 
+{a.id === 'didi-martin' ? (
+  <Base artistPage title="Anfrage nicht gesendet" description="Bitte prüfe deine Angaben." noindex noContactBand>
+    <section class="section">
+      <div class="wrap narrow">
+        <h1>Anfrage nicht gesendet</h1>
+        <p>Bitte prüfe deine Angaben oder kontaktiere Didi Martin über WhatsApp.</p>
+        <a class="btn" href={u('/didi-martin/#management')}>Zurück zum Formular</a>
+      </div>
+    </section>
+  </Base>
+) : (
 <Base title="Anfrage nicht gesendet" description={lead} noindex noContactBand>
   <PageHero eyebrow={a.titel} title="Das hat leider nicht geklappt" lead={lead}>
     <div class="btn-row" style="margin-top: 24px">
@@ -25,3 +36,4 @@ const lead = sie
     <p style="margin-top: 16px">Oder per E-Mail an <a href={`mailto:${site.email}`}>{site.email}</a>. <a href={u('/')}>Zur Startseite</a></p>
   </PageHero>
 </Base>
+)}
