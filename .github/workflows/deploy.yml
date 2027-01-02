@@ -28,6 +28,8 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Wochenstatistik ohne Mailversand prüfen
+        run: php public/klick-daten.php selbsttest
       - run: npm ci
       - run: npm run build
 
