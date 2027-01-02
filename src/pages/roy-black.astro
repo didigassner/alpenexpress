@@ -3,6 +3,38 @@ import { Image } from 'astro:assets';
 import albumCover from '../assets/img/didi-martin-ich-denk-an-dich.webp';
 import aktuellesPortraet from '../assets/img/didi-biografie-santina.webp';
 import { u } from '../lib/url';
+import { site } from '../data/site';
+
+const titel = 'Didi Martin singt Roy Black – Live-Hommage buchen';
+const beschreibung = 'Didi Martin singt die Lieder von Roy Black. Hörprobe «Fremde Erde», Fotos aus der Zeit der Rudi-Carrell-Show 1992 und Anfragen für Live-Auftritte per WhatsApp.';
+const hommage = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  url: new URL('/roy-black/', site.url).href,
+  name: titel,
+  description: beschreibung,
+  inLanguage: 'de-AT',
+  about: { '@type': 'Person', name: 'Roy Black' },
+  mainEntity: {
+    '@type': 'Service',
+    name: 'Didi Martin – Roy-Black-Hommage',
+    serviceType: 'Live-Gesang',
+    provider: {
+      '@type': 'Person',
+      '@id': new URL('/didi-martin/#didi-martin', site.url).href,
+      name: 'Didi Martin',
+      jobTitle: 'Sänger',
+      url: new URL('/didi-martin/', site.url).href,
+    },
+    areaServed: ['Vorarlberg', 'Ostschweiz', 'Liechtenstein'],
+  },
+  audio: {
+    '@type': 'AudioObject',
+    name: 'Fremde Erde – Hörprobe von Didi Martin',
+    contentUrl: new URL('/audio/fremde-erde.mp3', site.url).href,
+    encodingFormat: 'audio/mpeg',
+  },
+};
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 
@@ -28,17 +60,21 @@ const coverfotos: Galeriefoto[] = [
 ];
 ---
 
-<Base artistPage artistPortrait={aktuellesPortraet} title="Roy-Black-Hommage buchen – Didi Martin live" description="Roy-Black-Hommage mit Didi Martin, 1992 als Dietmar Gassner in der Rudi-Carrell-Show. Buchbar in Vorarlberg, der Ostschweiz und Liechtenstein.">
-  <PageHero showArtistBrand={false} eyebrow="Live-Hommage" title="Roy-Black-Hommage mit Didi Martin" lead="Didi Martin singt die Lieder von Roy Black.">
-    <p>Die Roy-Black-Hommage live buchen in Vorarlberg, der Ostschweiz und Liechtenstein.</p>
+<Base artistPage artistPortrait={aktuellesPortraet} title={titel} description={beschreibung} jsonLd={[hommage]}>
+  <PageHero showArtistBrand={false} eyebrow="Roy-Black-Hommage" title="Didi Martin singt Roy Black" lead="Im März 1992 stand Didi Martin als Roy-Black-Interpret in der Rudi-Carrell-Show auf. Heute singt er «Ganz in Weiß» und «Vaya con Dios» live in Vorarlberg, der Ostschweiz und Liechtenstein.">
+    <p><a class="btn" href="#hoerprobe-hommage">Hörprobe «Fremde Erde»</a></p>
   </PageHero>
 
   <section class="section" aria-labelledby="show">
     <div class="wrap grid grid--2 hommage">
       <div class="prose">
         <h2 id="show">Die Hommage live buchen</h2>
-        <p>Ob als eigener Auftritt oder als Höhepunkt eines Schlagerabends: Didi Martin bringt die Lieder von Roy Black live auf die Bühne. Auf Wunsch ergänzt er beliebte Schlager und Evergreens. Den Ablauf stimmen wir gemeinsam auf deine Veranstaltung ab. Schreib mir dafür auf WhatsApp.</p>
-        <p>Zum Repertoire der Hommage gehören unter anderem «Ganz in Weiß» und «Vaya con Dios».</p>
+        <p>Du kannst die Roy-Black-Hommage als eigenen Auftritt oder als Höhepunkt eines Schlagerabends buchen. Auf Wunsch singt Didi Martin auch weitere Schlager und Evergreens.</p>
+        <p>Schreib Didi auf WhatsApp, wann und wo du feierst. Den Ablauf besprecht ihr gemeinsam.</p>
+        <h3 id="hoerprobe-hommage">Hörprobe «Fremde Erde»</h3>
+        <audio aria-label="Hörprobe: Fremde Erde, gesungen von Didi Martin" controls controlslist="nodownload" preload="none" src={u('/audio/fremde-erde.mp3')}>
+          Dein Browser kann diese Hörprobe nicht abspielen.
+        </audio>
       </div>
       <figure>
         <img class="photo portraet" width="319" height="640" src={u('/bilder/historie/foto-7.webp')} alt="Didi Martin im dunklen Anzug mit gesenktem Blick beim Fotoshooting 2013 für das Album «Ich denk an dich»." decoding="async" />
@@ -59,19 +95,10 @@ const coverfotos: Galeriefoto[] = [
     </div>
   </section>
 
-  <section class="section" aria-labelledby="hoerprobe-hommage">
-    <div class="wrap prose">
-      <h2 id="hoerprobe-hommage">Hörprobe «Fremde Erde»</h2>
-      <audio aria-label="Hörprobe: Fremde Erde, gesungen von Didi Martin" controls controlslist="nodownload" preload="none" src={u('/audio/fremde-erde.mp3')}>
-        Dein Browser kann diese Hörprobe nicht abspielen.
-      </audio>
-    </div>
-  </section>
-
   <section class="section section--white" aria-labelledby="carrell">
     <div class="wrap">
-      <h2 id="carrell">Funk &amp; Fernsehen</h2>
-      <p>Im März 1992 trat Didi Martin als Roy-Black-Interpret in der Rudi-Carrell-Show auf. Zu seinen weiteren TV-Referenzen als Künstler zählen «Die Goldene Eins», «Tritsch Tratsch» (ORF) und «Wunschbox».</p>
+      <h2 id="carrell">Didi Martin in der Rudi-Carrell-Show 1992</h2>
+      <p>Im März 1992 trat Didi Martin unter dem Namen Dietmar Gassner auf. Das zweite Foto zeigt ihn beim Abendessen mit Rudi Carrell nach der Show. Weitere Fernsehauftritte hatte Didi Martin in «Die Goldene Eins», «Tritsch Tratsch» (ORF) und «Wunschbox».</p>
       <div class="grid grid--2 hommage historie">
         {fotos.map(({ datei, text, kurz }) => (
           <figure>
@@ -149,7 +176,8 @@ const coverfotos: Galeriefoto[] = [
 </Base>
 
 <style>
-  audio { max-width: 100%; }
+  #hoerprobe-hommage { scroll-margin-top: 1rem; }
+  audio { width: 100%; max-width: 26rem; }
   .album-cover { max-width: 15rem; }
   .hommage { align-items: center; }
   .historie { align-items: start; margin-top: 1.5rem; }
