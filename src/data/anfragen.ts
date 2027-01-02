@@ -56,9 +56,8 @@ export const anfragen = defineAnfragen({
     felder: [
       { name: 'name', typ: 'text', label: 'Dein Name', pflicht: true, max: 100, halb: true, autocomplete: 'name' },
       { name: 'email', typ: 'email', label: 'Deine E-Mail-Adresse', pflicht: true, halb: true, autocomplete: 'email' },
-      { name: 'datum', typ: 'datum', label: 'Wunschtermin (optional)', halb: true },
-      { name: 'ort', typ: 'text', label: 'Veranstaltungsort (optional)', max: 150, halb: true },
-      { name: 'nachricht', typ: 'langtext', label: 'Deine Nachricht', pflicht: true, hinweis: 'Was planst du? Interessierst du dich für Schlager, die Roy-Black-Hommage oder beides?' },
+      { name: 'datum', typ: 'datum', label: 'Veranstaltungstermin', pflicht: true },
+      { name: 'nachricht', typ: 'langtext', label: 'Kurze Beschreibung der Veranstaltung', pflicht: true, hinweis: 'Was feiert ihr, wo und mit ungefähr wie vielen Gästen?' },
     ],
   },
 
