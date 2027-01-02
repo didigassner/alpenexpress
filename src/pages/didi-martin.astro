@@ -1,5 +1,8 @@
 ---
 import portraet from '../assets/img/didi-martin-santina-2670.webp';
+import gruen from '../assets/img/santina-2668.webp';
+import farbwand from '../assets/img/santina-2528.webp';
+import mural from '../assets/img/santina-2487.webp';
 import Base from '../layouts/Base.astro';
 import Anfrage from '../components/Anfrage.astro';
 import { site } from '../data/site';
@@ -31,6 +34,11 @@ const profil = {
 
 <Base artistPage googleSiteVerification="sgPZRau0wKZLJ4LvMek1Tm7uWptxC6zjIuoUqVnvTl0" jsonLd={[profil]} title={titel} description={beschreibung} noContactBand>
   <section class="section kuenstler" aria-labelledby="didi-martin">
+    <div class="kulisse" aria-hidden="true">
+      {[gruen, farbwand, mural].map((bild) => (
+        <img src={bild.src} width={bild.width} height={bild.height} alt="" decoding="async" fetchpriority="low" />
+      ))}
+    </div>
     <div class="wrap kuenstlerprofil">
       <h1 id="didi-martin">Schlager, die in Erinnerung bleiben</h1>
       <img class="photo kuenstlerfoto" src={portraet.src} width={portraet.width} height={portraet.height} fetchpriority="high" alt="Didi Martin mit schwarzem Käppi und hellblauem Hemd vor grünen Blättern." />
@@ -41,6 +49,7 @@ const profil = {
           <a class="btn" href="#management">Jetzt anfragen</a>
           <a class="btn btn--ghost" href={u('/roy-black/')}>Roy-Black-Hommage mit Hörprobe</a>
         </div>
+        <button type="button" class="wechsel" hidden>Bildwechsel pausieren</button>
         <figure class="albumfoto">
           <img src={u('/bilder/historie/foto-7.webp')} width="319" height="640" alt="Didi Martin im dunklen Anzug mit gesenktem Blick." loading="lazy" />
           <figcaption>Aus dem Fotoshooting für das Album<br /><strong>«Ich denk an dich»</strong> · 2013</figcaption>
@@ -57,10 +66,123 @@ const profil = {
   </section>
 </Base>
 
+<script>
+  const profil = document.querySelector<HTMLElement>('.kuenstler');
+  const wechsel = profil?.querySelector<HTMLButtonElement>('.wechsel');
+  if (profil && wechsel) {
+    const bewegung = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let pausiert = false;
+    function anzeigen() {
+      if (!profil || !wechsel) return;
+      wechsel.hidden = bewegung.matches;
+      profil.classList.toggle('wechselt', !bewegung.matches);
+      profil.classList.toggle('pausiert', pausiert);
+      wechsel.textContent = pausiert ? 'Bildwechsel fortsetzen' : 'Bildwechsel pausieren';
+    }
+    wechsel.addEventListener('click', () => {
+      pausiert = !pausiert;
+      anzeigen();
+    });
+    bewegung.addEventListener('change', anzeigen);
+    anzeigen();
+  }
+</script>
+
 <style>
   .kuenstler {
-    background: #faf4e9;
-    color: #271f1a;
+    position: relative;
+    isolation: isolate;
+    background: #0c1012;
+    color: #fff;
+  }
+
+  .kulisse, .kulisse img, .kulisse::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .kulisse {
+    z-index: -1;
+    overflow: hidden;
+  }
+
+  .kulisse img {
+    object-fit: cover;
+    object-position: center 32%;
+    opacity: 0;
+  }
+
+  .kulisse img:first-child { opacity: 1; }
+
+  .kulisse::after {
+    content: '';
+    background: linear-gradient(90deg, rgb(6 10 13 / 94%), rgb(6 10 13 / 79%) 45%, rgb(6 10 13 / 55%) 77%),
+      linear-gradient(0deg, rgb(6 10 13 / 68%), transparent 50%);
+  }
+
+  /* Die zweite und dritte Aufnahme blenden sich über das erste Bild. */
+  @media (prefers-reduced-motion: no-preference) {
+    .wechselt .kulisse img:nth-child(2) { animation: zweites 24s ease-in-out infinite; }
+    .wechselt .kulisse img:nth-child(3) { animation: drittes 24s ease-in-out infinite; }
+    .wechselt.pausiert .kulisse img:nth-child(n) { animation-play-state: paused; }
+  }
+
+  @keyframes zweites {
+    0%, 25%, 75%, 100% { opacity: 0; }
+    33.333%, 67% { opacity: 1; }
+  }
+
+  @keyframes drittes {
+    0%, 58.333%, 100% { opacity: 0; }
+    66.667%, 91.667% { opacity: 1; }
+  }
+
+  .kuenstlerprofil h1::after { background: currentColor; }
+  .kuenstlerprofil .btn:not(.btn--ghost) {
+    color: #20180f;
+    background: #ffda99;
+  }
+  .kuenstlerprofil .btn:not(.btn--ghost):hover { background: #ffebc9; }
+  .kuenstlerprofil :focus-visible { outline: 3px solid white; outline-offset: 4px; }
+
+  .wechsel {
+    margin-top: 0.6rem;
+    min-height: 44px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    font-size: 1rem;
+    color: #f3e5ce;
+  }
+
+  .wechsel:hover { text-decoration: underline; text-underline-offset: .25em; }
+
+  .wechsel::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: .8em;
+    border-inline: 3px solid;
+    box-sizing: content-box;
+    margin-right: .65em;
+  }
+
+  .pausiert .wechsel::before {
+    width: 0;
+    height: 0;
+    border: .4em solid transparent;
+    border-left: .65em solid;
+    border-right: 0;
+  }
+
+  @media (max-width: 51.999rem) {
+    .kulisse::after { background: rgb(6 10 13 / 79%); }
   }
 
   .kuenstlerprofil {
@@ -70,6 +192,12 @@ const profil = {
   }
 
   .kuenstlerprofil h1 {
+    color: #ffe3af;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(2.4rem, 5vw, 4.4rem);
+    font-weight: 400;
+    letter-spacing: -.035em;
+    line-height: 1.07;
     margin: 0;
     text-wrap: balance;
   }
@@ -77,6 +205,7 @@ const profil = {
   .kuenstlerfoto {
     width: min(100%, 28rem);
     height: auto;
+    box-shadow: 0 16px 54px rgb(0 0 0 / 32%);
     place-self: center;
   }
 
@@ -84,14 +213,16 @@ const profil = {
     display: flex;
     align-items: center;
     gap: 1.25rem;
-    border-top: 1px solid var(--line);
-    margin: 1.75rem 0 0;
+    border-top: 1px solid rgb(255 255 255 / 28%);
+    margin: 1rem 0 0;
     padding-top: 1rem;
     line-height: 1.45;
   }
 
   .albumfoto img {
-    width: clamp(4rem, 8vw, 5.5rem);
+    background: #faf4e9;
+    border-radius: 6px;
+    width: clamp(4rem, 7vw, 5rem);
     height: auto;
     flex-shrink: 0;
   }
