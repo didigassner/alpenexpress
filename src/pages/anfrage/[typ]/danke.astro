@@ -11,6 +11,17 @@ const a = anfragen[Astro.params.typ!];
 const sie = a.ton === 'sie';
 ---
 
+{a.id === 'didi-martin' ? (
+  <Base artistPage title={a.danke.titel} description={a.danke.text} noindex noContactBand>
+    <section class="section">
+      <div class="wrap narrow">
+        <h1>{a.danke.titel}</h1>
+        <p>{a.danke.text}</p>
+        <a class="btn" href={u('/didi-martin/')}>Zurück zu Didi Martin</a>
+      </div>
+    </section>
+  </Base>
+) : (
 <Base title="E-Mail-Adresse bestätigen" noindex noContactBand>
   <PageHero title="E-Mail-Adresse bestätigen" lead={sie ? 'Bitte öffnen Sie die Bestätigungsmail und bestätigen Sie Ihre Anfrage.' : 'Bitte öffne die Bestätigungsmail und bestätige deine Anfrage.'}>
     <div class="btn-row" style="margin-top: 24px">
@@ -19,3 +30,4 @@ const sie = a.ton === 'sie';
     </div>
   </PageHero>
 </Base>
+)}

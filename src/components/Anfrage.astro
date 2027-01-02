@@ -22,6 +22,7 @@ const a = anfragen[typ];
 if (!a) throw new Error(`<Anfrage typ="${typ}">: unbekannt, vorhanden sind ${Object.keys(anfragen).join(', ')}`);
 
 const sie = a.ton === 'sie';
+const management = a.id === 'didi-martin';
 const id = (name: string) => `anfrage-${a.id}-${name}`;
 const label = (f: Feld) => f.label + (f.pflicht && f.typ !== 'einwilligung' ? ' *' : '');
 const inputType: Partial<Record<Feld['typ'], string>> = { text: 'text', email: 'email', telefon: 'tel', datum: 'date', zahl: 'text' };
@@ -50,8 +51,8 @@ const Huelle = aufklappen ? 'details' : 'div';
 <Huelle class:list={['anfrage', { 'anfrage--hervorgehoben': hervorgehoben, 'anfrage--aufklappbar': aufklappen }]}>
   {aufklappen && <summary class="btn anfrage__oeffnen">{aufklappen}</summary>}
   <div class="anfrage__erfolg" id={id('erfolg')} tabindex="-1" role="status" hidden>
-    <h3>{sie ? 'Prüfen Sie Ihr E-Mail-Postfach' : 'Schau jetzt in dein E-Mail-Postfach'}</h3>
-    <p>{sie ? 'Bitte öffnen Sie die Bestätigungsmail und bestätigen Sie Ihre Anfrage.' : 'Bitte öffne die Bestätigungsmail und bestätige deine Anfrage.'}</p>
+    <h3>{management ? a.danke.titel : sie ? 'Prüfen Sie Ihr E-Mail-Postfach' : 'Schau jetzt in dein E-Mail-Postfach'}</h3>
+    <p>{management ? a.danke.text : sie ? 'Bitte öffnen Sie die Bestätigungsmail und bestätigen Sie Ihre Anfrage.' : 'Bitte öffne die Bestätigungsmail und bestätige deine Anfrage.'}</p>
   </div>
 
   <form
@@ -149,7 +150,7 @@ const Huelle = aufklappen ? 'details' : 'div';
     }
 
     <p class="anfrage__hinweis" id={id('bestaetigungshinweis')}>
-      {sie
+      {management ? 'Du erhältst eine Eingangsbestätigung per E-Mail.' : sie
         ? 'Bitte bestätigen Sie Ihre Anfrage nach dem Absenden per E-Mail. Erst dann erhalten wir sie.'
         : 'Bitte bestätige deine Anfrage nach dem Absenden per E-Mail. Erst dann erhalten wir sie.'}
     </p>

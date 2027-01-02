@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Anfrage from '../components/Anfrage.astro';
 import { site } from '../data/site';
 import { u } from '../lib/url';
 
@@ -34,9 +35,19 @@ const profil = {
         <h1 id="didi-martin">Schlager, die in Erinnerung bleiben</h1>
         <p>Ich bin Didi Martin. Ich singe Schlagerklassiker und Evergreens zum Mitsingen, Tanzen und Erinnern. Zu meinem Repertoire gehören «Wahnsinn», «Geträumt», «Asphaltblumen» und viele weitere Lieder.</p>
         <p>Den Liedern von Roy Black widme ich ein eigenes Live-Programm. Einen ersten Eindruck bekommst du mit meiner Hörprobe «Fremde Erde».</p>
-        <a class="btn" href={u('/roy-black/')}>Roy-Black-Hommage mit Hörprobe</a>
+        <div class="btn-row">
+          <a class="btn" href="#management">Jetzt anfragen</a>
+          <a class="btn btn--ghost" href={u('/roy-black/')}>Roy-Black-Hommage mit Hörprobe</a>
+        </div>
       </div>
       <img class="photo kuenstlerfoto" src={u('/bilder/historie/foto-7.webp')} width="319" height="640" alt="Didi Martin im dunklen Anzug beim Fotoshooting für «Ich denk an dich»." />
+    </div>
+  </section>
+  <section class="section" id="management" aria-labelledby="management-titel">
+    <div class="wrap narrow">
+      <h2 id="management-titel">Management &amp; Buchung</h2>
+      <p>Deine unverbindliche Anfrage für Didi Martin geht direkt an das Alpenexpress-Management.</p>
+      <Anfrage typ="didi-martin" mailAlternative={false} />
     </div>
   </section>
 </Base>
