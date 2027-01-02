@@ -1,16 +1,33 @@
 ---
 import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
 import { u } from '../lib/url';
+
+const artistUrl = new URL('/didi-martin/', site.url).href;
+const profil = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: artistUrl,
+  mainEntity: {
+    '@type': 'Person',
+    '@id': artistUrl + '#didi-martin',
+    name: 'Didi Martin',
+    jobTitle: 'Sänger',
+    url: artistUrl,
+    image: new URL('/bilder/historie/foto-7.webp', site.url).href,
+    description: 'Didi Martin singt Schlager und Evergreens und widmet Roy Black eine Live-Hommage.',
+  },
+};
 ---
 
-<Base artistPage title="Didi Martin – Schlager, die in Erinnerung bleiben" description="Didi Martin singt Schlager und Evergreens live. Entdecke seine Roy-Black-Hommage und frage deinen Wunschtermin per WhatsApp an." noContactBand>
+<Base artistPage jsonLd={[profil]} title="Didi Martin – Schlager, Evergreens und Roy-Black-Hommage" description="Didi Martin singt Schlager und Evergreens live. Entdecke seine Roy-Black-Hommage und frage deinen Wunschtermin per WhatsApp an." noContactBand>
   <section class="section kuenstler" aria-labelledby="didi-martin">
     <div class="wrap grid grid--2">
       <div>
         <h1 id="didi-martin">Schlager, die in Erinnerung bleiben</h1>
         <p>Ich bin Didi Martin. Ich singe Schlagerklassiker und Evergreens zum Mitsingen, Tanzen und Erinnern. Zu meinem Repertoire gehören «Wahnsinn», «Geträumt», «Asphaltblumen» und viele weitere Lieder.</p>
-        <p>Den Ablauf stimmen wir gemeinsam auf deinen Anlass ab. Schreib mir dazu auf WhatsApp.</p>
-        <a class="btn" href={u('/roy-black/')}>Zur Roy-Black-Hommage</a>
+        <p>Den Liedern von Roy Black widme ich ein eigenes Live-Programm. Einen ersten Eindruck bekommst du mit meiner Hörprobe «Fremde Erde».</p>
+        <a class="btn" href={u('/roy-black/')}>Roy-Black-Hommage mit Hörprobe</a>
       </div>
       <img class="photo kuenstlerfoto" src={u('/bilder/historie/foto-7.webp')} width="319" height="640" alt="Didi Martin im dunklen Anzug beim Fotoshooting für «Ich denk an dich»." />
     </div>
