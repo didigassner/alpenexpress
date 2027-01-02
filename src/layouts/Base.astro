@@ -3,6 +3,7 @@ import { u, isPreview } from '../lib/url';
 import '../styles/global.css';
 import '../styles/bandseiten.css';
 import { getImage } from 'astro:assets';
+import Icon from '../components/Icon.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SeiteTeilen from '../components/SeiteTeilen.astro';
@@ -129,7 +130,9 @@ const website = {
             <img src={albumCover.src} alt="Didi Martin" width="600" height="600" />
           </span>
           {artistPortrait && <img src={artistPortrait.src} alt="Didi Martin heute, mit Käppi" width="72" height="72" style="width: 4.5rem; height: 4.5rem; object-fit: cover; object-position: center 35%; border-radius: 50%;" />}
-          <a class="artist-phone" href={site.phoneHref}>Tel. {site.phone}</a>
+          <a class="artist-whatsapp" href={site.whatsappHref} target="_blank" rel="noopener noreferrer">
+            <Icon name="whatsapp" width="22" height="22" /> Kontakt WhatsApp
+          </a>
         </div>
       </header>
     ) : <Header />}
@@ -238,13 +241,23 @@ const website = {
     gap: 12px;
     padding-block: 10px;
   }
-  .artist-phone {
+  .artist-whatsapp {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    color: #fff;
+    background: #086846;
     font-weight: 700;
-    white-space: nowrap;
-    text-underline-offset: .2em;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+  .artist-whatsapp:hover { color: #fff; background: #054b34; }
+  @media (max-width: 480px) {
+    .artist-whatsapp { width: 100%; }
   }
   .artist-header__schriftzug {
     position: relative;
