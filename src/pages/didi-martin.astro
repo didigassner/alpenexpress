@@ -7,7 +7,13 @@ import { u } from '../lib/url';
 
 const artistUrl = new URL('/didi-martin/', site.url).href;
 const titel = 'Didi Martin – Schlager, Evergreens und Lieder von Roy Black';
-const beschreibung = 'Schlagersänger Didi Martin präsentiert Lieder von Roy Black. Entdecke die Live-Hommage mit der Hörprobe «Fremde Erde» und frage einen Auftritt per WhatsApp an.';
+const beschreibung = 'Didi Martin für Schlager, Evergreens und die Roy-Black-Hommage buchen. Auftritte in Österreich, der Schweiz, Deutschland und den Niederlanden.';
+const auftrittsgebiete = [
+  ...['Österreich', 'Schweiz', 'Deutschland', 'Niederlande'].map((name) => ({ '@type': 'Country', name })),
+  { '@type': 'State', name: 'Nordrhein-Westfalen' },
+  { '@type': 'Place', name: 'Ruhrgebiet' },
+  ...['Dortmund', 'Bochum', 'Gronau (Westfalen)', 'Augsburg'].map((name) => ({ '@type': 'City', name })),
+];
 const profil = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
@@ -25,6 +31,16 @@ const profil = {
     url: artistUrl,
     image: new URL(portraet.src, site.url).href,
     description: 'Didi Martin singt Schlager und Evergreens und widmet Roy Black eine Live-Hommage.',
+    makesOffer: {
+      '@type': 'Offer',
+      url: artistUrl + '#management',
+      itemOffered: {
+        '@type': 'Service',
+        name: 'Live-Auftritt von Didi Martin',
+        serviceType: ['Schlager und Evergreens', 'Roy-Black-Hommage'],
+        areaServed: auftrittsgebiete,
+      },
+    },
   },
 };
 ---
@@ -51,7 +67,9 @@ const profil = {
   <section class="section" id="management" aria-labelledby="management-titel">
     <div class="wrap narrow">
       <h2 id="management-titel">Management &amp; Buchung</h2>
-      <p>Deine unverbindliche Anfrage für Didi Martin geht direkt an das Alpenexpress-Management.</p>
+      <p>Du kannst mich für Auftritte in <strong>Österreich, der Schweiz, Deutschland und den Niederlanden (Holland)</strong> buchen.</p>
+      <p>In Nordrhein-Westfalen komme ich zum Beispiel nach Dortmund und Bochum im Ruhrgebiet oder nach Gronau an der niederländischen Grenze. Auch für den Raum Augsburg in Bayern nehme ich gerne Anfragen an.</p>
+      <p>Deine unverbindliche Anfrage geht direkt an das Alpenexpress-Management.</p>
       <Anfrage typ="didi-martin" mailAlternative={false} />
     </div>
   </section>
