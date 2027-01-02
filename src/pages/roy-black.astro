@@ -5,8 +5,8 @@ import aktuellesPortraet from '../assets/img/didi-biografie-santina.webp';
 import { u } from '../lib/url';
 import { site } from '../data/site';
 
-const titel = 'Didi Martin singt Roy Black – Live-Hommage buchen';
-const beschreibung = 'Didi Martin singt die Lieder von Roy Black. Hörprobe «Fremde Erde», Fotos aus der Zeit der Rudi-Carrell-Show 1992 und Anfragen für Live-Auftritte per WhatsApp.';
+const titel = 'Didi Martin präsentiert Lieder von Roy Black';
+const beschreibung = 'Didi Martin präsentiert Lieder von Roy Black. Hörprobe «Fremde Erde», Fotos aus der Zeit der Rudi-Carrell-Show 1992 und Anfragen für Live-Auftritte per WhatsApp.';
 const hommage = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -61,7 +61,7 @@ const coverfotos: Galeriefoto[] = [
 ---
 
 <Base artistPage artistPortrait={aktuellesPortraet} title={titel} description={beschreibung} jsonLd={[hommage]}>
-  <PageHero showArtistBrand={false} eyebrow="Roy-Black-Hommage" title="Didi Martin singt Roy Black" lead="Im März 1992 stand Didi Martin als Roy-Black-Interpret in der Rudi-Carrell-Show auf. Heute singt er «Ganz in Weiß» und «Vaya con Dios» live in Vorarlberg, der Ostschweiz und Liechtenstein.">
+  <PageHero showArtistBrand={false} eyebrow="Roy-Black-Hommage" title={titel} lead="Im März 1992 stand Didi Martin als Roy-Black-Interpret in der Rudi-Carrell-Show auf. Heute singt er «Ganz in Weiß» und «Vaya con Dios» live in Vorarlberg, der Ostschweiz und Liechtenstein.">
     <p><a class="btn" href="#hoerprobe-hommage">Hörprobe «Fremde Erde»</a></p>
   </PageHero>
 
