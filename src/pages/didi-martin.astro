@@ -86,6 +86,10 @@ const profil = {
       <h2 id="management-titel">Management &amp; Buchung</h2>
       <p>Du kannst mich für Auftritte in <strong>Österreich, der Schweiz, Deutschland und den Niederlanden (Holland)</strong> buchen.</p>
       <p>In Nordrhein-Westfalen komme ich zum Beispiel nach Dortmund und Bochum im Ruhrgebiet oder nach Gronau an der niederländischen Grenze. Auch für den Raum Augsburg in Bayern nehme ich gerne Anfragen an.</p>
+      <ul class="spieldauer" aria-label="Spieldauer der Programme">
+        <li><strong>Schlager und Evergreens</strong> – vier Stunden inklusive Pausen</li>
+        <li><strong>Roy-Black-Hommage</strong> – zweimal 20 Minuten</li>
+      </ul>
       <p>Deine unverbindliche Anfrage geht direkt an das Alpenexpress-Management.</p>
       <Anfrage typ="didi-martin" mailAlternative={false} />
     </div>
@@ -126,6 +130,13 @@ const profil = {
 </script>
 
 <style>
+  .spieldauer {
+    margin-block: 1.5rem;
+    padding-inline-start: 1.25rem;
+  }
+
+  .spieldauer li + li { margin-top: .5rem; }
+
   .kuenstler {
     background: radial-gradient(ellipse at 82% 24%, #25352f, transparent 62%),
       linear-gradient(120deg, #0b1014, #141b20);
