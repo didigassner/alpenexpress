@@ -42,13 +42,13 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
     const wert = formation.value;
     const infos: Record<string, string> = {
       solo: 'Didi Martin spielt und singt solo auf Anfrage.',
-      tanz: 'Didi Martin und Silvio spielen Tanzmusik, Klassiker und Line Dance.',
+      tanz: 'Didi Martin spielt im Duo mit Alex oder Silvio, je nach Wunsch. Das Programm reicht von Tanzmusik bis Rock und Partyhits.',
       rock: 'Tanzbare Klassiker, kräftiger Rock und Hardrock.',
       trio: 'Das Trio spielt von Volksmusik bis Hardrock.',
     };
     el('[data-besetzung-text]').textContent = infos[wert] ?? '';
     el('[data-portraet="didi"]').hidden = !wert;
-    el('[data-portraet="silvio"]').hidden = wert !== 'tanz' && wert !== 'trio';
+    el('[data-portraet="silvio"]').hidden = wert !== 'trio';
     return wert ? 'Gewünschte Besetzung: ' + formation.selectedOptions[0].textContent : undefined;
   };
   formation.addEventListener('change', besetzung);
@@ -375,7 +375,7 @@ export function alpiEinrichten(dialog: HTMLDialogElement, songlisteGeoeffnet: ()
     const erfasst = mitPlan && plan.eintragen(suche.value, tag, thema);
     const kosten = thema === 'kosten';
     if (vergleich && !kosten) {
-      antworten('Zwei oder drei?', 'Im Duo spielen Didi Martin und Silvio mit Keyboard und Bass oder Schlagzeug. Im Trio kommt die Gitarre dazu. Didi Martin berät dich gern, was zu eurer Feier passt.');
+      antworten('Zwei oder drei?', 'Im Duo spielt Didi Martin gemeinsam mit Alex oder Silvio, je nach Wunsch. Im Trio stehen alle drei Musiker gemeinsam auf der Bühne. Didi Martin berät dich gern, was zu eurer Feier passt.');
       plan.vorschlaege('Duo', 'Trio', 'Was kostet ihr?');
       link('band');
       return;
