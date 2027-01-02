@@ -1,4 +1,5 @@
 ---
+import portraet from '../assets/img/didi-martin-santina-2670.webp';
 import Base from '../layouts/Base.astro';
 import Anfrage from '../components/Anfrage.astro';
 import { site } from '../data/site';
@@ -22,7 +23,7 @@ const profil = {
     name: 'Didi Martin',
     jobTitle: 'Schlagersänger',
     url: artistUrl,
-    image: new URL('/bilder/historie/foto-7.webp', site.url).href,
+    image: new URL(portraet.src, site.url).href,
     description: 'Didi Martin singt Schlager und Evergreens und widmet Roy Black eine Live-Hommage.',
   },
 };
@@ -30,17 +31,21 @@ const profil = {
 
 <Base artistPage googleSiteVerification="sgPZRau0wKZLJ4LvMek1Tm7uWptxC6zjIuoUqVnvTl0" jsonLd={[profil]} title={titel} description={beschreibung} noContactBand>
   <section class="section kuenstler" aria-labelledby="didi-martin">
-    <div class="wrap grid grid--2">
+    <div class="wrap kuenstlerprofil">
+      <h1 id="didi-martin">Schlager, die in Erinnerung bleiben</h1>
+      <img class="photo kuenstlerfoto" src={portraet.src} width={portraet.width} height={portraet.height} fetchpriority="high" alt="Didi Martin mit schwarzem Käppi und hellblauem Hemd vor grünen Blättern." />
       <div>
-        <h1 id="didi-martin">Schlager, die in Erinnerung bleiben</h1>
         <p>Ich bin Didi Martin. Ich singe Schlagerklassiker und Evergreens zum Mitsingen, Tanzen und Erinnern. Zu meinem Repertoire gehören «Wahnsinn», «Geträumt», «Asphaltblumen» und viele weitere Lieder.</p>
         <p>Den Liedern von Roy Black widme ich ein eigenes Live-Programm. Einen ersten Eindruck bekommst du mit meiner Hörprobe «Fremde Erde».</p>
         <div class="btn-row">
           <a class="btn" href="#management">Jetzt anfragen</a>
           <a class="btn btn--ghost" href={u('/roy-black/')}>Roy-Black-Hommage mit Hörprobe</a>
         </div>
+        <figure class="albumfoto">
+          <img src={u('/bilder/historie/foto-7.webp')} width="319" height="640" alt="Didi Martin im dunklen Anzug mit gesenktem Blick." loading="lazy" />
+          <figcaption>Aus dem Fotoshooting für das Album<br /><strong>«Ich denk an dich»</strong> · 2013</figcaption>
+        </figure>
       </div>
-      <img class="photo kuenstlerfoto" src={u('/bilder/historie/foto-7.webp')} width="319" height="640" alt="Didi Martin im dunklen Anzug beim Fotoshooting für «Ich denk an dich»." />
     </div>
   </section>
   <section class="section" id="management" aria-labelledby="management-titel">
@@ -58,13 +63,57 @@ const profil = {
     color: #271f1a;
   }
 
-  .kuenstler .grid {
-    align-items: center;
+  .kuenstlerprofil {
+    display: grid;
+    gap: 1.5rem;
+    align-content: center;
+  }
+
+  .kuenstlerprofil h1 {
+    margin: 0;
+    text-wrap: balance;
   }
 
   .kuenstlerfoto {
-    width: min(100%, 16rem);
+    width: min(100%, 28rem);
     height: auto;
-    justify-self: center;
+    place-self: center;
+  }
+
+  .albumfoto {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    border-top: 1px solid var(--line);
+    margin: 1.75rem 0 0;
+    padding-top: 1rem;
+    line-height: 1.45;
+  }
+
+  .albumfoto img {
+    width: clamp(4rem, 8vw, 5.5rem);
+    height: auto;
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 52rem) {
+    .kuenstlerprofil {
+      grid-template-columns: minmax(0, 1fr) min(42%, 28rem);
+      grid-template-rows: auto auto;
+      column-gap: clamp(2rem, 5vw, 4.5rem);
+    }
+
+    .kuenstlerprofil h1 {
+      align-self: end;
+    }
+
+    .kuenstlerprofil > div {
+      align-self: start;
+    }
+
+    .kuenstlerfoto {
+      grid-column: 2;
+      grid-row: 1 / 3;
+    }
   }
 </style>
