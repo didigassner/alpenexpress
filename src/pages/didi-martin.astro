@@ -4,15 +4,22 @@ import { site } from '../data/site';
 import { u } from '../lib/url';
 
 const artistUrl = new URL('/didi-martin/', site.url).href;
+const titel = 'Didi Martin – Schlager, Evergreens und Lieder von Roy Black';
+const beschreibung = 'Schlagersänger Didi Martin präsentiert Lieder von Roy Black. Entdecke die Live-Hommage mit der Hörprobe «Fremde Erde» und frage einen Auftritt per WhatsApp an.';
 const profil = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
   url: artistUrl,
+  name: titel,
+  description: beschreibung,
+  inLanguage: 'de-AT',
+  relatedLink: new URL('/roy-black/', site.url).href,
+  mentions: { '@type': 'Person', name: 'Roy Black' },
   mainEntity: {
     '@type': 'Person',
     '@id': artistUrl + '#didi-martin',
     name: 'Didi Martin',
-    jobTitle: 'Sänger',
+    jobTitle: 'Schlagersänger',
     url: artistUrl,
     image: new URL('/bilder/historie/foto-7.webp', site.url).href,
     description: 'Didi Martin singt Schlager und Evergreens und widmet Roy Black eine Live-Hommage.',
@@ -20,7 +27,7 @@ const profil = {
 };
 ---
 
-<Base artistPage jsonLd={[profil]} title="Didi Martin – Schlager, Evergreens und Roy-Black-Hommage" description="Didi Martin singt Schlager und Evergreens live. Entdecke seine Roy-Black-Hommage und frage deinen Wunschtermin per WhatsApp an." noContactBand>
+<Base artistPage jsonLd={[profil]} title={titel} description={beschreibung} noContactBand>
   <section class="section kuenstler" aria-labelledby="didi-martin">
     <div class="wrap grid grid--2">
       <div>
