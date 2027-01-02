@@ -6,6 +6,7 @@ import { site } from '../data/site';
 import { u } from '../lib/url';
 
 const artistUrl = new URL('/didi-martin/', site.url).href;
+const hoerprobe = '/audio/fremde-erde.mp3';
 const titel = 'Didi Martin – Schlager, Evergreens und Lieder von Roy Black';
 const beschreibung = 'Didi Martin für Schlager, Evergreens und die Roy-Black-Hommage buchen. Auftritte in Österreich, der Schweiz, Deutschland und den Niederlanden.';
 const auftrittsgebiete = [
@@ -21,6 +22,12 @@ const profil = {
   name: titel,
   description: beschreibung,
   inLanguage: 'de-AT',
+  audio: {
+    '@type': 'AudioObject',
+    name: 'Fremde Erde – Hörprobe von Didi Martin',
+    contentUrl: new URL(hoerprobe, site.url).href,
+    encodingFormat: 'audio/mpeg',
+  },
   relatedLink: new URL('/roy-black/', site.url).href,
   mentions: { '@type': 'Person', name: 'Roy Black' },
   mainEntity: {
@@ -52,10 +59,20 @@ const profil = {
       <img class="photo kuenstlerfoto" src={portraet.src} width={portraet.width} height={portraet.height} fetchpriority="high" alt="Didi Martin mit schwarzem Käppi und hellblauem Hemd vor grünen Blättern." />
       <div>
         <p>Ich bin Didi Martin. Ich singe Schlagerklassiker und Evergreens zum Mitsingen, Tanzen und Erinnern. Zu meinem Repertoire gehören «Wahnsinn», «Geträumt», «Asphaltblumen» und viele weitere Lieder.</p>
-        <p>Den Liedern von Roy Black widme ich ein eigenes Live-Programm. Einen ersten Eindruck bekommst du mit meiner Hörprobe «Fremde Erde».</p>
+        <p>Den Liedern von Roy Black widme ich ein eigenes Live-Programm.</p>
+        <div class="hoerprobe">
+          <strong id="titel-hoerprobe">Hörprobe «Fremde Erde»</strong>
+          <button type="button" aria-describedby="titel-hoerprobe" aria-controls="fremde-erde" hidden>
+            <span aria-hidden="true"></span>
+            <span>Jetzt anhören</span>
+          </button>
+          <audio id="fremde-erde" aria-label="Fremde Erde, gesungen von Didi Martin" controls controlslist="nodownload" preload="none" src={u(hoerprobe)}>
+            <a href={u(hoerprobe)}>Hörprobe «Fremde Erde» öffnen</a>
+          </audio>
+        </div>
         <div class="btn-row">
           <a class="btn" href="#management">Jetzt anfragen</a>
-          <a class="btn btn--ghost" href={u('/roy-black/')}>Roy-Black-Hommage mit Hörprobe</a>
+          <a class="btn btn--ghost" href={u('/roy-black/')}>Zur Roy-Black-Hommage</a>
         </div>
         <figure class="albumfoto">
           <img src={u('/bilder/historie/foto-7.webp')} width="319" height="640" alt="Didi Martin im dunklen Anzug mit gesenktem Blick." loading="lazy" />
@@ -74,6 +91,39 @@ const profil = {
     </div>
   </section>
 </Base>
+
+<script>
+  const audio = document.querySelector<HTMLAudioElement>('#fremde-erde');
+  const knopf = document.querySelector<HTMLButtonElement>('.hoerprobe button');
+  const text = knopf?.querySelector('span:last-child');
+  if (audio && knopf && text) {
+    const aktualisieren = () => {
+      knopf.classList.toggle('spielt', !audio.paused);
+      if (!audio.paused) text.textContent = 'Pause';
+      else if (audio.ended) text.textContent = 'Noch einmal anhören';
+      else text.textContent = audio.currentTime > 0 ? 'Weiterhören' : 'Jetzt anhören';
+    };
+    const ersatz = () => {
+      knopf.hidden = true;
+      audio.hidden = false;
+      audio.focus();
+    };
+    audio.addEventListener('play', aktualisieren);
+    audio.addEventListener('pause', aktualisieren);
+    audio.addEventListener('ended', aktualisieren);
+    knopf.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().catch((fehler) => {
+          if (fehler.name !== 'AbortError') ersatz();
+        });
+      } else {
+        audio.pause();
+      }
+    });
+    audio.hidden = true;
+    knopf.hidden = false;
+  }
+</script>
 
 <style>
   .kuenstler {
@@ -112,6 +162,53 @@ const profil = {
     height: auto;
     box-shadow: 0 16px 54px rgb(0 0 0 / 32%);
     place-self: center;
+  }
+
+  .hoerprobe {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.25rem;
+    margin-block: 1.25rem;
+  }
+
+  .hoerprobe audio { width: 100%; }
+  .hoerprobe button:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    min-height: 48px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #ffda99;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .hoerprobe button:hover { text-decoration: underline; text-underline-offset: .25em; }
+  .hoerprobe button span:first-child {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: #ffda99;
+    color: #20180f;
+  }
+  .hoerprobe button span:first-child::before {
+    content: '';
+    margin-left: .2rem;
+    border-block: .52rem solid transparent;
+    border-left: .82rem solid currentColor;
+  }
+  .hoerprobe button.spielt span:first-child::before {
+    box-sizing: content-box;
+    margin: 0;
+    width: .32rem;
+    height: 1rem;
+    border-block: 0;
+    border-inline: .28rem solid;
   }
 
   .albumfoto {
